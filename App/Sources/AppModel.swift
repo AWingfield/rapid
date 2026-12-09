@@ -85,6 +85,7 @@ final class AppModel {
             return
         }
         appOpened()
+        if launch.demo == .summit { show(.summit(descarregat: false)); return }
         if firstRoundDone { show(.home) } else { startFirstRound() }
     }
 
