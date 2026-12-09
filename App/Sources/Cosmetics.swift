@@ -5,8 +5,14 @@ import Game
 struct CosmeticSwatch: View {
     let cosmetic: Cosmetic
 
+    static func shirtColour(_ id: String) -> Color {
+        guard let c = Catalogue.byId[id], c.slot == .shirt else { return Paper.coral }
+        return CosmeticSwatch(cosmetic: c).colour
+    }
+
     var colour: Color {
         switch cosmetic.id {
+        case "shirt.coral": Paper.coral
         case "shirt.blau": Paper.shirt
         case "shirt.verd": Color(red: 0.25, green: 0.50, blue: 0.33)
         case "shirt.granat": Color(red: 0.50, green: 0.13, blue: 0.20)

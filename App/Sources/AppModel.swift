@@ -15,6 +15,7 @@ final class AppModel {
         case failed(String)
         case round(RoundModel)
         case summary(RoundResult)
+        case summit(descarregat: Bool)
         case home
     }
 
@@ -384,8 +385,14 @@ final class AppModel {
         if notifications.shouldAsk(afterFirstSummary: firstRoundDone, highestCleared: highestCleared) {
             askAboutReminders = true
         }
+        if let u = result.rewards?.unlocked.map(\.id) {
+            if u.contains("finish.trencadis") { show(.summit(descarregat: true)); return }
+            if u.contains("trophy.carregat") { show(.summit(descarregat: false)); return }
+        }
         show(.home)
     }
+
+    func summitDone() { show(.home) }
 
     func answerReminderQuestion(yes: Bool) {
         askAboutReminders = false
