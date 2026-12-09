@@ -1,8 +1,8 @@
 import SwiftUI
 import Game
 
-/// Placeholder castell: paper figures stack up in tiers as right answers land.
-/// Final cut-paper castellers arrive in milestone 5.
+/// The speed-run castell: cut-paper castellers stack up in tiers as right answers land.
+/// The view zooms out as the tower grows, so the first figures are big enough to see.
 struct TowerView: View {
     let run: SpeedRun
     let event: SpeedRun.Event?
@@ -16,8 +16,10 @@ struct TowerView: View {
     var body: some View {
         let rows = Self.rows(height: run.right)
         GeometryReader { geo in
-            // Nine tiers stand on shoulders: each tier adds 62% of a figure's height.
-            let figH = min(geo.size.height / (1 + 0.62 * Double(Self.tiers.count - 1)) , geo.size.width / 7 * 2.6)
+            // Tiers stand on shoulders: each tier adds 62% of a figure's height.
+            // Frame the built tiers plus one, at least four, at most all nine.
+            let shown = min(Self.tiers.count, max(4, rows.count + 1))
+            let figH = min((geo.size.height - 8) / (1 + 0.62 * Double(shown - 1)), geo.size.width / 7 * 2.6)
             let fig = figH / 2.6
             ZStack(alignment: .bottom) {
                 Plaça().opacity(0.9)
