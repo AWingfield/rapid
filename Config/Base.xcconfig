@@ -1,0 +1,8 @@
+// Shared build settings. Real values live in Secrets.xcconfig (gitignored).
+RAPID_BUNDLE_ID = org.example.rapid
+RAPID_TEAM_ID =
+REPORTS_EMAIL =
+REPO_URL =
+SUMMIT_URL =
+
+#include? "Secrets.xcconfig"

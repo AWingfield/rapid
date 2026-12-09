@@ -47,6 +47,8 @@ public struct Tuning: Sendable, Equatable {
     public var warmUpReviewCount: Int = 4
     public var warmUpMaxCards: Int = 90
     public var leechMisses: Int = 6
+    public var firstRoundNewCards: Int = 8       // round one teaches 6 to 8 words
+    public var firstRoundOpening: Int = 4        // glowing new cards back to back at the very start
     public var extraHookDifficultyGap: Double = 2.0
 
     // New cards

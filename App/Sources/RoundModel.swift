@@ -1,0 +1,190 @@
+import Foundation
+import Observation
+import Engine
+import Game
+
+/// Runs one round on screen: the current card, the timer, feedback and the tower.
+@MainActor
+@Observable
+final class RoundModel {
+    enum Phase: Equatable {
+        /// Speed runs open on a short intro card.
+        case intro
+        case asking
+        case feedback(picked: String?, correct: Bool)
+    }
+
+    let kind: RoundKind
+    let level: Int
+    let onlyLevel: Int?
+    let firstRound: Bool
+    let steady: Bool
+
+    private(set) var card: PlannedCard?
+    private(set) var phase: Phase = .asking
+    private(set) var cardStartedAt = Date()
+    /// Seconds on the bar, or nil for no bar.
+    private(set) var timeLimit: Double?
+    /// False while the bar is only there to set the pace (warm-ups, the first round).
+    private(set) var timerCanRunOut = false
+    /// When feedback started, so the bar can freeze.
+    private(set) var frozenAt: Date?
+
+    private(set) var speedRun: SpeedRun?
+    private(set) var lastEvent: SpeedRun.Event?
+    private(set) var rightCount = 0
+    private(set) var wrongCount = 0
+    private(set) var answered = 0
+    private(set) var newWords: [String] = []
+    private(set) var missed: [RoundResult.Missed] = []
+
+    @ObservationIgnored private weak var app: AppModel?
+    @ObservationIgnored private var session: RoundSession
+    @ObservationIgnored private var timer: RoundTimer
+    @ObservationIgnored private var pending: Task<Void, Never>?
+    @ObservationIgnored private var missedIds: Set<String> = []
+    @ObservationIgnored private let tuning = Tuning.standard
+
+    init(app: AppModel, kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false, steady: Bool = false) {
+        self.app = app
+        self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
+        self.firstRound = firstRound; self.steady = steady
+        session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
+        timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
+                           timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady)
+        if kind == .speedRun {
+            speedRun = SpeedRun(total: tuning.speedRunLevelCards + tuning.speedRunRecentCards, steady: steady)
+            phase = .intro
+        } else {
+            advance()
+        }
+    }
+
+    var relaxed: Bool { app?.profile.relaxedMode ?? false }
+
+    func begin() {
+        guard phase == .intro else { return }
+        advance()
+    }
+
+    // MARK: Moving through cards
+
+    private func advance() {
+        pending?.cancel()
+        frozenAt = nil
+        if let run = speedRun, run.finished { end(stopped: false); return }
+        let now = Date()
+        guard let next = session.next(at: now) else { end(stopped: false); return }
+        card = next
+        phase = .asking
+        cardStartedAt = now
+        (timeLimit, timerCanRunOut) = limit(for: next)
+        if timerCanRunOut, let limit = timeLimit {
+            let shown = next
+            pending = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(limit))
+                guard !Task.isCancelled, let self, self.card == shown, self.phase == .asking else { return }
+                self.answer(nil)
+            }
+        }
+    }
+
+    /// The bar for this card.
+    private func limit(for p: PlannedCard) -> (Double?, Bool) {
+        if p.isFirstSight { return (nil, false) }
+        let levelSeconds = CardTimer.levelSeconds(level) * CardTimer.readingFactor(p.card.english)
+        if firstRound {
+            // The bar appears slow and can't run out, then goes live near the end.
+            if p.position < 12 { return (levelSeconds * 2 * (app?.profile.timerScale ?? 1), false) }
+            return relaxed ? (nil, false) : (levelSeconds * 1.5 * (app?.profile.timerScale ?? 1), true)
+        }
+        switch kind {
+        case .warmUp:
+            // Warm-ups have no limit; the bar only sets the pace.
+            return (levelSeconds * tuning.reviewRoundFactor * (app?.profile.timerScale ?? 1), false)
+        default:
+            let s = timer.seconds(prompt: p.card.english, freshness: p.freshness)
+            return (s, s != nil)
+        }
+    }
+
+    // MARK: Answers
+
+    /// The player tapped an option, or the timer ran out (`nil`).
+    func answer(_ option: String?) {
+        guard phase == .asking, let card else { return }
+        if card.isFirstSight && option != card.card.catalan { return }  // only the glowing answer works
+        pending?.cancel()
+        let now = Date()
+        let ms = Int(now.timeIntervalSince(cardStartedAt) * 1000)
+        let outcome = session.record(card, chosen: option, responseMs: ms,
+                                     timerMs: timeLimit.map { Int($0 * 1000) }, at: now)
+        app?.apply(outcome, session: session)
+        frozenAt = now
+
+        if card.isFirstSight {
+            newWords.append(card.card.catalan)
+            phase = .feedback(picked: option, correct: true)
+            rightCount += 1
+            after(0.35) { $0.advance() }
+            return
+        }
+
+        answered += 1
+        if outcome.correct { rightCount += 1 } else {
+            wrongCount += 1
+            if missedIds.insert(card.card.id).inserted {
+                missed.append(.init(english: card.card.english, catalan: card.card.catalan, picked: option))
+            }
+        }
+        timer.record(correct: outcome.correct)
+        if var run = speedRun {
+            lastEvent = run.record(correct: outcome.correct, isRetry: card.isRetry)
+            speedRun = run
+        }
+        phase = .feedback(picked: option, correct: outcome.correct)
+
+        let wait: Double = speedRun?.fallen == true ? 2.0 : (outcome.correct ? 0.45 : 1.5)
+        after(wait) { $0.advance() }
+    }
+
+    private func after(_ seconds: Double, _ action: @escaping @MainActor (RoundModel) -> Void) {
+        pending = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard !Task.isCancelled, let self else { return }
+            action(self)
+        }
+    }
+
+    // MARK: Ending
+
+    /// Stop now. Everything answered so far is already saved.
+    func stop() { end(stopped: true) }
+
+    private func end(stopped: Bool) {
+        pending?.cancel()
+        guard let app else { return }
+        // A finished warm-up goes straight into the level's speed run.
+        if kind == .warmUp && !firstRound && !stopped {
+            app.startSpeedRun(level: level)
+            return
+        }
+        app.finish(RoundResult(
+            kind: kind, level: level, firstRound: firstRound, steady: steady,
+            speedRun: stopped ? nil : speedRun, right: rightCount, answered: answered,
+            newWords: newWords, missed: missed, stoppedEarly: stopped))
+    }
+
+    // MARK: For the view
+
+    var title: String {
+        if firstRound { return String(localized: "Level 1") }
+        switch kind {
+        case .warmUp: return String(localized: "Level \(level) · Warm-up")
+        case .speedRun: return String(localized: "Level \(level) · Speed run")
+        case .review, .blitz:
+            if let only = onlyLevel { return String(localized: "Level \(only) · Review") }
+            return String(localized: "Review")
+        }
+    }
+}
