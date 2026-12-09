@@ -248,6 +248,22 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }
 
+    /// Punch cards, today's goals and cosmetics.
+    func testTrophyRoom() {
+        launch("home")
+        XCTAssertTrue(el("home.trophies").waitForExistence(timeout: 15))
+        el("home.trophies").tap()
+        XCTAssertTrue(app.navigationBars["Trophies"].waitForExistence(timeout: 5))
+        shot("09-trophies")
+        audit("trophies")
+        app.swipeUp()
+        shot("09-trophies-cards")
+        app.swipeUp(); app.swipeUp()
+        shot("09-trophies-colla")
+        el("trophies.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
     /// The biggest accessibility text size.
     func testLargeText() {
         launch("speedRun", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])

@@ -65,6 +65,7 @@ struct RoundView: View {
                     Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
                 }
+                if !round.firstRound && round.phase != .intro { ComboMeter(multiplier: round.combo.multiplier) }
             }
             Spacer()
             if let run = round.speedRun {
@@ -104,6 +105,18 @@ struct RoundView: View {
         .padding(.vertical, 24)
         .padding(.horizontal, 16)
         .paperCut()
+        .overlay {
+            if round.isLucky {
+                RoundedRectangle(cornerRadius: 14).stroke(Paper.gold, lineWidth: 4)
+                    .overlay(alignment: .topTrailing) {
+                        Label("×3", systemImage: "star.fill").font(.caption.weight(.bold))
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Capsule().fill(Paper.gold)).foregroundStyle(Paper.ink)
+                            .offset(x: -8, y: -12)
+                            .accessibilityLabel(Text("Golden card, triple points"))
+                    }
+            }
+        }
         .onLongPressGesture(minimumDuration: 0.4) { showDetails = true }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
@@ -245,6 +258,23 @@ struct WobbleDots: View {
         }
         .accessibilityElement()
         .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) wobbles"))
+    }
+}
+
+/// The combo multiplier: five small pips that fill as quick answers stack up.
+struct ComboMeter: View {
+    let multiplier: Int
+    var body: some View {
+        HStack(spacing: 3) {
+            ForEach(1...Combo.maxMultiplier, id: \.self) { i in
+                Capsule().fill(i <= multiplier ? Paper.coral : Paper.ink.opacity(0.12)).frame(width: 12, height: 4)
+            }
+            Text("×\(multiplier)").font(.caption2.weight(.bold).monospacedDigit())
+                .foregroundStyle(multiplier > 1 ? Paper.coral : Paper.softInk)
+        }
+        .animation(.easeOut(duration: 0.2), value: multiplier)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Combo times \(multiplier)"))
     }
 }
 
