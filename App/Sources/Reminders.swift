@@ -29,7 +29,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func requestPermission() async {
-        let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        let granted = await Self.authorize()
         app.notifications.consent = granted ? .yes : .notNowTwice
         app.saveNotifications()
     }
@@ -38,15 +38,13 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     func appOpened() {
         let tapped = openedFromNotification
         openedFromNotification = false
-        center.getDeliveredNotifications { delivered in
-            let count = delivered.count
-            Task { @MainActor in
-                var l = self.log
-                if tapped { l.ignoredInARow = 0 } else { l.ignoredInARow += count }
-                self.log = l
-                self.center.removeAllDeliveredNotifications()
-                self.reschedule()
-            }
+        Task {
+            let count = await Self.deliveredCount()
+            var l = self.log
+            if tapped { l.ignoredInARow = 0 } else { l.ignoredInARow += count }
+            self.log = l
+            self.center.removeAllDeliveredNotifications()
+            self.reschedule()
         }
     }
 
@@ -102,6 +100,15 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
             center.add(request)
         }
         log = updated
+    }
+
+    /// Asked off the main actor so the shared notification centre is never sent across actors.
+    private nonisolated static func authorize() async -> Bool {
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+    }
+
+    private nonisolated static func deliveredCount() async -> Int {
+        await UNUserNotificationCenter.current().deliveredNotifications().count
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
