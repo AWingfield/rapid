@@ -29,6 +29,7 @@ struct SummitView: View {
                 .font(.system(size: 48, weight: .heavy, design: .serif))
             Text("You've reached the top. More words are coming soon.")
                 .font(.title3).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
+                .fixedSize(horizontal: false, vertical: true)
             ShareButton(subject: .summit(descarregat ? "Descarregat" : "Carregat"))
             Spacer()
             PaperButton(title: "Done") { app.summitDone() }
