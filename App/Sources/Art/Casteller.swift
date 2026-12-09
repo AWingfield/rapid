@@ -176,7 +176,7 @@ struct Plaça: View {
             ctx.stroke(line, with: .color(Paper.ink.opacity(0.35)), lineWidth: 1)
             let colours = [Paper.coral, Paper.gold, Paper.card]
             for k in 0..<Int(w / 22) {
-                let t = (Double(k) + 0.5) / (w / 22)
+                let t: CGFloat = (CGFloat(k) + 0.5) / (w / 22)
                 let px = w * t
                 let py = h * 0.18 + (h * 0.12) * 4 * t * (1 - t) - h * 0.02 * t
                 var flag = Path()
