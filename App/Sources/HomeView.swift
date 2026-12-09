@@ -60,13 +60,13 @@ struct HomeView: View {
             if app.askAboutReminders {
                 ReminderAsk()
             } else if let message = app.towerMessage {
-                Note(text: message, color: Paper.wrong)
+                Note(text: Text(message), color: Paper.wrong)
                     .accessibilityIdentifier("home.message")
             } else if let level = app.crackingLevel {
-                Note(text: "Level \(level) is cracking. Two minutes fixes it.", color: Paper.wrong)
+                Note(text: Text("Level \(level) is cracking. Two minutes fixes it."), color: Paper.wrong)
                     .accessibilityIdentifier("home.cracking")
             } else if let line = app.sinceLastTime {
-                Note(text: LocalizedStringKey(line), color: Paper.softInk)
+                Note(text: Text(line), color: Paper.softInk)
                     .accessibilityIdentifier("home.since")
             }
 
@@ -94,10 +94,10 @@ struct HomeView: View {
 }
 
 private struct Note: View {
-    let text: LocalizedStringKey
+    let text: Text
     let color: Color
     var body: some View {
-        Text(text)
+        text
             .font(.callout.weight(.medium))
             .foregroundStyle(color)
             .multilineTextAlignment(.center)
