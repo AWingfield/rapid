@@ -36,6 +36,8 @@ enum Demo {
         case towerDown
         /// Levels 1 to 4 cleared and level 5's cards seen: ready for a speed run.
         case speedRun
+        /// Every level cleared and fresh: opens on the Carregat screen.
+        case summit
     }
 
     @MainActor
@@ -55,6 +57,9 @@ enum Demo {
         case .speedRun:
             cleared = 1...4
             for l in 1...5 { fresh[l] = 0.93 }
+        case .summit:
+            cleared = 1...app.deck.maxLevel
+            for l in cleared { fresh[l] = 0.95 }
         }
         for (level, r) in fresh {
             for card in app.deck.cards(level: level) {

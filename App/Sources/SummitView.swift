@@ -41,6 +41,7 @@ struct SummitView: View {
             withAnimation(reduceMotion ? .easeIn(duration: 0.3) : .spring(response: 0.8, dampingFraction: 0.6).delay(0.3)) { shown = true }
         }
         .task {
+            guard !app.launch.uiTesting else { return }
             try? await Task.sleep(for: .seconds(2.5))
             requestReview()
         }
