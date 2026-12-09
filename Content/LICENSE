@@ -1,0 +1,20 @@
+Ràpid deck v1 (items.csv and packs/*.json)
+
+Copyright (c) 2026 The Ràpid authors
+
+This deck is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0).
+Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+You may share and adapt it, including commercially, as long as you give credit
+and share your changes under the same licence.
+
+Credits
+
+- Word frequency ranks (the freq_rank column, used to choose and order words)
+  come from wordfreq by Robyn Speer, whose data is licensed CC BY-SA 4.0.
+  https://github.com/rspeer/wordfreq
+- Level order follows the public Parla.cat and CPNL beginner course outlines.
+  No course text is copied.
+- Words, translations, pronunciation hints and memory hooks were written for
+  Ràpid and checked by independent reviewers.

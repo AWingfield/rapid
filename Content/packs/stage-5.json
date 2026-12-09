@@ -1,0 +1,9278 @@
+{
+  "cards" : [
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "possible",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "impossible",
+        "horrible",
+        "normal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "possible",
+      "freqRank" : 377,
+      "hidden" : false,
+      "hint" : "poo-SEE-bluh",
+      "hook" : "Same spelling as possible.",
+      "id" : "L41-01",
+      "level" : 41,
+      "order" : 1,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'opinió",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'explicació",
+        "l'afició",
+        "l'experiència"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "opinion",
+      "freqRank" : 787,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "loo-pee-nee-OH",
+      "id" : "L41-02",
+      "level" : 41,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "interessant",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "estrany",
+        "cert",
+        "normal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "interesting",
+      "freqRank" : 967,
+      "hidden" : false,
+      "hint" : "een-tuh-ruh-SAN",
+      "id" : "L41-03",
+      "level" : 41,
+      "note" : "Double s, and the final t is silent.",
+      "order" : 3,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la veritat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la mentida",
+        "la nevera",
+        "la fruita"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "truth",
+      "freqRank" : 414,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh buh-ree-TAT",
+      "hook" : "Verity: the truth.",
+      "id" : "L41-14",
+      "level" : 41,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "normal",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "horrible",
+        "interessant",
+        "meravellós"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "normal",
+      "freqRank" : 1009,
+      "hidden" : false,
+      "hint" : "noor-MAL",
+      "id" : "L41-04",
+      "level" : 41,
+      "order" : 5,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "horrible",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "possible",
+        "impossible",
+        "normal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "horrible",
+      "freqRank" : 8364,
+      "hidden" : false,
+      "hint" : "oo-REE-bluh",
+      "id" : "L41-05",
+      "level" : 41,
+      "note" : "The h is silent.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "impossible",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "horrible",
+        "útil",
+        "interessant"
+      ],
+      "doNotPair" : [
+        "possible"
+      ],
+      "english" : "impossible",
+      "freqRank" : 1234,
+      "hidden" : false,
+      "hint" : "eem-poo-SEE-bluh",
+      "hook" : "Same spelling as impossible.",
+      "id" : "L41-09",
+      "level" : 41,
+      "order" : 7,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Em sembla que sí"
+      ],
+      "catalan" : "Crec que sí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "No ho sé",
+        "Em sembla bé",
+        "Tens raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I think so",
+      "hidden" : false,
+      "hint" : "KREK kuh SEE",
+      "hook" : "Literally 'I believe that yes'.",
+      "id" : "L41-19",
+      "level" : 41,
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "útil",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "just",
+        "possible",
+        "horrible"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "useful",
+      "freqRank" : 2256,
+      "hidden" : false,
+      "hint" : "OO-teel",
+      "hook" : "Utility: being useful.",
+      "id" : "L41-08",
+      "level" : 41,
+      "order" : 9,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cert",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "interessant",
+        "excel·lent",
+        "meravellós"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "true",
+      "freqRank" : 543,
+      "hidden" : false,
+      "hint" : "SEHRT",
+      "hook" : "Certain: cert is true.",
+      "id" : "L41-11",
+      "level" : 41,
+      "order" : 10,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "falsa"
+      ],
+      "catalan" : "fals",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "normal",
+        "meravellós",
+        "útil"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "false",
+      "freqRank" : 3280,
+      "hidden" : false,
+      "hint" : "FALS",
+      "id" : "L41-12",
+      "level" : 41,
+      "order" : 11,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "just",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "útil",
+        "estrany",
+        "cert"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fair (just)",
+      "freqRank" : 669,
+      "hidden" : false,
+      "hint" : "ZHOOST",
+      "hook" : "Just, as in justice.",
+      "id" : "L41-13",
+      "level" : 41,
+      "note" : "Justa with feminine nouns. Also means exact.",
+      "order" : 12,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tens raó",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Encara no",
+        "Em sembla bé",
+        "Tens gos?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "You're right",
+      "hidden" : false,
+      "hint" : "TENZ ruh-OH",
+      "hook" : "Literally 'you have reason'.",
+      "id" : "L41-18",
+      "level" : 41,
+      "note" : "Friendly you.",
+      "order" : 13,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Em sembla bé",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Crec que sí",
+        "No ho sé",
+        "Tens raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Sounds good to me",
+      "hidden" : false,
+      "hint" : "uhm SEM-bluh BAY",
+      "hook" : "Sembla, as in seemingly: it seems good to me.",
+      "id" : "L41-20",
+      "level" : 41,
+      "order" : 14,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "meravellosa"
+      ],
+      "catalan" : "meravellós",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "interessant",
+        "fals",
+        "estrany"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "wonderful",
+      "freqRank" : 5319,
+      "hidden" : false,
+      "hint" : "muh-ruh-buh-LYOS",
+      "hook" : "Marvellous: meravellós.",
+      "id" : "L41-06",
+      "level" : 41,
+      "note" : "Meravellosa with feminine nouns.",
+      "order" : 15,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "excel·lent",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "cert",
+        "meravellós",
+        "estrany"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "excellent",
+      "freqRank" : 2646,
+      "hidden" : false,
+      "hint" : "uhk-suhl-LEN",
+      "hook" : "Excellent, with a Catalan dot.",
+      "id" : "L41-07",
+      "level" : 41,
+      "order" : 16,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "estranya",
+        "rar"
+      ],
+      "catalan" : "estrany",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "interessant",
+        "meravellós",
+        "cert"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "strange",
+      "freqRank" : 2225,
+      "hidden" : false,
+      "hint" : "uhs-TRANY",
+      "hook" : "Strange with a ny at the end.",
+      "id" : "L41-10",
+      "level" : 41,
+      "order" : 17,
+      "pos" : "adjective",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "crec",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "conec",
+        "escric",
+        "bec"
+      ],
+      "doNotPair" : [
+        "penso"
+      ],
+      "english" : "I believe",
+      "freqRank" : 274,
+      "hidden" : false,
+      "hint" : "KREK",
+      "hook" : "Credo: I believe.",
+      "id" : "L41-15",
+      "level" : 41,
+      "note" : "The usual way to say 'I think' in an opinion.",
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "No ho sé",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Em sembla bé",
+        "Crec que sí",
+        "No hi ha..."
+      ],
+      "doNotPair" : [
+        "Ja ho sé"
+      ],
+      "english" : "I don't know",
+      "hidden" : false,
+      "hint" : "NOH oo SAY",
+      "hook" : "Ho = it: I don't know it.",
+      "id" : "L41-17",
+      "level" : 41,
+      "order" : 19,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "penso",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "menjo",
+        "esmorzo",
+        "sopo"
+      ],
+      "doNotPair" : [
+        "crec"
+      ],
+      "english" : "I think (I'm thinking)",
+      "freqRank" : 1049,
+      "hidden" : false,
+      "hint" : "PEN-soo",
+      "hook" : "Pensive: deep in thought.",
+      "id" : "L41-16",
+      "level" : 41,
+      "note" : "Penso is for thinking things over.",
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la policia",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la clínica",
+        "la farmàcia",
+        "la recepció"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "police",
+      "freqRank" : 321,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh poo-lee-SEE-uh",
+      "hook" : "Police: la policia.",
+      "id" : "L42-07",
+      "level" : 42,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el servei",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "el número",
+        "el telèfon",
+        "el passaport"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "service",
+      "freqRank" : 350,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl suhr-BEH-ee",
+      "id" : "L42-08",
+      "level" : 42,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el telèfon",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el correu electrònic",
+        "el servei",
+        "el dentista"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "telephone",
+      "freqRank" : 1385,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl tuh-LEH-foon",
+      "id" : "L42-01",
+      "level" : 42,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'hospital",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'hotel",
+        "l'assegurança",
+        "l'opinió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "hospital",
+      "freqRank" : 916,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "loos-pee-TAL",
+      "id" : "L42-04",
+      "level" : 42,
+      "note" : "The h is silent.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el número",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el servei",
+        "el telèfon",
+        "el metro"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "number",
+      "freqRank" : 803,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl NOO-muh-roo",
+      "hook" : "Number: número.",
+      "id" : "L42-12",
+      "level" : 42,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la clínica",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la policia",
+        "la signatura",
+        "la contrasenya"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "clinic",
+      "freqRank" : 5869,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KLEE-nee-kuh",
+      "id" : "L42-06",
+      "level" : 42,
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la recepció",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la policia",
+        "la farmàcia",
+        "la clínica"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "reception",
+      "freqRank" : 4031,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-suhp-see-OH",
+      "id" : "L42-10",
+      "level" : 42,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el dentista",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el correu electrònic",
+        "el servei",
+        "el banc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dentist",
+      "freqRank" : 17158,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl duhn-TEES-tuh",
+      "hook" : "Dentist, plus a.",
+      "id" : "L42-13",
+      "level" : 42,
+      "note" : "Same word for a woman: la dentista.",
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la firma"
+      ],
+      "catalan" : "la signatura",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la farmàcia",
+        "la contrasenya",
+        "la clínica"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "signature",
+      "freqRank" : 4512,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh seeng-nuh-TOO-ruh",
+      "id" : "L42-17",
+      "level" : 42,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Necessito ajuda",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Em pot ajudar?",
+        "Tinc hora",
+        "Com s'escriu?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I need help",
+      "hidden" : false,
+      "hint" : "nuh-suh-SEE-too uh-ZHOO-duh",
+      "hook" : "Necessito: I necessitate. Ajuda: aid.",
+      "id" : "L42-18",
+      "level" : 42,
+      "order" : 10,
+      "pos" : "phrase",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Tinc una cita"
+      ],
+      "catalan" : "Tinc hora",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Necessito ajuda",
+        "Tens raó",
+        "Em pot ajudar?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have an appointment",
+      "hidden" : false,
+      "hint" : "TEENG OH-ruh",
+      "hook" : "Literally 'I have hour'.",
+      "id" : "L42-20",
+      "level" : 42,
+      "order" : 11,
+      "pos" : "phrase",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el passaport",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el servei",
+        "el formulari",
+        "el correu electrònic"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "passport",
+      "freqRank" : 4250,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-suh-PORT",
+      "id" : "L42-02",
+      "level" : 42,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la farmàcia",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la clínica",
+        "la policia",
+        "la recepció"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "pharmacy",
+      "freqRank" : 4561,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh fuhr-MAH-see-uh",
+      "hook" : "Pharmacy: farmàcia.",
+      "id" : "L42-03",
+      "level" : 42,
+      "note" : "Look for the green cross.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el banc",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el número",
+        "el formulari",
+        "el telèfon"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "bank",
+      "freqRank" : 1253,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl BANG",
+      "id" : "L42-05",
+      "level" : 42,
+      "note" : "Also a bench.",
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el formulari",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el número",
+        "el passaport",
+        "el telèfon"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "form (to fill in)",
+      "freqRank" : 12488,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl foor-moo-LAH-ree",
+      "id" : "L42-11",
+      "level" : 42,
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'assegurança",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'hospital",
+        "l'aigua",
+        "la farmàcia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "insurance",
+      "freqRank" : 5738,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-suh-goo-RAN-suh",
+      "hook" : "Insurance makes you feel assured.",
+      "id" : "L42-14",
+      "level" : 42,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el correu"
+      ],
+      "catalan" : "el correu electrònic",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el telèfon",
+        "el formulari",
+        "el número"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "email",
+      "freqRank" : 1993,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koo-REH-oo uh-luhk-TRO-neek",
+      "hook" : "Electronic courier: email.",
+      "id" : "L42-15",
+      "level" : 42,
+      "note" : "Often just el correu.",
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "les urgències",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "les rebaixes",
+        "les vacances",
+        "la recepció"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A&E (emergency department)",
+      "freqRank" : 7483,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhz oor-ZHEN-see-uhs",
+      "hook" : "Urgent cases go to urgències.",
+      "id" : "L42-09",
+      "level" : 42,
+      "note" : "Always plural for the hospital department.",
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la contrasenya",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la signatura",
+        "la clínica",
+        "la policia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "password",
+      "freqRank" : 11378,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh koon-truh-SEH-nyuh",
+      "hook" : "Contra + senya: a countersign.",
+      "id" : "L42-16",
+      "level" : 42,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Em pots ajudar?",
+        "Em podeu ajudar?",
+        "Em podria ajudar?"
+      ],
+      "catalan" : "Em pot ajudar?",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Necessito ajuda",
+        "Tinc hora",
+        "Em fa mal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Can you help me? (formal)",
+      "hidden" : false,
+      "hint" : "uhm POT uh-zhoo-DAH",
+      "hook" : "Ajudar: to aid.",
+      "id" : "L42-19",
+      "level" : 42,
+      "note" : "Formal, to a stranger. Em pots ajudar? to a friend.",
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "services",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el problema",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "el robatori",
+        "el lladre",
+        "el perill"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "problem",
+      "freqRank" : 293,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl proo-BLAY-muh",
+      "id" : "L43-01",
+      "level" : 43,
+      "note" : "Masculine, despite the -a.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Alerta",
+        "Vigila"
+      ],
+      "catalan" : "Compte",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "Socors",
+        "Escolti",
+        "Disculpi"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Watch out",
+      "freqRank" : 302,
+      "hidden" : false,
+      "hint" : "KOM-tuh",
+      "id" : "L43-04",
+      "level" : 43,
+      "note" : "Also means a bank account.",
+      "order" : 2,
+      "pos" : "interjection",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Ajuda"
+      ],
+      "catalan" : "Socors",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Compte",
+        "D'acord",
+        "Escolti"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Help (shout in an emergency)",
+      "freqRank" : 11667,
+      "hidden" : false,
+      "hint" : "soo-KORS",
+      "hook" : "Succour: help in need.",
+      "id" : "L43-03",
+      "level" : 43,
+      "order" : 3,
+      "pos" : "interjection",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'accident",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'ambulància",
+        "l'acudit",
+        "l'error"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "accident",
+      "freqRank" : 1710,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luhk-see-DEN",
+      "hook" : "Accident, almost letter for letter.",
+      "id" : "L43-05",
+      "level" : 43,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el foc",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el joc",
+        "el problema",
+        "el robatori"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fire",
+      "freqRank" : 833,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl FOK",
+      "hook" : "Focus was Latin for hearth.",
+      "id" : "L43-11",
+      "level" : 43,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'ambulància",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'accident",
+        "l'assegurança",
+        "l'habitació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "ambulance",
+      "freqRank" : 10182,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhm-boo-LAN-see-uh",
+      "id" : "L43-14",
+      "level" : 43,
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "No funciona",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "És urgent",
+        "Hi ha hagut un accident",
+        "M'han robat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It doesn't work",
+      "hidden" : false,
+      "hint" : "NOH foon-see-OH-nuh",
+      "hook" : "It does not function.",
+      "id" : "L43-15",
+      "level" : 43,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "És urgent",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "M'he perdut",
+        "M'han robat",
+        "Hi ha hagut un accident"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It's urgent",
+      "hidden" : false,
+      "hint" : "AYZ oor-ZHAYN",
+      "id" : "L43-16",
+      "level" : 43,
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'error",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'euro",
+        "l'accident",
+        "l'aeroport"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "mistake",
+      "freqRank" : 1514,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-ROR",
+      "hook" : "An error.",
+      "id" : "L43-02",
+      "level" : 43,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "malament",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "finalment",
+        "normalment",
+        "igualment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "badly",
+      "freqRank" : 1294,
+      "hidden" : false,
+      "hint" : "muh-luh-MAYN",
+      "hook" : "Mal, as in malfunction: badly.",
+      "id" : "L43-07",
+      "level" : 43,
+      "note" : "The opposite of bé.",
+      "order" : 10,
+      "pos" : "adverb",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el robatori",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el problema",
+        "el perill",
+        "el ratolí"
+      ],
+      "doNotPair" : [
+        "el lladre"
+      ],
+      "english" : "theft",
+      "freqRank" : 5146,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl roo-buh-TO-ree",
+      "hook" : "A robbery: el robatori.",
+      "id" : "L43-09",
+      "level" : 43,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la comissaria",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la camisa",
+        "la clínica",
+        "la cara"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "police station",
+      "freqRank" : 6102,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh koo-mee-suh-REE-uh",
+      "hook" : "Where the commissioner works.",
+      "id" : "L43-13",
+      "level" : 43,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Estic perduda",
+        "Estic perdut"
+      ],
+      "catalan" : "M'he perdut",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "M'han robat",
+        "És urgent",
+        "No funciona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm lost",
+      "hidden" : false,
+      "hint" : "muh puhr-DOOT",
+      "hook" : "Literally 'I have lost myself'.",
+      "id" : "L43-17",
+      "level" : 43,
+      "order" : 13,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "M'han robat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "M'he perdut",
+        "No funciona",
+        "És urgent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I've been robbed",
+      "hidden" : false,
+      "hint" : "MAN roo-BAT",
+      "hook" : "Robat: robbed.",
+      "id" : "L43-18",
+      "level" : 43,
+      "note" : "Literally 'they have robbed me'.",
+      "order" : 14,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "espatllada",
+        "fora de servei"
+      ],
+      "catalan" : "espatllat",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "estrany",
+        "preparat",
+        "passat"
+      ],
+      "doNotPair" : [
+        "trencat"
+      ],
+      "english" : "out of order",
+      "freqRank" : 30539,
+      "hidden" : false,
+      "hint" : "uhs-puh-LYAT",
+      "id" : "L43-06",
+      "level" : 43,
+      "note" : "For machines that have stopped working.",
+      "order" : 15,
+      "pos" : "adjective",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el lladre",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el perill",
+        "el problema",
+        "el llibre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "thief",
+      "freqRank" : 7943,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl LYAH-druh",
+      "id" : "L43-08",
+      "level" : 43,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "les claus",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la clau",
+        "les urgències",
+        "les rebaixes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "keys",
+      "freqRank" : 2437,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs KLAH-oos",
+      "hook" : "Clavicle comes from the Latin for little key.",
+      "id" : "L43-10",
+      "level" : 43,
+      "note" : "One key: la clau.",
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el perill",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el lladre",
+        "el problema",
+        "el pernil"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "danger",
+      "freqRank" : 920,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-REELY",
+      "hook" : "Peril: danger.",
+      "id" : "L43-12",
+      "level" : 43,
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Telefoni a la policia"
+      ],
+      "catalan" : "Truqui a la policia",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Hi ha hagut un accident",
+        "No funciona",
+        "M'han robat"
+      ],
+      "doNotPair" : [
+        "Truca a la policia"
+      ],
+      "english" : "Call the police (formal)",
+      "hidden" : false,
+      "hint" : "TROO-kee uh luh poo-lee-SEE-uh",
+      "id" : "L43-19",
+      "level" : 43,
+      "note" : "Formal. To a friend: Truca a la policia.",
+      "order" : 19,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Hi ha hagut un accident",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Truqui a la policia",
+        "No funciona",
+        "M'han robat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "There's been an accident",
+      "hidden" : false,
+      "hint" : "ee AH uh-GOOT oon uhk-see-DEN",
+      "id" : "L43-20",
+      "level" : 43,
+      "note" : "Hi ha hagut is the perfect of hi ha.",
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "problems",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cultura",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la societat",
+        "la guerra",
+        "la política"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "culture",
+      "freqRank" : 284,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh kool-TOO-ruh",
+      "id" : "L44-03",
+      "level" : 44,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la societat",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la política",
+        "la notícia",
+        "la capital"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "society",
+      "freqRank" : 313,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh soo-see-uh-TAT",
+      "hook" : "Society: societat.",
+      "id" : "L44-06",
+      "level" : 44,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el govern",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "el món",
+        "el poble",
+        "el diari"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "government",
+      "freqRank" : 111,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl goo-BEHRN",
+      "hook" : "Govern: el govern.",
+      "id" : "L44-14",
+      "level" : 44,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "les eleccions",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "les urgències",
+        "la televisió",
+        "les claus"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "elections",
+      "freqRank" : 423,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhz uh-luhk-see-ONS",
+      "id" : "L44-16",
+      "level" : 44,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la ràdio",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la capital",
+        "la frontera",
+        "la guerra"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "radio",
+      "freqRank" : 775,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh RAH-dee-oo",
+      "id" : "L44-01",
+      "level" : 44,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la tele"
+      ],
+      "catalan" : "la televisió",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la llei",
+        "la frontera",
+        "la ràdio"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "television",
+      "freqRank" : 707,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tuh-luh-bee-zee-OH",
+      "id" : "L44-02",
+      "level" : 44,
+      "note" : "Often just la tele.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la política",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la notícia",
+        "la pau",
+        "la frontera"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "politics",
+      "freqRank" : 217,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh poo-LEE-tee-kuh",
+      "hook" : "Politics: la política.",
+      "id" : "L44-04",
+      "level" : 44,
+      "note" : "Also a female politician.",
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'economia",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'escola",
+        "l'hospital",
+        "l'error"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "economy",
+      "freqRank" : 667,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-koo-noo-MEE-uh",
+      "id" : "L44-05",
+      "level" : 44,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la guerra",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la cultura",
+        "la frontera",
+        "la ràdio"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "war",
+      "freqRank" : 183,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh GEH-ruh",
+      "hook" : "Guerrilla means little war.",
+      "id" : "L44-17",
+      "level" : 44,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el país",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el pis",
+        "el pastís",
+        "el poble"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "country",
+      "freqRank" : 127,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-EES",
+      "id" : "L44-07",
+      "level" : 44,
+      "note" : "Two syllables: pa-ís.",
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el món",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el govern",
+        "el poble",
+        "el pont"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "world",
+      "freqRank" : 109,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl MON",
+      "hook" : "Mundane: of this world.",
+      "id" : "L44-08",
+      "level" : 44,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la capital",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la política",
+        "la societat",
+        "la pau"
+      ],
+      "doNotPair" : [
+        "la ciutat"
+      ],
+      "english" : "capital (city)",
+      "freqRank" : 603,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh kuh-pee-TAL",
+      "hook" : "Capital, same spelling.",
+      "id" : "L44-11",
+      "level" : 44,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la notícia",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la política",
+        "la societat",
+        "la televisió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "news item",
+      "freqRank" : 786,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh noo-TEE-see-uh",
+      "hook" : "A notice of something new.",
+      "id" : "L44-12",
+      "level" : 44,
+      "note" : "The news: les notícies.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la pau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la política",
+        "la ràdio",
+        "la capital"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "peace",
+      "freqRank" : 465,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh POW",
+      "hook" : "Pax: peace.",
+      "id" : "L44-18",
+      "level" : 44,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el poble",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el govern",
+        "el problema",
+        "el país"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "village",
+      "freqRank" : 184,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl POH-bluh",
+      "hook" : "Populace: el poble is also 'the people'.",
+      "id" : "L44-10",
+      "level" : 44,
+      "note" : "Also a small town.",
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el periòdic"
+      ],
+      "catalan" : "el diari",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el país",
+        "el dinar",
+        "el dimarts"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "newspaper",
+      "freqRank" : 693,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl dee-AH-ree",
+      "hook" : "A daily diary of the world.",
+      "id" : "L44-13",
+      "level" : 44,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la frontera",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la guerra",
+        "la notícia",
+        "la cultura"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "border",
+      "freqRank" : 1623,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh froon-TAY-ruh",
+      "hook" : "Frontier: the border.",
+      "id" : "L44-19",
+      "level" : 44,
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la gent",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la frontera",
+        "la societat",
+        "la guerra"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "people (in general)",
+      "freqRank" : 83,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ZHEN",
+      "hook" : "Gentlemen, gents: people.",
+      "id" : "L44-09",
+      "level" : 44,
+      "note" : "Singular in Catalan: la gent és.",
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la llei",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la televisió",
+        "la gent",
+        "la política"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "law",
+      "freqRank" : 306,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh LYEH-ee",
+      "hook" : "Legal shares its Latin root.",
+      "id" : "L44-15",
+      "level" : 44,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Has vist les notícies?",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Truqui a la policia",
+        "Hi ha hagut un accident",
+        "Són les tres"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Have you seen the news?",
+      "hidden" : false,
+      "hint" : "uhz BEEST luhz noo-TEE-see-uhs",
+      "id" : "L44-20",
+      "level" : 44,
+      "note" : "Friendly you.",
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "society",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el futur",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "el projecte",
+        "el destí",
+        "el somni"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "future",
+      "freqRank" : 440,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl foo-TOOR",
+      "id" : "L45-01",
+      "level" : 45,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el projecte",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el destí",
+        "el somni",
+        "l'objectiu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "project",
+      "freqRank" : 206,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl proo-ZHEK-tuh",
+      "id" : "L45-02",
+      "level" : 45,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la decisió",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la televisió",
+        "la promesa",
+        "la ràdio"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "decision",
+      "freqRank" : 910,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh duh-see-zee-OH",
+      "hook" : "Decision: decisió.",
+      "id" : "L45-03",
+      "level" : 45,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'oportunitat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'objectiu",
+        "l'esperança",
+        "l'hospital"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "opportunity",
+      "freqRank" : 788,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "loo-poor-too-nee-TAT",
+      "hook" : "Opportunity, with -tat for -ty.",
+      "id" : "L45-04",
+      "level" : 45,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'objectiu",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'oportunitat",
+        "l'esperança",
+        "el projecte"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "goal (aim)",
+      "freqRank" : 432,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "loob-zhuhk-TEE-oo",
+      "hook" : "Objective: a goal.",
+      "id" : "L45-07",
+      "level" : 45,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "algun dia",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "cada dia",
+        "a dalt",
+        "a la dreta"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "someday",
+      "freqRank" : 325,
+      "hidden" : false,
+      "hint" : "uhl-GOON DEE-uh",
+      "id" : "L45-11",
+      "level" : 45,
+      "order" : 6,
+      "pos" : "adverb",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la promesa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la decisió",
+        "la sorpresa",
+        "la frontera"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "promise",
+      "freqRank" : 3444,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh proo-MEH-zuh",
+      "id" : "L45-08",
+      "level" : 45,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "propera",
+        "pròxim"
+      ],
+      "catalan" : "proper",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "primer",
+        "preparat",
+        "preferit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "next (coming)",
+      "freqRank" : 877,
+      "hidden" : false,
+      "hint" : "proo-PAY",
+      "id" : "L45-10",
+      "level" : 45,
+      "note" : "La setmana propera: next week.",
+      "order" : 8,
+      "pos" : "adjective",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'esperança",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'assegurança",
+        "l'oportunitat",
+        "l'objectiu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "hope",
+      "freqRank" : 1284,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs-puh-RAN-suh",
+      "hook" : "Hope makes you esperar: wait.",
+      "id" : "L45-05",
+      "level" : 45,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el somni",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el destí",
+        "el món",
+        "el segon"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dream",
+      "freqRank" : 1361,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl SOM-nee",
+      "hook" : "Insomnia: no sleep, so no somni.",
+      "id" : "L45-06",
+      "level" : 45,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el destí",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el somni",
+        "el projecte",
+        "el vestit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "destiny",
+      "freqRank" : 2270,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl duhs-TEE",
+      "id" : "L45-09",
+      "level" : 45,
+      "note" : "Also a destination.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ja veurem",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "A peu",
+        "Fa fred",
+        "És urgent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "We'll see",
+      "hidden" : false,
+      "hint" : "ZHAH buh-oo-REM",
+      "id" : "L45-20",
+      "level" : 45,
+      "order" : 12,
+      "pos" : "phrase",
+      "theme" : "future",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindré",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "aniré",
+        "podré",
+        "seré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will have",
+      "freqRank" : 7867,
+      "hidden" : false,
+      "hint" : "teen-DRAY",
+      "id" : "L45-13",
+      "level" : 45,
+      "order" : 13,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "serà",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "seré",
+        "va ser",
+        "farem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "it will be",
+      "freqRank" : 179,
+      "hidden" : false,
+      "hint" : "suh-RAH",
+      "id" : "L45-17",
+      "level" : 45,
+      "note" : "Also he or she will be.",
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "farem",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "anirem",
+        "faré",
+        "parlem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will do",
+      "freqRank" : 913,
+      "hidden" : false,
+      "hint" : "fuh-REM",
+      "id" : "L45-18",
+      "level" : 45,
+      "note" : "Also we will make.",
+      "order" : 15,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "aniré",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "faré",
+        "tindré",
+        "seré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will go",
+      "freqRank" : 5275,
+      "hidden" : false,
+      "hint" : "uh-nee-RAY",
+      "id" : "L45-15",
+      "level" : 45,
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podré",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "tindré",
+        "seré",
+        "faré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will be able to",
+      "freqRank" : 6261,
+      "hidden" : false,
+      "hint" : "poo-DRAY",
+      "id" : "L45-16",
+      "level" : 45,
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "anirem",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "farem",
+        "aniré",
+        "anem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will go",
+      "freqRank" : 3319,
+      "hidden" : false,
+      "hint" : "uh-nee-REM",
+      "id" : "L45-19",
+      "level" : 45,
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "seré",
+      "deckDifficulty" : 9,
+      "distractors" : [
+        "faré",
+        "aniré",
+        "podré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will be",
+      "freqRank" : 5047,
+      "hidden" : false,
+      "hint" : "suh-RAY",
+      "id" : "L45-12",
+      "level" : 45,
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "faré",
+      "deckDifficulty" : 9,
+      "distractors" : [
+        "aniré",
+        "seré",
+        "podré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will do",
+      "freqRank" : 3282,
+      "hidden" : false,
+      "hint" : "fuh-RAY",
+      "id" : "L45-14",
+      "level" : 45,
+      "note" : "Also I will make.",
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "verbs-future",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "trobar",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "travessar",
+        "parar",
+        "portar"
+      ],
+      "doNotPair" : [
+        "buscar"
+      ],
+      "english" : "to find",
+      "freqRank" : 230,
+      "hidden" : false,
+      "hint" : "troo-BAH",
+      "hook" : "Treasure trove: something found.",
+      "id" : "L46-12",
+      "level" : 46,
+      "order" : 1,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "entrar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "venir",
+        "córrer",
+        "seguir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to enter",
+      "freqRank" : 696,
+      "hidden" : false,
+      "hint" : "uhn-TRAH",
+      "hook" : "Enter: entrar.",
+      "id" : "L46-01",
+      "level" : 46,
+      "order" : 2,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "passar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "buscar",
+        "passejar",
+        "parar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to pass",
+      "freqRank" : 292,
+      "hidden" : false,
+      "hint" : "puh-SAH",
+      "id" : "L46-02",
+      "level" : 46,
+      "note" : "Also to happen and to spend time.",
+      "order" : 3,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "seguir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "venir",
+        "entrar",
+        "passar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to follow",
+      "freqRank" : 467,
+      "hidden" : false,
+      "hint" : "suh-GEE",
+      "hook" : "A sequel follows on.",
+      "id" : "L46-03",
+      "level" : 46,
+      "note" : "Also to carry on.",
+      "order" : 4,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "enviar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "conduir",
+        "travessar",
+        "caure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to send",
+      "freqRank" : 1041,
+      "hidden" : false,
+      "hint" : "uhm-bee-AH",
+      "hook" : "An envoy is someone sent.",
+      "id" : "L46-11",
+      "level" : 46,
+      "order" : 5,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "cercar"
+      ],
+      "catalan" : "buscar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "passar",
+        "córrer",
+        "entrar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to look for",
+      "freqRank" : 1056,
+      "hidden" : false,
+      "hint" : "boos-KAH",
+      "id" : "L46-13",
+      "level" : 46,
+      "order" : 6,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Vine cap aquí"
+      ],
+      "catalan" : "Vine aquí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fins aviat",
+        "No funciona",
+        "On vas?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Come here",
+      "hidden" : false,
+      "hint" : "BEE-nuh uh-KEE",
+      "id" : "L46-20",
+      "level" : 46,
+      "note" : "To a friend.",
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "venir",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "entrar",
+        "seguir",
+        "enviar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to come",
+      "freqRank" : 1247,
+      "hidden" : false,
+      "hint" : "buh-NEE",
+      "hook" : "Convene: to come together.",
+      "id" : "L46-04",
+      "level" : 46,
+      "order" : 8,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "portar",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "parar",
+        "trobar",
+        "caure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to bring",
+      "freqRank" : 574,
+      "hidden" : false,
+      "hint" : "poor-TAH",
+      "hook" : "A porter brings your bags.",
+      "id" : "L46-05",
+      "level" : 46,
+      "note" : "Also means to carry and to wear.",
+      "order" : 9,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "creuar"
+      ],
+      "catalan" : "travessar",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "trobar",
+        "portar",
+        "enviar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to cross",
+      "freqRank" : 4853,
+      "hidden" : false,
+      "hint" : "truh-buh-SAH",
+      "hook" : "To traverse: travessar.",
+      "id" : "L46-06",
+      "level" : 46,
+      "order" : 10,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "caure",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "conduir",
+        "parar",
+        "trobar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to fall",
+      "freqRank" : 1254,
+      "hidden" : false,
+      "hint" : "KOW-ruh",
+      "id" : "L46-07",
+      "level" : 46,
+      "order" : 11,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "conduir",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "enviar",
+        "caure",
+        "portar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to drive",
+      "freqRank" : 2317,
+      "hidden" : false,
+      "hint" : "koon-doo-EE",
+      "hook" : "Like conduct: to lead or guide.",
+      "id" : "L46-08",
+      "level" : 46,
+      "order" : 12,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "córrer",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "venir",
+        "entrar",
+        "buscar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to run",
+      "freqRank" : 1947,
+      "hidden" : false,
+      "hint" : "KO-ruh",
+      "hook" : "A courier runs messages.",
+      "id" : "L46-09",
+      "level" : 46,
+      "order" : 13,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "aturar"
+      ],
+      "catalan" : "parar",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "portar",
+        "enviar",
+        "parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to stop",
+      "freqRank" : 1847,
+      "hidden" : false,
+      "hint" : "puh-RAH",
+      "id" : "L46-10",
+      "level" : 46,
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "verbs-movement",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ve",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "té",
+        "és",
+        "va"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he comes",
+      "freqRank" : 736,
+      "hidden" : false,
+      "hint" : "BEH",
+      "id" : "L46-15",
+      "level" : 46,
+      "note" : "Also she comes, and formal you come.",
+      "order" : 15,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "surto",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "porto",
+        "trobo",
+        "arribo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I go out",
+      "freqRank" : 7235,
+      "hidden" : false,
+      "hint" : "SOOR-too",
+      "id" : "L46-16",
+      "level" : 46,
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "trobo",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "arribo",
+        "porto",
+        "surto"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I find",
+      "freqRank" : 1644,
+      "hidden" : false,
+      "hint" : "TRO-boo",
+      "id" : "L46-18",
+      "level" : 46,
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribo",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "trobo",
+        "surto",
+        "vinc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I arrive",
+      "freqRank" : 7493,
+      "hidden" : false,
+      "hint" : "uh-REE-boo",
+      "hook" : "Arrive: arribo.",
+      "id" : "L46-17",
+      "level" : 46,
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "porto",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "surto",
+        "arribo",
+        "trobo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I bring",
+      "freqRank" : 2108,
+      "hidden" : false,
+      "hint" : "POR-too",
+      "id" : "L46-19",
+      "level" : 46,
+      "note" : "Also I carry, I wear.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vinc",
+      "deckDifficulty" : 9,
+      "distractors" : [
+        "arribo",
+        "tinc",
+        "dic"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I come",
+      "freqRank" : 7247,
+      "hidden" : false,
+      "hint" : "BEENG",
+      "id" : "L46-14",
+      "level" : 46,
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "movement",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "diferent",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "pitjor",
+        "millor",
+        "igual"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "different",
+      "freqRank" : 664,
+      "hidden" : false,
+      "hint" : "dee-fuh-REN",
+      "id" : "L47-02",
+      "level" : 47,
+      "note" : "One f, and the final t is silent.",
+      "order" : 1,
+      "pos" : "adjective",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la quantitat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la meitat",
+        "la notícia",
+        "la capital"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "quantity",
+      "freqRank" : 1011,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh kwuhn-tee-TAT",
+      "hook" : "Quantity: quantitat.",
+      "id" : "L47-04",
+      "level" : 47,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "massa",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "bastant",
+        "gairebé",
+        "tan"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "too much",
+      "freqRank" : 364,
+      "hidden" : false,
+      "hint" : "MAH-suh",
+      "hook" : "A great mass of it: too much.",
+      "id" : "L47-10",
+      "level" : 47,
+      "order" : 3,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el total",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el doble",
+        "el màxim",
+        "el poble"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "total",
+      "freqRank" : 537,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl too-TAL",
+      "id" : "L47-01",
+      "level" : 47,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el doble",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el total",
+        "el poble",
+        "el problema"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "double",
+      "freqRank" : 1152,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl DOH-bluh",
+      "id" : "L47-05",
+      "level" : 47,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "millor",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "pitjor",
+        "igual",
+        "diferent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "better",
+      "freqRank" : 115,
+      "hidden" : false,
+      "hint" : "mee-LYO",
+      "hook" : "Ameliorate: to make better.",
+      "id" : "L47-08",
+      "level" : 47,
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "prou",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "gaire",
+        "però",
+        "perquè"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "enough",
+      "freqRank" : 367,
+      "hidden" : false,
+      "hint" : "PROH-oo",
+      "id" : "L47-11",
+      "level" : 47,
+      "note" : "On its own it can mean 'that's enough'.",
+      "order" : 7,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "força"
+      ],
+      "catalan" : "bastant",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tant",
+        "tan",
+        "massa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "quite (fairly)",
+      "freqRank" : 1319,
+      "hidden" : false,
+      "hint" : "buhs-TAN",
+      "id" : "L47-12",
+      "level" : 47,
+      "order" : 8,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "quasi"
+      ],
+      "catalan" : "gairebé",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "gaire",
+        "massa",
+        "prou"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "almost",
+      "freqRank" : 485,
+      "hidden" : false,
+      "hint" : "guy-ruh-BAY",
+      "id" : "L47-13",
+      "level" : 47,
+      "order" : 9,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tant",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "bastant",
+        "gaire",
+        "quant"
+      ],
+      "doNotPair" : [
+        "tan"
+      ],
+      "english" : "so much",
+      "freqRank" : 100,
+      "hidden" : false,
+      "hint" : "TAN",
+      "id" : "L47-17",
+      "level" : 47,
+      "note" : "Tant goes with nouns or alone. Sounds like tan.",
+      "order" : 10,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Més gran que",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com a mínim",
+        "Com es diu?",
+        "Vols un cafè?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Bigger than",
+      "hidden" : false,
+      "hint" : "MAYZ GRAN kuh",
+      "hook" : "Més = more. Gran = big.",
+      "id" : "L47-19",
+      "level" : 47,
+      "order" : 11,
+      "pos" : "phrase",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Almenys",
+        "Si més no"
+      ],
+      "catalan" : "Com a mínim",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Més gran que",
+        "Com va anar?",
+        "Com et dius?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "At least",
+      "hidden" : false,
+      "hint" : "KOM uh MEE-neem",
+      "hook" : "As a minimum: at least.",
+      "id" : "L47-20",
+      "level" : 47,
+      "order" : 12,
+      "pos" : "phrase",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "igual",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "millor",
+        "pitjor",
+        "diferent"
+      ],
+      "doNotPair" : [
+        "mateix",
+        "el mateix"
+      ],
+      "english" : "equal",
+      "freqRank" : 608,
+      "hidden" : false,
+      "hint" : "ee-GWAL",
+      "hook" : "Equal: igual.",
+      "id" : "L47-03",
+      "level" : 47,
+      "order" : 13,
+      "pos" : "adjective",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el màxim",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el matí",
+        "el total",
+        "el taxi"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "maximum",
+      "freqRank" : 1452,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl MAK-seem",
+      "id" : "L47-06",
+      "level" : 47,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la meitat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la quantitat",
+        "la veritat",
+        "la mitjanit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "half",
+      "freqRank" : 929,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh muhy-TAT",
+      "id" : "L47-07",
+      "level" : 47,
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "pitjor",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "millor",
+        "diferent",
+        "igual"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "worse",
+      "freqRank" : 822,
+      "hidden" : false,
+      "hint" : "peed-ZHO",
+      "hook" : "Pejorative: making things sound worse.",
+      "id" : "L47-09",
+      "level" : 47,
+      "order" : 16,
+      "pos" : "adjective",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "similar"
+      ],
+      "catalan" : "semblant",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "blanc",
+        "malalt",
+        "oblidat"
+      ],
+      "doNotPair" : [
+        "igual"
+      ],
+      "english" : "similar",
+      "freqRank" : 1865,
+      "hidden" : false,
+      "hint" : "suhm-BLAN",
+      "hook" : "Similar, like a semblance.",
+      "id" : "L47-14",
+      "level" : 47,
+      "order" : 17,
+      "pos" : "adjective",
+      "theme" : "comparing",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "poques"
+      ],
+      "catalan" : "pocs",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el nostre",
+        "la vostra",
+        "el vostre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "few (not many)",
+      "freqRank" : 859,
+      "hidden" : false,
+      "hint" : "POKS",
+      "id" : "L47-15",
+      "level" : 47,
+      "note" : "Agrees: poc, poca, poques.",
+      "order" : 18,
+      "pos" : "determiner",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tan",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "bastant",
+        "massa",
+        "gaire"
+      ],
+      "doNotPair" : [
+        "tant"
+      ],
+      "english" : "so (so big)",
+      "freqRank" : 123,
+      "hidden" : false,
+      "hint" : "TAN",
+      "id" : "L47-16",
+      "level" : 47,
+      "note" : "Tan goes before adjectives: tan gran.",
+      "order" : 19,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "gaire",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "gairebé",
+        "tan",
+        "prou"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "much (in negatives)",
+      "freqRank" : 818,
+      "hidden" : false,
+      "hint" : "GUY-ruh",
+      "id" : "L47-18",
+      "level" : 47,
+      "note" : "Used with no: No gaire, not much.",
+      "order" : 20,
+      "pos" : "adverb",
+      "theme" : "amounts",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la persona",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la part",
+        "la manera",
+        "la raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "person",
+      "freqRank" : 310,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh puhr-SOH-nuh",
+      "id" : "L48-02",
+      "level" : 48,
+      "note" : "Always feminine, even for a man.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la realitat",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la llibertat",
+        "la meitat",
+        "la raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "reality",
+      "freqRank" : 389,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-uh-lee-TAT",
+      "hook" : "Reality: realitat.",
+      "id" : "L48-19",
+      "level" : 48,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la situació",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la realitat",
+        "la vida",
+        "la cosa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "situation",
+      "freqRank" : 398,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh see-too-uh-see-OH",
+      "hook" : "Situation: situació.",
+      "id" : "L48-01",
+      "level" : 48,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el tipus",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el temps",
+        "el punt",
+        "el sentit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "type (kind)",
+      "freqRank" : 257,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl TEE-poos",
+      "id" : "L48-05",
+      "level" : 48,
+      "note" : "Same in the plural: els tipus.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el sentit",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el punt",
+        "el fet",
+        "el tipus"
+      ],
+      "doNotPair" : [
+        "el significat"
+      ],
+      "english" : "sense (meaning)",
+      "freqRank" : 368,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl suhn-TEET",
+      "id" : "L48-14",
+      "level" : 48,
+      "note" : "No té sentit: it makes no sense.",
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la part",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la manera",
+        "la persona",
+        "la paret"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "part",
+      "freqRank" : 79,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh PART",
+      "id" : "L48-03",
+      "level" : 48,
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la forma",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la raó",
+        "la manera",
+        "la cosa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "shape (form)",
+      "freqRank" : 165,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh FOR-muh",
+      "hook" : "Form: la forma.",
+      "id" : "L48-04",
+      "level" : 48,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el cas",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el costum",
+        "el temps",
+        "el lloc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "case",
+      "freqRank" : 162,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl KAS",
+      "id" : "L48-06",
+      "level" : 48,
+      "note" : "En aquest cas: in this case.",
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la vida",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la llibertat",
+        "la idea",
+        "la situació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "life",
+      "freqRank" : 118,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh BEE-duh",
+      "hook" : "Vital: to do with life.",
+      "id" : "L48-07",
+      "level" : 48,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cosa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la forma",
+        "la persona",
+        "la situació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "thing",
+      "freqRank" : 158,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KO-zuh",
+      "hook" : "Cosa nostra: our thing.",
+      "id" : "L48-08",
+      "level" : 48,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el temps",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el tipus",
+        "el punt",
+        "el sentit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "time",
+      "freqRank" : 102,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl TEMS",
+      "hook" : "Tempo: the pace of time.",
+      "id" : "L48-10",
+      "level" : 48,
+      "note" : "Also means weather.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la manera",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la part",
+        "la persona",
+        "la raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "way (manner)",
+      "freqRank" : 108,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh muh-NAY-ruh",
+      "hook" : "Manner: la manera.",
+      "id" : "L48-11",
+      "level" : 48,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el fet",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el sentit",
+        "el punt",
+        "el temps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fact",
+      "freqRank" : 68,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl FAYT",
+      "hook" : "A feat is a thing done.",
+      "id" : "L48-12",
+      "level" : 48,
+      "note" : "Also 'done', from fer.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el punt",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el tipus",
+        "el sentit",
+        "el principi"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "point",
+      "freqRank" : 199,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl POON",
+      "hook" : "Punctuation is all points.",
+      "id" : "L48-15",
+      "level" : 48,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "l'inici",
+        "el començament"
+      ],
+      "catalan" : "el principi",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el punt",
+        "el tipus",
+        "el cas"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "beginning",
+      "freqRank" : 861,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl preen-SEE-pee",
+      "hook" : "Principle: what comes first.",
+      "id" : "L48-16",
+      "level" : 48,
+      "note" : "Also a principle.",
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la fi"
+      ],
+      "catalan" : "el final",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el principi",
+        "el cas",
+        "el lloc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "end",
+      "freqRank" : 225,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl fee-NAL",
+      "hook" : "Final: the end.",
+      "id" : "L48-17",
+      "level" : 48,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el lloc",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el llac",
+        "el cas",
+        "el costum"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "place",
+      "freqRank" : 97,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl LYOK",
+      "hook" : "Locate a place.",
+      "id" : "L48-09",
+      "level" : 48,
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el motiu"
+      ],
+      "catalan" : "la raó",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la persona",
+        "la manera",
+        "la situació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "reason",
+      "freqRank" : 621,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-OH",
+      "hook" : "Reason: raó.",
+      "id" : "L48-13",
+      "level" : 48,
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la llibertat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la realitat",
+        "la persona",
+        "la manera"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "freedom",
+      "freqRank" : 289,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh lyee-buhr-TAT",
+      "hook" : "Liberty: llibertat.",
+      "id" : "L48-18",
+      "level" : 48,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "l'hàbit"
+      ],
+      "catalan" : "el costum",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el cas",
+        "el tipus",
+        "el temps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "habit",
+      "freqRank" : 3989,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koos-TOOM",
+      "hook" : "Custom: a habit.",
+      "id" : "L48-20",
+      "level" : 48,
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "ideas",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "T'estimo",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "Truca'm",
+        "Segueix-me",
+        "Escolta'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I love you",
+      "hidden" : false,
+      "hint" : "tuhs-TEE-moo",
+      "hook" : "To esteem someone: t'estimo.",
+      "id" : "L49-01",
+      "level" : 49,
+      "note" : "For people you love. For things, use M'agrada.",
+      "order" : 1,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Mira'm",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "Avisa'm",
+        "Truca'm",
+        "Perdona'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Look at me",
+      "hidden" : false,
+      "hint" : "MEE-ruhm",
+      "hook" : "Look in the mirror: mira'm.",
+      "id" : "L49-03",
+      "level" : 49,
+      "order" : 2,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Telefona'm"
+      ],
+      "catalan" : "Truca'm",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "Mira'm",
+        "Ajuda'm",
+        "Escolta'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Call me",
+      "hidden" : false,
+      "hint" : "TROO-kuhm",
+      "hook" : "Trucar means to ring a phone or knock at a door.",
+      "id" : "L49-06",
+      "level" : 49,
+      "order" : 3,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Dona-m'ho",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "Explica-m'ho",
+        "Perdona'm",
+        "Pregunta-li"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Give it to me",
+      "hidden" : false,
+      "hint" : "DOH-nuh-moo",
+      "hook" : "Donate it to me: dona-m'ho.",
+      "id" : "L49-13",
+      "level" : 49,
+      "note" : "Ho = it, for a thing or an idea.",
+      "order" : 4,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ajuda'm",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Avisa'm",
+        "Perdona'm",
+        "Truca'm"
+      ],
+      "doNotPair" : [
+        "Ajuda'ns"
+      ],
+      "english" : "Help me",
+      "hidden" : false,
+      "hint" : "uh-ZHOO-duhm",
+      "hook" : "Aid me: ajuda'm.",
+      "id" : "L49-02",
+      "level" : 49,
+      "note" : "'m on the end = me.",
+      "order" : 5,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Perdona'm",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Espera'm",
+        "Escolta'm",
+        "Mira'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Forgive me",
+      "hidden" : false,
+      "hint" : "puhr-DOH-nuhm",
+      "hook" : "Pardon me: perdona'm.",
+      "id" : "L49-04",
+      "level" : 49,
+      "order" : 6,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Espera'm",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Perdona'm",
+        "Mira'm",
+        "Truca'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Wait for me",
+      "hidden" : false,
+      "hint" : "uhs-PEH-ruhm",
+      "id" : "L49-05",
+      "level" : 49,
+      "note" : "Esperar also means to hope.",
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Digue'm"
+      ],
+      "catalan" : "Digues-me",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Segueix-me",
+        "Avisa'm",
+        "T'estimo"
+      ],
+      "doNotPair" : [
+        "Digues-li"
+      ],
+      "english" : "Tell me",
+      "hidden" : false,
+      "hint" : "DEE-guhs-muh",
+      "hook" : "Digues comes from dir, to say. Think dictate.",
+      "id" : "L49-07",
+      "level" : 49,
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Segueix-me",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Digues-me",
+        "Pregunta-li",
+        "Digues-li"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Follow me",
+      "hidden" : false,
+      "hint" : "suh-GESH-muh",
+      "hook" : "A sequel follows: segueix-me.",
+      "id" : "L49-10",
+      "level" : 49,
+      "order" : 9,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Explica-m'ho",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Dona-m'ho",
+        "Truca'm",
+        "Segueix-me"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Explain it to me",
+      "hidden" : false,
+      "hint" : "uhks-PLEE-kuh-moo",
+      "hook" : "Explain: explica. Then 'm = me, ho = it.",
+      "id" : "L49-12",
+      "level" : 49,
+      "order" : 10,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Digues-li",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Pregunta-li",
+        "Segueix-me",
+        "T'estimo"
+      ],
+      "doNotPair" : [
+        "Digues-me"
+      ],
+      "english" : "Tell him (or her)",
+      "hidden" : false,
+      "hint" : "DEE-guhs-lee",
+      "id" : "L49-14",
+      "level" : 49,
+      "note" : "Li = to him or to her.",
+      "order" : 11,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Pregunta-li",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Digues-li",
+        "Segueix-me",
+        "Dona-m'ho"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Ask her (or him)",
+      "hidden" : false,
+      "hint" : "pruh-GOON-tuh-lee",
+      "id" : "L49-15",
+      "level" : 49,
+      "note" : "Li = to him or to her.",
+      "order" : 12,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Escolta'm",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Espera'm",
+        "Perdona'm",
+        "Avisa'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Listen to me",
+      "hidden" : false,
+      "hint" : "uhs-KOL-tuhm",
+      "hook" : "A doctor auscultates: listens to your chest.",
+      "id" : "L49-08",
+      "level" : 49,
+      "order" : 13,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Fes-m'ho saber"
+      ],
+      "catalan" : "Avisa'm",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Mira'm",
+        "Espera'm",
+        "Ajuda'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Let me know",
+      "freqRank" : 37854,
+      "hidden" : false,
+      "hint" : "uh-BEE-zuhm",
+      "hook" : "Advise me: avisa'm.",
+      "id" : "L49-09",
+      "level" : 49,
+      "order" : 14,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ens veiem",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "T'ho prometo",
+        "M'ho dius?",
+        "En efectiu"
+      ],
+      "doNotPair" : [
+        "Fins aviat",
+        "Fins després",
+        "A reveure"
+      ],
+      "english" : "See you",
+      "hidden" : false,
+      "hint" : "uhnz buh-YEM",
+      "hook" : "Literally 'we see each other'.",
+      "id" : "L49-16",
+      "level" : 49,
+      "order" : 15,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Li dono",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "T'ho prometo",
+        "M'ho dius?",
+        "Et trobo a faltar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I give her (something)",
+      "hidden" : false,
+      "hint" : "lee DOH-noo",
+      "hook" : "I donate to her: li dono.",
+      "id" : "L49-17",
+      "level" : 49,
+      "note" : "Li = to her or to him. It goes before the verb.",
+      "order" : 16,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "M'ho diràs?"
+      ],
+      "catalan" : "M'ho dius?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "T'ho prometo",
+        "Li dono",
+        "Et trobo a faltar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Will you tell me?",
+      "hidden" : false,
+      "hint" : "moo DEE-oos",
+      "hook" : "Literally 'to me it you say?'",
+      "id" : "L49-18",
+      "level" : 49,
+      "order" : 17,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "T'ho prometo",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "M'ho dius?",
+        "Li dono",
+        "Et trobo a faltar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I promise you",
+      "hidden" : false,
+      "hint" : "too proo-MEH-too",
+      "hook" : "Prometo sounds like promise.",
+      "id" : "L49-19",
+      "level" : 49,
+      "order" : 18,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ajuda'ns",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Perdona'm",
+        "Truca'm",
+        "Avisa'm"
+      ],
+      "doNotPair" : [
+        "Ajuda'm"
+      ],
+      "english" : "Help us",
+      "freqRank" : 11171,
+      "hidden" : false,
+      "hint" : "uh-ZHOO-duhns",
+      "hook" : "Aid us: ajuda'ns.",
+      "id" : "L49-11",
+      "level" : 49,
+      "note" : "'ns on the end = us.",
+      "order" : 19,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "T'enyoro"
+      ],
+      "catalan" : "Et trobo a faltar",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "T'ho prometo",
+        "Puc pagar amb targeta?",
+        "M'ho dius?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I miss you",
+      "hidden" : false,
+      "hint" : "uht TROH-boo uh fuhl-TAH",
+      "hook" : "Literally 'I find you missing'.",
+      "id" : "L49-20",
+      "level" : 49,
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "pronoun-phrases",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "l'era"
+      ],
+      "catalan" : "l'època",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'edat",
+        "l'adreça",
+        "l'esperança"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "era (period)",
+      "freqRank" : 845,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "LEH-poo-kuh",
+      "hook" : "Epoch: l'època.",
+      "id" : "L50-04",
+      "level" : 50,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Quan era petita"
+      ],
+      "catalan" : "Quan era petit",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quina hora és?",
+        "Hi havia una vegada",
+        "Què en penses?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "When I was little",
+      "hidden" : false,
+      "hint" : "kwan EH-ruh puh-TEET",
+      "id" : "L50-19",
+      "level" : 50,
+      "note" : "Petita if you are a woman.",
+      "order" : 2,
+      "pos" : "phrase",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el passat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el passaport",
+        "el paisatge",
+        "el pastís"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "the past",
+      "freqRank" : 132,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-SAT",
+      "hook" : "Passed: el passat.",
+      "id" : "L50-01",
+      "level" : 50,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la infantesa"
+      ],
+      "catalan" : "la infància",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la farmàcia",
+        "la informació",
+        "la joventut"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "childhood",
+      "freqRank" : 3159,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh een-FAN-see-uh",
+      "hook" : "Infancy: la infància.",
+      "id" : "L50-05",
+      "level" : 50,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'edat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'experiència",
+        "l'època",
+        "l'advocat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "age",
+      "freqRank" : 712,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-DAT",
+      "id" : "L50-07",
+      "level" : 50,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'avi",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'àvia",
+        "l'avió",
+        "l'avinguda"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "grandfather",
+      "freqRank" : 2955,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LAH-bee",
+      "id" : "L50-02",
+      "level" : 50,
+      "note" : "Grandma is l'àvia.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "family",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'àvia",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'avi",
+        "l'avió",
+        "l'aigua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "grandmother",
+      "freqRank" : 3809,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "LAH-bee-uh",
+      "id" : "L50-03",
+      "level" : 50,
+      "note" : "Grandad is l'avi.",
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "family",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la joventut",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la infància",
+        "la joguina",
+        "la gent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "youth (being young)",
+      "freqRank" : 1684,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh zhoo-buhn-TOOT",
+      "hook" : "Juvenile: la joventut.",
+      "id" : "L50-06",
+      "level" : 50,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "antigament",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "igualment",
+        "malament",
+        "últimament"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "in the old days",
+      "freqRank" : 8857,
+      "hidden" : false,
+      "hint" : "uhn-tee-guh-MAYN",
+      "hook" : "Antique times: antigament.",
+      "id" : "L50-08",
+      "level" : 50,
+      "order" : 9,
+      "pos" : "adverb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la joguina",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la sorpresa",
+        "la història",
+        "la persona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "toy",
+      "freqRank" : 11764,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh zhoo-GEE-nuh",
+      "id" : "L50-10",
+      "level" : 50,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el conte",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "el cotxe",
+        "el pont",
+        "el passat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "story (tale)",
+      "freqRank" : 2792,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl KON-tuh",
+      "hook" : "Tales get recounted: el conte.",
+      "id" : "L50-09",
+      "level" : 50,
+      "note" : "El compte, with mp, is the bill.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "eren",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "parlen",
+        "era",
+        "tenen"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they were (back then)",
+      "freqRank" : 319,
+      "hidden" : false,
+      "hint" : "EH-ruhn",
+      "id" : "L50-12",
+      "level" : 50,
+      "order" : 12,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tenia",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "feia",
+        "vivia",
+        "volia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I used to have",
+      "freqRank" : 186,
+      "hidden" : false,
+      "hint" : "tuh-NEE-uh",
+      "id" : "L50-13",
+      "level" : 50,
+      "note" : "Also 'he/she used to have'.",
+      "order" : 13,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "anava",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "volia",
+        "tenia",
+        "vivia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I used to go",
+      "freqRank" : 1273,
+      "hidden" : false,
+      "hint" : "uh-NAH-buh",
+      "id" : "L50-14",
+      "level" : 50,
+      "note" : "Also 'he/she used to go'.",
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "Vet aquí una vegada"
+      ],
+      "catalan" : "Hi havia una vegada",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Quan era petit",
+        "Gira a la dreta",
+        "Hi ha hagut un accident"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Once upon a time",
+      "hidden" : false,
+      "hint" : "ee uh-BEE-uh OO-nuh buh-GAH-duh",
+      "hook" : "Literally 'there was one time'.",
+      "id" : "L50-20",
+      "level" : 50,
+      "note" : "The classic opening of Catalan fairy tales.",
+      "order" : 15,
+      "pos" : "phrase",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "era",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "serà",
+        "eren",
+        "feia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "it was (back then)",
+      "freqRank" : 60,
+      "hidden" : false,
+      "hint" : "EH-ruh",
+      "hook" : "Era: an age that was.",
+      "id" : "L50-11",
+      "level" : 50,
+      "note" : "Also 'I was' and 'he/she was'.",
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vivia",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "volia",
+        "feia",
+        "tenia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I used to live",
+      "freqRank" : 3382,
+      "hidden" : false,
+      "hint" : "bee-BEE-uh",
+      "hook" : "Vivid days: vivia.",
+      "id" : "L50-15",
+      "level" : 50,
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "feia",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "tenia",
+        "volia",
+        "vivia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I used to do",
+      "freqRank" : 606,
+      "hidden" : false,
+      "hint" : "FEH-yuh",
+      "id" : "L50-17",
+      "level" : 50,
+      "note" : "Feia calor = it was hot.",
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "hi havia",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "vivia",
+        "volia",
+        "anava"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "there was (there were)",
+      "freqRank" : 84,
+      "hidden" : false,
+      "hint" : "ee uh-BEE-uh",
+      "id" : "L50-18",
+      "level" : 50,
+      "note" : "Today it is hi ha.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "volia",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "vivia",
+        "feia",
+        "tenia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I wanted (back then)",
+      "freqRank" : 1054,
+      "hidden" : false,
+      "hint" : "boo-LEE-uh",
+      "hook" : "Voluntary: what I wanted.",
+      "id" : "L50-16",
+      "level" : 50,
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "past-imperfect",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "important",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "simpàtic",
+        "tímid",
+        "alt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "important",
+      "freqRank" : 260,
+      "hidden" : false,
+      "hint" : "eem-poor-TAN",
+      "id" : "L51-03",
+      "level" : 51,
+      "note" : "Same for men and women.",
+      "order" : 1,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "difícil",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "fàcil",
+        "simpàtic",
+        "tímid"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "difficult",
+      "freqRank" : 665,
+      "hidden" : false,
+      "hint" : "dee-FEE-seel",
+      "id" : "L51-05",
+      "level" : 51,
+      "order" : 2,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "jove",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ros",
+        "maco",
+        "gros"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "young",
+      "freqRank" : 459,
+      "hidden" : false,
+      "hint" : "ZHOH-buh",
+      "hook" : "Juvenile: jove.",
+      "id" : "L51-02",
+      "level" : 51,
+      "note" : "Same for men and women.",
+      "order" : 3,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "fàcil",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "difícil",
+        "alt",
+        "baix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "easy",
+      "freqRank" : 607,
+      "hidden" : false,
+      "hint" : "FAH-seel",
+      "hook" : "Facile: fàcil.",
+      "id" : "L51-04",
+      "level" : 51,
+      "order" : 4,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "alt",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "fàcil",
+        "simpàtic",
+        "baix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "tall",
+      "freqRank" : 602,
+      "hidden" : false,
+      "hint" : "AL",
+      "hook" : "Altitude: alt.",
+      "id" : "L51-01",
+      "level" : 51,
+      "note" : "Alta for a woman.",
+      "order" : 5,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "vergonyós"
+      ],
+      "catalan" : "tímid",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "prim",
+        "simpàtic",
+        "important"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "shy",
+      "freqRank" : 14549,
+      "hidden" : false,
+      "hint" : "TEE-meet",
+      "hook" : "Timid: tímid.",
+      "id" : "L51-07",
+      "level" : 51,
+      "note" : "Tímida for a woman.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "seriós",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "ros",
+        "gros",
+        "xerraire"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "serious",
+      "freqRank" : 5337,
+      "hidden" : false,
+      "hint" : "suh-ree-OS",
+      "id" : "L51-08",
+      "level" : 51,
+      "note" : "Seriosa for a woman.",
+      "order" : 7,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "simpàtic",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "maco",
+        "difícil",
+        "important"
+      ],
+      "doNotPair" : [
+        "amable"
+      ],
+      "english" : "nice (friendly)",
+      "freqRank" : 10624,
+      "hidden" : false,
+      "hint" : "seem-PAH-teek",
+      "id" : "L51-11",
+      "level" : 51,
+      "note" : "Not sympathetic. It means warm and likeable.",
+      "order" : 8,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "mandrós"
+      ],
+      "catalan" : "gandul",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "valent",
+        "treballador",
+        "tranquil"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "lazy",
+      "freqRank" : 21558,
+      "hidden" : false,
+      "hint" : "guhn-DOOL",
+      "id" : "L51-12",
+      "level" : 51,
+      "note" : "Gandula with feminine nouns.",
+      "order" : 9,
+      "pos" : "adjective",
+      "theme" : "people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "intel·ligent",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "important",
+        "simpàtic",
+        "alt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "intelligent",
+      "freqRank" : 3931,
+      "hidden" : false,
+      "hint" : "een-tuh-lee-ZHEN",
+      "id" : "L51-06",
+      "level" : 51,
+      "note" : "Note the l·l, called ela geminada.",
+      "order" : 10,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "fort",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "treballador",
+        "obert",
+        "morat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "strong",
+      "freqRank" : 799,
+      "hidden" : false,
+      "hint" : "FORT",
+      "hook" : "Strong like a fort.",
+      "id" : "L51-13",
+      "level" : 51,
+      "note" : "Forta with feminine nouns. Also means loud.",
+      "order" : 11,
+      "pos" : "adjective",
+      "theme" : "people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ros",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "gros",
+        "seriós",
+        "prim"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "blond",
+      "freqRank" : 5043,
+      "hidden" : false,
+      "hint" : "ROSS",
+      "id" : "L51-14",
+      "level" : 51,
+      "note" : "Rossa for a woman.",
+      "order" : 12,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "prim",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "tímid",
+        "ros",
+        "simpàtic"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "thin",
+      "freqRank" : 6361,
+      "hidden" : false,
+      "hint" : "PREEM",
+      "id" : "L51-15",
+      "level" : 51,
+      "note" : "Prima for a woman.",
+      "order" : 13,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "guapo",
+        "bonic",
+        "atractiu"
+      ],
+      "catalan" : "maco",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "fàcil",
+        "simpàtic",
+        "important"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "good-looking",
+      "freqRank" : 5793,
+      "hidden" : false,
+      "hint" : "MAH-koo",
+      "id" : "L51-17",
+      "level" : 51,
+      "note" : "Maca for a woman. Also nice, for things.",
+      "order" : 14,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "valent",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "alt",
+        "gandul",
+        "lent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "brave",
+      "freqRank" : 3536,
+      "hidden" : false,
+      "hint" : "buh-LEN",
+      "hook" : "Valiant: valent.",
+      "id" : "L51-18",
+      "level" : 51,
+      "note" : "Valenta with feminine nouns.",
+      "order" : 15,
+      "pos" : "adjective",
+      "theme" : "people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "parlaner"
+      ],
+      "catalan" : "xerraire",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "seriós",
+        "baix",
+        "prim"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "chatty",
+      "freqRank" : 28705,
+      "hidden" : false,
+      "hint" : "shuh-RAI-ruh",
+      "id" : "L51-19",
+      "level" : 51,
+      "note" : "Same for men and women.",
+      "order" : 16,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Com és?",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Com està?",
+        "Com estàs?",
+        "On és...?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What is he like?",
+      "hidden" : false,
+      "hint" : "kom AYS",
+      "id" : "L51-20",
+      "level" : 51,
+      "note" : "Not Com està?, which asks how he is today.",
+      "order" : 17,
+      "pos" : "phrase",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballador",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "fort",
+        "gandul",
+        "valent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "hard-working",
+      "freqRank" : 4194,
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-DO",
+      "hook" : "Treballar is to work.",
+      "id" : "L51-09",
+      "level" : 51,
+      "note" : "Treballadora with feminine nouns.",
+      "order" : 18,
+      "pos" : "adjective",
+      "theme" : "people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "baix",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "fàcil",
+        "xerraire",
+        "alt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "short (not tall)",
+      "freqRank" : 627,
+      "hidden" : false,
+      "hint" : "BASH",
+      "id" : "L51-10",
+      "level" : 51,
+      "note" : "Baixa for a woman. Also means low.",
+      "order" : 19,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "gras"
+      ],
+      "catalan" : "gros",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "ros",
+        "seriós",
+        "prim"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fat",
+      "freqRank" : 4301,
+      "hidden" : false,
+      "hint" : "GROSS",
+      "hook" : "Gross weight: gros.",
+      "id" : "L51-16",
+      "level" : 51,
+      "note" : "Grossa for a woman. Also means big.",
+      "order" : 20,
+      "pos" : "adjective",
+      "theme" : "describing-people",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ningú",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "algú",
+        "alguna cosa",
+        "cadascú"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "nobody",
+      "freqRank" : 266,
+      "hidden" : false,
+      "hint" : "neeng-GOO",
+      "id" : "L52-02",
+      "level" : 52,
+      "order" : 1,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "quelcom"
+      ],
+      "catalan" : "alguna cosa",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "algú",
+        "els altres",
+        "tots"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "something",
+      "freqRank" : 326,
+      "hidden" : false,
+      "hint" : "uhl-GOO-nuh KOH-zuh",
+      "hook" : "Some cosa: some thing.",
+      "id" : "L52-03",
+      "level" : 52,
+      "order" : 2,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tothom",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "tots",
+        "els altres",
+        "alguna cosa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "everyone",
+      "freqRank" : 229,
+      "hidden" : false,
+      "hint" : "too-TOM",
+      "hook" : "Tot + hom: all of humankind.",
+      "id" : "L52-10",
+      "level" : 52,
+      "note" : "Takes a singular verb: tothom és.",
+      "order" : 3,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "uns quants"
+      ],
+      "catalan" : "diversos",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "cada",
+        "qualsevol",
+        "la vostra"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "several",
+      "freqRank" : 382,
+      "hidden" : false,
+      "hint" : "dee-BEHR-soos",
+      "hook" : "Diverse: diversos.",
+      "id" : "L52-13",
+      "level" : 52,
+      "note" : "Diverses with feminine nouns.",
+      "order" : 4,
+      "pos" : "determiner",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "qualsevol",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "diversos",
+        "algun",
+        "cap"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "any (whichever)",
+      "freqRank" : 189,
+      "hidden" : false,
+      "hint" : "kwal-suh-BOL",
+      "id" : "L52-17",
+      "level" : 52,
+      "note" : "Same for men and women.",
+      "order" : 5,
+      "pos" : "determiner",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "algú",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "alguna cosa",
+        "ningú",
+        "cadascú"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "someone",
+      "freqRank" : 287,
+      "hidden" : false,
+      "hint" : "uhl-GOO",
+      "id" : "L52-01",
+      "level" : 52,
+      "order" : 6,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sol",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "junts",
+        "segon",
+        "seriós"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "alone",
+      "freqRank" : 324,
+      "hidden" : false,
+      "hint" : "SOL",
+      "hook" : "Solo: on your own.",
+      "id" : "L52-06",
+      "level" : 52,
+      "note" : "Sola for a woman. El sol is the sun.",
+      "order" : 7,
+      "pos" : "adjective",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tots",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tothom",
+        "els altres",
+        "tot"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "all (plural)",
+      "freqRank" : 63,
+      "hidden" : false,
+      "hint" : "TOTS",
+      "hook" : "Totals: tots.",
+      "id" : "L52-08",
+      "level" : 52,
+      "note" : "Totes for feminine. Tots dos = both.",
+      "order" : 8,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "algun",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "qualsevol",
+        "cap",
+        "cada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "some (a certain)",
+      "freqRank" : 325,
+      "hidden" : false,
+      "hint" : "uhl-GOON",
+      "id" : "L52-12",
+      "level" : 52,
+      "note" : "Alguna with feminine nouns.",
+      "order" : 9,
+      "pos" : "determiner",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cada",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "cap",
+        "algun",
+        "diversos"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "each",
+      "freqRank" : 105,
+      "hidden" : false,
+      "hint" : "KAH-duh",
+      "id" : "L52-04",
+      "level" : 52,
+      "note" : "Cada dia = every day.",
+      "order" : 10,
+      "pos" : "determiner",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la resta",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la festa",
+        "la resposta",
+        "la promesa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "the rest",
+      "freqRank" : 433,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh RES-tuh",
+      "hook" : "The rest: la resta.",
+      "id" : "L52-05",
+      "level" : 52,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "junts",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "sol",
+        "just",
+        "mateix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "together",
+      "freqRank" : 820,
+      "hidden" : false,
+      "hint" : "ZHOONS",
+      "hook" : "Joined up: junts.",
+      "id" : "L52-07",
+      "level" : 52,
+      "note" : "Juntes if all women.",
+      "order" : 12,
+      "pos" : "adjective",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "mateix",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "baix",
+        "simpàtic",
+        "junts"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "same",
+      "freqRank" : 104,
+      "hidden" : false,
+      "hint" : "muh-TAYSH",
+      "id" : "L52-09",
+      "level" : 52,
+      "note" : "El mateix = the same thing.",
+      "order" : 13,
+      "pos" : "adjective",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "els altres",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "tots",
+        "algú",
+        "alguna cosa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "the others",
+      "freqRank" : 69,
+      "hidden" : false,
+      "hint" : "uhlz AL-truhs",
+      "hook" : "Alter ego: the other self.",
+      "id" : "L52-11",
+      "level" : 52,
+      "order" : 14,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "cadascun"
+      ],
+      "catalan" : "cadascú",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "algú",
+        "els altres",
+        "tots"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "each one",
+      "freqRank" : 2262,
+      "hidden" : false,
+      "hint" : "kuh-duhs-KOO",
+      "id" : "L52-14",
+      "level" : 52,
+      "order" : 15,
+      "pos" : "pronoun",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "a tot arreu",
+        "pertot arreu"
+      ],
+      "catalan" : "arreu",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "enlloc",
+        "darrere",
+        "gaire"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "everywhere",
+      "freqRank" : 739,
+      "hidden" : false,
+      "hint" : "uh-REH-oo",
+      "id" : "L52-15",
+      "level" : 52,
+      "order" : 16,
+      "pos" : "adverb",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cap",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "cada",
+        "algun",
+        "qualsevol"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "no (as in 'no money')",
+      "freqRank" : 48,
+      "hidden" : false,
+      "hint" : "KAP",
+      "id" : "L52-18",
+      "level" : 52,
+      "note" : "No tinc cap = I haven't got any. Also means head.",
+      "order" : 17,
+      "pos" : "determiner",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Hi ha algú?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Ningú no ho sap",
+        "Hi havia una vegada",
+        "Hi ha...?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Is anyone there?",
+      "hidden" : false,
+      "hint" : "ee AH uhl-GOO",
+      "id" : "L52-19",
+      "level" : 52,
+      "order" : 18,
+      "pos" : "phrase",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "enlloc",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "arreu",
+        "en algun lloc",
+        "llavors"
+      ],
+      "doNotPair" : [
+        "en lloc"
+      ],
+      "english" : "nowhere",
+      "freqRank" : 2086,
+      "hidden" : false,
+      "hint" : "uhn-LYOK",
+      "hook" : "En + lloc: in place, but means no place.",
+      "id" : "L52-16",
+      "level" : 52,
+      "note" : "Used with no: No el trobo enlloc.",
+      "order" : 19,
+      "pos" : "adverb",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Ningú ho sap",
+        "No ho sap ningú"
+      ],
+      "catalan" : "Ningú no ho sap",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Hi ha algú?",
+        "No ho sé",
+        "De quin color és?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Nobody knows",
+      "hidden" : false,
+      "hint" : "neeng-GOO noo oo SAP",
+      "id" : "L52-20",
+      "level" : 52,
+      "note" : "The extra no is normal in Catalan.",
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "quantifiers",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'amor",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'abraçada",
+        "l'amistat",
+        "l'alegria"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "love",
+      "freqRank" : 723,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-MOH",
+      "hook" : "Amorous: l'amor.",
+      "id" : "L53-01",
+      "level" : 53,
+      "note" : "Masculine in Catalan.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "decebut",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "preocupat",
+        "casat",
+        "enamorat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "disappointed",
+      "freqRank" : 9610,
+      "hidden" : false,
+      "hint" : "duh-suh-BOOT",
+      "id" : "L53-03",
+      "level" : 53,
+      "note" : "Decebuda with feminine nouns.",
+      "order" : 2,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'alegria",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'amistat",
+        "l'amor",
+        "l'abraçada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "joy",
+      "freqRank" : 2117,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-luh-GREE-uh",
+      "hook" : "Allegro: lively and joyful.",
+      "id" : "L53-05",
+      "level" : 53,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "enfadat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "enamorat",
+        "casat",
+        "preocupat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "angry",
+      "freqRank" : 9922,
+      "hidden" : false,
+      "hint" : "uhm-fuh-DAT",
+      "id" : "L53-12",
+      "level" : 53,
+      "note" : "Enfadada for a woman.",
+      "order" : 4,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la por",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la parella",
+        "la porta",
+        "la sort"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fear",
+      "freqRank" : 387,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh POH",
+      "id" : "L53-13",
+      "level" : 53,
+      "note" : "Tinc por = I'm scared.",
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "l'abraç"
+      ],
+      "catalan" : "l'abraçada",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'alegria",
+        "l'amor",
+        "l'amistat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "hug",
+      "freqRank" : 7141,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-bruh-SAH-duh",
+      "hook" : "Embrace: l'abraçada.",
+      "id" : "L53-16",
+      "level" : 53,
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Em fa ràbia",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Em fa vergonya",
+        "Em fa mal",
+        "Quina il·lusió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It makes me angry",
+      "hidden" : false,
+      "hint" : "uhm fah RAH-bee-uh",
+      "hook" : "Rabid rage: ràbia.",
+      "id" : "L53-19",
+      "level" : 53,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quina il·lusió",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Quina llàstima",
+        "Em fa vergonya",
+        "Em fa ràbia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How exciting",
+      "hidden" : false,
+      "hint" : "KEE-nuh ee-loo-zee-OH",
+      "id" : "L53-20",
+      "level" : 53,
+      "note" : "Il·lusió means excitement or hope, not illusion.",
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "enamorat",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "enfadat",
+        "casat",
+        "preocupat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "in love",
+      "freqRank" : 7293,
+      "hidden" : false,
+      "hint" : "uh-nuh-moo-RAT",
+      "hook" : "Enamoured: enamorat.",
+      "id" : "L53-02",
+      "level" : 53,
+      "note" : "Enamorada for a woman.",
+      "order" : 9,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "preocupat",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "enamorat",
+        "decebut",
+        "casat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "worried",
+      "freqRank" : 4928,
+      "hidden" : false,
+      "hint" : "pruh-oo-koo-PAT",
+      "hook" : "Preoccupied: preocupat.",
+      "id" : "L53-06",
+      "level" : 53,
+      "note" : "Preocupada for a woman.",
+      "order" : 10,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la tristesa",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la resta",
+        "la parella",
+        "la por"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sadness",
+      "freqRank" : 5837,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh trees-TEH-zuh",
+      "hook" : "Triste, like sad in French.",
+      "id" : "L53-08",
+      "level" : 53,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "orgullós",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "gelós",
+        "sorprès",
+        "enamorat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "proud",
+      "freqRank" : 2987,
+      "hidden" : false,
+      "hint" : "oor-goo-LYOS",
+      "id" : "L53-09",
+      "level" : 53,
+      "note" : "Orgullosa for a woman.",
+      "order" : 12,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sorprès",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "orgullós",
+        "preocupat",
+        "gelós"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "surprised",
+      "freqRank" : 5430,
+      "hidden" : false,
+      "hint" : "soor-PRESS",
+      "hook" : "Surprised, sorprès: same start.",
+      "id" : "L53-11",
+      "level" : 53,
+      "note" : "Sorpresa for a woman.",
+      "order" : 13,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el bes"
+      ],
+      "catalan" : "el petó",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el xicot",
+        "el metro",
+        "la por"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "kiss",
+      "freqRank" : 3863,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-TOH",
+      "id" : "L53-15",
+      "level" : 53,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el xicot",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el conte",
+        "el petó",
+        "el costum"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "boyfriend",
+      "freqRank" : 12957,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl shee-KOT",
+      "id" : "L53-17",
+      "level" : 53,
+      "note" : "La xicota = girlfriend.",
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Tinc vergonya"
+      ],
+      "catalan" : "Em fa vergonya",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Em fa ràbia",
+        "Em fa mal",
+        "Quina il·lusió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm embarrassed",
+      "hidden" : false,
+      "hint" : "uhm fah buhr-GOH-nyuh",
+      "hook" : "Literally 'it makes me shame'.",
+      "id" : "L53-18",
+      "level" : 53,
+      "order" : 16,
+      "pos" : "phrase",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "gelós",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "orgullós",
+        "gros",
+        "enamorat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "jealous",
+      "freqRank" : 24319,
+      "hidden" : false,
+      "hint" : "zhuh-LOS",
+      "hook" : "Jealous, gelós: same root.",
+      "id" : "L53-04",
+      "level" : 53,
+      "note" : "Gelosa for a woman.",
+      "order" : 17,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'amistat",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "l'alegria",
+        "l'amor",
+        "l'abraçada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "friendship",
+      "freqRank" : 2892,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-mees-TAT",
+      "hook" : "Amity: l'amistat.",
+      "id" : "L53-07",
+      "level" : 53,
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "casat",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "enamorat",
+        "cansat",
+        "preocupat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "married",
+      "freqRank" : 3323,
+      "hidden" : false,
+      "hint" : "kuh-ZAT",
+      "hook" : "Casa = house: you set up house.",
+      "id" : "L53-10",
+      "level" : 53,
+      "note" : "Casada for a woman.",
+      "order" : 19,
+      "pos" : "adjective",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la parella",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "la paella",
+        "la tristesa",
+        "la por"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "partner (in a couple)",
+      "freqRank" : 1497,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh puh-REH-lyuh",
+      "hook" : "A pair: la parella.",
+      "id" : "L53-14",
+      "level" : 53,
+      "note" : "Used for a man or a woman. Also means couple.",
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "feelings",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "de fet",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "a més",
+        "de",
+        "per tant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "in fact",
+      "freqRank" : 68,
+      "hidden" : false,
+      "hint" : "duh FET",
+      "hook" : "Fet = fact. Think de facto.",
+      "id" : "L54-02",
+      "level" : 54,
+      "order" : 1,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "fins i tot",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "sobretot",
+        "si no",
+        "fins"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "even (as in 'even me')",
+      "freqRank" : 57,
+      "hidden" : false,
+      "hint" : "FEENZ ee TOT",
+      "id" : "L54-10",
+      "level" : 54,
+      "note" : "Not the even of even numbers.",
+      "order" : 2,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "per tant",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "per a",
+        "per això",
+        "tanmateix"
+      ],
+      "doNotPair" : [
+        "així que"
+      ],
+      "english" : "therefore",
+      "freqRank" : 100,
+      "hidden" : false,
+      "hint" : "puhr TAN",
+      "id" : "L54-04",
+      "level" : 54,
+      "order" : 3,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "mentre",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "encara que",
+        "a més",
+        "en lloc de"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "while",
+      "freqRank" : 195,
+      "hidden" : false,
+      "hint" : "MEN-truh",
+      "hook" : "Mentre: in the meantime.",
+      "id" : "L54-05",
+      "level" : 54,
+      "order" : 4,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "a més",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ja que",
+        "només",
+        "així que"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "also (what's more)",
+      "freqRank" : 24,
+      "hidden" : false,
+      "hint" : "uh MAYSS",
+      "hook" : "Més = more: what's more.",
+      "id" : "L54-06",
+      "level" : 54,
+      "order" : 5,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "és a dir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "en canvi",
+        "per això",
+        "en lloc de"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "that is (I mean)",
+      "freqRank" : 88,
+      "hidden" : false,
+      "hint" : "AYZ uh DEE",
+      "hook" : "Literally 'it is to say'.",
+      "id" : "L54-08",
+      "level" : 54,
+      "order" : 6,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "així que",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ja que",
+        "tot i que",
+        "encara que"
+      ],
+      "doNotPair" : [
+        "per tant"
+      ],
+      "english" : "so (as a result)",
+      "freqRank" : 87,
+      "hidden" : false,
+      "hint" : "uh-SHEE kuh",
+      "id" : "L54-09",
+      "level" : 54,
+      "order" : 7,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "en canvi",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "en lloc de",
+        "per tant",
+        "per això"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "on the other hand",
+      "freqRank" : 316,
+      "hidden" : false,
+      "hint" : "uhn KAM-bee",
+      "hook" : "Canvi = change: in exchange.",
+      "id" : "L54-13",
+      "level" : 54,
+      "order" : 8,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "malgrat que"
+      ],
+      "catalan" : "tot i que",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "així que",
+        "ja que",
+        "sobretot"
+      ],
+      "doNotPair" : [
+        "encara que"
+      ],
+      "english" : "although",
+      "freqRank" : 33,
+      "hidden" : false,
+      "hint" : "TOT ee kuh",
+      "id" : "L54-14",
+      "level" : 54,
+      "order" : 9,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "encara que",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "així que",
+        "ja que",
+        "mentre"
+      ],
+      "doNotPair" : [
+        "tot i que"
+      ],
+      "english" : "even if",
+      "freqRank" : 78,
+      "hidden" : false,
+      "hint" : "uhn-KAH-ruh kuh",
+      "id" : "L54-15",
+      "level" : 54,
+      "note" : "Encara alone means still or yet.",
+      "order" : 10,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "com que"
+      ],
+      "catalan" : "ja que",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "així que",
+        "tot i que",
+        "a més"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "since (because)",
+      "freqRank" : 39,
+      "hidden" : false,
+      "hint" : "ZHAH kuh",
+      "id" : "L54-16",
+      "level" : 54,
+      "note" : "Ja alone means already.",
+      "order" : 11,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sinó",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "si",
+        "fins i tot",
+        "fins"
+      ],
+      "doNotPair" : [
+        "si no"
+      ],
+      "english" : "but rather",
+      "freqRank" : 312,
+      "hidden" : false,
+      "hint" : "see-NOH",
+      "id" : "L54-17",
+      "level" : 54,
+      "note" : "Not X, sinó Y. Si no, as two words, means if not.",
+      "order" : 12,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Per una banda"
+      ],
+      "catalan" : "D'una banda",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Pel que fa a...",
+        "Bona tarda",
+        "Per exemple"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "On the one hand",
+      "hidden" : false,
+      "hint" : "DOO-nuh BAN-duh",
+      "id" : "L54-18",
+      "level" : 54,
+      "note" : "Then: de l'altra = on the other.",
+      "order" : 13,
+      "pos" : "phrase",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "per això",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "per tant",
+        "per a",
+        "però"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "that's why",
+      "freqRank" : 50,
+      "hidden" : false,
+      "hint" : "puhr uh-SHOH",
+      "id" : "L54-03",
+      "level" : 54,
+      "note" : "Això = that.",
+      "order" : 14,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sobretot",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "per tant",
+        "sinó",
+        "fins i tot"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "above all",
+      "freqRank" : 657,
+      "hidden" : false,
+      "hint" : "soo-bruh-TOT",
+      "hook" : "Sobre + tot: over everything.",
+      "id" : "L54-07",
+      "level" : 54,
+      "order" : 15,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "en comptes de"
+      ],
+      "catalan" : "en lloc de",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "és a dir",
+        "en canvi",
+        "encara que"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "instead of",
+      "freqRank" : 97,
+      "hidden" : false,
+      "hint" : "uhn LYOK duh",
+      "hook" : "In lieu of: en lloc de.",
+      "id" : "L54-11",
+      "level" : 54,
+      "order" : 16,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "malgrat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "tanmateix",
+        "encara que",
+        "durant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "despite",
+      "freqRank" : 573,
+      "hidden" : false,
+      "hint" : "muhl-GRAT",
+      "hook" : "Like French malgré: despite.",
+      "id" : "L54-12",
+      "level" : 54,
+      "order" : 17,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "no obstant això"
+      ],
+      "catalan" : "tanmateix",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "per tant",
+        "malgrat",
+        "per això"
+      ],
+      "doNotPair" : [
+        "però"
+      ],
+      "english" : "however",
+      "freqRank" : 1218,
+      "hidden" : false,
+      "hint" : "tuhm-muh-TESH",
+      "id" : "L54-01",
+      "level" : 54,
+      "note" : "Written more than spoken.",
+      "order" : 18,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Quant a..."
+      ],
+      "catalan" : "Pel que fa a...",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Al cap i a la fi",
+        "D'una banda",
+        "Per exemple"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "As for...",
+      "hidden" : false,
+      "hint" : "puhl kuh FAH uh",
+      "id" : "L54-19",
+      "level" : 54,
+      "order" : 19,
+      "pos" : "phrase",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Al cap i a la fi",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Pel que fa a...",
+        "D'una banda",
+        "Bon cap de setmana"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "After all",
+      "hidden" : false,
+      "hint" : "uhl KAP ee uh luh FEE",
+      "hook" : "Literally 'at the head and at the end'.",
+      "id" : "L54-20",
+      "level" : 54,
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la festa major",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "la castanyada",
+        "la calçotada",
+        "la mona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "town festival",
+      "freqRank" : 472,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh FES-tuh muh-ZHOH",
+      "hook" : "Major = main: the town's main party.",
+      "id" : "L55-05",
+      "level" : 55,
+      "note" : "Every town and district has its own.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el caganer",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "el capgròs",
+        "el castell",
+        "el gegant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "squatting nativity figure",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuh-guh-NEH",
+      "id" : "L55-18",
+      "level" : 55,
+      "note" : "Hidden in the nativity scene for luck.",
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la castanyada",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la calçotada",
+        "la sardana",
+        "la senyera"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "chestnut festival",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh kuhs-tuh-NYAH-duh",
+      "hook" : "Castanya = chestnut. Think castanets.",
+      "id" : "L55-09",
+      "level" : 55,
+      "note" : "All Saints' Eve, with chestnuts.",
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "els panellets",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "els pantalons",
+        "el castell",
+        "els diners"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "All Saints' sweets",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhls puh-nuh-LYETS",
+      "id" : "L55-17",
+      "level" : 55,
+      "note" : "Little marzipan balls, often with pine nuts.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Bones festes",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Bona diada",
+        "On estàs?",
+        "Com estàs?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Happy holidays",
+      "hidden" : false,
+      "hint" : "BOH-nuhs FES-tuhs",
+      "hook" : "Festes = festivities.",
+      "id" : "L55-01",
+      "level" : 55,
+      "order" : 5,
+      "pos" : "phrase",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Sant Jordi",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Catalunya",
+        "Anglaterra",
+        "abril"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "St George's Day",
+      "freqRank" : 649,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "SAN ZHOR-dee",
+      "id" : "L55-02",
+      "level" : 55,
+      "note" : "23 April: books and roses.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el correfoc",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el capgròs",
+        "el castell",
+        "el caganer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fire run",
+      "freqRank" : 16661,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koo-ruh-FOK",
+      "hook" : "Corre + foc: run + fire.",
+      "id" : "L55-11",
+      "level" : 55,
+      "note" : "Devils with fireworks run through the streets.",
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el capgròs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el caganer",
+        "el castell",
+        "el pessebre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "big-head figure",
+      "freqRank" : 32916,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuhb-GROSS",
+      "hook" : "Cap + gros: big head.",
+      "id" : "L55-12",
+      "level" : 55,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el tió",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el capgròs",
+        "el castell",
+        "el petó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Christmas log",
+      "freqRank" : 33951,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl tee-OH",
+      "id" : "L55-13",
+      "level" : 55,
+      "note" : "Children hit it with sticks to get presents.",
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cercavila",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la revetlla",
+        "la colla",
+        "la calçotada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "street parade",
+      "freqRank" : 9595,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh suhr-kuh-BEE-luh",
+      "hook" : "Cerca + vila: round the town.",
+      "id" : "L55-14",
+      "level" : 55,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la calçotada",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la castanyada",
+        "la cercavila",
+        "la colla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "spring onion barbecue",
+      "freqRank" : 22553,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh kuhl-soo-TAH-duh",
+      "id" : "L55-19",
+      "level" : 55,
+      "note" : "Calçots are grilled and dipped in romesco.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el gegant",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el caganer",
+        "el castell",
+        "el tió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "giant (parade figure)",
+      "freqRank" : 2806,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl zhuh-GAN",
+      "hook" : "Gigantic: el gegant.",
+      "id" : "L55-03",
+      "level" : 55,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el castell",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el capgròs",
+        "el caganer",
+        "el castellà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "human tower",
+      "freqRank" : 830,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuhs-TEHLY",
+      "hook" : "Built up like a castle.",
+      "id" : "L55-06",
+      "level" : 55,
+      "note" : "Also means castle.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pessebre",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el castell",
+        "el pebre",
+        "el capgròs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "nativity scene",
+      "freqRank" : 30662,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-SEH-bruh",
+      "hook" : "Like a crib, from Latin praesepe, a manger.",
+      "id" : "L55-07",
+      "level" : 55,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la sardana",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la castanyada",
+        "la senyera",
+        "la cercavila"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Catalan circle dance",
+      "freqRank" : 9250,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh suhr-DAH-nuh",
+      "id" : "L55-10",
+      "level" : 55,
+      "note" : "Danced in a ring, holding hands.",
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la revetlla de Sant Joan"
+      ],
+      "catalan" : "la revetlla",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la cercavila",
+        "la colla",
+        "la parella"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "midsummer eve party",
+      "freqRank" : 20133,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-BEH-lyuh",
+      "hook" : "Reveille: you stay up all night.",
+      "id" : "L55-16",
+      "level" : 55,
+      "note" : "The big one is Sant Joan, 23 June.",
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Bona diada",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Bones festes",
+        "Bon dia",
+        "Bona tarda"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Happy feast day",
+      "hidden" : false,
+      "hint" : "BOH-nuh dee-AH-duh",
+      "id" : "L55-20",
+      "level" : 55,
+      "note" : "Said on special days like Sant Jordi.",
+      "order" : 17,
+      "pos" : "phrase",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la mona",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la colla",
+        "la sardana",
+        "la senyera"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Easter cake",
+      "freqRank" : 5321,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh MOH-nuh",
+      "id" : "L55-04",
+      "level" : 55,
+      "note" : "Godparents give it to children at Easter.",
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la senyera",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la castanyada",
+        "la mona",
+        "la cercavila"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Catalan flag",
+      "freqRank" : 11485,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh suh-NYEH-ruh",
+      "hook" : "From senyal, a sign.",
+      "id" : "L55-08",
+      "level" : 55,
+      "note" : "Four red stripes on yellow.",
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la colla",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la revetlla",
+        "la calçotada",
+        "la mona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "festival group (club)",
+      "freqRank" : 1821,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KOH-lyuh",
+      "id" : "L55-15",
+      "level" : 55,
+      "note" : "Also a group of friends.",
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "festivals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "a favor",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "en contra",
+        "sincerament",
+        "segurament"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "in favour",
+      "freqRank" : 361,
+      "hidden" : false,
+      "hint" : "uh fuh-BOH",
+      "id" : "L56-05",
+      "level" : 56,
+      "order" : 1,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "en contra",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "sincerament",
+        "personalment",
+        "evidentment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "against",
+      "freqRank" : 93,
+      "hidden" : false,
+      "hint" : "uhn KON-truh",
+      "hook" : "Contrary: en contra.",
+      "id" : "L56-06",
+      "level" : 56,
+      "order" : 2,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el dubte",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el motiu",
+        "el consell",
+        "el dissabte"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "doubt",
+      "freqRank" : 815,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl DOOP-tuh",
+      "hook" : "Dubious: el dubte.",
+      "id" : "L56-08",
+      "level" : 56,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Totalment",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Efectivament",
+        "Atentament",
+        "No"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Totally",
+      "freqRank" : 1102,
+      "hidden" : false,
+      "hint" : "too-tuhl-MAYN",
+      "id" : "L56-03",
+      "level" : 56,
+      "order" : 4,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "personalment",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sincerament",
+        "segurament",
+        "evidentment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "personally",
+      "freqRank" : 2817,
+      "hidden" : false,
+      "hint" : "puhr-soo-nuhl-MAYN",
+      "hook" : "Personally: personalment.",
+      "id" : "L56-04",
+      "level" : 56,
+      "order" : 5,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el consell",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el castell",
+        "el coll",
+        "el dubte"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "advice",
+      "freqRank" : 390,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koon-SEHLY",
+      "hook" : "A counsellor gives advice.",
+      "id" : "L56-07",
+      "level" : 56,
+      "note" : "Also a council.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la raó"
+      ],
+      "catalan" : "el motiu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el dubte",
+        "el matí",
+        "el tió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "reason (motive)",
+      "freqRank" : 701,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl moo-TEE-oo",
+      "hook" : "Motive: el motiu.",
+      "id" : "L56-09",
+      "level" : 56,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'argument",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'ajuntament",
+        "l'opinió",
+        "l'accident"
+      ],
+      "doNotPair" : [
+        "la discussió"
+      ],
+      "english" : "argument (in a debate)",
+      "freqRank" : 2430,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luhr-goo-MAYN",
+      "id" : "L56-10",
+      "level" : 56,
+      "note" : "A point you make, not a row.",
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Estic d'acord",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Té sentit",
+        "Ho dubto",
+        "Ni parlar-ne"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I agree",
+      "hidden" : false,
+      "hint" : "uhs-TEEK duh-KORT",
+      "hook" : "In accord: estic d'acord.",
+      "id" : "L56-15",
+      "level" : 56,
+      "order" : 9,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Depèn",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Digues-me",
+        "Espera'm",
+        "Perdona'm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It depends",
+      "freqRank" : 1918,
+      "hidden" : false,
+      "hint" : "duh-PEN",
+      "hook" : "Depends: depèn.",
+      "id" : "L56-01",
+      "level" : 56,
+      "order" : 10,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Efectivament",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Totalment",
+        "Atentament",
+        "No"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Indeed",
+      "freqRank" : 4294,
+      "hidden" : false,
+      "hint" : "uh-fuhk-tee-buh-MAYN",
+      "id" : "L56-02",
+      "level" : 56,
+      "note" : "Used to agree firmly.",
+      "order" : 11,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ho dubto",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Estic d'acord",
+        "No ho crec",
+        "Té sentit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I doubt it",
+      "hidden" : false,
+      "hint" : "oo DOOP-too",
+      "hook" : "Dubious: ho dubto.",
+      "id" : "L56-17",
+      "level" : 56,
+      "order" : 12,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Té sentit",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Estic d'acord",
+        "M'és igual",
+        "Tens raó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It makes sense",
+      "hidden" : false,
+      "hint" : "TAY suhn-TEET",
+      "hook" : "Literally 'it has sense'.",
+      "id" : "L56-18",
+      "level" : 56,
+      "order" : 13,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Tant me fa",
+        "Tant se val"
+      ],
+      "catalan" : "M'és igual",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Tens raó",
+        "Estic d'acord",
+        "Té sentit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I don't mind",
+      "hidden" : false,
+      "hint" : "MAYZ ee-GWAL",
+      "hook" : "Literally 'it's equal to me'.",
+      "id" : "L56-19",
+      "level" : 56,
+      "order" : 14,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "De cap manera",
+        "Ni de broma"
+      ],
+      "catalan" : "Ni parlar-ne",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "No ho crec",
+        "Em sembla bé",
+        "Estic d'acord"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "No way",
+      "hidden" : false,
+      "hint" : "nee puhr-LAR-nuh",
+      "hook" : "Not even as a joke.",
+      "id" : "L56-20",
+      "level" : 56,
+      "order" : 15,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "òbviament"
+      ],
+      "catalan" : "evidentment",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "sincerament",
+        "personalment",
+        "segurament"
+      ],
+      "doNotPair" : [
+        "clar"
+      ],
+      "english" : "obviously",
+      "freqRank" : 2803,
+      "hidden" : false,
+      "hint" : "uh-bee-duhn-MAYN",
+      "hook" : "Evidently: evidentment.",
+      "id" : "L56-11",
+      "level" : 56,
+      "order" : 16,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "francament",
+        "honestament"
+      ],
+      "catalan" : "sincerament",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "segurament",
+        "personalment",
+        "evidentment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "honestly",
+      "freqRank" : 5949,
+      "hidden" : false,
+      "hint" : "seen-suh-ruh-MAYN",
+      "hook" : "Sincerely: sincerament.",
+      "id" : "L56-12",
+      "level" : 56,
+      "order" : 17,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la baralla"
+      ],
+      "catalan" : "la discussió",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la decisió",
+        "la tristesa",
+        "la veritat"
+      ],
+      "doNotPair" : [
+        "l'argument"
+      ],
+      "english" : "argument (row)",
+      "freqRank" : 3995,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh dees-koo-see-OH",
+      "id" : "L56-13",
+      "level" : 56,
+      "note" : "False friend: often means a row, but also a discussion.",
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "probablement"
+      ],
+      "catalan" : "segurament",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "sincerament",
+        "personalment",
+        "evidentment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "probably",
+      "freqRank" : 1609,
+      "hidden" : false,
+      "hint" : "suh-goo-ruh-MAYN",
+      "id" : "L56-14",
+      "level" : 56,
+      "note" : "Not surely. It means probably.",
+      "order" : 19,
+      "pos" : "adverb",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Crec que no"
+      ],
+      "catalan" : "No ho crec",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "No ho sé",
+        "Ni parlar-ne",
+        "Ho dubto"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I don't think so",
+      "hidden" : false,
+      "hint" : "NOH oo KREK",
+      "hook" : "Crec, like credible.",
+      "id" : "L56-16",
+      "level" : 56,
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "opinions",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "actual",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "gras",
+        "català",
+        "fatal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "current (present-day)",
+      "freqRank" : 437,
+      "hidden" : false,
+      "hint" : "uhk-too-AL",
+      "id" : "L57-06",
+      "level" : 57,
+      "note" : "False friend: actual means current, not real.",
+      "order" : 1,
+      "pos" : "adjective",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pèl",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el llop",
+        "el full",
+        "el cel"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "a hair (on the body)",
+      "freqRank" : 3720,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PEHL",
+      "id" : "L57-14",
+      "level" : 57,
+      "note" : "La pell is skin. Head hair is el cabell.",
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "plorar",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "cobrar",
+        "cobrir",
+        "cuinar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to cry",
+      "freqRank" : 2873,
+      "hidden" : false,
+      "hint" : "ploo-RAH",
+      "hook" : "Deplore: to weep over.",
+      "id" : "L57-05",
+      "level" : 57,
+      "note" : "Plou means it's raining.",
+      "order" : 3,
+      "pos" : "verb",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cosir",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "cobrir",
+        "cobrar",
+        "cuinar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to sew",
+      "freqRank" : 15018,
+      "hidden" : false,
+      "hint" : "koo-ZEE",
+      "id" : "L57-10",
+      "level" : 57,
+      "note" : "Cuinar is to cook.",
+      "order" : 4,
+      "pos" : "verb",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cobrir",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "cobrar",
+        "cosir",
+        "plorar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to cover",
+      "freqRank" : 3199,
+      "hidden" : false,
+      "hint" : "koo-BREE",
+      "hook" : "Cover: cobrir.",
+      "id" : "L57-11",
+      "level" : 57,
+      "note" : "Cobrar is to charge money.",
+      "order" : 5,
+      "pos" : "verb",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cobrar",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "cobrir",
+        "plorar",
+        "cosir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to charge (money)",
+      "freqRank" : 4286,
+      "hidden" : false,
+      "hint" : "koo-BRAH",
+      "id" : "L57-12",
+      "level" : 57,
+      "note" : "Cobrir is to cover. Cobrar also means to get paid.",
+      "order" : 6,
+      "pos" : "verb",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Avui fa molt bon temps",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Ahir vaig menjar massa",
+        "He perdut el bitllet del tren",
+        "Fa bon temps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "The weather is really nice today",
+      "hidden" : false,
+      "hint" : "uh-BOO-ee fah mol bon TEMS",
+      "hook" : "Literally 'today it makes very good weather'.",
+      "id" : "L57-15",
+      "level" : 57,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Quan era petita vivia a prop del mar"
+      ],
+      "catalan" : "Quan era petit vivia a prop del mar",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "He perdut el bitllet del tren",
+        "Demà anirem a la platja amb els amics",
+        "Avui fa molt bon temps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "When I was little I lived near the sea",
+      "hidden" : false,
+      "hint" : "kwan EH-ruh puh-TEET bee-BEE-uh uh PROP duhl MAR",
+      "id" : "L57-20",
+      "level" : 57,
+      "note" : "Petita if you are a woman.",
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'os",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "l'ós",
+        "l'arròs",
+        "l'ou"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "bone",
+      "freqRank" : 3227,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LOS",
+      "hook" : "Osteo- means bone.",
+      "id" : "L57-01",
+      "level" : 57,
+      "note" : "L'ós, with an accent, is a bear.",
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'ós",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "l'os",
+        "l'arròs",
+        "l'autobús"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "bear",
+      "freqRank" : 3735,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LOHS",
+      "id" : "L57-02",
+      "level" : 57,
+      "note" : "L'os, with no accent, is a bone.",
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el llop",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "el full",
+        "el lloc",
+        "el pèl"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "wolf",
+      "freqRank" : 5123,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl LYOP",
+      "hook" : "Lupine: wolfish.",
+      "id" : "L57-03",
+      "level" : 57,
+      "note" : "El lloc is a place.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "cuinar",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "cosir",
+        "cobrar",
+        "cobrir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to cook",
+      "freqRank" : 5189,
+      "hidden" : false,
+      "hint" : "kooy-NAH",
+      "hook" : "You cook in la cuina.",
+      "id" : "L57-04",
+      "level" : 57,
+      "note" : "Not cosir, to sew.",
+      "order" : 12,
+      "pos" : "verb",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cama",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "la cara",
+        "la fulla",
+        "la camisa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "leg",
+      "freqRank" : 6624,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KAH-muh",
+      "id" : "L57-09",
+      "level" : 57,
+      "note" : "Not la cambra, the bedroom.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "greixós"
+      ],
+      "catalan" : "gras",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "actual",
+        "gran",
+        "ros"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fatty (greasy)",
+      "freqRank" : 7177,
+      "hidden" : false,
+      "hint" : "GRAS",
+      "hook" : "Grease: gras.",
+      "id" : "L57-13",
+      "level" : 57,
+      "note" : "Gros means big. Gras is also used for a fat person.",
+      "order" : 14,
+      "pos" : "adjective",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Em pots ajudar, si us plau?",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "He perdut el bitllet del tren",
+        "Avui fa molt bon temps",
+        "Quan era petit vivia a prop del mar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Can you help me, please?",
+      "hidden" : false,
+      "hint" : "uhm POTS uh-zhoo-DAH see oos PLOW",
+      "id" : "L57-16",
+      "level" : 57,
+      "order" : 15,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ahir vaig menjar massa",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Avui fa molt bon temps",
+        "Em pots ajudar, si us plau?",
+        "Vaig a casa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Yesterday I ate too much",
+      "hidden" : false,
+      "hint" : "uh-EE bach muhn-ZHAH MA-suh",
+      "id" : "L57-17",
+      "level" : 57,
+      "note" : "Vaig a menjar, with a, means I'm going to eat.",
+      "order" : 16,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "He perdut el bitllet del tren",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Em pots ajudar, si us plau?",
+        "Quan era petit vivia a prop del mar",
+        "Demà anirem a la platja amb els amics"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I've lost the train ticket",
+      "hidden" : false,
+      "hint" : "eh puhr-DOOT uhl beel-LYET duhl TREN",
+      "id" : "L57-18",
+      "level" : 57,
+      "order" : 17,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el full",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "el llop",
+        "la fulla",
+        "el pèl"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sheet of paper",
+      "freqRank" : 3417,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl FOOLY",
+      "id" : "L57-07",
+      "level" : 57,
+      "note" : "La fulla is a leaf on a tree.",
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la fulla",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "el full",
+        "la filla",
+        "la colla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "leaf",
+      "freqRank" : 5910,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh FOO-lyuh",
+      "hook" : "Foliage: la fulla.",
+      "id" : "L57-08",
+      "level" : 57,
+      "note" : "El full is a sheet of paper.",
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Demà anirem a la platja amb els nostres amics"
+      ],
+      "catalan" : "Demà anirem a la platja amb els amics",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "Quan era petit vivia a prop del mar",
+        "He perdut el bitllet del tren",
+        "Em pots ajudar, si us plau?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Tomorrow we'll go to the beach with our friends",
+      "hidden" : false,
+      "hint" : "duh-MAH uh-nee-REM uh luh PLAD-zhuh uhm uhlz uh-MEEKS",
+      "id" : "L57-19",
+      "level" : 57,
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "look-alikes",
+      "tier" : 1,
+      "type" : "phrase"
+    }
+  ],
+  "deckVersion" : 1,
+  "format" : 1,
+  "stage" : 5
+}
