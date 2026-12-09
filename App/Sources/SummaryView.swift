@@ -1,0 +1,315 @@
+import SwiftUI
+import Engine
+import Game
+
+/// The round summary: short full-screen story cards with progress segments.
+/// Tap the right side for next, the left for back, the cross to skip to the end.
+struct SummaryView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let result: RoundResult
+    @State private var index = 0
+    @State private var startedAt = Date()
+
+    enum Story: Hashable { case score, fixThese, newWords, end }
+
+    static let secondsPerCard = 2.6
+
+    var stories: [Story] {
+        var s: [Story] = [.score]
+        if !result.missed.isEmpty { s.append(.fixThese) }
+        if !result.newWords.isEmpty { s.append(.newWords) }
+        s.append(.end)
+        return s
+    }
+
+    var body: some View {
+        let stories = stories
+        VStack(spacing: 12) {
+            HStack(spacing: 4) {
+                ForEach(stories.indices, id: \.self) { i in
+                    Segment(state: i < index ? .done : (i == index ? .current : .todo),
+                            startedAt: startedAt, seconds: stories[i] == .end ? nil : Self.secondsPerCard)
+                }
+            }
+            .frame(height: 4)
+            .accessibilityHidden(true)
+            HStack {
+                Spacer()
+                if stories[index] != .end {
+                    Button { go(to: stories.count - 1) } label: {
+                        Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                    }
+                    .foregroundStyle(Paper.ink)
+                    .accessibilityLabel(Text("Skip to the end"))
+                    .accessibilityIdentifier("summary.skip")
+                }
+            }
+            .frame(height: 44)
+
+            ZStack {
+                card(stories[index])
+                    .id(stories[index])
+                    .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                                         removal: .move(edge: .leading).combined(with: .opacity)))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .gesture(stories[index] == .end ? nil : SpatialTapGesture().onEnded { value in
+                // Tap zones: left third goes back, the rest goes on.
+                if value.location.x < 120 { go(to: index - 1) } else { go(to: index + 1) }
+            })
+            .accessibilityAction(named: Text("Next")) { go(to: index + 1) }
+        }
+        .padding(20)
+        .task(id: index) {
+            guard stories[index] != .end else { return }
+            try? await Task.sleep(for: .seconds(Self.secondsPerCard))
+            if !Task.isCancelled { go(to: index + 1) }
+        }
+    }
+
+    private func go(to i: Int) {
+        let i = min(max(i, 0), stories.count - 1)
+        guard i != index else { return }
+        withAnimation(.easeInOut(duration: 0.25)) { index = i }
+        startedAt = Date()
+    }
+
+    // MARK: Cards
+
+    @ViewBuilder private func card(_ story: Story) -> some View {
+        switch story {
+        case .score: scoreCard
+        case .fixThese: fixTheseCard
+        case .newWords: newWordsCard
+        case .end: endCard
+        }
+    }
+
+    private var scoreCard: some View {
+        StoryCard {
+            if result.firstRound {
+                Big("Your first words")
+                Text("\(result.newWords.count) words in one round.").font(.title3)
+            } else if let run = result.speedRun {
+                Text(verbatim: run.cleared ? "Carregat!" : "Caigut")
+                    .font(.system(size: 56, weight: .heavy, design: .serif))
+                    .foregroundStyle(run.cleared ? Paper.right : Paper.wrong)
+                Text("\(run.score) / \(run.total)").font(.system(size: 40, weight: .bold).monospacedDigit())
+                stats
+            } else if result.rebuild {
+                Big(result.backUp.isEmpty ? "Nearly there" : "Back up")
+                if result.backUp.isEmpty {
+                    Text("Level \(result.onlyLevel ?? result.level) needs one more round.").font(.title3)
+                } else if result.backUp.count == 1 {
+                    Text("Level \(result.backUp[0]) is back on the tower.").font(.title3)
+                } else {
+                    Text("Levels \(result.backUp.first!) to \(result.backUp.last!) are back on the tower.").font(.title3)
+                }
+            } else {
+                Big(result.stoppedEarly ? "Stopped" : "Round done")
+                if result.answered > 0 {
+                    Text("\(result.right) / \(result.answered)").font(.system(size: 40, weight: .bold).monospacedDigit())
+                }
+                stats
+            }
+        }
+        .accessibilityIdentifier("summary.score")
+    }
+
+    @ViewBuilder private var stats: some View {
+        HStack(spacing: 28) {
+            if result.bestRun > 1 { Stat(value: "\(result.bestRun)", label: "in a row") }
+            if let ms = result.fastestMs {
+                Stat(value: (Double(ms) / 1000).formatted(.number.precision(.fractionLength(1))) + " s", label: "fastest")
+            }
+        }
+        .padding(.top, 8)
+    }
+
+    private var fixTheseCard: some View {
+        StoryCard(alignment: .leading) {
+            Text("Fix these").font(.title2.weight(.bold))
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(result.missed) { m in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(m.english).font(.callout).foregroundStyle(Paper.softInk)
+                            HStack(spacing: 10) {
+                                Text(m.catalan).font(.title3.weight(.semibold)).foregroundStyle(Paper.right)
+                                if let picked = m.picked {
+                                    Text(picked).strikethrough().font(.body).foregroundStyle(Paper.wrong)
+                                        .accessibilityLabel(Text("not \(picked)"))
+                                }
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .accessibilityIdentifier("summary.fix")
+    }
+
+    private var newWordsCard: some View {
+        StoryCard {
+            Text("+\(result.newWords.count)").font(.system(size: 72, weight: .heavy, design: .serif)).foregroundStyle(Paper.coral)
+            FlowWords(words: result.newWords)
+        }
+        .accessibilityIdentifier("summary.new")
+    }
+
+    private var endCard: some View {
+        StoryCard {
+            if result.tomorrow > 0 {
+                Text("Tomorrow: about \(result.tomorrow) reviews").font(.title3).foregroundStyle(Paper.softInk)
+                    .padding(.bottom, 8)
+            }
+            VStack(spacing: 12) {
+                if result.firstRound {
+                    PaperButton(title: "Keep going") { app.summaryDone(result) }
+                        .accessibilityIdentifier("summary.done")
+                } else if let run = result.speedRun {
+                    if run.cleared {
+                        if result.level < app.deck.maxLevel && !app.tower.isDown {
+                            PaperButton(title: "Next level") { app.play(level: result.level + 1) }
+                                .accessibilityIdentifier("summary.next")
+                        }
+                    } else {
+                        PaperButton(title: "Try again") { app.startSpeedRun(level: result.level, steady: result.steady) }
+                            .accessibilityIdentifier("summary.retry")
+                        if app.progress(level: result.level).offerSteadyRetry && !result.steady {
+                            PaperButton(title: "Try with more time", prominent: false) {
+                                app.startSpeedRun(level: result.level, steady: true)
+                            }
+                            .accessibilityIdentifier("summary.steady")
+                        }
+                    }
+                    if app.dueCount > 0 {
+                        PaperButton(title: "Review round", prominent: false) { app.startReview() }
+                    }
+                    PaperButton(title: "Done", prominent: false) { app.summaryDone(result) }
+                        .accessibilityIdentifier("summary.done")
+                } else {
+                    PaperButton(title: "Done") { app.summaryDone(result) }
+                        .accessibilityIdentifier("summary.done")
+                }
+            }
+        }
+        .accessibilityIdentifier("summary.end")
+    }
+}
+
+// MARK: - Pieces
+
+private struct StoryCard<Content: View>: View {
+    var alignment: HorizontalAlignment = .center
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 12) { content }
+            .foregroundStyle(Paper.ink)
+            .multilineTextAlignment(alignment == .center ? .center : .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment == .center ? .center : .topLeading)
+            .padding(28)
+            .paperCut(corner: 22)
+            .accessibilityElement(children: .contain)
+    }
+}
+
+private struct Big: View {
+    let text: LocalizedStringKey
+    init(_ text: LocalizedStringKey) { self.text = text }
+    var body: some View { Text(text).font(.system(size: 40, weight: .heavy, design: .serif)) }
+}
+
+private struct Stat: View {
+    let value: String
+    let label: LocalizedStringKey
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(value).font(.title2.weight(.bold).monospacedDigit())
+            Text(label).font(.footnote).foregroundStyle(Paper.softInk)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct Segment: View {
+    enum State { case done, current, todo }
+    let state: State
+    let startedAt: Date
+    let seconds: Double?
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: state != .current)) { ctx in
+            let fill: Double = switch state {
+            case .done: 1
+            case .todo: 0
+            case .current: seconds.map { min(1, ctx.date.timeIntervalSince(startedAt) / $0) } ?? 1
+            }
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Paper.ink.opacity(0.12))
+                    Capsule().fill(Paper.ink.opacity(0.7)).frame(width: geo.size.width * fill)
+                }
+            }
+        }
+    }
+}
+
+/// Words that wrap onto as many lines as they need.
+private struct FlowWords: View {
+    let words: [String]
+    var body: some View {
+        FlowLayout(spacing: 8) {
+            ForEach(Array(words.enumerated()), id: \.offset) { _, w in
+                Text(w).font(.title3.weight(.medium))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(Capsule().fill(Paper.background))
+            }
+        }
+    }
+}
+
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 300
+        var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, maxX: CGFloat = 0
+        for s in subviews {
+            let size = s.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > width { x = 0; y += rowHeight + spacing; rowHeight = 0 }
+            x += size.width + spacing
+            maxX = max(maxX, x - spacing)
+            rowHeight = max(rowHeight, size.height)
+        }
+        return CGSize(width: min(maxX, width), height: y + rowHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        // Centre each row.
+        var rows: [[(Subviews.Element, CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for s in subviews {
+            let size = s.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > bounds.width { rows.append([]); x = 0 }
+            rows[rows.count - 1].append((s, size))
+            x += size.width + spacing
+        }
+        var y = bounds.minY
+        for row in rows {
+            let rowWidth = row.reduce(0) { $0 + $1.1.width } + spacing * CGFloat(max(row.count - 1, 0))
+            var x = bounds.minX + (bounds.width - rowWidth) / 2
+            let h = row.map(\.1.height).max() ?? 0
+            for (s, size) in row {
+                s.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += h + spacing
+        }
+    }
+}

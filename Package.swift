@@ -48,6 +48,6 @@ let package = Package(
         ),
         .testTarget(name: "EngineTests", dependencies: ["Engine", "ContentKit", "FSRSBridge"], path: "Tests/EngineTests"),
         .testTarget(name: "PackBuilderTests", dependencies: ["ContentKit", "Engine"], path: "Tests/PackBuilderTests"),
-        .testTarget(name: "GameTests", dependencies: ["Game", "Engine"], path: "Tests/GameTests"),
+        .testTarget(name: "GameTests", dependencies: ["Game", "Engine", "ContentKit"], path: "Tests/GameTests"),
     ]
 )

@@ -51,6 +51,7 @@ struct RoundView: View {
             }
             .foregroundStyle(Paper.ink)
             .accessibilityLabel(Text("Stop"))
+            .accessibilityIdentifier("round.stop")
             .opacity(round.firstRound ? 0 : 1)
             .disabled(round.firstRound)
             Spacer()
@@ -107,8 +108,15 @@ struct RoundView: View {
                     state: state(of: option, in: card),
                     pointing: round.firstRound && card.position == 0 && option == card.card.catalan
                 ) { round.answer(option) }
+                .accessibilityIdentifier(testID(option, card: card))
             }
         }
+    }
+
+    /// UI tests find the right answer by identifier. Off outside tests.
+    private func testID(_ option: String, card: PlannedCard) -> String {
+        guard app.launch.uiTesting else { return "" }
+        return option == card.card.catalan ? "option.correct" : "option.wrong"
     }
 
     private func state(of option: String, in card: PlannedCard) -> OptionButton.Style {
@@ -244,6 +252,7 @@ struct SpeedRunIntro: View {
                 Text("Steady: a little more time on every card.").font(.callout).foregroundStyle(Paper.softInk)
             }
             PaperButton(title: "Start", action: start)
+                .accessibilityIdentifier("speedrun.start")
         }
         .padding(24)
         .paperCut()

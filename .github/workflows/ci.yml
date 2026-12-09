@@ -36,3 +36,50 @@ jobs:
           xcodebuild build -project Rapid.xcodeproj -scheme Rapid \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO -quiet
+
+  ui-tests:
+    name: UI tests and screenshots (iPhone simulator)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted([k for k in d if "iOS" in k], key=lambda k: [int(x) for x in k.split("iOS-")[1].split("-")])
+          for rt in reversed(ios):
+              for name in ("iPhone 16 Pro", "iPhone 16", "iPhone 15 Pro"):
+                  for dev in d[rt]:
+                      if dev["name"] == name:
+                          print(dev["udid"]); sys.exit()
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+      - name: Run the UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project Rapid.xcodeproj -scheme Rapid \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath UITests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 200
+      - name: Export screenshots and audit notes
+        if: always()
+        run: |
+          mkdir -p screenshots
+          if [ -d UITests.xcresult ]; then
+            xcrun xcresulttool export attachments --path UITests.xcresult --output-path screenshots || true
+            xcrun xcresulttool get test-results tests --path UITests.xcresult > screenshots/results.json || true
+          fi
+          ls -la screenshots | head -100
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: screenshots
+          retention-days: 14

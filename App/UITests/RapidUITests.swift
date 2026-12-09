@@ -1,0 +1,243 @@
+import XCTest
+
+/// Walks through each screen like a player would, checks what should be there,
+/// and keeps a screenshot of every step. CI exports the screenshots so they can be reviewed.
+@MainActor
+final class RapidUITests: XCTestCase {
+    var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    // MARK: Helpers
+
+    func launch(_ demo: String? = nil, extra: [String] = []) {
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"] + (demo.map { ["-demo", $0] } ?? []) + extra
+        app.launch()
+    }
+
+    func el(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: app.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    /// Runs Apple's accessibility audit and keeps the findings as a text attachment.
+    /// It records issues rather than failing, so reviewers can judge them.
+    func audit(_ name: String) {
+        var lines: [String] = []
+        try? app.performAccessibilityAudit { issue in
+            let who = issue.element.map { "\($0.elementType) '\($0.label)' id=\($0.identifier)" } ?? "-"
+            lines.append("\(issue.auditType): \(issue.compactDescription) | \(who)")
+            return true
+        }
+        let a = XCTAttachment(string: lines.isEmpty ? "No issues" : lines.joined(separator: "\n"))
+        a.name = "audit-\(name)"
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    @discardableResult
+    func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
+        let b = app.buttons[correct ? "option.correct" : "option.wrong"].firstMatch
+        guard b.waitForExistence(timeout: timeout), b.isHittable else { return false }
+        b.tap()
+        return true
+    }
+
+    /// Answer right until the summary shows. Takes screenshots on the way.
+    func playUntilSummary(prefix: String, maxTaps: Int = 140, shotsAt: Set<Int> = [0, 6], wrongAt: Set<Int> = []) {
+        var taps = 0
+        while !el("summary.score").exists && taps < maxTaps {
+            if shotsAt.contains(taps), el("option.correct").exists { shot("\(prefix)-card-\(taps)") }
+            if wrongAt.contains(taps) {
+                if tapOption(correct: false) {
+                    usleep(300_000)
+                    shot("\(prefix)-wrong-feedback-\(taps)")
+                }
+            } else {
+                tapOption(correct: true, timeout: 3)
+            }
+            taps += 1
+        }
+        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 10), "Round should end in a summary")
+    }
+
+    /// Step through the story cards by tapping the right side, then land on the end card.
+    func walkSummary(prefix: String) {
+        shot("\(prefix)-summary-1")
+        audit("\(prefix)-summary")
+        var n = 2
+        while !el("summary.end").exists && n < 8 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25)).tap()
+            usleep(400_000)
+            shot("\(prefix)-summary-\(n)")
+            n += 1
+        }
+        XCTAssertTrue(el("summary.end").waitForExistence(timeout: 5))
+        XCTAssertFalse(el("summary.skip").exists, "No skip button on the last card")
+    }
+
+    // MARK: Flows
+
+    /// A brand new player: straight into the first card, no tutorial, then the summary and home.
+    func testFirstLaunch() {
+        launch()
+        XCTAssertTrue(el("option.correct").waitForExistence(timeout: 15), "First launch opens on a card")
+        XCTAssertFalse(el("round.stop").isHittable, "First round can't be stopped")
+        shot("01-first-card")
+        audit("first-card")
+        // A wrong tap on the first card does nothing: only the glowing answer works.
+        let wrong = app.buttons["option.wrong"].firstMatch
+        if wrong.exists { wrong.tap() }
+        XCTAssertTrue(el("option.correct").exists)
+        playUntilSummary(prefix: "01", shotsAt: [1, 5, 10, 14], wrongAt: [12])
+        walkSummary(prefix: "01")
+        el("summary.done").tap()
+        XCTAssertTrue(el("reminders.yes").waitForExistence(timeout: 5), "Asks about reminders after the first summary")
+        shot("01-home-reminder-ask")
+        el("reminders.no").tap()
+        XCTAssertFalse(el("reminders.yes").exists)
+        XCTAssertEqual(el("block.1").value as? String, "next", "Level 1 is next until its speed run is cleared")
+        shot("01-home-after-first-round")
+        audit("home-new-player")
+    }
+
+    /// A player twelve levels up, with one cracked block.
+    func testHomeTower() {
+        launch("home")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        XCTAssertEqual(el("block.4").value as? String, "cleared-cracked")
+        XCTAssertEqual(el("block.2").value as? String, "cleared-faded")
+        XCTAssertEqual(el("block.13").value as? String, "next")
+        XCTAssertEqual(el("block.14").value as? String, "locked")
+        XCTAssertTrue(el("home.cracking").exists, "Warns about the cracked block")
+        shot("02-home")
+        audit("home")
+        app.swipeDown(); app.swipeDown()
+        shot("02-home-top")
+        app.swipeUp(); app.swipeUp(); app.swipeUp()
+        shot("02-home-bottom")
+
+        el("block.4").tap()
+        XCTAssertTrue(el("option.correct").waitForExistence(timeout: 5), "Tapping a cracked block starts a review")
+        shot("02-review-card")
+        tapOption(correct: true)
+        el("round.stop").tap()
+        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 5))
+        walkSummary(prefix: "02-stopped")
+        el("summary.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
+    /// The snakes and ladders rule: a loose block brings the tower down, a rebuild brings it back.
+    func testTowerFallsAndRebuild() {
+        launch("towerDown")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        XCTAssertTrue(el("home.message").exists, "Explains the fall")
+        XCTAssertEqual(el("block.5").value as? String, "fallen")
+        XCTAssertTrue((el("home.play").label).contains("3"), "Main button rebuilds level 3")
+        shot("03-tower-down")
+        audit("tower-down")
+        el("home.play").tap()
+        playUntilSummary(prefix: "03-rebuild", shotsAt: [0, 8])
+        walkSummary(prefix: "03-rebuild")
+        el("summary.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+        shot("03-after-rebuild")
+        XCTAssertNotEqual(el("block.5").value as? String, "fallen", "Blocks above come back after the rebuild")
+    }
+
+    /// Miss five in a speed run: wobbles, then the tower falls.
+    func testSpeedRunFall() {
+        launch("speedRun")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        shot("04-speedrun-intro")
+        audit("speedrun-intro")
+        el("speedrun.start").tap()
+        tapOption(correct: true); usleep(600_000)
+        tapOption(correct: true); usleep(600_000)
+        shot("04-speedrun-two-up")
+        for i in 1...5 {
+            XCTAssertTrue(tapOption(correct: false))
+            usleep(500_000)
+            if i == 1 || i == 4 { shot("04-wobble-\(i)") }
+            if i < 5 { usleep(1_300_000) }
+        }
+        shot("04-caigut")
+        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 8))
+        walkSummary(prefix: "04-fall")
+        XCTAssertTrue(el("summary.retry").exists, "Offers a retry after a fall")
+        el("summary.retry").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+    }
+
+    /// Clear a speed run.
+    func testSpeedRunClear() {
+        launch("speedRun")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        el("speedrun.start").tap()
+        playUntilSummary(prefix: "05-speedrun", shotsAt: [10, 25])
+        walkSummary(prefix: "05-clear")
+        XCTAssertTrue(el("summary.next").exists, "Offers the next level")
+        el("summary.done").tap()
+        XCTAssertEqual(el("block.5").value as? String, "cleared-crisp")
+        shot("05-home-after-clear")
+    }
+
+    func testLibraryAndSettings() {
+        launch("home")
+        XCTAssertTrue(el("home.library").waitForExistence(timeout: 15))
+        el("home.library").tap()
+        XCTAssertTrue(app.navigationBars["Words"].waitForExistence(timeout: 5))
+        shot("06-library")
+        audit("library")
+        let search = app.searchFields.firstMatch
+        if search.waitForExistence(timeout: 3) {
+            search.tap()
+            search.typeText("hello")
+            shot("06-library-search")
+        }
+        el("library.done").tap()
+
+        el("home.settings").tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        shot("07-settings")
+        audit("settings")
+        app.swipeUp()
+        shot("07-settings-lower")
+        el("settings.credits").tap()
+        shot("07-credits")
+        app.navigationBars.buttons.firstMatch.tap()
+        el("settings.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
+    /// The biggest accessibility text size.
+    func testLargeText() {
+        launch("speedRun", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        shot("08-large-home")
+        audit("large-home")
+        el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        shot("08-large-intro")
+        el("speedrun.start").tap()
+        _ = el("option.correct").waitForExistence(timeout: 5)
+        shot("08-large-card")
+        audit("large-card")
+        tapOption(correct: false)
+        usleep(300_000)
+        shot("08-large-wrong")
+    }
+}
