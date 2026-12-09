@@ -263,3 +263,49 @@ import Foundation
         #expect(!out.correct && out.grade == .again && out.confusion == nil)
     }
 }
+
+@Suite struct FirstRoundTests {
+    let now = Fixture.t0
+
+    func playFirstRound(seed: UInt64 = 1, answer: (PlannedCard) -> Bool = { _ in true }) -> [PlannedCard] {
+        var s = RoundSession(setup: RoundSetup(kind: .warmUp, level: 1, firstRound: true, seed: seed),
+                             deck: Fixture.sample, items: [:], clock: FixedClock(now), calendar: Fixture.utc)
+        var out: [PlannedCard] = []
+        var t = now
+        while out.count < 200, let p = s.next(at: t) {
+            out.append(p)
+            let pick = answer(p) ? p.card.catalan : p.options.options.first { $0 != p.card.catalan }!
+            _ = s.record(p, chosen: pick, responseMs: 1500, timerMs: nil, at: t)
+            t = t.addingTimeInterval(5)
+        }
+        return out
+    }
+
+    @Test func opensWithFourGlowingCardsThenHelloReturns() {
+        let cards = playFirstRound()
+        #expect(cards.prefix(4).allSatisfy { $0.isFirstSight })
+        #expect(cards[0].card.catalan == "Hola")
+        #expect(cards[4].card.catalan == "Hola")
+        #expect(!cards[4].isFirstSight)
+    }
+
+    @Test func teachesSixToEightWords() {
+        for seed in UInt64(1)...10 {
+            let cards = playFirstRound(seed: seed)
+            let taught = Set(cards.filter(\.isFirstSight).map(\.card.id)).count
+            #expect((6...8).contains(taught))
+            #expect(cards.count < 60)
+        }
+    }
+
+    @Test func afterTheOpeningNeverTwoNewInARow() {
+        let cards = playFirstRound()
+        for (a, b) in zip(cards.dropFirst(4), cards.dropFirst(5)) { #expect(!(a.isFirstSight && b.isFirstSight)) }
+    }
+
+    @Test func endsEvenWithMistakes() {
+        var n = 0
+        let cards = playFirstRound { _ in n += 1; return n % 3 != 0 }
+        #expect(cards.count < 120)
+    }
+}

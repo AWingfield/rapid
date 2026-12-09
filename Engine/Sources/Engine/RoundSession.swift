@@ -39,13 +39,17 @@ public struct RoundSetup: Sendable {
     public var gate: NewCardGate
     /// Levels the player has cleared: the tower's blocks.
     public var clearedLevels: Set<Int>
+    /// The very first round after install: opens with a run of glowing new cards and
+    /// teaches a handful of words. See `Tuning.firstRound...`.
+    public var firstRound: Bool
     public var seed: UInt64
 
     public init(kind: RoundKind, level: Int, onlyLevel: Int? = nil, pace: Pace = .normal,
-                recentAnswers: [Bool] = [], gate: NewCardGate? = nil, clearedLevels: Set<Int> = [], seed: UInt64) {
+                recentAnswers: [Bool] = [], gate: NewCardGate? = nil, clearedLevels: Set<Int> = [],
+                firstRound: Bool = false, seed: UInt64) {
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel; self.pace = pace
         self.recentAnswers = recentAnswers; self.gate = gate ?? NewCardGate(pace: pace)
-        self.clearedLevels = clearedLevels; self.seed = seed
+        self.clearedLevels = clearedLevels; self.firstRound = firstRound; self.seed = seed
     }
 }
 
@@ -111,6 +115,7 @@ public struct RoundSession: Sendable {
         switch setup.kind {
         case .warmUp:
             newQueue = deck.cards(level: setup.level).filter { !(items[$0.id]?.isSeen ?? false) }
+            if setup.firstRound { newQueue = Array(newQueue.prefix(tuning.firstRoundNewCards)) }
         case .speedRun, .blitz:
             fixedQueue = buildSpeedRun(now: now)
         case .review:
@@ -170,6 +175,10 @@ public struct RoundSession: Sendable {
 
     /// The next card, or nil when the round is over.
     public mutating func next(at now: Date) -> PlannedCard? {
+        // First round: open with a short run of new cards, back to back, before any question.
+        if setup.firstRound && setup.kind == .warmUp && newServed < tuning.firstRoundOpening, let id = popNew() {
+            return plan(id, now: now, retry: false)
+        }
         if let id = takeScheduled(force: false) { return plan(id, now: now, retry: missedInRound.contains(id)) }
 
         switch setup.kind {
@@ -181,7 +190,7 @@ public struct RoundSession: Sendable {
                 return plan(id, now: now, retry: false)
             }
         case .warmUp:
-            if served.count >= tuning.warmUpMaxCards { return nil }
+            if served.count >= tuning.warmUpMaxCards || firstRoundDone { return nil }
             let share = served.isEmpty ? 0 : Double(newServed) / Double(served.count)
             if canIntroduceNew, share < newShare, let id = popNew() { return plan(id, now: now, retry: false) }
             if let id = practiceCard() { return plan(id, now: now, retry: false) }
@@ -206,6 +215,15 @@ public struct RoundSession: Sendable {
         }
         if let id = takeScheduled(force: true) { return plan(id, now: now, retry: missedInRound.contains(id)) }
         return nil
+    }
+
+    /// The first round is over once its handful of words have each been answered right once.
+    public var firstRoundDone: Bool {
+        setup.firstRound && newQueue.isEmpty && scheduled.isEmpty
+            && deck.cards(level: setup.level).allSatisfy { c in
+                guard let i = items[c.id], i.isSeen else { return true }
+                return i.rightCount >= 1
+            }
     }
 
     private var canIntroduceNew: Bool {
@@ -370,8 +388,13 @@ public struct RoundSession: Sendable {
         scheduled.removeAll { $0.id == id }
         // One scheduled card per slot, so each lands on time.
         let taken = Set(scheduled.map(\.at))
-        let wanted = position + Int.random(in: gap, using: &rng) - 1
-        let options = (position + gap.lowerBound - 1)...(position + gap.upperBound - 1)
+        var wanted = position + Int.random(in: gap, using: &rng) - 1
+        var options = (position + gap.lowerBound - 1)...(position + gap.upperBound - 1)
+        if setup.firstRound && setup.kind == .warmUp && position <= tuning.firstRoundOpening {
+            // Opening cards come back in order right after the opening run: Hello is card 5.
+            wanted = tuning.firstRoundOpening + position - 1
+            options = wanted...wanted
+        }
         var slot = taken.contains(wanted) ? (options.first { !taken.contains($0) } ?? wanted) : wanted
         while taken.contains(slot) { slot += 1 }
         scheduled.append((id, slot, retry))
