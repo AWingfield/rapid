@@ -37,6 +37,12 @@ swift test
 
 Card ids never change once shipped. A card removed from the CSV is hidden on devices, never deleted, so its history survives.
 
+## Running the app
+
+On a Mac with Xcode 16: copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
+
+Without a Mac: the TestFlight workflow builds on GitHub's Macs and uploads to TestFlight on every push to `main`, or on demand from the Actions tab. It needs the repository secrets listed at the top of `.github/workflows/testflight.yml`.
+
 ## Secrets
 
 No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL`, `REPO_URL` and `SUMMIT_URL` from `Config/Secrets.xcconfig` at build time.

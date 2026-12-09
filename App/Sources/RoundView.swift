@@ -1,0 +1,265 @@
+import SwiftUI
+import Engine
+import Game
+
+struct RoundView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let round: RoundModel
+    @State private var showDetails = false
+
+    var body: some View {
+        VStack(spacing: 16) {
+            topBar
+            if let run = round.speedRun {
+                TowerView(run: run, event: round.lastEvent)
+                    .frame(height: 150)
+            }
+            Spacer(minLength: 0)
+            if round.phase == .intro {
+                SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
+            } else if let card = round.card {
+                prompt(card)
+                TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
+                    .frame(height: 8)
+                    .opacity(round.timeLimit == nil ? 0 : 1)
+                    .accessibilityHidden(true)
+                options(card)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.bottom, 16)
+        .overlay {
+            if round.speedRun?.fallen == true { CaigutBanner().transition(.opacity) }
+        }
+        .sensoryFeedback(.success, trigger: round.rightCount) { _, _ in app.profile.hapticsOn }
+        .sensoryFeedback(.error, trigger: round.wrongCount) { _, _ in app.profile.hapticsOn }
+        .onChange(of: round.phase) { _, phase in
+            showDetails = false
+            announce(phase)
+        }
+    }
+
+    // MARK: Parts
+
+    private var topBar: some View {
+        HStack {
+            Button { round.stop() } label: {
+                Image(systemName: "xmark")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 44, height: 44)
+            }
+            .foregroundStyle(Paper.ink)
+            .accessibilityLabel(Text("Stop"))
+            .opacity(round.firstRound ? 0 : 1)
+            .disabled(round.firstRound)
+            Spacer()
+            Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+            Spacer()
+            if let run = round.speedRun {
+                WobbleDots(wobbles: run.wobbles).frame(width: 44, height: 44)
+            } else {
+                Color.clear.frame(width: 44, height: 44)
+            }
+        }
+    }
+
+    private func prompt(_ card: PlannedCard) -> some View {
+        let wrongFeedback: Bool = { if case .feedback(_, false) = round.phase { return true }; return false }()
+        let showHelp = card.isFirstSight || card.showHintAndHook || wrongFeedback || showDetails
+        return VStack(spacing: 10) {
+            Text(card.card.english)
+                .font(.system(.largeTitle, design: .serif).weight(.semibold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Paper.ink)
+                .minimumScaleFactor(0.6)
+            if showHelp {
+                VStack(spacing: 4) {
+                    if card.isFirstSight || wrongFeedback {
+                        Text(card.card.catalan).font(.title3.weight(.semibold)).foregroundStyle(Paper.right)
+                    }
+                    Text(card.card.hint).font(.callout.monospaced()).foregroundStyle(Paper.softInk)
+                    if let hook = card.card.hook {
+                        Text(hook).font(.callout).italic().foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+                    }
+                    if showDetails, let note = card.card.note {
+                        Text(note).font(.footnote).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+                    }
+                }
+                .transition(.opacity)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 24)
+        .padding(.horizontal, 16)
+        .paperCut()
+        .onLongPressGesture(minimumDuration: 0.4) { showDetails = true }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityAction(named: Text("Show hint")) { showDetails = true }
+    }
+
+    private func options(_ card: PlannedCard) -> some View {
+        VStack(spacing: 12) {
+            ForEach(Array(card.options.options.enumerated()), id: \.offset) { index, option in
+                OptionButton(
+                    text: option,
+                    state: state(of: option, in: card),
+                    pointing: round.firstRound && card.position == 0 && option == card.card.catalan
+                ) { round.answer(option) }
+            }
+        }
+    }
+
+    private func state(of option: String, in card: PlannedCard) -> OptionButton.Style {
+        let isAnswer = option == card.card.catalan
+        switch round.phase {
+        case .intro: return .normal
+        case .asking:
+            if card.isFirstSight { return isAnswer ? .glow : .dimmed }
+            return .normal
+        case .feedback(let picked, _):
+            if isAnswer { return .right }
+            if option == picked { return .wrong }
+            return .dimmed
+        }
+    }
+
+    private func announce(_ phase: RoundModel.Phase) {
+        guard case .feedback(_, let correct) = phase, let card = round.card, !card.isFirstSight else { return }
+        let text = correct ? String(localized: "Right") : String(localized: "Wrong. It's \(card.card.catalan)")
+        AccessibilityNotification.Announcement(text).post()
+    }
+}
+
+// MARK: - Pieces
+
+struct OptionButton: View {
+    enum Style { case normal, glow, dimmed, right, wrong }
+    let text: String
+    let style: Style
+    let pointing: Bool
+    let action: () -> Void
+    @State private var pulse = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(text: String, state: Style, pointing: Bool, action: @escaping () -> Void) {
+        self.text = text; self.style = state; self.pointing = pointing; self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                Text(text)
+                    .font(.title3.weight(.medium))
+                    .foregroundStyle(foreground)
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                switch style {
+                case .right: Image(systemName: "checkmark.circle.fill").foregroundStyle(.white)
+                case .wrong: Image(systemName: "xmark.circle.fill").foregroundStyle(.white)
+                default: EmptyView()
+                }
+                if pointing {
+                    Image(systemName: "hand.point.left.fill")
+                        .foregroundStyle(Paper.coral)
+                        .scaleEffect(pulse ? 1.15 : 0.9)
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(RoundedRectangle(cornerRadius: 14).fill(fill))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(border, lineWidth: style == .glow ? 3 : 2))
+            .shadow(color: style == .glow ? Paper.coral.opacity(pulse ? 0.55 : 0.2) : .black.opacity(0.08),
+                    radius: style == .glow ? 12 : 5, y: 2)
+            .opacity(style == .dimmed ? 0.45 : 1)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(text))
+        .accessibilityHint(style == .glow ? Text("This is the answer. Tap it.") : Text(""))
+        .onAppear {
+            guard style == .glow || pointing, !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true }
+        }
+    }
+
+    private var fill: Color {
+        switch style {
+        case .right: Paper.right
+        case .wrong: Paper.wrong
+        default: Paper.card
+        }
+    }
+    private var foreground: Color { style == .right || style == .wrong ? .white : Paper.ink }
+    private var border: Color { style == .glow ? Paper.coral : .white }
+}
+
+struct TimerBar: View {
+    let start: Date
+    let limit: Double?
+    let frozenAt: Date?
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: frozenAt != nil || limit == nil)) { context in
+            let now = frozenAt ?? context.date
+            let remaining = limit.map { max(0, 1 - now.timeIntervalSince(start) / $0) } ?? 1
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Paper.ink.opacity(0.08))
+                    Capsule().fill(remaining < 0.25 ? Paper.wrong : Paper.coral)
+                        .frame(width: geo.size.width * remaining)
+                }
+            }
+        }
+    }
+}
+
+struct WobbleDots: View {
+    let wobbles: Int
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(0..<SpeedRun.allowedWobbles, id: \.self) { i in
+                Circle()
+                    .fill(i < wobbles ? Paper.wrong : Paper.ink.opacity(0.15))
+                    .frame(width: 7, height: 7)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) wobbles"))
+    }
+}
+
+struct SpeedRunIntro: View {
+    let level: Int
+    let steady: Bool
+    let start: () -> Void
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Text("Speed run").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Paper.ink)
+            Text("30 cards. Each right answer adds a casteller. Miss five and the tower falls.")
+                .font(.body).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
+            if steady {
+                Text("Steady: a little more time on every card.").font(.callout).foregroundStyle(Paper.softInk)
+            }
+            PaperButton(title: "Start", action: start)
+        }
+        .padding(24)
+        .paperCut()
+    }
+}
+
+struct CaigutBanner: View {
+    var body: some View {
+        Text(verbatim: "Caigut")
+            .font(.system(size: 44, weight: .heavy, design: .serif))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 32).padding(.vertical, 14)
+            .background(Rectangle().fill(Paper.wrong))
+            .overlay(Rectangle().stroke(.white, lineWidth: 4))
+            .rotationEffect(.degrees(-4))
+            .shadow(radius: 10, y: 4)
+            .accessibilityLabel(Text("Caigut. The tower fell."))
+    }
+}

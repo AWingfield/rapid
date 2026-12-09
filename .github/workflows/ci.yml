@@ -24,3 +24,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build everything, including the SwiftData store
         run: swift build --build-tests
+
+  ios-app:
+    name: Build iOS app
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the simulator (no signing)
+        run: |
+          xcodebuild -version
+          xcodebuild build -project Rapid.xcodeproj -scheme Rapid \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO -quiet

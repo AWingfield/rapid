@@ -1,0 +1,66 @@
+import Foundation
+
+/// The castell during one speed run. Each right answer drops a casteller;
+/// each wrong answer is a wobble; the fifth wobble brings it down.
+public struct SpeedRun: Sendable, Equatable {
+    public static let allowedWobbles = 4
+    public static let clearShare = 0.85
+
+    public let total: Int
+    public let steady: Bool
+    public private(set) var right = 0
+    public private(set) var wobbles = 0
+    public private(set) var answered = 0
+
+    public enum Event: Sendable, Equatable {
+        /// A casteller lands; `height` counts castellers on the tower.
+        case drop(height: Int)
+        /// The tower wobbles; `count` is wobbles so far (1 to 4).
+        case wobble(count: Int)
+        /// The fifth wobble. The tower falls softly into the pinya: Caigut.
+        case fall
+    }
+
+    public init(total: Int = 30, steady: Bool = false) { self.total = total; self.steady = steady }
+
+    public var fallen: Bool { wobbles > Self.allowedWobbles }
+    public var finished: Bool { fallen || answered >= total }
+    public var score: Int { right }
+    /// Cleared: reached the end without falling, at 85% or better.
+    public var cleared: Bool {
+        answered >= total && !fallen && Double(right) / Double(total) >= Self.clearShare - 1e-9
+    }
+    public var perfect: Bool { cleared && right == total && !steady }
+
+    /// Record one answer. Missed cards coming back (`isRetry`) don't count.
+    public mutating func record(correct: Bool, isRetry: Bool = false) -> Event? {
+        guard !finished, !isRetry else { return nil }
+        answered += 1
+        if correct {
+            right += 1
+            return .drop(height: right)
+        }
+        wobbles += 1
+        return fallen ? .fall : .wobble(count: wobbles)
+    }
+}
+
+extension LevelProgress {
+    /// After 3 falls on a level that isn't cleared, offer a steady retry with more time.
+    public static let fallsBeforeSteady = 3
+
+    public var offerSteadyRetry: Bool { !cleared && falls >= Self.fallsBeforeSteady }
+
+    /// Fold a finished speed run into the level's record.
+    public mutating func apply(_ run: SpeedRun, at now: Date) {
+        attempts += 1
+        if run.fallen { falls += 1 }
+        bestScore = max(bestScore, run.score)
+        if run.cleared {
+            if !cleared { clearedAt = now }
+            cleared = true
+            if run.steady && !perfect { steadyClear = true }
+            if run.perfect { perfect = true; steadyClear = false }
+        }
+    }
+}
