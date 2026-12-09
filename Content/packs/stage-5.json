@@ -9272,7 +9272,7 @@
       "type" : "phrase"
     }
   ],
-  "deckVersion" : 1,
+  "deckVersion" : 2,
   "format" : 1,
   "stage" : 5
 }

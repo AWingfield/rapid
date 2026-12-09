@@ -14,13 +14,19 @@ final class AppModel {
         case loading
         case failed(String)
         case round(RoundModel)
-        case result(RoundResult)
+        case summary(RoundResult)
         case home
+    }
+
+    enum Sheet: String, Identifiable {
+        case library, settings
+        var id: String { rawValue }
     }
 
     private(set) var screen: Screen = .loading
     /// Changes whenever the screen does, for animation.
     private(set) var screenKey = 0
+    var sheet: Sheet?
 
     private(set) var deck = Deck([])
     private(set) var items: [String: MemoryItem] = [:]
@@ -30,41 +36,79 @@ final class AppModel {
     private(set) var gate = NewCardGate(pace: .normal)
     var profile = Profile(createdAt: Date())
     private(set) var firstRoundDone = false
+    private(set) var tower = TowerSupport()
+    /// A calm line under the tower after a fall or a long break.
+    private(set) var towerMessage: String?
+    var notifications = NotificationSettings()
+    private(set) var sinceLastTime: String?
+    /// Show the paper card asking about reminders.
+    private(set) var askAboutReminders = false
 
     @ObservationIgnored private var container: ModelContainer?
-    @ObservationIgnored private var store: SwiftDataStore?
+    @ObservationIgnored private(set) var store: SwiftDataStore?
     @ObservationIgnored let scheduler = FSRSScheduler()
+    @ObservationIgnored let calendar = Calendar.current
     @ObservationIgnored private var seed = UInt64(Date().timeIntervalSince1970 * 1000)
+    @ObservationIgnored let launch = LaunchOptions.current
+    @ObservationIgnored lazy var reminders = Reminders(app: self)
 
     // MARK: Start-up
 
     func bootstrap() {
         guard store == nil else { return }
         do {
-            let container = try StoreSchema.container()
+            let container = try StoreSchema.container(inMemory: launch.inMemory)
             let store = SwiftDataStore(context: container.mainContext)
             self.container = container
             self.store = store
+            if let seed = launch.seed { self.seed = seed }
 
             if let url = Bundle.main.url(forResource: "packs", withExtension: nil) {
                 let (manifest, packs) = try ContentLoader.readPacks(from: url)
                 try ContentLoader.load(manifest: manifest, packs: packs, into: store)
             }
             deck = Deck(try store.allCards())
-            items = try store.memoryItems()
-            confusions = try store.confusions()
-            levels = Dictionary(uniqueKeysWithValues: try store.games(kind: "level", as: LevelProgress.self).map { ($0.level, $0) })
-            if let p = try store.game(kind: "profile", id: "me", as: Profile.self) { profile = p }
-            else { try store.setGame(kind: "profile", id: "me", value: profile) }
-            recentAnswers = try store.game(kind: "state", id: "recent", as: [Bool].self) ?? []
-            gate = try store.game(kind: "state", id: "gate", as: NewCardGate.self) ?? NewCardGate(pace: profile.pace)
-            firstRoundDone = try store.game(kind: "state", id: "firstRoundDone", as: Bool.self) ?? false
-            try store.context.save()
+            if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
+            try reload()
         } catch {
             show(.failed(String(localized: "Ràpid couldn't open its words. Try closing and opening it again.")))
             return
         }
+        appOpened()
         if firstRoundDone { show(.home) } else { startFirstRound() }
+    }
+
+    /// Read everything back from the store.
+    func reload() throws {
+        guard let store else { return }
+        items = try store.memoryItems()
+        confusions = try store.confusions()
+        levels = Dictionary(uniqueKeysWithValues: try store.games(kind: "level", as: LevelProgress.self).map { ($0.level, $0) })
+        if let p = try store.game(kind: "profile", id: "me", as: Profile.self) { profile = p }
+        else { try store.setGame(kind: "profile", id: "me", value: profile) }
+        recentAnswers = try store.game(kind: "state", id: "recent", as: [Bool].self) ?? []
+        gate = try store.game(kind: "state", id: "gate", as: NewCardGate.self) ?? NewCardGate(pace: profile.pace)
+        firstRoundDone = try store.game(kind: "state", id: "firstRoundDone", as: Bool.self) ?? false
+        tower = try store.game(kind: "state", id: "tower", as: TowerSupport.self) ?? TowerSupport()
+        notifications = try store.game(kind: "state", id: "notifications", as: NotificationSettings.self) ?? NotificationSettings()
+        try store.context.save()
+    }
+
+    /// The app came to the front: check the tower and tidy reminders.
+    func appOpened() {
+        let now = Date()
+        let clearedAt = levels.values.reduce(into: [Int: Date]()) { acc, p in if let d = p.clearedAt { acc[p.level] = d } }
+        switch tower.checkOnOpen(at: now, calendar: calendar, foundations: foundations, items: items, clearedAt: clearedAt) {
+        case .fell(let level):
+            towerMessage = String(localized: "Your tower came down. Rebuild level \(level) to put it back.")
+        case .welcomeBack:
+            towerMessage = String(localized: "Welcome back. A few levels need a refresh.")
+        case .nothing:
+            break
+        }
+        save(tower, id: "tower")
+        reminders.appOpened()
+        updateSinceLastTime()
     }
 
     func show(_ s: Screen) {
@@ -74,6 +118,7 @@ final class AppModel {
 
     // MARK: Where the player is
 
+    var foundations: Foundations { Foundations(deck: deck, clearedLevels: clearedLevels, scheduler: scheduler) }
     var clearedLevels: Set<Int> { Set(levels.values.filter(\.cleared).map(\.level)) }
     var highestCleared: Int { clearedLevels.max() ?? 0 }
     /// The lowest level not yet cleared.
@@ -84,10 +129,25 @@ final class AppModel {
         let now = Date()
         return items.values.filter { $0.isMet && $0.due <= now && deck.byId[$0.cardId] != nil }.count
     }
+    var metCount: Int { items.values.filter(\.isMet).count }
     func unseenCount(level: Int) -> Int {
         deck.cards(level: level).filter { !(items[$0.id]?.isSeen ?? false) }.count
     }
     func progress(level: Int) -> LevelProgress { levels[level] ?? LevelProgress(level: level) }
+
+    func look(level: Int, at now: Date = Date()) -> BlockLook {
+        // While the tower is down the only way on is the rebuild, so no block is marked next.
+        tower.look(level: level, nextLevel: tower.isDown ? -1 : currentLevel, cleared: levels[level]?.cleared ?? false,
+                   at: now, calendar: calendar, foundations: foundations, items: items)
+    }
+
+    /// The lowest cracked block, for the warning line.
+    var crackingLevel: Int? {
+        let now = Date()
+        return clearedLevels.sorted().first { foundations.blockState(level: $0, items: items, at: now) == .cracked }
+    }
+
+    var libraryHealth: Double? { Memory.libraryHealth(items.values, scheduler: scheduler, at: Date()) }
 
     // MARK: Starting rounds
 
@@ -102,12 +162,17 @@ final class AppModel {
     }
 
     func startFirstRound() {
-        let round = RoundModel(app: self, kind: .warmUp, level: 1, firstRound: true)
-        show(.round(round))
+        show(.round(RoundModel(app: self, kind: .warmUp, level: 1, firstRound: true)))
     }
 
-    /// Play the current level: warm-up if it has new cards, otherwise straight to the speed run.
+    /// The main button: rebuild while the tower is down, otherwise play the next level.
+    func playMain() {
+        if let base = tower.fallenFrom { startRebuild(level: base) } else { play() }
+    }
+
+    /// Play a level: warm-up if it has new cards, otherwise straight to the speed run.
     func play(level: Int? = nil) {
+        if let base = tower.fallenFrom { startRebuild(level: base); return }
         let level = level ?? currentLevel
         if unseenCount(level: level) > 0 {
             show(.round(RoundModel(app: self, kind: .warmUp, level: level)))
@@ -122,6 +187,23 @@ final class AppModel {
 
     func startReview(onlyLevel: Int? = nil) {
         show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), onlyLevel: onlyLevel)))
+    }
+
+    /// A Rebuild round: only the loose block's cards, stalest first, with the gentler review timer.
+    func startRebuild(level: Int) {
+        show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), onlyLevel: level, rebuild: true)))
+    }
+
+    /// Tapping a block on the tower.
+    func tap(level: Int) {
+        switch look(level: level) {
+        case .next: play(level: level)
+        case .cleared(let state):
+            if tower.fallenFrom == level || state == .loose { startRebuild(level: level) }
+            else { startReview(onlyLevel: level) }
+        case .fallen: startReview(onlyLevel: level)
+        case .locked: break
+        }
     }
 
     // MARK: Saving
@@ -144,6 +226,11 @@ final class AppModel {
         }
     }
 
+    func save<T: Encodable>(_ value: T, id: String) {
+        try? store?.setGame(kind: "state", id: id, value: value)
+        try? store?.context.save()
+    }
+
     func record(speedRun run: SpeedRun, level: Int) {
         var p = progress(level: level)
         p.apply(run, at: Date())
@@ -152,26 +239,85 @@ final class AppModel {
         try? store?.context.save()
     }
 
-    func markFirstRoundDone() {
-        firstRoundDone = true
-        try? store?.setGame(kind: "state", id: "firstRoundDone", value: true)
-        try? store?.context.save()
-    }
-
     func saveProfile() {
         try? store?.setGame(kind: "profile", id: "me", value: profile)
         try? store?.context.save()
     }
 
-    /// The round is over: show what happened.
+    func saveNotifications() {
+        save(notifications, id: "notifications")
+        reminders.reschedule()
+    }
+
+    /// The round is over: work out what changed and show the summary.
     func finish(_ result: RoundResult) {
-        if result.firstRound { markFirstRoundDone() }
+        var result = result
+        if result.firstRound {
+            firstRoundDone = true
+            save(true, id: "firstRoundDone")
+        }
         if let run = result.speedRun { record(speedRun: run, level: result.level) }
-        show(.result(result))
+        if result.rebuild {
+            result.backUp = tower.afterRebuild(at: Date(), foundations: foundations, items: items)
+            if !tower.isDown { towerMessage = nil }
+            save(tower, id: "tower")
+        }
+        result.tomorrow = Memory.tomorrowForecast(items.values, at: Date())
+        reminders.played()
+        show(.summary(result))
+    }
+
+    /// After the summary.
+    func summaryDone(_ result: RoundResult) {
+        if notifications.shouldAsk(afterFirstSummary: firstRoundDone, highestCleared: highestCleared) {
+            askAboutReminders = true
+        }
+        show(.home)
+    }
+
+    func answerReminderQuestion(yes: Bool) {
+        askAboutReminders = false
+        if yes {
+            Task { await reminders.requestPermission() }
+        } else {
+            notifications.consent = notifications.consent == .notAsked ? .notNow : .notNowTwice
+            saveNotifications()
+        }
+    }
+
+    // MARK: Since last time
+
+    private struct Visit: Codable { var at: Date; var cleared: Int; var met: Int }
+
+    private func updateSinceLastTime() {
+        let now = Visit(at: Date(), cleared: clearedLevels.count, met: metCount)
+        if let last = try? store?.game(kind: "state", id: "visit", as: Visit.self) {
+            let levelsUp = now.cleared - last.cleared
+            let words = now.met - last.met
+            var parts: [String] = []
+            if levelsUp > 0 { parts.append(levelsUp == 1 ? String(localized: "1 level") : String(localized: "\(levelsUp) levels")) }
+            if words > 0 { parts.append(words == 1 ? String(localized: "1 new word") : String(localized: "\(words) new words")) }
+            sinceLastTime = parts.isEmpty ? nil : String(localized: "Since last time: \(parts.joined(separator: ", "))")
+        }
+        save(now, id: "visit")
+    }
+
+    // MARK: Export and import
+
+    func exportData() -> Data? {
+        try? store?.snapshot(now: Date()).exportData()
+    }
+
+    func importData(_ data: Data) throws {
+        let snapshot = try ProgressSnapshot.importData(data)
+        try store?.replace(with: snapshot)
+        save(true, id: "firstRoundDone")
+        try reload()
+        show(.home)
     }
 }
 
-/// What a finished round hands to the result screen.
+/// What a finished round hands to the summary.
 struct RoundResult {
     struct Missed: Identifiable {
         let id = UUID()
@@ -182,12 +328,20 @@ struct RoundResult {
 
     let kind: RoundKind
     let level: Int
+    let onlyLevel: Int?
     let firstRound: Bool
     let steady: Bool
+    let rebuild: Bool
     let speedRun: SpeedRun?
     let right: Int
     let answered: Int
+    let bestRun: Int
+    let fastestMs: Int?
     let newWords: [String]
     let missed: [Missed]
     let stoppedEarly: Bool
+    /// Filled in by the app: levels that came back after a rebuild.
+    var backUp: [Int] = []
+    /// Filled in by the app: reviews due in the next 24 hours.
+    var tomorrow = 0
 }

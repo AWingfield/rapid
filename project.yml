@@ -59,10 +59,30 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
+  RapidUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: App/UITests
+    dependencies:
+      - target: Rapid
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RAPID_BUNDLE_ID).uitests
+        DEVELOPMENT_TEAM: $(RAPID_TEAM_ID)
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_TARGET_NAME: Rapid
 schemes:
   Rapid:
     build:
       targets:
         Rapid: all
+        RapidUITests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - RapidUITests

@@ -17,7 +17,10 @@ struct RoundView: View {
             }
             Spacer(minLength: 0)
             if round.phase == .intro {
-                SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
+                ScrollView {
+                    SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
+                }
+                .scrollBounceBehavior(.basedOnSize)
             } else if let card = round.card {
                 prompt(card)
                 TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
@@ -51,10 +54,18 @@ struct RoundView: View {
             }
             .foregroundStyle(Paper.ink)
             .accessibilityLabel(Text("Stop"))
+            .accessibilityIdentifier("round.stop")
             .opacity(round.firstRound ? 0 : 1)
             .disabled(round.firstRound)
             Spacer()
-            Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+            VStack(spacing: 1) {
+                Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                if let run = round.speedRun, round.phase != .intro {
+                    Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
+                }
+            }
             Spacer()
             if let run = round.speedRun {
                 WobbleDots(wobbles: run.wobbles).frame(width: 44, height: 44)
@@ -107,8 +118,15 @@ struct RoundView: View {
                     state: state(of: option, in: card),
                     pointing: round.firstRound && card.position == 0 && option == card.card.catalan
                 ) { round.answer(option) }
+                .accessibilityIdentifier(testID(option, card: card))
             }
         }
+    }
+
+    /// UI tests find the right answer by identifier. Off outside tests.
+    private func testID(_ option: String, card: PlannedCard) -> String {
+        guard app.launch.uiTesting else { return "" }
+        return option == card.card.catalan ? "option.correct" : "option.wrong"
     }
 
     private func state(of option: String, in card: PlannedCard) -> OptionButton.Style {
@@ -239,11 +257,13 @@ struct SpeedRunIntro: View {
         VStack(spacing: 18) {
             Text("Speed run").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Paper.ink)
             Text("30 cards. Each right answer adds a casteller. Miss five and the tower falls.")
+                .fixedSize(horizontal: false, vertical: true)
                 .font(.body).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
             if steady {
                 Text("Steady: a little more time on every card.").font(.callout).foregroundStyle(Paper.softInk)
             }
             PaperButton(title: "Start", action: start)
+                .accessibilityIdentifier("speedrun.start")
         }
         .padding(24)
         .paperCut()
