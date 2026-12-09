@@ -52,7 +52,14 @@ final class RapidUITests: XCTestCase {
         let b = app.buttons[correct ? "option.correct" : "option.wrong"].firstMatch
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
-            if b.exists && b.isHittable { b.tap(); return true }
+            // Read the frame once and tap that point, so a card changing mid-tap can't fail the test.
+            if b.exists {
+                let f = b.frame
+                if !f.isEmpty && f.minY > 0 {
+                    app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
+                    return true
+                }
+            }
             if inSummary { return false }
             usleep(150_000)
         }
@@ -216,8 +223,11 @@ final class RapidUITests: XCTestCase {
             search.tap()
             search.typeText("hello")
             shot("06-library-search")
-            let cancel = app.buttons["Cancel"].firstMatch
-            if cancel.exists { cancel.tap() }
+            // iOS 26 shows a close button beside the search field.
+            for label in ["Close", "Cancel"] where !el("library.done").exists {
+                let b = app.buttons[label].firstMatch
+                if b.exists { b.tap() }
+            }
         }
         el("library.done").tap()
 
