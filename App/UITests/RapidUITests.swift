@@ -202,6 +202,8 @@ final class RapidUITests: XCTestCase {
         launch("speedRun")
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
         el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        usleep(500_000)
         el("speedrun.start").tap()
         playUntilSummary(prefix: "05-speedrun", shotsAt: [10, 25])
         walkSummary(prefix: "05-clear")

@@ -25,10 +25,14 @@ import Foundation
         #expect(r.finished && r.cleared && r.score == 26 && !r.perfect)
     }
 
-    @Test func retriesDontCount() {
+    @Test func extrasAddNoScoreButMissesStillWobble() {
         var r = SpeedRun()
-        #expect(r.record(correct: false, isRetry: true) == nil)
-        #expect(r.wobbles == 0 && r.answered == 0)
+        let right = r.record(correct: true, isRetry: true)
+        #expect(right == nil)
+        #expect(r.score == 0 && r.answered == 0)
+        let wrong = r.record(correct: false, isRetry: true)
+        #expect(wrong == .wobble(count: 1))
+        #expect(r.wobbles == 1 && r.answered == 0)
     }
 
     @Test func perfectRun() {
