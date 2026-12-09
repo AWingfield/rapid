@@ -1,0 +1,42 @@
+{
+  "cardCount" : 1140,
+  "deckVersion" : 1,
+  "format" : 1,
+  "packs" : [
+    {
+      "cardCount" : 200,
+      "file" : "stage-1.json",
+      "firstLevel" : 1,
+      "lastLevel" : 10,
+      "stage" : 1
+    },
+    {
+      "cardCount" : 200,
+      "file" : "stage-2.json",
+      "firstLevel" : 11,
+      "lastLevel" : 20,
+      "stage" : 2
+    },
+    {
+      "cardCount" : 200,
+      "file" : "stage-3.json",
+      "firstLevel" : 21,
+      "lastLevel" : 30,
+      "stage" : 3
+    },
+    {
+      "cardCount" : 200,
+      "file" : "stage-4.json",
+      "firstLevel" : 31,
+      "lastLevel" : 40,
+      "stage" : 4
+    },
+    {
+      "cardCount" : 340,
+      "file" : "stage-5.json",
+      "firstLevel" : 41,
+      "lastLevel" : 57,
+      "stage" : 5
+    }
+  ]
+}

@@ -1,2 +1,47 @@
-# rapid
-Ràpid is a quick-fire flash card game for learning Catalan from zero. Answer fast and build a human tower. iOS, SwiftUI, open source.
+# Ràpid
+
+Ràpid is a quick-fire flash card game for learning Catalan from zero. Answer fast and build a human tower. iPhone, SwiftUI, open source.
+
+v1 teaches Central (Barcelona) Catalan to English speakers: 57 levels, 1,140 words, phrases and verb forms, fully offline.
+
+## What's here
+
+| Path | Holds |
+| --- | --- |
+| `Engine/` | The learning engine, pure Swift: FSRS scheduler adapter, grader, timer, card picker, wrong-answer picker, new-card gate. No UI or storage imports. |
+| `Game/` | Game state: level progress, profile, punch cards, unlocks, daily goals, export and import. |
+| `Store/` | SwiftData storage for the app. Builds empty on Linux. |
+| `Content/` | `items.csv` (the deck), `DECK_VERSION`, and the generated `packs/*.json`. CC BY-SA 4.0, see `Content/LICENSE`. |
+| `Tools/PackBuilder/` | Command-line tool: CSV in, checked JSON packs out. Writes nothing if any row fails. |
+| `Tests/` | Swift Testing suites for Engine, PackBuilder and Game. |
+| `Art/` | Written art briefs. Every asset is made from these. |
+| `Config/` | `Secrets.example.xcconfig`. Copy it to `Secrets.xcconfig` (gitignored) and fill in real values. |
+
+The iOS app target arrives with milestone 2.
+
+## Build and test
+
+Needs Swift 6 (Xcode 16 or later, or a Swift 6 toolchain on Linux).
+
+```sh
+swift test
+```
+
+## Changing the deck
+
+1. Edit `Content/items.csv`.
+2. Bump `Content/DECK_VERSION` if the change should reach existing installs.
+3. Run `swift run PackBuilder`. It checks every row and rewrites `Content/packs/`.
+
+`swift run PackBuilder --check` writes nothing and fails if the packs are out of date. CI runs it.
+
+Card ids never change once shipped. A card removed from the CSV is hidden on devices, never deleted, so its history survives.
+
+## Secrets
+
+No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL`, `REPO_URL` and `SUMMIT_URL` from `Config/Secrets.xcconfig` at build time.
+
+## Licences
+
+- Code: MIT, see `LICENSE`.
+- Deck (`Content/`): CC BY-SA 4.0, see `Content/LICENSE`. Word frequency ranks come from wordfreq.

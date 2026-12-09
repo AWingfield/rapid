@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  linux:
+    name: Tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the deck and packs
+        run: swift run PackBuilder --check
+      - name: Run tests
+        run: swift test
+
+  macos:
+    name: Build (macOS, SwiftData)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build everything, including the SwiftData store
+        run: swift build --build-tests

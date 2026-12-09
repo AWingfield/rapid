@@ -1,0 +1,5456 @@
+{
+  "cards" : [
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la idea",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la cita",
+        "la invitació",
+        "la reserva"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "idea",
+      "freqRank" : 427,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ee-DEH-uh",
+      "id" : "L31-02",
+      "level" : 31,
+      "note" : "No apostrophe: la idea, not l'idea.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el concert",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el partit",
+        "el cuiner",
+        "el cor"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "concert",
+      "freqRank" : 1086,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koon-SEHRT",
+      "id" : "L31-03",
+      "level" : 31,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "visitar",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "descansar",
+        "viatjar",
+        "viure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "to visit",
+      "freqRank" : 1389,
+      "hidden" : false,
+      "hint" : "bee-zee-TAH",
+      "hook" : "Visit, plus -ar.",
+      "id" : "L31-05",
+      "level" : 31,
+      "order" : 3,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el partit",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el pla",
+        "el concert",
+        "el permís"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "match (sport)",
+      "freqRank" : 167,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puhr-TEET",
+      "id" : "L31-11",
+      "level" : 31,
+      "note" : "Also means a political party.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la invitació",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la cita",
+        "la idea",
+        "la informació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "invitation",
+      "freqRank" : 3849,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh eem-bee-tuh-see-OH",
+      "id" : "L31-08",
+      "level" : 31,
+      "note" : "No apostrophe before an unstressed i: la invitació.",
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'entrada",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'excursió",
+        "l'andana",
+        "l'adreça"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "ticket (for a show)",
+      "freqRank" : 516,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhn-TRAH-duh",
+      "hook" : "Your entry to the show.",
+      "id" : "L31-10",
+      "level" : 31,
+      "note" : "Also means entrance. A travel ticket is el bitllet.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Tens algun pla?"
+      ],
+      "catalan" : "Tens plans?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què vas a fer demà?",
+        "On vas?",
+        "És lluny?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have plans?",
+      "hidden" : false,
+      "hint" : "TENS PLANS",
+      "id" : "L31-13",
+      "level" : 31,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pla",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el partit",
+        "el pa",
+        "el pare"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "plan",
+      "freqRank" : 408,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PLA",
+      "hook" : "Pla: plan without the n.",
+      "id" : "L31-01",
+      "level" : 31,
+      "note" : "Also means flat or a plain.",
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "les vacances",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "les sabates",
+        "el concert",
+        "les rebaixes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "holidays",
+      "freqRank" : 1672,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs buh-KAN-suhs",
+      "hook" : "Vacation: les vacances.",
+      "id" : "L31-04",
+      "level" : 31,
+      "note" : "Always plural.",
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la reserva",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la idea",
+        "la invitació",
+        "la cita"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "booking",
+      "freqRank" : 2152,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-ZEHR-buh",
+      "hook" : "Reserve a table: la reserva.",
+      "id" : "L31-06",
+      "level" : 31,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cita",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la idea",
+        "la invitació",
+        "la ciutat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "appointment",
+      "freqRank" : 1367,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh SEE-tuh",
+      "hook" : "Cite a day and time: la cita.",
+      "id" : "L31-09",
+      "level" : 31,
+      "note" : "Also a date with someone, or a quotation.",
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "descansar",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "visitar",
+        "menjar",
+        "cantar"
+      ],
+      "doNotPair" : [
+        "dormir"
+      ],
+      "english" : "to rest",
+      "freqRank" : 5762,
+      "hidden" : false,
+      "hint" : "duhs-kuhn-SAH",
+      "id" : "L31-12",
+      "level" : 31,
+      "order" : 12,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'excursió",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'entrada",
+        "l'euro",
+        "l'estació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "day trip",
+      "freqRank" : 6863,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhks-koor-see-OH",
+      "hook" : "An excursion: l'excursió.",
+      "id" : "L31-07",
+      "level" : 31,
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va a fer",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "van a dir",
+        "vas a veure",
+        "vaig a menjar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "she's going to do",
+      "freqRank" : 34,
+      "hidden" : false,
+      "hint" : "BA uh FAY",
+      "id" : "L31-16",
+      "level" : 31,
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van a dir",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "vas a veure",
+        "anem a sortir",
+        "va a fer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they're going to say",
+      "freqRank" : 88,
+      "hidden" : false,
+      "hint" : "BAN uh DEE",
+      "id" : "L31-19",
+      "level" : 31,
+      "order" : 15,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "Què faràs demà?"
+      ],
+      "catalan" : "Què vas a fer demà?",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Tens plans?",
+        "Aquest és el meu germà",
+        "Un bitllet per a Girona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What are you going to do tomorrow?",
+      "hidden" : false,
+      "hint" : "keh BAS uh FAY duh-MAH",
+      "id" : "L31-20",
+      "level" : 31,
+      "order" : 16,
+      "pos" : "phrase",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas a veure",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "va a fer",
+        "van a dir",
+        "vaig a menjar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you're going to see",
+      "freqRank" : 1163,
+      "hidden" : false,
+      "hint" : "BAS uh BEH-oo-ruh",
+      "id" : "L31-15",
+      "level" : 31,
+      "note" : "Common in speech. Formal writing prefers the future tense.",
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "anem a sortir",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "van a dir",
+        "aneu a arribar",
+        "vaig a menjar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we're going to go out",
+      "freqRank" : 738,
+      "hidden" : false,
+      "hint" : "uh-NEM uh soor-TEE",
+      "hook" : "Sortir sounds like sortie: a going out.",
+      "id" : "L31-17",
+      "level" : 31,
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig a menjar",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "va a fer",
+        "van a dir",
+        "vas a veure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm going to eat",
+      "freqRank" : 650,
+      "hidden" : false,
+      "hint" : "BACH uh muhn-ZHAH",
+      "hook" : "Vaig = I go. I go to eat.",
+      "id" : "L31-14",
+      "level" : 31,
+      "note" : "Without the a, vaig menjar means I ate.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "aneu a arribar",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "anem a sortir",
+        "van a dir",
+        "vaig a menjar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you (all) are going to arrive",
+      "freqRank" : 1978,
+      "hidden" : false,
+      "hint" : "uh-NEH-oo uh uh-ree-BAH",
+      "hook" : "Arribar: arrive.",
+      "id" : "L31-18",
+      "level" : 31,
+      "note" : "Aneu is for more than one person.",
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "plans",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "o",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "si no",
+        "només",
+        "o sigui"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "or",
+      "freqRank" : 28,
+      "hidden" : false,
+      "hint" : "OO",
+      "id" : "L32-02",
+      "level" : 32,
+      "order" : 1,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "durant",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "per a",
+        "doncs",
+        "ni"
+      ],
+      "doNotPair" : [
+        "mentre"
+      ],
+      "english" : "during",
+      "freqRank" : 89,
+      "hidden" : false,
+      "hint" : "doo-RAN",
+      "hook" : "Durant sounds like during.",
+      "id" : "L32-03",
+      "level" : 32,
+      "order" : 2,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sense",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "segons",
+        "només",
+        "doncs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "without",
+      "freqRank" : 74,
+      "hidden" : false,
+      "hint" : "SEN-suh",
+      "hook" : "Senseless: without sense.",
+      "id" : "L32-04",
+      "level" : 32,
+      "order" : 3,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "altrament"
+      ],
+      "catalan" : "si no",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "només",
+        "sense",
+        "o"
+      ],
+      "doNotPair" : [
+        "si",
+        "no"
+      ],
+      "english" : "otherwise",
+      "freqRank" : 31,
+      "hidden" : false,
+      "hint" : "see NO",
+      "hook" : "If not: si no.",
+      "id" : "L32-13",
+      "level" : 32,
+      "note" : "Written as two words.",
+      "order" : 4,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "també",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tampoc",
+        "només",
+        "que"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "also",
+      "freqRank" : 43,
+      "hidden" : false,
+      "hint" : "tuhm-BAY",
+      "id" : "L32-01",
+      "level" : 32,
+      "note" : "Jo també = me too.",
+      "order" : 5,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "si",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ni",
+        "si no",
+        "o sigui"
+      ],
+      "doNotPair" : [
+        "sí"
+      ],
+      "english" : "if",
+      "freqRank" : 31,
+      "hidden" : false,
+      "hint" : "SEE",
+      "id" : "L32-05",
+      "level" : 32,
+      "note" : "No accent. Sí with an accent means yes.",
+      "order" : 6,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "de",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "per",
+        "que",
+        "només"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "of",
+      "freqRank" : 1,
+      "hidden" : false,
+      "hint" : "DUH",
+      "id" : "L32-06",
+      "level" : 32,
+      "note" : "Also means from. Becomes d' before a vowel.",
+      "order" : 7,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "perquè",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "per",
+        "que",
+        "per a"
+      ],
+      "doNotPair" : [
+        "per què"
+      ],
+      "english" : "because",
+      "freqRank" : 62,
+      "hidden" : false,
+      "hint" : "puhr-KEH",
+      "id" : "L32-07",
+      "level" : 32,
+      "note" : "Written as two words, per què means why.",
+      "order" : 8,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tampoc",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "també",
+        "doncs",
+        "o"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "neither (not either)",
+      "freqRank" : 558,
+      "hidden" : false,
+      "hint" : "tuhm-POK",
+      "id" : "L32-08",
+      "level" : 32,
+      "note" : "Jo tampoc = me neither.",
+      "order" : 9,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ni",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "i",
+        "si",
+        "fins"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "nor",
+      "freqRank" : 92,
+      "hidden" : false,
+      "hint" : "NEE",
+      "id" : "L32-10",
+      "level" : 32,
+      "note" : "Ni tu ni jo = neither you nor I.",
+      "order" : 10,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "segons",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sense",
+        "doncs",
+        "si no"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "according to",
+      "freqRank" : 133,
+      "hidden" : false,
+      "hint" : "suh-GONS",
+      "id" : "L32-14",
+      "level" : 32,
+      "note" : "Also means seconds.",
+      "order" : 11,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "sols",
+        "solament"
+      ],
+      "catalan" : "només",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "si no",
+        "també",
+        "fins"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "only",
+      "freqRank" : 72,
+      "hidden" : false,
+      "hint" : "noo-MAYS",
+      "hook" : "No-més: no more than that.",
+      "id" : "L32-18",
+      "level" : 32,
+      "order" : 12,
+      "pos" : "adverb",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "vull dir",
+        "és a dir"
+      ],
+      "catalan" : "o sigui",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "si",
+        "només",
+        "si no"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I mean (casual, rephrasing)",
+      "freqRank" : 185,
+      "hidden" : false,
+      "hint" : "oo SEE-gee",
+      "id" : "L32-19",
+      "level" : 32,
+      "note" : "Very common in speech to rephrase.",
+      "order" : 13,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Per exemple",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "És meu",
+        "Tens plans?",
+        "A peu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "For example",
+      "hidden" : false,
+      "hint" : "puhr uhg-ZEM-pluh",
+      "id" : "L32-20",
+      "level" : 32,
+      "order" : 14,
+      "pos" : "phrase",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "doncs",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "segons",
+        "fins",
+        "només"
+      ],
+      "doNotPair" : [
+        "llavors",
+        "aleshores"
+      ],
+      "english" : "so (well then)",
+      "freqRank" : 263,
+      "hidden" : false,
+      "hint" : "DONS",
+      "id" : "L32-09",
+      "level" : 32,
+      "note" : "Often starts a reply: Doncs, anem.",
+      "order" : 15,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "que",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "perquè",
+        "per",
+        "de"
+      ],
+      "doNotPair" : [
+        "què"
+      ],
+      "english" : "that (as in I think that)",
+      "freqRank" : 5,
+      "hidden" : false,
+      "hint" : "KUH",
+      "id" : "L32-11",
+      "level" : 32,
+      "note" : "No accent. Què with an accent means what.",
+      "order" : 16,
+      "pos" : "conjunction",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "per a",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "però",
+        "perquè",
+        "durant"
+      ],
+      "doNotPair" : [
+        "per"
+      ],
+      "english" : "for (a person)",
+      "freqRank" : 10,
+      "hidden" : false,
+      "hint" : "PUH-ruh",
+      "id" : "L32-12",
+      "level" : 32,
+      "note" : "Per a tu = for you. Before a verb, just per: per menjar.",
+      "order" : 17,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "fins a"
+      ],
+      "catalan" : "fins",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "només",
+        "doncs",
+        "sense"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "until (as in until tomorrow)",
+      "freqRank" : 57,
+      "hidden" : false,
+      "hint" : "FEENS",
+      "hook" : "Same fins as in Fins demà.",
+      "id" : "L32-15",
+      "level" : 32,
+      "order" : 18,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "a través de"
+      ],
+      "catalan" : "per",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "perquè",
+        "però",
+        "de"
+      ],
+      "doNotPair" : [
+        "per a"
+      ],
+      "english" : "through",
+      "freqRank" : 10,
+      "hidden" : false,
+      "hint" : "PUHR",
+      "id" : "L32-17",
+      "level" : 32,
+      "note" : "Per la finestra: through the window.",
+      "order" : 19,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "tret de",
+        "llevat de"
+      ],
+      "catalan" : "excepte",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "per",
+        "per a",
+        "també"
+      ],
+      "doNotPair" : [
+        "sense"
+      ],
+      "english" : "except",
+      "freqRank" : 1726,
+      "hidden" : false,
+      "hint" : "uhk-SEP-tuh",
+      "hook" : "Except, with an extra e.",
+      "id" : "L32-16",
+      "level" : 32,
+      "order" : 20,
+      "pos" : "preposition",
+      "theme" : "linking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "octubre",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "setembre",
+        "febrer",
+        "novembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "October",
+      "freqRank" : 290,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "ook-TOO-bruh",
+      "id" : "L33-02",
+      "level" : 33,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "novembre",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "setembre",
+        "desembre",
+        "febrer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "November",
+      "freqRank" : 463,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "noo-BEM-bruh",
+      "id" : "L33-03",
+      "level" : 33,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agost",
+      "deckDifficulty" : 1,
+      "distractors" : [
+        "maig",
+        "octubre",
+        "setembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "August",
+      "freqRank" : 402,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uh-GOST",
+      "id" : "L33-06",
+      "level" : 33,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "abril",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "maig",
+        "març",
+        "setembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "April",
+      "freqRank" : 314,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uh-BREEL",
+      "id" : "L33-01",
+      "level" : 33,
+      "note" : "Months are lower case in Catalan.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "desembre",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "setembre",
+        "novembre",
+        "febrer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "December",
+      "freqRank" : 470,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "duh-ZEM-bruh",
+      "id" : "L33-04",
+      "level" : 33,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "setembre",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "desembre",
+        "novembre",
+        "febrer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "September",
+      "freqRank" : 269,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "suh-TEM-bruh",
+      "id" : "L33-05",
+      "level" : 33,
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "març",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "abril",
+        "maig",
+        "setembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "March",
+      "freqRank" : 255,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "MARS",
+      "hook" : "March, the month of Mars.",
+      "id" : "L33-07",
+      "level" : 33,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "febrer",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "gener",
+        "setembre",
+        "desembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "February",
+      "freqRank" : 362,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "fuh-BRAY",
+      "id" : "L33-11",
+      "level" : 33,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la data",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la quinzena",
+        "la maleta",
+        "la idea"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "date (day of the month)",
+      "freqRank" : 726,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh DAH-tuh",
+      "hook" : "Data and date share a Latin root.",
+      "id" : "L33-13",
+      "level" : 33,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el segle",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el calendari",
+        "el trimestre",
+        "el mes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "century",
+      "freqRank" : 488,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl SEG-gluh",
+      "id" : "L33-20",
+      "level" : 33,
+      "note" : "El segle XXI = the 21st century.",
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "juliol",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "juny",
+        "abril",
+        "novembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "July",
+      "freqRank" : 338,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "zhoo-lee-OL",
+      "id" : "L33-08",
+      "level" : 33,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "juny",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "juliol",
+        "gener",
+        "novembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "June",
+      "freqRank" : 354,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "ZHOONY",
+      "id" : "L33-09",
+      "level" : 33,
+      "note" : "Juny is June, juliol is July.",
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el calendari",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el segle",
+        "el mes",
+        "el trimestre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "calendar",
+      "freqRank" : 2481,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuh-luhn-DAH-ree",
+      "id" : "L33-14",
+      "level" : 33,
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'aniversari",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'armari",
+        "el calendari",
+        "l'hivern"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "birthday",
+      "freqRank" : 989,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-nee-buhr-SAH-ree",
+      "hook" : "Anniversary: one word for both.",
+      "id" : "L33-17",
+      "level" : 33,
+      "note" : "Also means anniversary.",
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "gener",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "febrer",
+        "desembre",
+        "setembre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "January",
+      "freqRank" : 563,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "zhuh-NAY",
+      "id" : "L33-12",
+      "level" : 33,
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el mes",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el trimestre",
+        "el segle",
+        "el calendari"
+      ],
+      "doNotPair" : [
+        "més"
+      ],
+      "english" : "month",
+      "freqRank" : 237,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl MAYS",
+      "id" : "L33-16",
+      "level" : 33,
+      "note" : "No accent. Més with an accent means more.",
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Feliç aniversari"
+      ],
+      "catalan" : "Per molts anys",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Parles anglès?",
+        "Quants anys tens?",
+        "Tens plans?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Happy birthday",
+      "hidden" : false,
+      "hint" : "puhr MOLZ ANYS",
+      "hook" : "Literally 'for many years'.",
+      "id" : "L33-18",
+      "level" : 33,
+      "order" : 17,
+      "pos" : "phrase",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "maig",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "març",
+        "agost",
+        "abril"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "May",
+      "freqRank" : 355,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "MACH",
+      "id" : "L33-10",
+      "level" : 33,
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el trimestre",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el mes",
+        "el mestre",
+        "el segle"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "term (three months)",
+      "freqRank" : 6380,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl tree-MES-truh",
+      "hook" : "Tri = three: three months.",
+      "id" : "L33-15",
+      "level" : 33,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la quinzena",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la data",
+        "la idea",
+        "la cuina"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fortnight",
+      "freqRank" : 8407,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh keen-ZEH-nuh",
+      "hook" : "Quinze = fifteen: about fifteen days.",
+      "id" : "L33-19",
+      "level" : 33,
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "dates",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la flor",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la porta",
+        "la informació",
+        "la fleca"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "flower",
+      "freqRank" : 3040,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh FLO",
+      "hook" : "Floral: la flor.",
+      "id" : "L34-04",
+      "level" : 34,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la muntanya",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la quinzena",
+        "la bufanda",
+        "la germana"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "mountain",
+      "freqRank" : 972,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh moon-TAH-nyuh",
+      "hook" : "Mountain, muntanya.",
+      "id" : "L34-06",
+      "level" : 34,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el riu",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el mar",
+        "el paisatge",
+        "el paraigua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "river",
+      "freqRank" : 704,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl REE-oo",
+      "hook" : "River, riu.",
+      "id" : "L34-07",
+      "level" : 34,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el camp",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el cap",
+        "el mar",
+        "el bosc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "countryside",
+      "freqRank" : 343,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl KAM",
+      "hook" : "Camping out in the countryside.",
+      "id" : "L34-18",
+      "level" : 34,
+      "note" : "Also a field or a sports pitch.",
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el gat",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el ratolí",
+        "el gos",
+        "el cavall"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cat",
+      "freqRank" : 3698,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl GAT",
+      "hook" : "Cat, gat: one letter apart.",
+      "id" : "L34-01",
+      "level" : 34,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el mar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el riu",
+        "el llac",
+        "el camp"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sea",
+      "freqRank" : 415,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl MAR",
+      "hook" : "Marine: to do with the sea.",
+      "id" : "L34-03",
+      "level" : 34,
+      "note" : "Usually el mar. Sailors and poets say la mar.",
+      "order" : 6,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'arbre",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'herba",
+        "l'illa",
+        "l'abric"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "tree",
+      "freqRank" : 1816,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LAR-bruh",
+      "hook" : "An arboretum is a park of trees.",
+      "id" : "L34-05",
+      "level" : 34,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la serp",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la reserva",
+        "la senyora",
+        "la vaca"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "snake",
+      "freqRank" : 8139,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh SEHRP",
+      "hook" : "Serpent: la serp.",
+      "id" : "L34-10",
+      "level" : 34,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la vaca",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la plaça",
+        "la cita",
+        "la cua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cow",
+      "freqRank" : 7738,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh BAH-kuh",
+      "hook" : "Vaccine comes from vacca, Latin for cow.",
+      "id" : "L34-12",
+      "level" : 34,
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el ratolí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el gat",
+        "el cavall",
+        "el gos"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "mouse",
+      "freqRank" : 7711,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl ruh-too-LEE",
+      "hook" : "A little rat: el ratolí.",
+      "id" : "L34-15",
+      "level" : 34,
+      "note" : "Also a computer mouse.",
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Tens un gos?"
+      ],
+      "catalan" : "Tens gos?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tens plans?",
+        "Només miro",
+        "Molt de gust"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have a dog?",
+      "hidden" : false,
+      "hint" : "TENS GOSS",
+      "id" : "L34-16",
+      "level" : 34,
+      "note" : "Catalan often drops un here.",
+      "order" : 11,
+      "pos" : "phrase",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el bosc",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el paisatge",
+        "el camp",
+        "el llac"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "forest",
+      "freqRank" : 1474,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl BOSK",
+      "hook" : "Bosky means wooded.",
+      "id" : "L34-17",
+      "level" : 34,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'herba",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'arbre",
+        "l'illa",
+        "l'hora"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "grass",
+      "freqRank" : 4904,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "LEHR-buh",
+      "hook" : "Herb: l'herba.",
+      "id" : "L34-19",
+      "level" : 34,
+      "note" : "The h is silent.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el gos",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el gat",
+        "el ratolí",
+        "el bosc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dog",
+      "freqRank" : 2138,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl GOSS",
+      "id" : "L34-02",
+      "level" : 34,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'illa",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el llac",
+        "l'herba",
+        "l'ovella"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "island",
+      "freqRank" : 716,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "LEE-lyuh",
+      "hook" : "Isle: l'illa.",
+      "id" : "L34-09",
+      "level" : 34,
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el cavall",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el ratolí",
+        "el cabell",
+        "el gat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "horse",
+      "freqRank" : 2316,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuh-BALY",
+      "hook" : "Cavalry: soldiers on horses.",
+      "id" : "L34-11",
+      "level" : 34,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'ocell",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'ovella",
+        "l'orella",
+        "l'hotel"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "bird",
+      "freqRank" : 4829,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "loo-SAYLY",
+      "id" : "L34-13",
+      "level" : 34,
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el paisatge",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el viatge",
+        "el llac",
+        "el camp"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "landscape",
+      "freqRank" : 2500,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-ee-ZAD-zhuh",
+      "hook" : "Like the French paysage: landscape.",
+      "id" : "L34-20",
+      "level" : 34,
+      "order" : 18,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el llac",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "el mar",
+        "el bosc",
+        "el pla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "lake",
+      "freqRank" : 3430,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl LYAK",
+      "hook" : "Lake, llac.",
+      "id" : "L34-08",
+      "level" : 34,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "nature",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'ovella",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "l'ocell",
+        "l'orella",
+        "l'illa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sheep",
+      "freqRank" : 12333,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "loo-BAY-lyuh",
+      "hook" : "Ovine: to do with sheep.",
+      "id" : "L34-14",
+      "level" : 34,
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "animals",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la volta",
+        "el cop"
+      ],
+      "catalan" : "la vegada",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la vaca",
+        "la migdiada",
+        "la passejada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "time (occasion)",
+      "freqRank" : 208,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh buh-GAH-duh",
+      "id" : "L35-10",
+      "level" : 35,
+      "note" : "Una vegada = once. Clock time is l'hora.",
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "perduda"
+      ],
+      "catalan" : "perdut",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "reservat",
+        "esgotat",
+        "oblidat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "lost",
+      "freqRank" : 790,
+      "hidden" : false,
+      "hint" : "puhr-DOOT",
+      "hook" : "Perdition: being lost.",
+      "id" : "L35-01",
+      "level" : 35,
+      "note" : "Perduda with feminine nouns.",
+      "order" : 2,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "esgotada"
+      ],
+      "catalan" : "esgotat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "oblidat",
+        "reservat",
+        "convidat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sold out",
+      "freqRank" : 12842,
+      "hidden" : false,
+      "hint" : "uhz-goo-TAT",
+      "id" : "L35-03",
+      "level" : 35,
+      "note" : "Also means exhausted.",
+      "order" : 3,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "últimament"
+      ],
+      "catalan" : "recentment",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "excepte",
+        "recte",
+        "només"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "recently",
+      "freqRank" : 2198,
+      "hidden" : false,
+      "hint" : "ruh-suhn-MAYN",
+      "id" : "L35-04",
+      "level" : 35,
+      "order" : 4,
+      "pos" : "adverb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "acabada"
+      ],
+      "catalan" : "acabat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "trencat",
+        "cansat",
+        "tancat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "finished",
+      "freqRank" : 846,
+      "hidden" : false,
+      "hint" : "uh-kuh-BAT",
+      "id" : "L35-05",
+      "level" : 35,
+      "note" : "Acabada with feminine nouns.",
+      "order" : 5,
+      "pos" : "adjective",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "oblidada"
+      ],
+      "catalan" : "oblidat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "convidat",
+        "esgotat",
+        "perdut"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "forgotten",
+      "freqRank" : 3636,
+      "hidden" : false,
+      "hint" : "oo-blee-DAT",
+      "hook" : "Oblivion: everything forgotten.",
+      "id" : "L35-07",
+      "level" : 35,
+      "note" : "Oblidada with feminine nouns.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "invitat",
+        "convidada"
+      ],
+      "catalan" : "convidat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "oblidat",
+        "reservat",
+        "esgotat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "invited",
+      "freqRank" : 2585,
+      "hidden" : false,
+      "hint" : "koom-bee-DAT",
+      "id" : "L35-08",
+      "level" : 35,
+      "note" : "Convidada with feminine nouns. Also a guest.",
+      "order" : 7,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "últimament",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "també",
+        "durant",
+        "normalment"
+      ],
+      "doNotPair" : [
+        "recentment"
+      ],
+      "english" : "lately",
+      "freqRank" : 6385,
+      "hidden" : false,
+      "hint" : "ool-tee-muh-MAYN",
+      "hook" : "Últim = last: últimament, lately.",
+      "id" : "L35-09",
+      "level" : 35,
+      "order" : 8,
+      "pos" : "adverb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què ha passat?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Què has fet avui?",
+        "Què fas?",
+        "Vaig a casa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What's happened?",
+      "hidden" : false,
+      "hint" : "keh uh puh-SAT",
+      "id" : "L35-11",
+      "level" : 35,
+      "order" : 9,
+      "pos" : "phrase",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "reservada"
+      ],
+      "catalan" : "reservat",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "esgotat",
+        "perdut",
+        "convidat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "booked (reserved)",
+      "freqRank" : 7586,
+      "hidden" : false,
+      "hint" : "rruh-zuhr-BAT",
+      "hook" : "Reserved: reservat.",
+      "id" : "L35-02",
+      "level" : 35,
+      "note" : "Reservada with feminine nouns.",
+      "order" : 10,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "trencada"
+      ],
+      "catalan" : "trencat",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "acabat",
+        "tancat",
+        "educat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "broken",
+      "freqRank" : 4684,
+      "hidden" : false,
+      "hint" : "truhn-KAT",
+      "id" : "L35-06",
+      "level" : 35,
+      "note" : "Trencada with feminine nouns.",
+      "order" : 11,
+      "pos" : "adjective",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "has vist",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "heu sortit",
+        "han dit",
+        "ha fet"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you have seen",
+      "freqRank" : 375,
+      "hidden" : false,
+      "hint" : "uhs BEEST",
+      "id" : "L35-15",
+      "level" : 35,
+      "note" : "Vist comes from veure. The h is silent.",
+      "order" : 12,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ha fet",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "has vist",
+        "han dit",
+        "he anat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he has done",
+      "freqRank" : 68,
+      "hidden" : false,
+      "hint" : "uh FAYT",
+      "id" : "L35-16",
+      "level" : 35,
+      "note" : "Fet comes from fer.",
+      "order" : 13,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "han dit",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "has vist",
+        "ha fet",
+        "he anat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they have said",
+      "freqRank" : 406,
+      "hidden" : false,
+      "hint" : "uhn DEET",
+      "id" : "L35-19",
+      "level" : 35,
+      "note" : "Dit comes from dir.",
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què has fet avui?",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Què ha passat?",
+        "Què és això?",
+        "Què vas a fer demà?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What have you done today?",
+      "hidden" : false,
+      "hint" : "keh uhs FAYT uh-BOOY",
+      "id" : "L35-20",
+      "level" : 35,
+      "order" : 15,
+      "pos" : "phrase",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "hem arribat",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "he anat",
+        "he parlat",
+        "he menjat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we have arrived",
+      "freqRank" : 677,
+      "hidden" : false,
+      "hint" : "uh-muh-ree-BAT",
+      "id" : "L35-17",
+      "level" : 35,
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "he anat",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "he parlat",
+        "he menjat",
+        "hem arribat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have gone",
+      "freqRank" : 737,
+      "hidden" : false,
+      "hint" : "uh uh-NAT",
+      "id" : "L35-13",
+      "level" : 35,
+      "note" : "Also 'I have been' to a place: He anat a Girona.",
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "heu sortit",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "has vist",
+        "hem arribat",
+        "he anat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you (all) have gone out",
+      "freqRank" : 1502,
+      "hidden" : false,
+      "hint" : "uh-oo soor-TEET",
+      "id" : "L35-18",
+      "level" : 35,
+      "note" : "Heu is for more than one person.",
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "he menjat",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "he anat",
+        "he parlat",
+        "menjo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have eaten",
+      "freqRank" : 8383,
+      "hidden" : false,
+      "hint" : "uh muhn-ZHAT",
+      "id" : "L35-12",
+      "level" : 35,
+      "note" : "He + menjat. Used for today and recent things.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "he parlat",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "he anat",
+        "he menjat",
+        "hem arribat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have spoken",
+      "freqRank" : 1692,
+      "hidden" : false,
+      "hint" : "uh puhr-LAT",
+      "id" : "L35-14",
+      "level" : 35,
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "recent-past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el moment",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el casament",
+        "el record",
+        "el vent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "moment",
+      "freqRank" : 171,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl moo-MAYN",
+      "id" : "L36-02",
+      "level" : 36,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "passada",
+        "darrer",
+        "últim"
+      ],
+      "catalan" : "passat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "reservat",
+        "esgotat",
+        "perdut"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "last (as in last week)",
+      "freqRank" : 132,
+      "hidden" : false,
+      "hint" : "puh-SAT",
+      "hook" : "The past is passat.",
+      "id" : "L36-07",
+      "level" : 36,
+      "note" : "La setmana passada = last week.",
+      "order" : 2,
+      "pos" : "adjective",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el conte"
+      ],
+      "catalan" : "la història",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la sorpresa",
+        "la visita",
+        "la sortida"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "story",
+      "freqRank" : 146,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ees-TOH-ree-uh",
+      "id" : "L36-08",
+      "level" : 36,
+      "note" : "Also means history.",
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "abans-d'ahir",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "finalment",
+        "ahir",
+        "d'hora"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "the day before yesterday",
+      "hidden" : false,
+      "hint" : "uh-banz-duh-EE",
+      "hook" : "Literally 'before yesterday'.",
+      "id" : "L36-10",
+      "level" : 36,
+      "note" : "Written with hyphens.",
+      "order" : 4,
+      "pos" : "adverb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'experiència",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "l'exercici",
+        "l'herba",
+        "l'excursió"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "experience",
+      "freqRank" : 729,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhks-puh-ree-EN-see-uh",
+      "id" : "L36-04",
+      "level" : 36,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "al final"
+      ],
+      "catalan" : "finalment",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "normalment",
+        "últimament",
+        "recentment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "finally",
+      "freqRank" : 530,
+      "hidden" : false,
+      "hint" : "fee-nuhl-MAYN",
+      "id" : "L36-05",
+      "level" : 36,
+      "order" : 6,
+      "pos" : "adverb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la visita",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la història",
+        "la cita",
+        "la invitació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "visit",
+      "freqRank" : 794,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh bee-ZEE-tuh",
+      "hook" : "A visit: la visita.",
+      "id" : "L36-06",
+      "level" : 36,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "events",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Fa dos dies",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com va anar?",
+        "Per molts anys",
+        "Fa bon temps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Two days ago",
+      "hidden" : false,
+      "hint" : "fa DOZ DEE-uhs",
+      "hook" : "Fa, from fer: it makes two days.",
+      "id" : "L36-11",
+      "level" : 36,
+      "order" : 8,
+      "pos" : "phrase",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Com ha anat?"
+      ],
+      "catalan" : "Com va anar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fa dos dies",
+        "Què ha passat?",
+        "Com s'hi va?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How did it go?",
+      "hidden" : false,
+      "hint" : "kom ba uh-NAH",
+      "id" : "L36-20",
+      "level" : 36,
+      "order" : 9,
+      "pos" : "phrase",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el casament",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el moment",
+        "el calendari",
+        "el seient"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "wedding",
+      "freqRank" : 4876,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl kuh-zuh-MAYN",
+      "hook" : "After the wedding you are casat: married.",
+      "id" : "L36-01",
+      "level" : 36,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "events",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la sorpresa",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la història",
+        "la serp",
+        "la sopa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "surprise",
+      "freqRank" : 1968,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh soor-PREH-zuh",
+      "id" : "L36-03",
+      "level" : 36,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el record",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el cor",
+        "el moment",
+        "el nord"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "memory (something remembered)",
+      "freqRank" : 1935,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl ruh-KORT",
+      "id" : "L36-09",
+      "level" : 36,
+      "note" : "False friend: a record is un rècord.",
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas anar",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "vau fer",
+        "van arribar",
+        "va ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you went",
+      "freqRank" : 1163,
+      "hidden" : false,
+      "hint" : "BAS uh-NAH",
+      "id" : "L36-14",
+      "level" : 36,
+      "order" : 13,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va dir",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "va ser",
+        "vaig sortir",
+        "vau fer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "she said",
+      "freqRank" : 88,
+      "hidden" : false,
+      "hint" : "BA DEE",
+      "id" : "L36-15",
+      "level" : 36,
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "fou"
+      ],
+      "catalan" : "va ser",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "vau fer",
+        "vam veure",
+        "vaig menjar"
+      ],
+      "doNotPair" : [
+        "era"
+      ],
+      "english" : "it was (one event)",
+      "freqRank" : 29,
+      "hidden" : false,
+      "hint" : "BA SAY",
+      "id" : "L36-16",
+      "level" : 36,
+      "note" : "For a finished event: La festa va ser genial.",
+      "order" : 15,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "vàrem veure"
+      ],
+      "catalan" : "vam veure",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "va ser",
+        "vau fer",
+        "va dir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we saw",
+      "freqRank" : 231,
+      "hidden" : false,
+      "hint" : "BAM BEH-oo-ruh",
+      "id" : "L36-17",
+      "level" : 36,
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "varen arribar"
+      ],
+      "catalan" : "van arribar",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "va dir",
+        "vas anar",
+        "han dit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they arrived",
+      "freqRank" : 222,
+      "hidden" : false,
+      "hint" : "ba-nuh-ree-BAH",
+      "id" : "L36-19",
+      "level" : 36,
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig sortir",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "vaig menjar",
+        "va dir",
+        "va ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I went out",
+      "freqRank" : 506,
+      "hidden" : false,
+      "hint" : "BACH soor-TEE",
+      "id" : "L36-13",
+      "level" : 36,
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig menjar",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "vaig sortir",
+        "vas anar",
+        "he menjat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I ate",
+      "freqRank" : 650,
+      "hidden" : false,
+      "hint" : "BACH muhn-ZHAH",
+      "id" : "L36-12",
+      "level" : 36,
+      "note" : "Vaig + infinitive = past. Vaig a menjar means I'm going to eat.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+        "vàreu fer"
+      ],
+      "catalan" : "vau fer",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "vas anar",
+        "va ser",
+        "vam veure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you (all) did",
+      "freqRank" : 3187,
+      "hidden" : false,
+      "hint" : "BOW FAY",
+      "id" : "L36-18",
+      "level" : 36,
+      "note" : "Vau is for more than one person.",
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "past",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "increïble",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "genial",
+        "agradable",
+        "lliure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "incredible",
+      "freqRank" : 2655,
+      "hidden" : false,
+      "hint" : "een-kruh-EE-bluh",
+      "id" : "L37-02",
+      "level" : 37,
+      "order" : 1,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "I vostè?"
+      ],
+      "catalan" : "I tu?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com estàs?",
+        "Quina llàstima",
+        "Què hi ha de nou?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "And you?",
+      "hidden" : false,
+      "hint" : "ee TOO",
+      "id" : "L37-05",
+      "level" : 37,
+      "order" : 2,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la conversa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la xerrada",
+        "la nevera",
+        "la cervesa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "conversation",
+      "freqRank" : 1678,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh koom-BEHR-suh",
+      "hook" : "Conversation: la conversa.",
+      "id" : "L37-11",
+      "level" : 37,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Què et sembla?"
+      ],
+      "catalan" : "Què en penses?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què hi ha de nou?",
+        "Bon cap de setmana",
+        "Com estàs?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What do you think of it?",
+      "hidden" : false,
+      "hint" : "keh uhm PEN-suhs",
+      "hook" : "Penses: pensive, thinking.",
+      "id" : "L37-20",
+      "level" : 37,
+      "note" : "En stands for 'of it'.",
+      "order" : 4,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "perfecta"
+      ],
+      "catalan" : "perfecte",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "fatal",
+        "increïble",
+        "lliure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "perfect",
+      "freqRank" : 2146,
+      "hidden" : false,
+      "hint" : "puhr-FEK-tuh",
+      "id" : "L37-01",
+      "level" : 37,
+      "order" : 5,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "lliure",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "increïble",
+        "agradable",
+        "fatal"
+      ],
+      "doNotPair" : [
+        "ocupat"
+      ],
+      "english" : "free (not busy)",
+      "freqRank" : 430,
+      "hidden" : false,
+      "hint" : "LYEE-oo-ruh",
+      "hook" : "Liberty: being lliure.",
+      "id" : "L37-03",
+      "level" : 37,
+      "note" : "Free of charge is gratuït or de franc.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Com va?",
+        "Què tal?"
+      ],
+      "catalan" : "Com estàs?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "I tu?",
+        "Quina llàstima",
+        "Què en penses?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How are you?",
+      "hidden" : false,
+      "hint" : "kom uhs-TAS",
+      "id" : "L37-06",
+      "level" : 37,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "la broma"
+      ],
+      "catalan" : "l'acudit",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'excursió",
+        "l'autobús",
+        "l'advocat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "joke",
+      "freqRank" : 5967,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-koo-DEET",
+      "id" : "L37-07",
+      "level" : 37,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agradable",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "increïble",
+        "fatal",
+        "genial"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "pleasant",
+      "freqRank" : 2891,
+      "hidden" : false,
+      "hint" : "uh-gruh-DAH-bluh",
+      "hook" : "Agreeable and pleasant.",
+      "id" : "L37-08",
+      "level" : 37,
+      "order" : 9,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Quin greu",
+        "Quina pena"
+      ],
+      "catalan" : "Quina llàstima",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Com estàs?",
+        "Bon cap de setmana",
+        "I tu?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What a shame",
+      "hidden" : false,
+      "hint" : "KEE-nuh LYAS-tee-muh",
+      "id" : "L37-14",
+      "level" : 37,
+      "order" : 10,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "igualment",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "finalment",
+        "últimament",
+        "normalment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "likewise",
+      "freqRank" : 1838,
+      "hidden" : false,
+      "hint" : "ee-gwuhl-MAYN",
+      "hook" : "Equally: igualment.",
+      "id" : "L37-09",
+      "level" : 37,
+      "note" : "A reply to Bon profit or Bon cap de setmana.",
+      "order" : 11,
+      "pos" : "adverb",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la xerrada",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la conversa",
+        "la vegada",
+        "la sort"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "chat",
+      "freqRank" : 2946,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh shuh-RRAH-duh",
+      "hook" : "A xerraire loves a good xerrada.",
+      "id" : "L37-10",
+      "level" : 37,
+      "note" : "Also a talk or lecture.",
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la veïna"
+      ],
+      "catalan" : "el veí",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el vi",
+        "el vestit",
+        "el vent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "neighbour",
+      "freqRank" : 3079,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl buh-EE",
+      "id" : "L37-12",
+      "level" : 37,
+      "note" : "La veïna for a woman.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la sort",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la conversa",
+        "la porta",
+        "la serp"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "luck",
+      "freqRank" : 613,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh SORT",
+      "id" : "L37-13",
+      "level" : 37,
+      "note" : "Bona sort = good luck.",
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "veritat"
+      ],
+      "catalan" : "oi",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "vaja",
+        "doncs",
+        "igualment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "right? (at the end)",
+      "freqRank" : 1187,
+      "hidden" : false,
+      "hint" : "OY",
+      "id" : "L37-17",
+      "level" : 37,
+      "note" : "Added to the end: Fa calor, oi?",
+      "order" : 15,
+      "pos" : "interjection",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "horrible"
+      ],
+      "catalan" : "fatal",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "agradable",
+        "genial",
+        "perfecte"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "awful",
+      "freqRank" : 7539,
+      "hidden" : false,
+      "hint" : "fuh-TAL",
+      "id" : "L37-18",
+      "level" : 37,
+      "note" : "False friend: in speech it means awful, as in Estic fatal.",
+      "order" : 16,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "fantàstic",
+        "estupend"
+      ],
+      "catalan" : "genial",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "fatal",
+        "increïble",
+        "lliure"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "great",
+      "freqRank" : 1997,
+      "hidden" : false,
+      "hint" : "zhuh-nee-AL",
+      "id" : "L37-04",
+      "level" : 37,
+      "note" : "False friend: it means great, not genial.",
+      "order" : 17,
+      "pos" : "adjective",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Bon cap de setmana",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Què hi ha de nou?",
+        "Què en penses?",
+        "Com estàs?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Have a good weekend",
+      "hidden" : false,
+      "hint" : "bon kap duh suhm-MAH-nuh",
+      "hook" : "Cap is head, and also end: good end of the week.",
+      "id" : "L37-15",
+      "level" : 37,
+      "order" : 18,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "en fi"
+      ],
+      "catalan" : "vaja",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "oi",
+        "doncs",
+        "igualment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "oh well",
+      "freqRank" : 2730,
+      "hidden" : false,
+      "hint" : "BAH-zhuh",
+      "id" : "L37-16",
+      "level" : 37,
+      "note" : "Shows mild surprise or disappointment.",
+      "order" : 19,
+      "pos" : "interjection",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què hi ha de nou?",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Què en penses?",
+        "Bon cap de setmana",
+        "Què has fet avui?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What's new?",
+      "hidden" : false,
+      "hint" : "KEH ee a duh NOH-oo",
+      "hook" : "Nou is new: what is there of new?",
+      "id" : "L37-19",
+      "level" : 37,
+      "order" : 20,
+      "pos" : "phrase",
+      "theme" : "small-talk",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el tomàquet",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el mercat",
+        "el pollastre",
+        "el quilo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "tomato",
+      "freqRank" : 8000,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl too-MAH-kuht",
+      "id" : "L38-04",
+      "level" : 38,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pernil",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el peix",
+        "el pebre",
+        "el sopar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cured ham",
+      "freqRank" : 6800,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puhr-NEEL",
+      "id" : "L38-18",
+      "level" : 38,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "food",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la patata",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la paella",
+        "la recepta",
+        "la carn"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "potato",
+      "freqRank" : 8670,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh puh-TAH-tuh",
+      "id" : "L38-02",
+      "level" : 38,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el mercat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el pebre",
+        "el pollastre",
+        "el marisc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "market",
+      "freqRank" : 609,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl muhr-KAT",
+      "hook" : "Market, mercat.",
+      "id" : "L38-03",
+      "level" : 38,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'arròs",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "l'esmorzar",
+        "l'arbre",
+        "l'ou"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "rice",
+      "freqRank" : 2785,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-RROS",
+      "id" : "L38-05",
+      "level" : 38,
+      "note" : "Paella is made with arròs.",
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "food",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "fresca"
+      ],
+      "catalan" : "fresc",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "trencat",
+        "reservat",
+        "groc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fresh",
+      "freqRank" : 4649,
+      "hidden" : false,
+      "hint" : "FRESK",
+      "hook" : "Fresh, fresc.",
+      "id" : "L38-10",
+      "level" : 38,
+      "note" : "Fresca with feminine nouns.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la ceba",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la carn",
+        "la recepta",
+        "la patata"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "onion",
+      "freqRank" : 6723,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh SEH-buh",
+      "id" : "L38-14",
+      "level" : 38,
+      "order" : 7,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la recepta",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la ceba",
+        "la carn",
+        "la patata"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "recipe",
+      "freqRank" : 5142,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ruh-SEP-tuh",
+      "hook" : "Receipt once meant recipe in English.",
+      "id" : "L38-15",
+      "level" : 38,
+      "note" : "Also a doctor's prescription.",
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "Qui és l'última?"
+      ],
+      "catalan" : "Qui és l'últim?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Quina llàstima",
+        "Un quilo de tomàquets, si us plau",
+        "Què és això?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Who's last in the queue?",
+      "hidden" : false,
+      "hint" : "kee AYZ LOOL-teem",
+      "id" : "L38-19",
+      "level" : 38,
+      "note" : "Ask this when you join a queue at a stall.",
+      "order" : 9,
+      "pos" : "phrase",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'oli",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'all",
+        "l'horari",
+        "l'hotel"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "oil",
+      "freqRank" : 2045,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LOH-lee",
+      "hook" : "Oil, olive: l'oli.",
+      "id" : "L38-01",
+      "level" : 38,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el peix",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el pebre",
+        "el pollastre",
+        "el veí"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fish (food)",
+      "freqRank" : 1848,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PESH",
+      "hook" : "Pisces, the fish star sign.",
+      "id" : "L38-06",
+      "level" : 38,
+      "order" : 11,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "la verdura"
+      ],
+      "catalan" : "les verdures",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el pebre",
+        "les vacances",
+        "les rebaixes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "vegetables",
+      "freqRank" : 8295,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs buhr-DOO-ruhs",
+      "hook" : "Verdant: green.",
+      "id" : "L38-08",
+      "level" : 38,
+      "order" : 12,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el marisc",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el mercat",
+        "el tomàquet",
+        "el pollastre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "seafood",
+      "freqRank" : 12888,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl muh-REESK",
+      "hook" : "Marine: from the sea.",
+      "id" : "L38-09",
+      "level" : 38,
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pollastre",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el pebre",
+        "el peix",
+        "el marisc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "chicken",
+      "freqRank" : 4835,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl poo-LYAS-truh",
+      "hook" : "Poultry: el pollastre.",
+      "id" : "L38-11",
+      "level" : 38,
+      "order" : 14,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el pebre",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el pollastre",
+        "el peix",
+        "el mercat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "pepper (spice)",
+      "freqRank" : 10750,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PAY-bruh",
+      "hook" : "Pepper, pebre.",
+      "id" : "L38-12",
+      "level" : 38,
+      "note" : "A bell pepper is el pebrot.",
+      "order" : 15,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "el quilogram"
+      ],
+      "catalan" : "el quilo",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el tomàquet",
+        "el peix",
+        "el marisc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "kilo",
+      "freqRank" : 19635,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl KEE-loo",
+      "id" : "L38-17",
+      "level" : 38,
+      "order" : 16,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la carn",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "la ceba",
+        "la cara",
+        "la paella"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "meat",
+      "freqRank" : 1785,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KARN",
+      "hook" : "Carnivore: meat eater.",
+      "id" : "L38-07",
+      "level" : 38,
+      "order" : 17,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Un quilo de tomàquets, si us plau",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "Qui és l'últim?",
+        "El compte, si us plau",
+        "Què hi ha de nou?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A kilo of tomatoes, please",
+      "hidden" : false,
+      "hint" : "oon KEE-loo duh too-MAH-kuhts see oos PLOW",
+      "id" : "L38-20",
+      "level" : 38,
+      "order" : 18,
+      "pos" : "phrase",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'all",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "l'oli",
+        "l'ull",
+        "la paella"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "garlic",
+      "freqRank" : 3017,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "LALY",
+      "hook" : "Allium is the garlic family.",
+      "id" : "L38-13",
+      "level" : 38,
+      "order" : 19,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la paella",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "la patata",
+        "la ceba",
+        "la talla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "frying pan",
+      "freqRank" : 6456,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh puh-AY-lyuh",
+      "id" : "L38-16",
+      "level" : 38,
+      "note" : "The pan, and the rice dish cooked in it.",
+      "order" : 20,
+      "pos" : "noun",
+      "theme" : "cooking",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "abans",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "a baix",
+        "dins",
+        "a dalt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "before",
+      "freqRank" : 128,
+      "hidden" : false,
+      "hint" : "uh-BANS",
+      "id" : "L39-03",
+      "level" : 39,
+      "note" : "Abans de = before something: abans de sopar.",
+      "order" : 1,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "més tard",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "al voltant",
+        "a l'hora",
+        "en algun lloc"
+      ],
+      "doNotPair" : [
+        "tard",
+        "després"
+      ],
+      "english" : "later",
+      "freqRank" : 478,
+      "hidden" : false,
+      "hint" : "MAYS TART",
+      "id" : "L39-05",
+      "level" : 39,
+      "order" : 2,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "a l'hora",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "al fons",
+        "al voltant",
+        "en algun lloc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "on time",
+      "hidden" : false,
+      "hint" : "uh LO-ruh",
+      "id" : "L39-18",
+      "level" : 39,
+      "order" : 3,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "a vegades"
+      ],
+      "catalan" : "de vegades",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "de seguida",
+        "després",
+        "a dalt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sometimes",
+      "freqRank" : 297,
+      "hidden" : false,
+      "hint" : "duh buh-GAH-duhs",
+      "hook" : "Vegada = time: some times.",
+      "id" : "L39-19",
+      "level" : 39,
+      "order" : 4,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "a fora"
+      ],
+      "catalan" : "fora",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "encara",
+        "ja",
+        "a baix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "outside",
+      "freqRank" : 264,
+      "hidden" : false,
+      "hint" : "FOH-ruh",
+      "id" : "L39-02",
+      "level" : 39,
+      "order" : 5,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "encara",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "fora",
+        "abans",
+        "a dalt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "still",
+      "freqRank" : 78,
+      "hidden" : false,
+      "hint" : "uhn-KAH-ruh",
+      "id" : "L39-08",
+      "level" : 39,
+      "note" : "Also means yet, as in Encara no.",
+      "order" : 6,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "dalt"
+      ],
+      "catalan" : "a dalt",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "a baix",
+        "de seguida",
+        "abans"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "upstairs",
+      "freqRank" : 1369,
+      "hidden" : false,
+      "hint" : "uh DAL",
+      "id" : "L39-09",
+      "level" : 39,
+      "order" : 7,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "al voltant",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "al fons",
+        "a l'hora",
+        "al mig"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "around (surrounding)",
+      "freqRank" : 600,
+      "hidden" : false,
+      "hint" : "uhl bool-TAN",
+      "id" : "L39-11",
+      "level" : 39,
+      "order" : 8,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "al mig",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "al fons",
+        "de nit",
+        "al voltant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "in the middle",
+      "freqRank" : 500,
+      "hidden" : false,
+      "hint" : "uhl MEECH",
+      "hook" : "Mig, like the mid in middle.",
+      "id" : "L39-12",
+      "level" : 39,
+      "order" : 9,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "al fons",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "al voltant",
+        "a l'hora",
+        "al mig"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "at the back",
+      "freqRank" : 531,
+      "hidden" : false,
+      "hint" : "uhl FONS",
+      "id" : "L39-13",
+      "level" : 39,
+      "note" : "El fons is the bottom or back.",
+      "order" : 10,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "al damunt",
+        "damunt"
+      ],
+      "catalan" : "a sobre",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "a baix",
+        "després",
+        "a dalt"
+      ],
+      "doNotPair" : [
+        "sobre"
+      ],
+      "english" : "on top",
+      "freqRank" : 52,
+      "hidden" : false,
+      "hint" : "uh SOH-bruh",
+      "id" : "L39-14",
+      "level" : 39,
+      "order" : 11,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "en algun lloc",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "al voltant",
+        "a l'hora",
+        "al fons"
+      ],
+      "doNotPair" : [
+        "enlloc"
+      ],
+      "english" : "somewhere",
+      "freqRank" : 325,
+      "hidden" : false,
+      "hint" : "uhn uhl-GOON LYOK",
+      "id" : "L39-15",
+      "level" : 39,
+      "order" : 12,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "a la nit"
+      ],
+      "catalan" : "de nit",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "de sobte",
+        "més tard",
+        "al mig"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "at night",
+      "freqRank" : 196,
+      "hidden" : false,
+      "hint" : "duh NEET",
+      "hook" : "Like Bona nit, good night.",
+      "id" : "L39-17",
+      "level" : 39,
+      "order" : 13,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "dintre",
+        "a dins"
+      ],
+      "catalan" : "dins",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "abans",
+        "després",
+        "de seguida"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "inside",
+      "freqRank" : 202,
+      "hidden" : false,
+      "hint" : "DEENS",
+      "id" : "L39-01",
+      "level" : 39,
+      "order" : 14,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "després",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "de seguida",
+        "a sobre",
+        "dins"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "after",
+      "freqRank" : 65,
+      "hidden" : false,
+      "hint" : "duhs-PRAYS",
+      "id" : "L39-04",
+      "level" : 39,
+      "note" : "Després de = after something: després de dinar.",
+      "order" : 15,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "de cop"
+      ],
+      "catalan" : "de sobte",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "de nit",
+        "més tard",
+        "en algun lloc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "suddenly",
+      "freqRank" : 3876,
+      "hidden" : false,
+      "hint" : "duh SOP-tuh",
+      "id" : "L39-06",
+      "level" : 39,
+      "order" : 16,
+      "pos" : "adverb",
+      "theme" : "place-time",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ja",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "fora",
+        "a baix",
+        "a sobre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "already",
+      "freqRank" : 39,
+      "hidden" : false,
+      "hint" : "ZHA",
+      "id" : "L39-07",
+      "level" : 39,
+      "note" : "Also 'right now': Ja vinc, I'm coming.",
+      "order" : 17,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "baix"
+      ],
+      "catalan" : "a baix",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "abans",
+        "a dalt",
+        "a sobre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "downstairs",
+      "freqRank" : 627,
+      "hidden" : false,
+      "hint" : "uh BASH",
+      "id" : "L39-10",
+      "level" : 39,
+      "order" : 18,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Encara no",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Com va anar?",
+        "M'encanta",
+        "Fa sol"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Not yet",
+      "hidden" : false,
+      "hint" : "uhn-KAH-ruh NO",
+      "id" : "L39-16",
+      "level" : 39,
+      "order" : 19,
+      "pos" : "phrase",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "de seguida",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "de vegades",
+        "després",
+        "a dalt"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "straight away",
+      "freqRank" : 2514,
+      "hidden" : false,
+      "hint" : "duh suh-GEE-duh",
+      "id" : "L39-20",
+      "level" : 39,
+      "order" : 20,
+      "pos" : "adverb",
+      "theme" : "where-when",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el secret",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el missatge",
+        "el pebre",
+        "el sucre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "secret",
+      "freqRank" : 2296,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl suh-KRET",
+      "hook" : "Same word, same idea.",
+      "id" : "L40-01",
+      "level" : 40,
+      "order" : 1,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el diccionari",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "el significat",
+        "el dinar",
+        "el calendari"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dictionary",
+      "freqRank" : 3828,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl deek-see-oo-NAH-ree",
+      "hook" : "Dictionary, with a Catalan accent.",
+      "id" : "L40-04",
+      "level" : 40,
+      "order" : 2,
+      "pos" : "noun",
+      "theme" : "language",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la veu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "la frase",
+        "la mentida",
+        "la neu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "voice",
+      "freqRank" : 331,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh BEH-oo",
+      "hook" : "Vocal: to do with the voice.",
+      "id" : "L40-08",
+      "level" : 40,
+      "order" : 3,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el significat",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "el diccionari",
+        "el secret",
+        "el gat"
+      ],
+      "doNotPair" : [
+        "el sentit"
+      ],
+      "english" : "meaning",
+      "freqRank" : 2937,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl seeng-nee-fee-KAT",
+      "hook" : "What a word signifies: its significat.",
+      "id" : "L40-07",
+      "level" : 40,
+      "order" : 4,
+      "pos" : "noun",
+      "theme" : "language",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la mentida",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "la veu",
+        "la frase",
+        "la matinada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "lie (untruth)",
+      "freqRank" : 2604,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh muhn-TEE-duh",
+      "hook" : "Mendacious: given to telling lies.",
+      "id" : "L40-09",
+      "level" : 40,
+      "order" : 5,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "segura"
+      ],
+      "catalan" : "segur",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "segon",
+        "lliure",
+        "negre"
+      ],
+      "doNotPair" : [
+        "cert"
+      ],
+      "english" : "sure",
+      "freqRank" : 522,
+      "hidden" : false,
+      "hint" : "suh-GOO",
+      "hook" : "Secure: sure of it.",
+      "id" : "L40-10",
+      "level" : 40,
+      "note" : "Segura for a woman.",
+      "order" : 6,
+      "pos" : "adjective",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Com s'escriu?",
+      "deckDifficulty" : 4,
+      "distractors" : [
+        "Ja ho sé",
+        "Com estàs?",
+        "Com es diu?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How do you spell it?",
+      "hidden" : false,
+      "hint" : "KOM suhs-KREE-oo",
+      "hook" : "Literally: how is it written?",
+      "id" : "L40-19",
+      "level" : 40,
+      "order" : 7,
+      "pos" : "phrase",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el missatge",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "el secret",
+        "el paisatge",
+        "el viatge"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "message",
+      "freqRank" : 784,
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl mee-SAD-zhuh",
+      "id" : "L40-02",
+      "level" : 40,
+      "order" : 8,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+        "l'oració"
+      ],
+      "catalan" : "la frase",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "la veu",
+        "la mentida",
+        "la fruita"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sentence",
+      "freqRank" : 2229,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh FRAH-zuh",
+      "hook" : "Looks like phrase, but means a whole sentence.",
+      "id" : "L40-03",
+      "level" : 40,
+      "note" : "Also used for a phrase.",
+      "order" : 9,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'explicació",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "l'estació",
+        "l'experiència",
+        "l'acudit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "explanation",
+      "freqRank" : 2593,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhks-plee-kuh-see-OH",
+      "hook" : "Explication: an explanation.",
+      "id" : "L40-05",
+      "level" : 40,
+      "order" : 10,
+      "pos" : "noun",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "diu",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "dic",
+        "dino",
+        "sap"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he says",
+      "freqRank" : 129,
+      "hidden" : false,
+      "hint" : "DEE-oo",
+      "id" : "L40-18",
+      "level" : 40,
+      "note" : "Also she says, and formal you say.",
+      "order" : 11,
+      "pos" : "verb",
+      "theme" : "verbs-dir",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ja ho sé",
+      "deckDifficulty" : 5,
+      "distractors" : [
+        "Com s'escriu?",
+        "Fa dos dies",
+        "No ho entenc"
+      ],
+      "doNotPair" : [
+        "No ho sé"
+      ],
+      "english" : "I know (already)",
+      "hidden" : false,
+      "hint" : "ZHAH oo SAY",
+      "hook" : "Ja = already. Ho = it.",
+      "id" : "L40-20",
+      "level" : 40,
+      "order" : 12,
+      "pos" : "phrase",
+      "theme" : "saying",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la lletra",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "la llet",
+        "la maleta",
+        "la filla"
+      ],
+      "doNotPair" : [
+        "la carta"
+      ],
+      "english" : "letter (of the alphabet)",
+      "freqRank" : 2541,
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh LYEH-truh",
+      "hook" : "Letter and lletra share a root.",
+      "id" : "L40-06",
+      "level" : 40,
+      "note" : "A posted letter is la carta.",
+      "order" : 13,
+      "pos" : "noun",
+      "theme" : "language",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sé",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "sabem",
+        "saps",
+        "sap"
+      ],
+      "doNotPair" : [
+        "se"
+      ],
+      "english" : "I know (a fact)",
+      "freqRank" : 489,
+      "hidden" : false,
+      "hint" : "SAY",
+      "id" : "L40-11",
+      "level" : 40,
+      "note" : "Keep the accent: se is a different word.",
+      "order" : 14,
+      "pos" : "verb",
+      "theme" : "verbs-saber",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabem",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "anem",
+        "estem",
+        "sé"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we know (a fact)",
+      "freqRank" : 979,
+      "hidden" : false,
+      "hint" : "suh-BEM",
+      "id" : "L40-14",
+      "level" : 40,
+      "order" : 15,
+      "pos" : "verb",
+      "theme" : "verbs-saber",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "dic",
+      "deckDifficulty" : 6,
+      "distractors" : [
+        "diu",
+        "dino",
+        "tinc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I say",
+      "freqRank" : 1229,
+      "hidden" : false,
+      "hint" : "DEEK",
+      "hook" : "Dictate and diction share its root.",
+      "id" : "L40-17",
+      "level" : 40,
+      "note" : "The same dic as in Em dic.",
+      "order" : 16,
+      "pos" : "verb",
+      "theme" : "verbs-dir",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "saps",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "sap",
+        "estàs",
+        "vas"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you know (a fact)",
+      "freqRank" : 980,
+      "hidden" : false,
+      "hint" : "SAPS",
+      "hook" : "Homo sapiens: the one who knows.",
+      "id" : "L40-12",
+      "level" : 40,
+      "note" : "Friendly you.",
+      "order" : 17,
+      "pos" : "verb",
+      "theme" : "verbs-saber",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sap",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "saps",
+        "sabem",
+        "està"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he knows (a fact)",
+      "freqRank" : 533,
+      "hidden" : false,
+      "hint" : "SAP",
+      "id" : "L40-13",
+      "level" : 40,
+      "note" : "Also she knows, and formal you know.",
+      "order" : 18,
+      "pos" : "verb",
+      "theme" : "verbs-saber",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "conec",
+      "deckDifficulty" : 7,
+      "distractors" : [
+        "soc",
+        "coneixes",
+        "bec"
+      ],
+      "doNotPair" : [
+        "sé"
+      ],
+      "english" : "I know (a person or place)",
+      "freqRank" : 2584,
+      "hidden" : false,
+      "hint" : "koo-NEK",
+      "hook" : "Conec: you have a connection with someone.",
+      "id" : "L40-15",
+      "level" : 40,
+      "note" : "Sé is for facts, conec for people and places.",
+      "order" : 19,
+      "pos" : "verb",
+      "theme" : "verbs-conèixer",
+      "tier" : 1,
+      "type" : "verb_form"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixes",
+      "deckDifficulty" : 8,
+      "distractors" : [
+        "conec",
+        "menges",
+        "ets"
+      ],
+      "doNotPair" : [
+        "saps"
+      ],
+      "english" : "you know (a person or place)",
+      "freqRank" : 3266,
+      "hidden" : false,
+      "hint" : "koo-NEH-shuhs",
+      "id" : "L40-16",
+      "level" : 40,
+      "note" : "Friendly you.",
+      "order" : 20,
+      "pos" : "verb",
+      "theme" : "verbs-conèixer",
+      "tier" : 1,
+      "type" : "verb_form"
+    }
+  ],
+  "deckVersion" : 1,
+  "format" : 1,
+  "stage" : 4
+}

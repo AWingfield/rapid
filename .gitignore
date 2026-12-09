@@ -1,0 +1,12 @@
+# Build
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Local secrets: never commit
+Config/Secrets.xcconfig
+
+# OS
+.DS_Store
