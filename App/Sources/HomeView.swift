@@ -162,7 +162,7 @@ extension TowerStage {
     var colour: Color {
         switch self {
         case .pinya: Color(red: 0.55, green: 0.36, blue: 0.27)
-        case .folre: Color(red: 0.72, green: 0.42, blue: 0.30)
+        case .folre: Color(red: 0.62, green: 0.33, blue: 0.22)
         case .manilles: Paper.coral
         case .tronc: Color(red: 0.86, green: 0.58, blue: 0.30)
         case .pomDeDalt: Paper.gold
@@ -201,7 +201,8 @@ private struct Block: View {
                 .padding(.horizontal, 14)
                 .foregroundStyle(textColour(look))
             }
-            .frame(height: 36)
+            .padding(.vertical, 6)
+            .frame(minHeight: 36)
             .rotationEffect(.degrees(tilt(look)))
             .offset(x: offset(look))
         }
@@ -259,14 +260,13 @@ private struct Block: View {
 
     private func tilt(_ look: BlockLook) -> Double {
         switch look {
-        case .cleared(.loose): level.isMultiple(of: 2) ? 2.5 : -2.5
+        case .cleared(.loose): level.isMultiple(of: 2) ? 1.5 : -1.5
         case .fallen: level.isMultiple(of: 2) ? 1.5 : -1.5
         default: 0
         }
     }
 
     private func offset(_ look: BlockLook) -> CGFloat {
-        if case .cleared(.loose) = look { return level.isMultiple(of: 2) ? 6 : -6 }
         return 0
     }
 

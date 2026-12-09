@@ -17,7 +17,10 @@ struct RoundView: View {
             }
             Spacer(minLength: 0)
             if round.phase == .intro {
-                SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
+                ScrollView {
+                    SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
+                }
+                .scrollBounceBehavior(.basedOnSize)
             } else if let card = round.card {
                 prompt(card)
                 TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
@@ -55,7 +58,14 @@ struct RoundView: View {
             .opacity(round.firstRound ? 0 : 1)
             .disabled(round.firstRound)
             Spacer()
-            Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+            VStack(spacing: 1) {
+                Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                if let run = round.speedRun, round.phase != .intro {
+                    Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
+                }
+            }
             Spacer()
             if let run = round.speedRun {
                 WobbleDots(wobbles: run.wobbles).frame(width: 44, height: 44)

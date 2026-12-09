@@ -62,7 +62,8 @@ struct LibraryView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Paper.background)
-            .searchable(text: $search, prompt: Text("Search"))
+            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search"))
+            .contentMargins(.bottom, 40, for: .scrollContent)
             .navigationTitle("Words")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

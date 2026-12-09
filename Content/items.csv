@@ -1,10 +1,10 @@
 id,level,order,english,catalan,alternates,do_not_pair,pos,gender,theme,type,deck_difficulty,freq_rank,tier,pronunciation_hint,memory_hook,distractor_1,distractor_2,distractor_3,note,example,source,review_status
-L01-01,1,1,Hello,Hola,,,interjection,,greetings,word,2,1000,0,OH-luh,,Adéu,Gràcies,Perdó,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
+L01-01,1,1,Hello,Hola,,Salut,interjection,,greetings,word,2,1000,0,OH-luh,,Adéu,Gràcies,Perdó,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-02,1,2,Yes,Sí,,si,adverb,,greetings,word,1,168,0,SEE,,No,Hola,Adéu,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-03,1,3,No,No,,,adverb,,greetings,word,1,16,0,NO,,Sí,Hola,Adéu,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-04,1,4,Thank you,Gràcies,Moltes gràcies,,interjection,,greetings,word,1,96,0,GRAH-see-uhs,Say thanks with grace: gràcies.,Hola,Adéu,Perdó,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-10,1,5,OK,D'acord,Està bé; Entesos,,interjection,,greetings,word,1,,0,duh-KORT,In accord: agreed.,Perdó,Gràcies,Adéu,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
-L01-19,1,6,Cheers,Salut,,,interjection,,greetings,word,1,449,0,suh-LOOT,Raise a glass and salute.,Perdó,Adéu,Hola,"Salut also means health, and is said after a sneeze.",,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
+L01-19,1,6,Cheers,Salut,,Hola,interjection,,greetings,word,1,449,0,suh-LOOT,Raise a glass and salute.,Perdó,Adéu,Gràcies,"Salut also means health, and is said after a sneeze.",,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-05,1,7,Goodbye,Adéu,Adéu-siau,,interjection,,greetings,word,2,3248,0,uh-DAY-oo,Like 'adieu': goodbye.,Hola,Gràcies,Perdó,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-06,1,8,Please,Si us plau,Per favor,,phrase,,greetings,phrase,2,,0,see oos PLOW,Si us plau = if it pleases you.,Bon dia,Bona nit,De res,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers
 L01-07,1,9,Good morning,Bon dia,,Bona tarda,phrase,,greetings,phrase,2,,0,bon DEE-uh,"Dia, as in diary: a good day.",Bona nit,Si us plau,De res,,,"Ràpid deck v1, drafts A and B compared",Checked by 3 reviewers

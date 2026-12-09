@@ -136,7 +136,8 @@ final class AppModel {
     func progress(level: Int) -> LevelProgress { levels[level] ?? LevelProgress(level: level) }
 
     func look(level: Int, at now: Date = Date()) -> BlockLook {
-        tower.look(level: level, nextLevel: currentLevel, cleared: levels[level]?.cleared ?? false,
+        // While the tower is down the only way on is the rebuild, so no block is marked next.
+        tower.look(level: level, nextLevel: tower.isDown ? -1 : currentLevel, cleared: levels[level]?.cleared ?? false,
                    at: now, calendar: calendar, foundations: foundations, items: items)
     }
 
