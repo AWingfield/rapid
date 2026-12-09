@@ -27,6 +27,7 @@ struct HomeView: View {
             switch sheet {
             case .library: LibraryView()
             case .settings: SettingsView()
+            case .trophies: TrophyRoomView()
             }
         }
     }
@@ -38,6 +39,19 @@ struct HomeView: View {
                 .foregroundStyle(Paper.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
+            Button { app.sheet = .trophies } label: {
+                Image(systemName: "rosette").frame(width: 44, height: 44)
+                    .overlay(alignment: .topTrailing) {
+                        if !app.inbox.isEmpty {
+                            Text("\(app.inbox.count)").font(.caption2.weight(.bold)).foregroundStyle(.white)
+                                .padding(.horizontal, 5).padding(.vertical, 1)
+                                .background(Capsule().fill(Paper.coral)).offset(x: -2, y: 4)
+                        }
+                    }
+            }
+            .accessibilityLabel(Text("Trophies"))
+            .accessibilityValue(Text(app.inbox.isEmpty ? "" : "\(app.inbox.count) new"))
+            .accessibilityIdentifier("home.trophies")
             Button { app.sheet = .library } label: {
                 Image(systemName: "books.vertical").frame(width: 44, height: 44)
             }

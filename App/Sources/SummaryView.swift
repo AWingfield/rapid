@@ -11,7 +11,7 @@ struct SummaryView: View {
     @State private var index = 0
     @State private var startedAt = Date()
 
-    enum Story: Hashable { case score, fixThese, newWords, end }
+    enum Story: Hashable { case score, fixThese, newWords, punch, almost, end }
 
     static let secondsPerCard = 2.6
 
@@ -19,6 +19,8 @@ struct SummaryView: View {
         var s: [Story] = [.score]
         if !result.missed.isEmpty { s.append(.fixThese) }
         if !result.newWords.isEmpty { s.append(.newWords) }
+        if result.rewards?.headlinePunch != nil { s.append(.punch) }
+        if !result.almost.isEmpty || !(result.rewards?.unlocked.isEmpty ?? true) || result.rewards?.dailyBonus != nil { s.append(.almost) }
         s.append(.end)
         return s
     }
@@ -83,6 +85,8 @@ struct SummaryView: View {
         case .score: scoreCard
         case .fixThese: fixTheseCard
         case .newWords: newWordsCard
+        case .punch: punchCard
+        case .almost: almostCard
         case .end: endCard
         }
     }
@@ -98,6 +102,9 @@ struct SummaryView: View {
                     .foregroundStyle(run.cleared ? Paper.right : Paper.wrong)
                 Text("\(run.score) / \(run.total)").font(.system(size: 40, weight: .bold).monospacedDigit())
                 stats
+                ShareButton(subject: .score(title: run.cleared ? "Carregat!" : "Caigut", score: "\(run.score) / \(run.total)",
+                                            level: result.level))
+                    .padding(.top, 8)
             } else if result.rebuild {
                 Big(result.backUp.isEmpty ? "Nearly there" : "Back up")
                 if result.backUp.isEmpty {
@@ -120,6 +127,7 @@ struct SummaryView: View {
 
     @ViewBuilder private var stats: some View {
         HStack(spacing: 28) {
+            if let coins = result.rewards?.totalCoins, coins > 0 { Stat(value: "+\(coins)", label: "coins") }
             if result.bestRun > 1 { Stat(value: "\(result.bestRun)", label: "in a row") }
             if let ms = result.fastestMs {
                 Stat(value: (Double(ms) / 1000).formatted(.number.precision(.fractionLength(1))) + " s", label: "fastest")
@@ -159,6 +167,49 @@ struct SummaryView: View {
             FlowWords(words: result.newWords)
         }
         .accessibilityIdentifier("summary.new")
+    }
+
+    private var punchCard: some View {
+        StoryCard {
+            if let p = result.rewards?.headlinePunch {
+                PunchCardView(track: p.track, punched: p.hole, highlight: p.hole)
+                if let stamp = p.stamp {
+                    Text(stamp == .gold ? "Gold seal" : stamp == .colour ? "Colour stamp" : "Ink stamp")
+                        .font(.title3.weight(.bold))
+                }
+                if p.completesCard { Text("Full card. New badge for your colla.").font(.callout) }
+                let more = (result.rewards?.punches.count ?? 1) - 1
+                if more > 0 { Text("+\(more) more in your trophy room").font(.callout).foregroundStyle(Paper.softInk) }
+                ShareButton(subject: .punch(p)).padding(.top, 6)
+            }
+        }
+        .accessibilityIdentifier("summary.punch")
+    }
+
+    private var almostCard: some View {
+        StoryCard {
+            if let got = result.rewards?.unlocked.first ?? result.rewards?.dailyBonus {
+                Text("Yours").font(.title2.weight(.bold))
+                CosmeticSwatch(cosmetic: got).frame(width: 120, height: 120)
+                Text(verbatim: got.name).font(.title3.weight(.semibold))
+                if result.rewards?.dailyBonus?.id == got.id { Text("Today's gift").font(.callout).foregroundStyle(Paper.softInk) }
+            } else if let a = result.almost.first {
+                Text("Almost yours").font(.title2.weight(.bold))
+                KraftPeek(item: a).frame(width: 160, height: 160)
+                Text(verbatim: a.cosmetic.name).font(.title3.weight(.semibold))
+                ProgressView(value: a.progress).tint(Paper.coral).frame(maxWidth: 220)
+                Text("\(a.have) / \(a.need)").font(.callout.monospacedDigit()).foregroundStyle(Paper.softInk)
+                if result.almost.count > 1 {
+                    let b = result.almost[1]
+                    HStack(spacing: 10) {
+                        KraftPeek(item: b).frame(width: 44, height: 44)
+                        Text(verbatim: "\(b.cosmetic.name)  \(b.have) / \(b.need)").font(.footnote).foregroundStyle(Paper.softInk)
+                    }
+                    .padding(.top, 10)
+                }
+            }
+        }
+        .accessibilityIdentifier("summary.almost")
     }
 
     private var endCard: some View {

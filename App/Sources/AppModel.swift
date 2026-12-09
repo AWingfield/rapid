@@ -19,7 +19,7 @@ final class AppModel {
     }
 
     enum Sheet: String, Identifiable {
-        case library, settings
+        case library, settings, trophies
         var id: String { rawValue }
     }
 
@@ -43,6 +43,15 @@ final class AppModel {
     private(set) var sinceLastTime: String?
     /// Show the paper card asking about reminders.
     private(set) var askAboutReminders = false
+
+    // Rewards
+    private(set) var lifetime = Lifetime()
+    private(set) var milestones: [Track: Milestone] = [:]
+    private(set) var goals: [DailyGoal] = []
+    private(set) var owned: Set<String> = Set(Catalogue.starters.map(\.id))
+    /// Unlocks not yet seen in the trophy room.
+    private(set) var inbox: [String] = []
+    @ObservationIgnored private var carried: (stats: RoundStats, newWords: [String], missed: [RoundResult.Missed])?
 
     @ObservationIgnored private var container: ModelContainer?
     @ObservationIgnored private(set) var store: SwiftDataStore?
@@ -91,6 +100,20 @@ final class AppModel {
         firstRoundDone = try store.game(kind: "state", id: "firstRoundDone", as: Bool.self) ?? false
         tower = try store.game(kind: "state", id: "tower", as: TowerSupport.self) ?? TowerSupport()
         notifications = try store.game(kind: "state", id: "notifications", as: NotificationSettings.self) ?? NotificationSettings()
+        lifetime = try store.game(kind: "state", id: "lifetime", as: Lifetime.self) ?? Lifetime()
+        inbox = try store.game(kind: "state", id: "inbox", as: [String].self) ?? []
+        milestones = Dictionary(uniqueKeysWithValues: try store.games(kind: "milestone", as: Milestone.self)
+            .compactMap { m in m.trackKind.map { ($0, m) } })
+        goals = try store.games(kind: "dailyGoal", as: DailyGoal.self)
+        owned = Set(Catalogue.starters.map(\.id)).union(try store.games(kind: "unlock", as: Unlock.self).map(\.cosmeticId))
+        if lifetime.sessions == 0 {
+            // After an import, rebuild the running totals from the punch cards.
+            lifetime.sessions = milestones[.sessions]?.count ?? 0
+            lifetime.fast = milestones[.fastAnswers]?.count ?? 0
+            lifetime.correct = milestones[.correctAnswers]?.count ?? 0
+            lifetime.rescued = milestones[.rescued]?.count ?? 0
+            lifetime.perfectRuns = milestones[.perfectRuns]?.count ?? 0
+        }
         try store.context.save()
     }
 
@@ -249,9 +272,33 @@ final class AppModel {
         reminders.reschedule()
     }
 
+    /// A warm-up hands its words to the speed run that follows, so the summary shows both.
+    func carryOver(stats: RoundStats, newWords: [String], missed: [RoundResult.Missed]) {
+        carried = (stats, newWords, missed)
+    }
+
+    /// Words above 90% freshness right now.
+    var topStrengthCount: Int {
+        let now = Date()
+        return items.values.filter { $0.isMet && scheduler.retrievability($0, at: now) > 0.9 }.count
+    }
+
+    var wasCarregat: Bool { owned.contains("trophy.carregat") }
+
     /// The round is over: work out what changed and show the summary.
     func finish(_ result: RoundResult) {
         var result = result
+        if let c = carried, result.kind == .speedRun {
+            result.newWords = c.newWords + result.newWords
+            result.missed = c.missed + result.missed
+            result.stats.newWords += c.stats.newWords
+            result.stats.right += c.stats.right
+            result.stats.revived += c.stats.revived
+            result.stats.fast += c.stats.fast
+            result.stats.points += c.stats.points
+            result.stats.bestInARow = max(result.stats.bestInARow, c.stats.bestInARow)
+        }
+        carried = nil
         if result.firstRound {
             firstRoundDone = true
             save(true, id: "firstRoundDone")
@@ -263,8 +310,73 @@ final class AppModel {
             save(tower, id: "tower")
         }
         result.tomorrow = Memory.tomorrowForecast(items.values, at: Date())
+        if !result.stoppedEarly || result.answered > 0 { settleRewards(&result) }
         reminders.played()
         show(.summary(result))
+    }
+
+    private func settleRewards(_ result: inout RoundResult) {
+        var stats = result.stats
+        if let run = result.speedRun, run.cleared {
+            stats.clearedLevel = result.level
+            stats.perfect = run.perfect && !result.steady
+            stats.firstAttempt = progress(level: result.level).attempts == 1
+        }
+        stats.rebuiltBlocks = result.rebuild ? max(result.backUp.count, 0) : 0
+        let carregat = !wasCarregat && clearedLevels.contains(deck.maxLevel) && deck.maxLevel >= 57
+        let descarregat = !owned.contains("finish.trencadis") && clearedLevels.contains(deck.maxLevel)
+            && deck.cards.allSatisfy { c in items[c.id].map { $0.isMet && scheduler.retrievability($0, at: Date()) > 0.9 } ?? false }
+        let ctx = RewardContext(now: Date(), calendar: calendar, topStrengthCount: topStrengthCount,
+                                levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat)
+        let rewards = Ledger.settle(stats, context: ctx, lifetime: &lifetime, milestones: &milestones, goals: &goals, owned: owned)
+        profile.coins += rewards.totalCoins
+        let now = Date()
+        for c in rewards.unlocked + [rewards.dailyBonus].compactMap({ $0 }) {
+            owned.insert(c.id)
+            inbox.append(c.id)
+            try? store?.setGame(kind: "unlock", id: c.id, value: Unlock(cosmeticId: c.id, unlockedAt: now,
+                                                                        source: c.id == rewards.dailyBonus?.id ? "daily" : "milestone"))
+        }
+        for m in milestones.values { try? store?.setGame(kind: "milestone", id: m.track, value: m) }
+        for g in goals { try? store?.setGame(kind: "dailyGoal", id: g.date + "|" + g.goalId, value: g) }
+        save(lifetime, id: "lifetime")
+        save(inbox, id: "inbox")
+        saveProfile()
+        result.stats = stats
+        result.rewards = rewards
+        result.almost = AlmostYours.closest(milestones: milestones, owned: owned, coins: profile.coins)
+    }
+
+    // MARK: Cosmetics
+
+    func buy(_ id: String) -> Bool {
+        guard let price = Catalogue.price(id), profile.coins >= price, !owned.contains(id) else { return false }
+        profile.coins -= price
+        owned.insert(id)
+        try? store?.setGame(kind: "unlock", id: id, value: Unlock(cosmeticId: id, unlockedAt: Date(), source: "coins"))
+        saveProfile()
+        return true
+    }
+
+    func equip(_ id: String) {
+        guard owned.contains(id), let c = Catalogue.byId[id] else { return }
+        profile.equippedCosmetics[c.slot.rawValue] = id
+        saveProfile()
+    }
+
+    func equipped(_ slot: Slot) -> String {
+        profile.equippedCosmetics[slot.rawValue] ?? Catalogue.starters.first { $0.slot == slot }!.id
+    }
+
+    func clearInbox() {
+        inbox = []
+        save(inbox, id: "inbox")
+    }
+
+    var todaysGoals: [DailyGoal] {
+        let day = TowerSupport.day(Date(), calendar)
+        let g = goals.filter { $0.date == day }
+        return g.isEmpty ? DailyGoals.goals(for: day) : g
     }
 
     /// After the summary.
@@ -337,11 +449,14 @@ struct RoundResult {
     let answered: Int
     let bestRun: Int
     let fastestMs: Int?
-    let newWords: [String]
-    let missed: [Missed]
+    var newWords: [String]
+    var missed: [Missed]
     let stoppedEarly: Bool
     /// Filled in by the app: levels that came back after a rebuild.
     var backUp: [Int] = []
     /// Filled in by the app: reviews due in the next 24 hours.
     var tomorrow = 0
+    var stats = RoundStats()
+    var rewards: RoundRewards?
+    var almost: [AlmostYours] = []
 }

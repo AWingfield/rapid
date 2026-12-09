@@ -41,6 +41,10 @@ final class RoundModel {
     private(set) var streak = 0
     private(set) var bestRun = 0
     private(set) var fastestMs: Int?
+    private(set) var combo = Combo()
+    /// Points from the last right answer, for the little "+30".
+    private(set) var lastPoints = 0
+    private(set) var stats = RoundStats()
 
     @ObservationIgnored private weak var app: AppModel?
     @ObservationIgnored private var session: RoundSession
@@ -48,6 +52,13 @@ final class RoundModel {
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private var missedIds: Set<String> = []
     @ObservationIgnored private let tuning = Tuning.standard
+    @ObservationIgnored private let lucky = LuckyCards(seed: UInt64(Date().timeIntervalSince1970 * 1000))
+
+    /// The current card is golden: triple points.
+    var isLucky: Bool {
+        guard let card, !firstRound else { return false }
+        return lucky.isLucky(position: card.position, firstSight: card.isFirstSight)
+    }
 
     init(app: AppModel, kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false,
          steady: Bool = false, rebuild: Bool = false) {
@@ -129,6 +140,7 @@ final class RoundModel {
 
         if card.isFirstSight {
             newWords.append(card.card.catalan)
+            stats.newWords += 1
             phase = .feedback(picked: option, correct: true)
             rightCount += 1
             after(0.35) { $0.advance() }
@@ -136,7 +148,18 @@ final class RoundModel {
         }
 
         answered += 1
+        stats.answered += 1
+        if kind == .review { stats.reviewed += 1 }
+        let golden = isLucky
+        lastPoints = combo.record(correct: outcome.correct,
+                                  quick: option != nil && Combo.isQuick(responseMs: ms, timerMs: timeLimit.map { Int($0 * 1000) }),
+                                  lucky: golden)
+        stats.points = combo.points
+        stats.bestInARow = combo.bestInARow
         if outcome.correct {
+            stats.right += 1
+            if option != nil && ms < 2000 { stats.fast += 1 }
+            if card.freshness < tuning.blockCracked && card.freshness > 0 { stats.revived += 1 }
             rightCount += 1
             streak += 1
             bestRun = max(bestRun, streak)
@@ -177,6 +200,7 @@ final class RoundModel {
         guard let app else { return }
         // A finished warm-up goes straight into the level's speed run.
         if kind == .warmUp && !firstRound && !stopped {
+            app.carryOver(stats: stats, newWords: newWords, missed: missed)
             app.startSpeedRun(level: level)
             return
         }
@@ -184,7 +208,7 @@ final class RoundModel {
             kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
             rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
             answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
-            stoppedEarly: stopped))
+            stoppedEarly: stopped, stats: stats))
     }
 
     // MARK: For the view
