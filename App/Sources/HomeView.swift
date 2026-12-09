@@ -88,6 +88,7 @@ struct HomeView: View {
                 PaperButton(title: "Rebuild level \(base)") { app.playMain() }
                     .accessibilityIdentifier("home.play")
             } else if app.clearedLevels.count >= app.deck.maxLevel && app.deck.maxLevel > 0 {
+                Note(text: Text("You've reached the top. More words are coming soon."), color: Paper.softInk)
                 PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
                     .disabled(app.dueCount == 0)
                     .accessibilityIdentifier("home.review")

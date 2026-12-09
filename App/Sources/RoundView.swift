@@ -12,8 +12,9 @@ struct RoundView: View {
         VStack(spacing: 16) {
             topBar
             if let run = round.speedRun {
-                TowerView(run: run, event: round.lastEvent)
-                    .frame(height: 150)
+                TowerView(run: run, event: round.lastEvent,
+                          shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                    .frame(height: 220)
             }
             Spacer(minLength: 0)
             if round.phase == .intro {
@@ -36,6 +37,12 @@ struct RoundView: View {
             if round.speedRun?.fallen == true { CaigutBanner().transition(.opacity) }
         }
         .sensoryFeedback(.success, trigger: round.rightCount) { _, _ in app.profile.hapticsOn }
+        .onChange(of: round.rightCount) { _, _ in
+            Sound.shared.play(round.speedRun != nil ? .drop : .right(combo: round.combo.multiplier), enabled: app.profile.soundOn)
+        }
+        .onChange(of: round.wrongCount) { _, _ in
+            Sound.shared.play(round.speedRun?.fallen == true ? .fall : .wrong, enabled: app.profile.soundOn)
+        }
         .sensoryFeedback(.error, trigger: round.wrongCount) { _, _ in app.profile.hapticsOn }
         .onChange(of: round.phase) { _, phase in
             showDetails = false
