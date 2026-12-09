@@ -32,9 +32,15 @@ public struct SpeedRun: Sendable, Equatable {
     }
     public var perfect: Bool { cleared && right == total && !steady }
 
-    /// Record one answer. Missed cards coming back (`isRetry`) don't count.
+    /// Record one answer. A missed card coming back (`isRetry`) is an extra: getting it right
+    /// adds nothing, but missing it again still wobbles, so every wrong tap shows on the tower.
     public mutating func record(correct: Bool, isRetry: Bool = false) -> Event? {
-        guard !finished, !isRetry else { return nil }
+        guard !finished else { return nil }
+        if isRetry {
+            guard !correct else { return nil }
+            wobbles += 1
+            return fallen ? .fall : .wobble(count: wobbles)
+        }
         answered += 1
         if correct {
             right += 1

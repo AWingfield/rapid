@@ -22,6 +22,10 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26'
       - name: Build everything, including the SwiftData store
         run: swift build --build-tests
 
@@ -30,9 +34,99 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26'
       - name: Build for the simulator (no signing)
         run: |
           xcodebuild -version
           xcodebuild build -project Rapid.xcodeproj -scheme Rapid \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO -quiet
+
+  ui-tests:
+    name: UI tests and screenshots (iPhone simulator)
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26'
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted([k for k in d if "iOS" in k], key=lambda k: [int(x) for x in k.split("iOS-")[1].split("-")])
+          for rt in reversed(ios):
+              for name in ("iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro", "iPhone 16"):
+                  for dev in d[rt]:
+                      if dev["name"] == name:
+                          print(dev["udid"]); sys.exit()
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+      - name: Run the UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project Rapid.xcodeproj -scheme Rapid \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath UITests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui-test.log | grep -E "error:|Test Case|Executed|Failing" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" ui-test.log
+      - name: Export screenshots and audit notes
+        if: always()
+        run: |
+          mkdir -p screenshots
+          cp ui-test.log screenshots/ 2>/dev/null || true
+          if [ -d UITests.xcresult ]; then
+            xcrun xcresulttool export attachments --path UITests.xcresult --output-path screenshots || true
+            xcrun xcresulttool get test-results tests --path UITests.xcresult > screenshots/results.json || true
+          fi
+          # Give each file its readable name from the manifest.
+          python3 - <<'PY'
+          import json, os, re
+          root = "screenshots"
+          path = os.path.join(root, "manifest.json")
+          if os.path.exists(path):
+              for test in json.load(open(path)):
+                  for a in test.get("attachments", []):
+                      src = os.path.join(root, a["exportedFileName"])
+                      name = a.get("suggestedHumanReadableName") or a["exportedFileName"]
+                      name = re.sub(r"_\d+_[0-9A-F-]{36}", "", name)
+                      name = re.sub(r"[^A-Za-z0-9._-]", "-", name)
+                      if not os.path.exists(src):
+                          continue
+                      # Keep only the screenshots and audits the tests name; drop automatic captures.
+                      if re.match(r"^(\d\d-|audit-)", name):
+                          os.rename(src, os.path.join(root, name))
+                      else:
+                          os.remove(src)
+          PY
+          ls -la screenshots | head -150
+      - name: Publish screenshots to the ci-screenshots branch
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          cd screenshots
+          echo "${{ github.event.pull_request.head.sha }}" > COMMIT
+          git init -q -b ci-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots for ${{ github.event.pull_request.head.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: screenshots
+          retention-days: 14

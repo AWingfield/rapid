@@ -3,12 +3,26 @@ import SwiftUI
 @main
 struct RapidApp: App {
     @State private var app = AppModel()
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var wasInBackground = false
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(app)
+                .preferredColorScheme(.light)
                 .task { app.bootstrap() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background:
+                wasInBackground = true
+                app.reminders.reschedule()
+            case .active where wasInBackground:
+                wasInBackground = false
+                app.appOpened()
+            default: break
+            }
         }
     }
 }
@@ -28,8 +42,8 @@ struct RootView: View {
             case .round(let round):
                 RoundView(round: round)
                     .id(ObjectIdentifier(round))
-            case .result(let result):
-                ResultView(result: result)
+            case .summary(let result):
+                SummaryView(result: result)
             case .home:
                 HomeView()
             }

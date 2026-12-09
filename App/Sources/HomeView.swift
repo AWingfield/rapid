@@ -2,55 +2,306 @@ import SwiftUI
 import Engine
 import Game
 
-/// Placeholder home. The plaça with the full tower arrives in milestone 3.
+/// The plaça: one tall tower of 57 blocks, from the pinya up to the pom de dalt.
+/// Opens at the player's current level.
 struct HomeView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         @Bindable var app = app
-        ScrollView {
-            VStack(spacing: 20) {
-                Text(verbatim: "Ràpid")
-                    .font(.system(size: 44, weight: .heavy, design: .serif))
-                    .foregroundStyle(Paper.ink)
-                    .padding(.top, 24)
-
-                VStack(spacing: 6) {
-                    Text("\(app.clearedLevels.count) levels on the tower").font(.headline)
-                    Text("\(app.items.values.filter(\.isMet).count) words met").font(.callout).foregroundStyle(Paper.softInk)
+        VStack(spacing: 0) {
+            header
+            ScrollViewReader { proxy in
+                ScrollView {
+                    TowerColumn()
+                        .padding(.vertical, 24)
                 }
-                .foregroundStyle(Paper.ink)
-                .frame(maxWidth: .infinity)
-                .padding(20)
-                .paperCut()
+                .defaultScrollAnchor(.bottom)
+                .onAppear {
+                    proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
+                }
+            }
+            footer
+        }
+        .sheet(item: $app.sheet) { sheet in
+            switch sheet {
+            case .library: LibraryView()
+            case .settings: SettingsView()
+            }
+        }
+    }
 
-                PaperButton(title: "Play level \(app.currentLevel)") { app.play() }
+    private var header: some View {
+        HStack(spacing: 4) {
+            Text(verbatim: "Ràpid")
+                .font(.system(.title, design: .serif).weight(.heavy))
+                .foregroundStyle(Paper.ink)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Button { app.sheet = .library } label: {
+                Image(systemName: "books.vertical").frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(Text("Words"))
+            .accessibilityIdentifier("home.library")
+            Button { app.sheet = .settings } label: {
+                Image(systemName: "gearshape").frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(Text("Settings"))
+            .accessibilityIdentifier("home.settings")
+        }
+        .font(.title3)
+        .foregroundStyle(Paper.ink)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+
+    private var footer: some View {
+        VStack(spacing: 10) {
+            if app.askAboutReminders {
+                ReminderAsk()
+            } else if let message = app.towerMessage {
+                Note(text: Text(message), color: Paper.wrong)
+                    .accessibilityIdentifier("home.message")
+            } else if let level = app.crackingLevel {
+                Note(text: Text("Level \(level) is cracking. Two minutes fixes it."), color: Paper.wrong)
+                    .accessibilityIdentifier("home.cracking")
+            } else if let line = app.sinceLastTime {
+                Note(text: Text(line), color: Paper.softInk)
+                    .accessibilityIdentifier("home.since")
+            }
+
+            if let base = app.tower.fallenFrom {
+                PaperButton(title: "Rebuild level \(base)") { app.playMain() }
+                    .accessibilityIdentifier("home.play")
+            } else if app.clearedLevels.count >= app.deck.maxLevel && app.deck.maxLevel > 0 {
+                PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
+                    .disabled(app.dueCount == 0)
+                    .accessibilityIdentifier("home.review")
+            } else {
+                PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
+                    .accessibilityIdentifier("home.play")
                 if app.dueCount > 0 {
                     PaperButton(title: "Review \(app.dueCount) words", prominent: false) { app.startReview() }
+                        .accessibilityIdentifier("home.review")
                 }
-
-                VStack(alignment: .leading, spacing: 16) {
-                    Toggle("Relaxed mode (no timer)", isOn: $app.profile.relaxedMode)
-                    VStack(alignment: .leading) {
-                        Text("Timer: \(app.profile.timerScale, format: .number.precision(.fractionLength(1)))× time")
-                        Slider(value: $app.profile.timerScale, in: 1...2, step: 0.1)
-                            .accessibilityLabel(Text("Timer scale"))
-                    }
-                    Picker("New words", selection: $app.profile.pace) {
-                        Text("Chill").tag(Pace.chill)
-                        Text("Normal").tag(Pace.normal)
-                        Text("Intense").tag(Pace.intense)
-                    }
-                    .pickerStyle(.segmented)
-                    Toggle("Haptics", isOn: $app.profile.hapticsOn)
-                }
-                .tint(Paper.coral)
-                .foregroundStyle(Paper.ink)
-                .padding(20)
-                .paperCut()
             }
-            .padding(20)
         }
-        .onChange(of: app.profile) { _, _ in app.saveProfile() }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 16)
+        .background(Paper.background.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -4)))
+    }
+}
+
+private struct Note: View {
+    let text: Text
+    let color: Color
+    var body: some View {
+        text
+            .fixedSize(horizontal: false, vertical: true)
+            .font(.callout.weight(.medium))
+            .foregroundStyle(color)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+    }
+}
+
+/// Asked once after the first summary (and once more later if they said not now).
+private struct ReminderAsk: View {
+    @Environment(AppModel.self) private var app
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Want a nudge when words start to fade?")
+                .font(.headline)
+                .multilineTextAlignment(.center)
+            HStack(spacing: 10) {
+                PaperButton(title: "Not now", prominent: false) { app.answerReminderQuestion(yes: false) }
+                    .accessibilityIdentifier("reminders.no")
+                PaperButton(title: "Yes") { app.answerReminderQuestion(yes: true) }
+                    .accessibilityIdentifier("reminders.yes")
+            }
+        }
+        .foregroundStyle(Paper.ink)
+        .padding(16)
+        .paperCut()
+    }
+}
+
+// MARK: - The tower
+
+private struct TowerColumn: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let max = Swift.max(app.deck.maxLevel, 1)
+        VStack(spacing: 18) {
+            ForEach(TowerStage.allCases.reversed(), id: \.self) { stage in
+                let levels = stage.levels.clamped(to: 1...max)
+                if stage.levels.lowerBound <= max {
+                    VStack(spacing: 4) {
+                        ForEach(Array(levels).reversed(), id: \.self) { level in
+                            Block(level: level, stage: stage)
+                                .id(level)
+                        }
+                        Text(verbatim: stage.name)
+                            .font(.caption.weight(.semibold))
+                            .textCase(.uppercase)
+                            .tracking(1.5)
+                            .foregroundStyle(Paper.softInk)
+                            .padding(.top, 4)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 20)
+    }
+}
+
+extension TowerStage {
+    var colour: Color {
+        switch self {
+        case .pinya: Color(red: 0.55, green: 0.36, blue: 0.27)
+        case .folre: Color(red: 0.62, green: 0.33, blue: 0.22)
+        case .manilles: Paper.coral
+        case .tronc: Color(red: 0.86, green: 0.58, blue: 0.30)
+        case .pomDeDalt: Paper.gold
+        }
+    }
+
+    /// Light blocks take ink text so the number stays readable.
+    var lightBlock: Bool { self == .tronc || self == .pomDeDalt }
+
+    /// Lower stages are wider, like a real castell.
+    var widthShare: CGFloat {
+        switch self {
+        case .pinya: 1.0; case .folre: 0.88; case .manilles: 0.76; case .tronc: 0.64; case .pomDeDalt: 0.52
+        }
+    }
+}
+
+private struct Block: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let level: Int
+    let stage: TowerStage
+    @State private var shake = 0
+
+    var body: some View {
+        let look = app.look(level: level)
+        Button { app.tap(level: level) } label: {
+            ZStack {
+                shape(look)
+                HStack {
+                    Text("\(level)")
+                        .font(.subheadline.weight(.bold).monospacedDigit())
+                    Spacer()
+                    badge(look)
+                }
+                .padding(.horizontal, 14)
+                .foregroundStyle(textColour(look))
+            }
+            .padding(.vertical, 6)
+            .frame(minHeight: 36)
+            .rotationEffect(.degrees(tilt(look)))
+            .offset(x: offset(look))
+        }
+        .buttonStyle(.plain)
+        .disabled(look == .locked)
+        .containerRelativeFrame(.horizontal) { width, _ in (width - 40) * stage.widthShare }
+        .phaseAnimator([0.0, -2, 2, -1, 0], trigger: shake) { content, x in
+            content.offset(x: reduceMotion ? 0 : x)
+        }
+        .onAppear { if case .cleared(.cracked) = look { shake += 1 } }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label(look)))
+        .accessibilityAddTraits(look == .locked ? [] : .isButton)
+        .accessibilityIdentifier("block.\(level)")
+        .accessibilityValue(Text(verbatim: idValue(look)))
+    }
+
+    @ViewBuilder private func shape(_ look: BlockLook) -> some View {
+        let r = RoundedRectangle(cornerRadius: 6)
+        switch look {
+        case .locked:
+            r.fill(Paper.card.opacity(0.55))
+        case .next:
+            r.fill(Paper.card)
+                .overlay(r.strokeBorder(Paper.coral, style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
+        case .cleared(let state):
+            r.fill(stage.colour.opacity(state == .crisp ? 1 : 0.62))
+                .overlay(r.stroke(.white, lineWidth: 2.5))
+                .overlay { if state == .cracked || state == .loose { Crack().stroke(Paper.ink.opacity(0.55), lineWidth: 1.5) } }
+                .shadow(color: .black.opacity(0.12), radius: 2, y: 2)
+        case .fallen:
+            r.fill(Paper.softInk.opacity(0.18))
+                .overlay(r.strokeBorder(Paper.softInk.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
+        }
+    }
+
+    @ViewBuilder private func badge(_ look: BlockLook) -> some View {
+        switch look {
+        case .next: Text("Next").font(.caption.weight(.semibold))
+        case .cleared(.faded): Circle().fill(.white).frame(width: 8, height: 8)
+        case .cleared(.cracked), .cleared(.loose): Image(systemName: "exclamationmark").font(.caption.weight(.heavy))
+        case .fallen: Image(systemName: "arrow.down").font(.caption.weight(.bold))
+        default: EmptyView()
+        }
+    }
+
+    private func textColour(_ look: BlockLook) -> Color {
+        switch look {
+        case .cleared(.crisp): stage.lightBlock ? Paper.ink : .white
+        case .cleared: Paper.ink
+        case .next: Paper.coral
+        default: Paper.softInk
+        }
+    }
+
+    private func tilt(_ look: BlockLook) -> Double {
+        switch look {
+        case .cleared(.loose): level.isMultiple(of: 2) ? 1.5 : -1.5
+        case .fallen: level.isMultiple(of: 2) ? 1.5 : -1.5
+        default: 0
+        }
+    }
+
+    private func offset(_ look: BlockLook) -> CGFloat {
+        return 0
+    }
+
+    private func label(_ look: BlockLook) -> String {
+        switch look {
+        case .locked: String(localized: "Level \(level), locked")
+        case .next: String(localized: "Level \(level), play next")
+        case .cleared(.crisp): String(localized: "Level \(level), fresh")
+        case .cleared(.faded): String(localized: "Level \(level), fading. Tap to review")
+        case .cleared(.cracked): String(localized: "Level \(level), cracking. Tap to review")
+        case .cleared(.loose): String(localized: "Level \(level), loose. Tap to rebuild")
+        case .fallen: String(localized: "Level \(level), fell. Tap to review")
+        }
+    }
+
+    /// A plain value for tests to read.
+    private func idValue(_ look: BlockLook) -> String {
+        switch look {
+        case .locked: "locked"
+        case .next: "next"
+        case .cleared(let s): "cleared-\(s.rawValue)"
+        case .fallen: "fallen"
+        }
+    }
+}
+
+/// A zig-zag crack across the block.
+private struct Crack: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let x = rect.width * 0.55
+        p.move(to: CGPoint(x: x, y: 0))
+        p.addLine(to: CGPoint(x: x - 6, y: rect.height * 0.35))
+        p.addLine(to: CGPoint(x: x + 4, y: rect.height * 0.55))
+        p.addLine(to: CGPoint(x: x - 3, y: rect.height))
+        return p
     }
 }

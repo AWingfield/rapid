@@ -19,6 +19,7 @@ final class RoundModel {
     let onlyLevel: Int?
     let firstRound: Bool
     let steady: Bool
+    let rebuild: Bool
 
     private(set) var card: PlannedCard?
     private(set) var phase: Phase = .asking
@@ -37,6 +38,9 @@ final class RoundModel {
     private(set) var answered = 0
     private(set) var newWords: [String] = []
     private(set) var missed: [RoundResult.Missed] = []
+    private(set) var streak = 0
+    private(set) var bestRun = 0
+    private(set) var fastestMs: Int?
 
     @ObservationIgnored private weak var app: AppModel?
     @ObservationIgnored private var session: RoundSession
@@ -45,10 +49,11 @@ final class RoundModel {
     @ObservationIgnored private var missedIds: Set<String> = []
     @ObservationIgnored private let tuning = Tuning.standard
 
-    init(app: AppModel, kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false, steady: Bool = false) {
+    init(app: AppModel, kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false,
+         steady: Bool = false, rebuild: Bool = false) {
         self.app = app
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
-        self.firstRound = firstRound; self.steady = steady
+        self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
                            timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady)
@@ -131,7 +136,13 @@ final class RoundModel {
         }
 
         answered += 1
-        if outcome.correct { rightCount += 1 } else {
+        if outcome.correct {
+            rightCount += 1
+            streak += 1
+            bestRun = max(bestRun, streak)
+            if option != nil { fastestMs = min(fastestMs ?? ms, ms) }
+        } else {
+            streak = 0
             wrongCount += 1
             if missedIds.insert(card.card.id).inserted {
                 missed.append(.init(english: card.card.english, catalan: card.card.catalan, picked: option))
@@ -170,9 +181,10 @@ final class RoundModel {
             return
         }
         app.finish(RoundResult(
-            kind: kind, level: level, firstRound: firstRound, steady: steady,
-            speedRun: stopped ? nil : speedRun, right: rightCount, answered: answered,
-            newWords: newWords, missed: missed, stoppedEarly: stopped))
+            kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
+            rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
+            answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
+            stoppedEarly: stopped))
     }
 
     // MARK: For the view
@@ -183,6 +195,7 @@ final class RoundModel {
         case .warmUp: return String(localized: "Level \(level) · Warm-up")
         case .speedRun: return String(localized: "Level \(level) · Speed run")
         case .review, .blitz:
+            if rebuild, let only = onlyLevel { return String(localized: "Rebuild level \(only)") }
             if let only = onlyLevel { return String(localized: "Level \(only) · Review") }
             return String(localized: "Review")
         }

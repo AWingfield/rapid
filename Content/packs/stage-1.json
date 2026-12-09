@@ -12,7 +12,7 @@
         "Perdó"
       ],
       "doNotPair" : [
-
+        "Salut"
       ],
       "english" : "Hello",
       "freqRank" : 1000,
@@ -141,10 +141,10 @@
       "distractors" : [
         "Perdó",
         "Adéu",
-        "Hola"
+        "Gràcies"
       ],
       "doNotPair" : [
-
+        "Hola"
       ],
       "english" : "Cheers",
       "freqRank" : 449,
@@ -5463,7 +5463,7 @@
       "type" : "phrase"
     }
   ],
-  "deckVersion" : 1,
+  "deckVersion" : 2,
   "format" : 1,
   "stage" : 1
 }
