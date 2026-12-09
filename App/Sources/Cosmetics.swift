@@ -37,7 +37,12 @@ struct CosmeticSwatch: View {
         case .shirt: "tshirt.fill"
         case .finish: "doc.richtext.fill"
         case .timer: "timer"
-        case .banner: cosmetic.id == "trophy.carregat" ? "trophy.fill" : "flag.2.crossed.fill"
+        case .banner:
+            switch cosmetic.id {
+            case "trophy.carregat": "trophy.fill"
+            case "banner.none": "circle.slash"
+            default: "rectangle.3.group.fill"
+            }
         }
     }
 
