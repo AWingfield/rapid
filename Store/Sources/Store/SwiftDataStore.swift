@@ -5,8 +5,7 @@ import Engine
 import Game
 import ContentKit
 
-/// Reads and writes everything on the device.
-@MainActor
+/// Reads and writes everything on the device. Use it from the actor that owns its ModelContext.
 public final class SwiftDataStore: DeckStore {
     public let context: ModelContext
 
