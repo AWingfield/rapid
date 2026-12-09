@@ -34,7 +34,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(spacing: 4) {
             Text(verbatim: "Ràpid")
-                .font(.system(size: 30, weight: .heavy, design: .serif))
+                .font(.system(.title, design: .serif).weight(.heavy))
                 .foregroundStyle(Paper.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
@@ -98,6 +98,7 @@ private struct Note: View {
     let color: Color
     var body: some View {
         text
+            .fixedSize(horizontal: false, vertical: true)
             .font(.callout.weight(.medium))
             .foregroundStyle(color)
             .multilineTextAlignment(.center)
@@ -167,6 +168,9 @@ extension TowerStage {
         case .pomDeDalt: Paper.gold
         }
     }
+
+    /// Light blocks take ink text so the number stays readable.
+    var lightBlock: Bool { self == .tronc || self == .pomDeDalt }
 
     /// Lower stages are wider, like a real castell.
     var widthShare: CGFloat {
@@ -246,9 +250,10 @@ private struct Block: View {
 
     private func textColour(_ look: BlockLook) -> Color {
         switch look {
-        case .cleared: .white
+        case .cleared(.crisp): stage.lightBlock ? Paper.ink : .white
+        case .cleared: Paper.ink
         case .next: Paper.coral
-        default: Paper.softInk.opacity(0.7)
+        default: Paper.softInk
         }
     }
 

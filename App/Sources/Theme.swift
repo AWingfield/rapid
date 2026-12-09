@@ -6,7 +6,7 @@ enum Paper {
     static let card = Color(red: 1.0, green: 0.99, blue: 0.97)
     static let ink = Color(red: 0.17, green: 0.15, blue: 0.14)
     static let softInk = Color(red: 0.42, green: 0.38, blue: 0.35)
-    static let coral = Color(red: 0.89, green: 0.42, blue: 0.33)
+    static let coral = Color(red: 0.79, green: 0.29, blue: 0.23)
     static let right = Color(red: 0.24, green: 0.55, blue: 0.37)
     static let wrong = Color(red: 0.74, green: 0.25, blue: 0.21)
     static let gold = Color(red: 0.86, green: 0.66, blue: 0.24)

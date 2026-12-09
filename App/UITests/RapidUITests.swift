@@ -44,18 +44,25 @@ final class RapidUITests: XCTestCase {
         add(a)
     }
 
+    /// Any summary card is on screen.
+    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists }
+
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
         let b = app.buttons[correct ? "option.correct" : "option.wrong"].firstMatch
-        guard b.waitForExistence(timeout: timeout), b.isHittable else { return false }
-        b.tap()
-        return true
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if b.exists && b.isHittable { b.tap(); return true }
+            if inSummary { return false }
+            usleep(150_000)
+        }
+        return false
     }
 
     /// Answer right until the summary shows. Takes screenshots on the way.
     func playUntilSummary(prefix: String, maxTaps: Int = 140, shotsAt: Set<Int> = [0, 6], wrongAt: Set<Int> = []) {
         var taps = 0
-        while !el("summary.score").exists && taps < maxTaps {
+        while !inSummary && taps < maxTaps {
             if shotsAt.contains(taps), el("option.correct").exists { shot("\(prefix)-card-\(taps)") }
             if wrongAt.contains(taps) {
                 if tapOption(correct: false) {
@@ -67,7 +74,9 @@ final class RapidUITests: XCTestCase {
             }
             taps += 1
         }
-        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 10), "Round should end in a summary")
+        if !inSummary { usleep(2_000_000) }
+        if !inSummary { shot("\(prefix)-stuck") }
+        XCTAssertTrue(inSummary, "Round should end in a summary")
     }
 
     /// Step through the story cards by tapping the right side, then land on the end card.
@@ -207,6 +216,8 @@ final class RapidUITests: XCTestCase {
             search.tap()
             search.typeText("hello")
             shot("06-library-search")
+            let cancel = app.buttons["Cancel"].firstMatch
+            if cancel.exists { cancel.tap() }
         }
         el("library.done").tap()
 

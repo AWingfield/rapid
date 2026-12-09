@@ -247,6 +247,7 @@ struct SpeedRunIntro: View {
         VStack(spacing: 18) {
             Text("Speed run").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Paper.ink)
             Text("30 cards. Each right answer adds a casteller. Miss five and the tower falls.")
+                .fixedSize(horizontal: false, vertical: true)
                 .font(.body).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
             if steady {
                 Text("Steady: a little more time on every card.").font(.callout).foregroundStyle(Paper.softInk)

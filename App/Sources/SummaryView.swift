@@ -63,7 +63,7 @@ struct SummaryView: View {
         }
         .padding(20)
         .task(id: index) {
-            guard stories[index] != .end else { return }
+            guard stories[index] != .end, !app.launch.uiTesting else { return }
             try? await Task.sleep(for: .seconds(Self.secondsPerCard))
             if !Task.isCancelled { go(to: index + 1) }
         }
