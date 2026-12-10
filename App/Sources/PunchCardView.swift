@@ -39,7 +39,7 @@ struct PunchCardView: View {
                 }
                 Text("\(punched) / 10").font(.subheadline.weight(.semibold).monospacedDigit())
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 10) {
                 ForEach(1...10, id: \.self) { hole in
                     HoleView(track: track, hole: hole,
                              punched: hole < punched || (hole == punched && (highlight != hole || popped)),
@@ -139,19 +139,34 @@ private struct HoleView: View {
     let reduceMotion: Bool
 
     var body: some View {
-        ZStack {
-            if punched {
-                punchedFace
-                    .transition(reduceMotion ? .opacity : .scale(scale: 2.6).combined(with: .opacity))
-            } else {
-                Circle().strokeBorder(Paper.ink.opacity(0.4), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                    .frame(width: 32, height: 32)
-                Text("\(track.holes[hole - 1])").font(.system(size: 11, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(Paper.ink.opacity(0.85))
-                    .minimumScaleFactor(0.5)
+        VStack(spacing: 4) {
+            ZStack {
+                if punched {
+                    punchedFace
+                        .transition(reduceMotion ? .opacity : .scale(scale: 2.6).combined(with: .opacity))
+                } else {
+                    // An empty slot: a dashed ring with the track's shape pressed faintly into the card.
+                    Circle().strokeBorder(Paper.ink.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
+                        .frame(width: 32, height: 32)
+                    Image(systemName: track.symbol)
+                        .font(.system(size: 13, weight: .heavy))
+                        .foregroundStyle(Paper.ink.opacity(0.18))
+                }
             }
+            .frame(width: 50, height: 50)
+            Text(verbatim: Self.compact(track.holes[hole - 1]))
+                .font(.system(size: 11, weight: punched ? .bold : .medium).monospacedDigit())
+                .foregroundStyle(Paper.ink.opacity(punched ? 1 : 0.75))
+                .lineLimit(1)
+                .fixedSize()
         }
-        .frame(width: 50, height: 50)
+    }
+
+    /// 1,000 → 1k, 7,500 → 7.5k. Small numbers stay as they are.
+    static func compact(_ n: Int) -> String {
+        guard n >= 1000 else { return "\(n)" }
+        let k = Double(n) / 1000
+        return k == k.rounded() ? "\(Int(k))k" : String(format: "%.1fk", k)
     }
 
     private var punchedFace: some View {
@@ -189,10 +204,10 @@ private struct HoleView: View {
             // Gold seal: foil rosette with two ribbon tails.
             ZStack {
                 HStack(spacing: 4) {
-                    Ribbon().fill(Paper.coral).frame(width: 10, height: 20).rotationEffect(.degrees(14))
-                    Ribbon().fill(Paper.coral).frame(width: 10, height: 20).rotationEffect(.degrees(-14))
+                    Ribbon().fill(Paper.coral).frame(width: 9, height: 16).rotationEffect(.degrees(24))
+                    Ribbon().fill(Paper.coral).frame(width: 9, height: 16).rotationEffect(.degrees(-24))
                 }
-                .offset(y: 20)
+                .offset(y: 15)
                 Scallop(points: 16, depth: 0.12).fill(Foil.gold)
                     .overlay(Scallop(points: 16, depth: 0.12).stroke(.white, lineWidth: 2))
                     .frame(width: 50, height: 50)
