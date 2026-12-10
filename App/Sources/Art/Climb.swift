@@ -67,8 +67,14 @@ struct ClimbBackdrop: View {
                     layer(s, speed: Climb.mid, size: geo.size) { MidScene(stage: s, lit: lit(s)) }
                 }
                 Fireworks(lit: lit(.pomDeDalt))
-                    .opacity(fade(.pomDeDalt))
+                    .opacity(fireworksShown)
                     .allowsHitTesting(false)
+                ForEach([TowerStage.pinya, .folre, .manilles, .tronc], id: \.self) { s in
+                    layer(s, speed: Climb.near, size: geo.size) { NearScene(stage: s, lit: lit(s)) }
+                }
+                // A soft shade down the middle, so the tower's blocks stand off the scenery.
+                LinearGradient(colors: [.clear, .black.opacity(0.22), .black.opacity(0.22), .clear],
+                               startPoint: .leading, endPoint: .trailing)
             }
         }
         .ignoresSafeArea()
@@ -76,6 +82,12 @@ struct ClimbBackdrop: View {
     }
 
     private func lit(_ s: TowerStage) -> Bool { s.levels.lowerBound <= currentLevel }
+
+    /// Fireworks show from the middle of the tronc up, and stay at the top.
+    private var fireworksShown: Double {
+        let b = Climb.band(.pomDeDalt, max: maxLevel)
+        return min(1, max(0, (climb.progress - (b.lowerBound - 0.08)) / 0.12))
+    }
 
     private var skyGradient: some View {
         let p = climb.progress
@@ -93,6 +105,8 @@ struct ClimbBackdrop: View {
     /// 1 on the stage, fading out a little past its edges.
     private func fade(_ s: TowerStage) -> Double {
         let b = Climb.band(s, max: maxLevel), mid = (b.lowerBound + b.upperBound) / 2, half = (b.upperBound - b.lowerBound) / 2
+        // The ground and the night sky hold at the very bottom and top.
+        if (s == .pinya && climb.progress < mid) || (s == .pomDeDalt && climb.progress > mid) { return 1 }
         return min(1, max(0, 1.6 - abs(climb.progress - mid) / max(0.001, half)))
     }
 
@@ -103,33 +117,6 @@ struct ClimbBackdrop: View {
             .frame(width: size.width, height: size.height)
             .offset(y: (climb.progress - mid) * climb.range * f)
             .opacity(fade(s))
-    }
-}
-
-/// Close things that pass faster than the tower: bunting, birds, lanterns. Drawn over the tower
-/// but small and sparse, and never takes a tap.
-struct ClimbForeground: View {
-    let climb: Climb
-    let maxLevel: Int
-    let currentLevel: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        GeometryReader { geo in
-            ZStack {
-                ForEach([TowerStage.pinya, .folre, .manilles, .tronc], id: \.self) { s in
-                    let b = Climb.band(s, max: maxLevel), mid = (b.lowerBound + b.upperBound) / 2
-                    let half = (b.upperBound - b.lowerBound) / 2
-                    NearScene(stage: s, lit: s.levels.lowerBound <= currentLevel)
-                        .frame(width: geo.size.width, height: geo.size.height)
-                        .offset(y: (climb.progress - mid) * climb.range * (reduceMotion ? 1 : Climb.near))
-                        .opacity(min(1, max(0, 1.4 - abs(climb.progress - mid) / max(0.001, half))))
-                }
-            }
-        }
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }
 
@@ -201,7 +188,7 @@ private struct MidScene: View {
                 // Façades. The plaça's are low with doors; the folre's fill the screen, with balconies.
                 let tall = stage == .folre
                 var x = -10.0, k = stage.rawValue * 17
-                let colours = [Color(red: 0.79, green: 0.54, blue: 0.32), Color(red: 0.72, green: 0.45, blue: 0.29), Color(red: 0.84, green: 0.62, blue: 0.40)]
+                let colours = [Color(red: 0.95, green: 0.82, blue: 0.62), Color(red: 0.91, green: 0.74, blue: 0.56), Color(red: 0.97, green: 0.88, blue: 0.70)]
                 while x < w {
                     let bw = 64 + rnd(k) * 46, bh = (tall ? 0.92 : 0.45) * h + rnd(k + 1) * 50
                     let r = CGRect(x: x, y: h - bh, width: bw, height: bh)
@@ -251,7 +238,7 @@ private struct MidScene: View {
                     var roof = Path()
                     roof.move(to: CGPoint(x: x, y: top + 22)); roof.addLine(to: CGPoint(x: x + bw / 2, y: top))
                     roof.addLine(to: CGPoint(x: x + bw, y: top + 22)); roof.addLine(to: CGPoint(x: x + bw, y: h)); roof.addLine(to: CGPoint(x: x, y: h)); roof.closeSubpath()
-                    ctx.fill(roof, with: .color(Color(red: 0.71, green: 0.32, blue: 0.24)))
+                    ctx.fill(roof, with: .color(Color(red: 0.80, green: 0.45, blue: 0.34)))
                     ctx.stroke(roof, with: .color(paperEdge), lineWidth: 2)
                     if rnd(k + 9) > 0.5 {
                         ctx.fill(Path(CGRect(x: x + bw * 0.7, y: top - 10, width: 10, height: 22)), with: .color(Color(red: 0.48, green: 0.23, blue: 0.19)))
@@ -356,12 +343,12 @@ struct Fireworks: View {
         TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion || phase != .active)) { tl in
             Canvas { ctx, size in draw(ctx, size, t: reduceMotion ? 1.0 : tl.date.timeIntervalSinceReferenceDate) }
         }
-        .opacity(lit ? 1 : 0.45)
+        .opacity(lit ? 1 : 0.7)
     }
 
     private func draw(_ ctx: GraphicsContext, _ size: CGSize, t: Double) {
         let w = size.width, h = size.height
-        let every = lit ? 1.1 : 2.6, life = 1.8
+        let every = lit ? 1.0 : 1.8, life = 1.8
         let colours = [Paper.gold, Paper.coral, ShareCard.cream, Color(red: 0.56, green: 0.82, blue: 0.78)]
         // The few bursts alive at time t, each placed by its own seed.
         let latest = Int((t / every).rounded(.down))

@@ -34,9 +34,6 @@ struct HomeView: View {
                 .onAppear {
                     proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
                 }
-                .overlay {
-                    ClimbForeground(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
-                }
             }
             footer
         }
@@ -350,15 +347,17 @@ private struct Block: View {
         let r = RoundedRectangle(cornerRadius: 6)
         switch look {
         case .locked:
-            r.fill(Paper.card.opacity(0.82))
+            r.fill(Paper.card.mix(with: Paper.background, by: 0.35))
+                .overlay(r.stroke(.white.opacity(0.7), lineWidth: 1.5))
         case .next:
             r.fill(Paper.card)
                 .overlay(r.strokeBorder(Paper.coral, style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
         case .cleared(let state):
-            r.fill(stage.colour.opacity(state == .crisp ? 1 : 0.62))
+            // Solid paper, so the scenery behind never shows through a block.
+            r.fill(state == .crisp ? stage.colour : stage.colour.mix(with: Paper.card, by: 0.45))
                 .overlay(r.stroke(.white, lineWidth: 2.5))
                 .overlay { if state == .cracked || state == .loose { Crack().stroke(Paper.ink.opacity(0.55), lineWidth: 1.5) } }
-                .shadow(color: .black.opacity(0.12), radius: 2, y: 2)
+                .shadow(color: .black.opacity(0.28), radius: 3, y: 2)
         case .fallen:
             r.fill(Paper.card.opacity(0.6))
                 .overlay(r.strokeBorder(Paper.softInk.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
@@ -380,7 +379,7 @@ private struct Block: View {
         case .cleared(.crisp): stage.lightBlock ? Paper.ink : .white
         case .cleared: Paper.ink
         case .next: Paper.coral
-        default: Paper.softInk
+        default: Paper.ink.opacity(0.72)
         }
     }
 

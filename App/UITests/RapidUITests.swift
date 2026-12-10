@@ -238,7 +238,8 @@ final class RapidUITests: XCTestCase {
         usleep(500_000)
         el("speedrun.start").tap()
         playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
-        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5))
+        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05b-no-levelup") }
+        XCTAssertTrue(el("levelup.continue").exists, "A cleared run shows the level-up")
         usleep(1_200_000)
         el("levelup.continue").tap()
         XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
