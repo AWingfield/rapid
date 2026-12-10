@@ -18,6 +18,7 @@ struct LevelUpView: View {
             HStack {
                 Button { app.levelUpClose(result) } label: {
                     Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("End session"))
@@ -29,7 +30,7 @@ struct LevelUpView: View {
                 .frame(height: 300)
             VStack(spacing: 8) {
                 Text("Level \(level) complete")
-                    .font(.system(size: 40, weight: .heavy, design: .serif))
+                    .font(.system(.largeTitle, design: .serif).weight(.heavy))
                     .multilineTextAlignment(.center)
                 Text(startsStage ? "A new stage: \(stage.name)" : "Take a breath")
                     .font(.title3).foregroundStyle(Paper.softInk)
