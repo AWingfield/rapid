@@ -23,14 +23,14 @@ concurrency:
 jobs:
   upload:
     name: Build and upload to TestFlight
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Use Xcode 26
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26'
+          xcode-version: '27'
 
       - name: Check secrets are set
         id: secrets
@@ -61,7 +61,6 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           REPORTS_EMAIL: ${{ secrets.REPORTS_EMAIL }}
           REPO_URL: ${{ secrets.REPO_URL }}
-          SUMMIT_URL: ${{ secrets.SUMMIT_URL }}
         run: |
           {
             echo "RAPID_BUNDLE_ID = $APP_BUNDLE_ID"
@@ -69,7 +68,6 @@ jobs:
             echo "REPORTS_EMAIL = $REPORTS_EMAIL"
             # xcconfig treats // as a comment
             echo "REPO_URL = ${REPO_URL//\/\//\/\$()\/}"
-            echo "SUMMIT_URL = ${SUMMIT_URL//\/\//\/\$()\/}"
           } > Config/Secrets.xcconfig
           mkdir -p "$RUNNER_TEMP/keys"
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"

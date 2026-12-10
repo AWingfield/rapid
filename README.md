@@ -39,13 +39,19 @@ Card ids never change once shipped. A card removed from the CSV is hidden on dev
 
 ## Running the app
 
-On a Mac with Xcode 26: copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
+On a Mac with Xcode 27 (App Store uploads need the iOS 27 SDK from April 2027): copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
 
 Without a Mac: the TestFlight workflow builds on GitHub's Macs and uploads to TestFlight on every push to `main`, or on demand from the Actions tab. It needs the repository secrets listed at the top of `.github/workflows/testflight.yml`.
 
 ## Secrets
 
-No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL` and `REPO_URL` from `Config/Secrets.xcconfig` at build time.
+The app has no server and sends nothing. What it needs:
+
+- To build: your bundle id and team id in `Config/Secrets.xcconfig`.
+- For TestFlight uploads: the five App Store Connect repository secrets listed in `.github/workflows/testflight.yml`.
+- Optional: `REPORTS_EMAIL` (the Report a mistake button opens Mail with this address) and `REPO_URL` (a link in Settings). Leave them out and those buttons are hidden.
+
+No real email address, account name or URL belongs in this repository.
 
 ## Licences
 

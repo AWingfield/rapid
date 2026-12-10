@@ -55,7 +55,6 @@ targets:
         LSApplicationCategoryType: public.app-category.education
         ReportsEmail: $(REPORTS_EMAIL)
         RepoURL: $(REPO_URL)
-        SummitURL: $(SUMMIT_URL)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
