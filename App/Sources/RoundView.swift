@@ -87,6 +87,14 @@ struct RoundView: View {
         let wrongFeedback: Bool = { if case .feedback(_, false) = round.phase { return true }; return false }()
         let showHelp = card.isFirstSight || card.showHintAndHook || wrongFeedback || showDetails
         return VStack(spacing: 10) {
+            if card.isFirstSight {
+                Text("New word")
+                    .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(Capsule().fill(Paper.coral))
+                    .foregroundStyle(.white)
+                    .accessibilityIdentifier("prompt.new")
+            }
             Text(card.card.english)
                 .font(.system(.largeTitle, design: .serif).weight(.semibold))
                 .multilineTextAlignment(.center)

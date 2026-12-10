@@ -95,7 +95,7 @@ final class RapidUITests: XCTestCase {
         var n = 2
         while !el("summary.end").exists && n < 8 {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.25)).tap()
-            usleep(400_000)
+            usleep(1_300_000)
             shot("\(prefix)-summary-\(n)")
             n += 1
         }
@@ -110,6 +110,7 @@ final class RapidUITests: XCTestCase {
         launch()
         XCTAssertTrue(el("option.correct").waitForExistence(timeout: 15), "First launch opens on a card")
         XCTAssertFalse(el("round.stop").isHittable, "First round can't be stopped")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "New word")).firstMatch.exists, "First sight shows the New word tag")
         shot("01-first-card")
         audit("first-card")
         // A wrong tap on the first card does nothing: only the glowing answer works.
