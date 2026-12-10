@@ -33,7 +33,11 @@ struct SummaryView: View {
 
     private let tick = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
+    /// Stopped before answering anything: nothing to recap.
+    var stoppedEmpty: Bool { result.stoppedEarly && result.answered == 0 && result.newWords.isEmpty }
+
     var stories: [Story] {
+        if stoppedEmpty { return [.end] }
         var s: [Story] = [.score]
         if !result.missed.isEmpty { s.append(.fixThese) }
         if !result.newWords.isEmpty { s.append(.newWords) }
@@ -47,7 +51,7 @@ struct SummaryView: View {
         let stories = stories
         VStack(spacing: 12) {
             HStack(spacing: 4) {
-                ForEach(stories.indices, id: \.self) { i in
+                ForEach(stories.count > 1 ? Array(stories.indices) : [], id: \.self) { i in
                     Segment(fill: i < index ? 1 : (i == index ? (seconds(stories[i]).map { min(1, elapsed / $0) } ?? 1) : 0))
                 }
             }
@@ -280,6 +284,7 @@ struct SummaryView: View {
                                : ("Good try", "Every round makes your words stronger.")
         }
         if result.rebuild { return ("Well done", "Your tower is getting stronger.") }
+        if stoppedEmpty { return ("Stopped", "Come back any time.") }
         if result.stoppedEarly { return ("See you soon", "Every answer counts.") }
         return ("Well done", "Your words are stronger now. Keep going.")
     }

@@ -242,6 +242,21 @@ final class RapidUITests: XCTestCase {
         shot("05b-next-level")
     }
 
+    /// Stop a round before answering anything: one plain screen, then home.
+    func testQuickStop() {
+        launch("home")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 5))
+        usleep(400_000)
+        el("round.stop").tap()
+        XCTAssertTrue(el("summary.end").waitForExistence(timeout: 5), "Goes straight to the end card")
+        XCTAssertFalse(el("summary.score").exists)
+        shot("09-quick-stop")
+        el("summary.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
     func testLibraryAndSettings() {
         launch("home")
         XCTAssertTrue(el("home.library").waitForExistence(timeout: 15))
