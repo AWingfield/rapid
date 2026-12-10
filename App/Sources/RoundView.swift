@@ -34,7 +34,14 @@ struct RoundView: View {
         .padding(.horizontal, 20)
         .padding(.bottom, 16)
         .overlay {
-            if round.speedRun?.fallen == true { CaigutBanner().transition(.opacity) }
+            if round.speedRun?.fallen == true {
+                // Dim the card behind so the banner reads cleanly.
+                ZStack {
+                    Paper.background.opacity(0.82).ignoresSafeArea()
+                    CaigutBanner()
+                }
+                .transition(.opacity)
+            }
         }
         .sensoryFeedback(.success, trigger: round.rightCount) { _, _ in app.profile.hapticsOn }
         .onChange(of: round.rightCount) { _, _ in
@@ -53,6 +60,10 @@ struct RoundView: View {
     // MARK: Parts
 
     private var topBar: some View {
+        topBarContent.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private var topBarContent: some View {
         HStack {
             Button { round.stop() } label: {
                 Image(systemName: "xmark")
