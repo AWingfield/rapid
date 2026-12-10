@@ -44,6 +44,8 @@ struct RootView: View {
                     .id(ObjectIdentifier(round))
             case .summary(let result):
                 SummaryView(result: result)
+            case .summit(let descarregat):
+                SummitView(descarregat: descarregat)
             case .home:
                 HomeView()
             }

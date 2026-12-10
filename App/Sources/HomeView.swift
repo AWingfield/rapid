@@ -88,9 +88,12 @@ struct HomeView: View {
                 PaperButton(title: "Rebuild level \(base)") { app.playMain() }
                     .accessibilityIdentifier("home.play")
             } else if app.clearedLevels.count >= app.deck.maxLevel && app.deck.maxLevel > 0 {
-                PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
-                    .disabled(app.dueCount == 0)
-                    .accessibilityIdentifier("home.review")
+                Note(text: Text("You've reached the top. More words are coming soon."), color: Paper.softInk)
+                    .accessibilityIdentifier("home.top")
+                if app.dueCount > 0 {
+                    PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
+                        .accessibilityIdentifier("home.review")
+                }
             } else {
                 PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
                     .accessibilityIdentifier("home.play")

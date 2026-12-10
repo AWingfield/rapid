@@ -1,0 +1,190 @@
+import SwiftUI
+
+/// A cut-paper casteller, drawn in code. See Art/Castellers/casteller.md.
+struct Casteller: View {
+    var shirt: Color = Paper.coral
+    /// Fixes skin tone and hair so the same spot always looks the same.
+    var index: Int = 0
+    var enxaneta = false
+    var raisedArm = false
+
+    static let skins: [Color] = [
+        Color(red: 0.96, green: 0.80, blue: 0.67), Color(red: 0.87, green: 0.68, blue: 0.52),
+        Color(red: 0.74, green: 0.53, blue: 0.38), Color(red: 0.56, green: 0.38, blue: 0.26),
+        Color(red: 0.92, green: 0.74, blue: 0.60),
+    ]
+    static let hairs: [Color] = [
+        Color(red: 0.14, green: 0.12, blue: 0.11), Color(red: 0.36, green: 0.24, blue: 0.16),
+        Color(red: 0.55, green: 0.38, blue: 0.22), Color(red: 0.20, green: 0.17, blue: 0.15),
+    ]
+
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            let u = min(w, h / 2.6)          // one unit
+            let cx = w / 2
+            let top = h - 2.6 * u
+            let skin = Self.skins[index % Self.skins.count]
+            let hair = Self.hairs[(index / 2) % Self.hairs.count]
+            func r(_ x: Double, _ y: Double, _ ww: Double, _ hh: Double) -> CGRect {
+                CGRect(x: cx + x * u, y: top + y * u, width: ww * u, height: hh * u)
+            }
+
+            // Silhouette for the white die-cut edge and shadow.
+            var sil = Path()
+            sil.addRoundedRect(in: r(-0.42, 0.62, 0.84, 1.0), cornerSize: CGSize(width: 0.14 * u, height: 0.14 * u))
+            sil.addRoundedRect(in: r(-0.34, 1.55, 0.68, 1.05), cornerSize: CGSize(width: 0.08 * u, height: 0.08 * u))
+            sil.addEllipse(in: r(-0.19, 0.06, 0.38, 0.46))
+            sil.addRect(r(-0.08, 0.46, 0.16, 0.2))
+            sil.addRoundedRect(in: r(-0.56, 0.7, 0.2, raisedArm ? 0.8 : 0.78), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+            if raisedArm {
+                sil.addRoundedRect(in: r(0.36, -0.2, 0.2, 0.95), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+            } else {
+                sil.addRoundedRect(in: r(0.36, 0.7, 0.2, 0.78), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+            }
+
+            // Shadows: soft, then tight.
+            ctx.drawLayer { l in
+                l.addFilter(.shadow(color: .black.opacity(0.10), radius: 3 * u / 10, x: 0, y: 2 * u / 10))
+                l.fill(sil, with: .color(.white))
+            }
+            ctx.stroke(sil, with: .color(.white), lineWidth: max(1.2, u * 0.09))
+
+            // Legs: white trousers with a crease.
+            let legs = Path(roundedRect: r(-0.32, 1.56, 0.64, 0.92), cornerRadius: 0.06 * u)
+            ctx.fill(legs, with: .linearGradient(Gradient(colors: [Color(white: 0.99), Color(white: 0.90)]),
+                                                 startPoint: CGPoint(x: cx, y: top + 1.56 * u), endPoint: CGPoint(x: cx, y: top + 2.5 * u)))
+            var crease = Path(); crease.move(to: CGPoint(x: cx, y: top + 1.75 * u)); crease.addLine(to: CGPoint(x: cx, y: top + 2.45 * u))
+            ctx.stroke(crease, with: .color(.black.opacity(0.12)), lineWidth: max(0.6, u * 0.03))
+            // Shoes.
+            ctx.fill(Path(roundedRect: r(-0.34, 2.44, 0.3, 0.14), cornerRadius: 0.05 * u), with: .color(Paper.ink))
+            ctx.fill(Path(roundedRect: r(0.04, 2.44, 0.3, 0.14), cornerRadius: 0.05 * u), with: .color(Paper.ink))
+
+            // Shirt.
+            let body = Path(roundedRect: r(-0.4, 0.64, 0.8, 0.98), cornerRadius: 0.13 * u)
+            ctx.fill(body, with: .linearGradient(Gradient(colors: [shirt.opacity(1), shirt.mix(with: .black, by: 0.12)]),
+                                                 startPoint: CGPoint(x: cx, y: top + 0.64 * u), endPoint: CGPoint(x: cx, y: top + 1.6 * u)))
+            var fold = Path()
+            fold.move(to: CGPoint(x: cx - 0.18 * u, y: top + 0.9 * u)); fold.addQuadCurve(to: CGPoint(x: cx - 0.1 * u, y: top + 1.35 * u), control: CGPoint(x: cx - 0.24 * u, y: top + 1.1 * u))
+            fold.move(to: CGPoint(x: cx + 0.2 * u, y: top + 0.95 * u)); fold.addQuadCurve(to: CGPoint(x: cx + 0.14 * u, y: top + 1.32 * u), control: CGPoint(x: cx + 0.25 * u, y: top + 1.15 * u))
+            ctx.stroke(fold, with: .color(.black.opacity(0.13)), lineWidth: max(0.6, u * 0.035))
+
+            // Faixa: the black sash, with a knot tail.
+            ctx.fill(Path(r(-0.41, 1.4, 0.82, 0.2)), with: .color(Paper.ink))
+            var tail = Path()
+            tail.move(to: CGPoint(x: cx - 0.36 * u, y: top + 1.58 * u))
+            tail.addLine(to: CGPoint(x: cx - 0.44 * u, y: top + 1.86 * u))
+            tail.addLine(to: CGPoint(x: cx - 0.28 * u, y: top + 1.84 * u))
+            tail.addLine(to: CGPoint(x: cx - 0.24 * u, y: top + 1.58 * u))
+            ctx.fill(tail, with: .color(Paper.ink))
+
+            // Arms: sleeve then skin.
+            func arm(_ x: Double, _ y: Double, _ len: Double) {
+                ctx.fill(Path(roundedRect: r(x, y, 0.18, len), cornerRadius: 0.09 * u), with: .color(skin))
+                ctx.fill(Path(roundedRect: r(x - 0.01, y, 0.2, len * 0.42), cornerRadius: 0.09 * u), with: .color(shirt))
+            }
+            arm(-0.55, 0.72, 0.74)
+            if raisedArm {
+                ctx.fill(Path(roundedRect: r(0.37, -0.18, 0.18, 0.9), cornerRadius: 0.09 * u), with: .color(skin))
+                ctx.fill(Path(roundedRect: r(0.36, 0.4, 0.2, 0.36), cornerRadius: 0.09 * u), with: .color(shirt))
+            } else {
+                arm(0.37, 0.72, 0.74)
+            }
+
+            // Neck and head: faceless, with a soft side shadow.
+            ctx.fill(Path(r(-0.07, 0.46, 0.14, 0.2)), with: .color(skin.mix(with: .black, by: 0.08)))
+            let head = Path(ellipseIn: r(-0.17, 0.08, 0.34, 0.42))
+            ctx.fill(head, with: .color(skin))
+            ctx.fill(Path(ellipseIn: r(0.02, 0.1, 0.15, 0.38)), with: .color(.black.opacity(0.07)))
+
+            // Hair or the enxaneta's helmet.
+            if enxaneta {
+                var helmet = Path()
+                helmet.addArc(center: CGPoint(x: cx, y: top + 0.26 * u), radius: 0.2 * u, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+                helmet.closeSubpath()
+                ctx.fill(helmet, with: .color(Color(white: 0.95)))
+                ctx.stroke(helmet, with: .color(.black.opacity(0.15)), lineWidth: max(0.6, u * 0.03))
+            } else {
+                var cap = Path()
+                cap.addArc(center: CGPoint(x: cx, y: top + 0.24 * u), radius: 0.18 * u, startAngle: .degrees(195), endAngle: .degrees(-15), clockwise: false)
+                cap.closeSubpath()
+                ctx.fill(cap, with: .color(hair))
+                if index % 3 == 1 {  // a bun for some
+                    ctx.fill(Path(ellipseIn: r(-0.27, 0.12, 0.13, 0.13)), with: .color(hair))
+                }
+            }
+        }
+        .aspectRatio(1 / 2.6, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
+extension Color {
+    /// Blend toward another colour. Simple RGB mix, fine for paper tints.
+    func mix(with other: Color, by t: Double) -> Color {
+        let a = UIColor(self), b = UIColor(other)
+        var (r1, g1, b1, a1): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        var (r2, g2, b2, a2): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
+        a.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
+        b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        let t = CGFloat(t)
+        return Color(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t, opacity: a1 + (a2 - a1) * t)
+    }
+}
+
+/// The plaça behind the tower: golden-hour sky, two rows of façades and bunting.
+struct Plaça: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            ctx.fill(Path(CGRect(origin: .zero, size: size)),
+                     with: .linearGradient(Gradient(colors: [Color(red: 0.56, green: 0.70, blue: 0.77), Color(red: 0.95, green: 0.86, blue: 0.72)]),
+                                           startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
+            let ochre = Color(red: 0.85, green: 0.64, blue: 0.36)
+            // Back row.
+            var x = -10.0
+            var i = 0
+            while x < w {
+                let bw = 48.0 + Double((i * 37) % 30)
+                let bh = h * (0.42 + Double((i * 53) % 20) / 100)
+                ctx.fill(Path(CGRect(x: x, y: h - bh, width: bw, height: bh)), with: .color(ochre.opacity(0.45)))
+                x += bw - 2; i += 1
+            }
+            // Front row with windows.
+            x = -20; i = 0
+            while x < w {
+                let bw = 64.0 + Double((i * 29) % 26)
+                let bh = h * (0.30 + Double((i * 41) % 14) / 100)
+                let rect = CGRect(x: x, y: h - bh, width: bw, height: bh)
+                ctx.fill(Path(rect), with: .color(ochre.mix(with: .white, by: 0.08)))
+                ctx.stroke(Path(rect), with: .color(.white.opacity(0.8)), lineWidth: 1.5)
+                var wy = rect.minY + 12
+                while wy < rect.maxY - 26 {
+                    var wx = rect.minX + 10
+                    while wx < rect.maxX - 16 {
+                        ctx.fill(Path(roundedRect: CGRect(x: wx, y: wy, width: 9, height: 14), cornerRadius: 4), with: .color(Paper.ink.opacity(0.28)))
+                        wx += 20
+                    }
+                    wy += 24
+                }
+                x += bw; i += 1
+            }
+            // Bunting.
+            var line = Path()
+            line.move(to: CGPoint(x: 0, y: h * 0.18))
+            line.addQuadCurve(to: CGPoint(x: w, y: h * 0.16), control: CGPoint(x: w / 2, y: h * 0.30))
+            ctx.stroke(line, with: .color(Paper.ink.opacity(0.35)), lineWidth: 1)
+            let colours = [Paper.coral, Paper.gold, Paper.card]
+            for k in 0..<Int(w / 22) {
+                let t: CGFloat = (CGFloat(k) + 0.5) / (w / 22)
+                let px = w * t
+                let py = h * 0.18 + (h * 0.12) * 4 * t * (1 - t) - h * 0.02 * t
+                var flag = Path()
+                flag.move(to: CGPoint(x: px - 7, y: py)); flag.addLine(to: CGPoint(x: px + 7, y: py)); flag.addLine(to: CGPoint(x: px, y: py + 14)); flag.closeSubpath()
+                ctx.fill(flag, with: .color(colours[k % 3]))
+                ctx.stroke(flag, with: .color(.white), lineWidth: 1)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}

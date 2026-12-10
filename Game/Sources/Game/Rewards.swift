@@ -185,7 +185,8 @@ public struct Cosmetic: Sendable, Identifiable, Equatable {
 /// The v1 catalogue. Data, not code: later seasons and festivals add rows here.
 public enum Catalogue {
     public static let all: [Cosmetic] = [
-        .init(id: "shirt.blau", name: "Blau", slot: .shirt, rarity: .common, rule: .starter, inDailyRotation: false),
+        .init(id: "shirt.coral", name: "Coral", slot: .shirt, rarity: .common, rule: .starter, inDailyRotation: false),
+        .init(id: "shirt.blau", name: "Blau", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
         .init(id: "shirt.verd", name: "Verd", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
         .init(id: "shirt.granat", name: "Granat", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
         .init(id: "shirt.groc", name: "Groc", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),

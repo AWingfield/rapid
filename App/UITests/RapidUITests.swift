@@ -264,6 +264,18 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }
 
+    /// Every level cleared: the Carregat screen, then the top of the tower.
+    func testSummit() {
+        launch("summit")
+        XCTAssertTrue(el("summit.done").waitForExistence(timeout: 30))
+        sleep(2)
+        shot("10-summit")
+        audit("summit")
+        el("summit.done").tap()
+        XCTAssertTrue(el("home.top").waitForExistence(timeout: 5))
+        shot("10-home-top")
+    }
+
     /// The biggest accessibility text size.
     func testLargeText() {
         launch("speedRun", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])

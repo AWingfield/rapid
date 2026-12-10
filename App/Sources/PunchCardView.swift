@@ -15,7 +15,7 @@ struct PunchCardView: View {
             HStack {
                 Text(verbatim: track.name).font(.headline)
                 Spacer()
-                Text("\(punched) / 10").font(.subheadline.monospacedDigit()).foregroundStyle(Paper.softInk)
+                Text("\(punched) / 10").font(.subheadline.monospacedDigit()).foregroundStyle(Paper.ink)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 12) {
                 ForEach(1...10, id: \.self) { hole in
@@ -60,10 +60,10 @@ private struct HoleView: View {
                     Circle().stroke(c, lineWidth: 3).frame(width: 40, height: 40).rotationEffect(.degrees(-12))
                 }
             } else {
-                Circle().strokeBorder(Paper.softInk.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
+                Circle().strokeBorder(Paper.ink.opacity(0.45), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
                     .frame(width: 34, height: 34)
-                Text("\(track.holes[hole - 1])").font(.system(size: 9, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(Paper.softInk.opacity(0.7))
+                Text("\(track.holes[hole - 1])").font(.system(size: 11, weight: .semibold).monospacedDigit())
+                    .foregroundStyle(Paper.ink.opacity(0.85))
                     .minimumScaleFactor(0.5)
             }
         }
