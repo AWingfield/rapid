@@ -4,23 +4,25 @@ import Game
 /// The speed-run castell: cut-paper castellers stack up in tiers as right answers land.
 /// The view zooms out as the tower grows, so the first figures are big enough to see.
 struct TowerView: View {
-    /// Castellers on the tower: one per right answer.
+    /// Castellers earned: one per right answer.
     let height: Int
+    /// Castellers knocked off by misses, held up by the pinya until a right answer climbs them back.
+    let caught: Int
     /// Bumped on every miss, to wobble the tower.
     let wobbles: Int
     let fallen: Bool
     /// The enxaneta raises an arm.
     let topped: Bool
 
-    /// A speed run's tower: misses wobble it and the fifth brings it down.
-    init(run: SpeedRun, shirt: Color) {
-        height = run.right; wobbles = run.wobbles; fallen = run.fallen
+    /// A speed run's tower: misses knock castellers into the pinya and the fourth brings it down.
+    init(run: SpeedRun, caught: Int, shirt: Color) {
+        height = run.right; self.caught = caught; wobbles = run.wobbles; fallen = run.fallen
         topped = run.finished && run.cleared; self.shirt = shirt
     }
 
     /// Warm-ups and reviews: every right answer still adds a casteller, misses only wobble.
-    init(practiceHeight: Int, misses: Int, shirt: Color) {
-        height = min(practiceHeight, Self.total); wobbles = misses; fallen = false
+    init(practiceHeight: Int, misses: Int, caught: Int, shirt: Color) {
+        height = min(practiceHeight, Self.total); self.caught = caught; wobbles = misses; fallen = false
         topped = practiceHeight >= Self.total; self.shirt = shirt
     }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -29,9 +31,18 @@ struct TowerView: View {
     static let tiers = [6, 5, 5, 4, 3, 3, 2, 1, 1]
 
     var shirt: Color = Paper.coral
+    /// When the run is cleared, the rest of the tower climbs up to the enxaneta.
+    @State private var toppedFill = 0
+
+    /// Castellers standing on the tower right now.
+    private var standing: Int {
+        let up = max(0, min(height, Self.total) - caught)
+        return topped ? max(up, toppedFill) : up
+    }
 
     var body: some View {
-        let rows = Self.rows(height: height)
+        let rows = Self.rows(height: standing)
+        let inPinya = min(caught, 6)
         GeometryReader { geo in
             // Tiers stand on shoulders: each tier adds 62% of a figure's height.
             // Frame the built tiers plus one, at least four, at most all nine.
@@ -49,7 +60,11 @@ struct TowerView: View {
                                           raisedArm: index == Self.total - 1 && topped)
                                     .frame(width: fig * (index == Self.total - 1 ? 0.75 : 1),
                                            height: figH * (index == Self.total - 1 ? 0.75 : 1))
-                                    .transition(reduceMotion ? .opacity : .offset(y: -figH * 1.4).combined(with: .opacity))
+                                    .transition(reduceMotion ? .opacity : .asymmetric(
+                                        insertion: .offset(y: -figH * 1.4).combined(with: .opacity),
+                                        // Knocked off: tumbles down and out to the side.
+                                        removal: .offset(x: (index % 2 == 0 ? 1 : -1) * fig * 1.6, y: figH * 1.1)
+                                            .combined(with: .opacity)))
                             }
                         }
                         .offset(y: -CGFloat(tier) * figH * 0.62)
@@ -57,7 +72,7 @@ struct TowerView: View {
                     }
                 }
                 .padding(.bottom, 4)
-                .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.6), value: height)
+                .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.6), value: standing)
                 .phaseAnimator([0.0, -3, 3, -1.5, 0], trigger: wobbles) { content, angle in
                     content.rotationEffect(.degrees(reduceMotion ? 0 : angle), anchor: .bottom)
                 }
@@ -65,12 +80,50 @@ struct TowerView: View {
                 .offset(y: fallen && !reduceMotion ? 40 : 0)
                 .opacity(fallen ? 0.35 : 1)
                 .animation(.easeIn(duration: 0.6), value: fallen)
+                // The pinya: castellers who fell, caught and held at the base, waiting to climb back.
+                HStack {
+                    HStack(spacing: -fig * 0.5) {
+                        ForEach(0..<inPinya, id: \.self) { i in
+                            if i % 2 == 0 { caughtFigure(i, fig: fig, figH: figH) }
+                        }
+                    }
+                    Spacer()
+                    HStack(spacing: -fig * 0.5) {
+                        ForEach(0..<inPinya, id: \.self) { i in
+                            if i % 2 == 1 { caughtFigure(i, fig: fig, figH: figH) }
+                        }
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.bottom, 2)
+                .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.45, dampingFraction: 0.65), value: inPinya)
             }
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white, lineWidth: 3))
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("Tower: \(height) castellers"))
+        .accessibilityLabel(Text("Tower: \(standing) castellers"))
+        .task(id: topped) {
+            guard topped else { toppedFill = 0; return }
+            toppedFill = max(0, min(height, Self.total) - caught)
+            while toppedFill < Self.total {
+                try? await Task.sleep(for: .milliseconds(reduceMotion ? 10 : 70))
+                if Task.isCancelled { return }
+                toppedFill += 1
+            }
+        }
+    }
+
+    /// A fallen casteller lying across the pinya's arms.
+    private func caughtFigure(_ i: Int, fig: CGFloat, figH: CGFloat) -> some View {
+        Casteller(shirt: shirt, index: Self.total + i, enxaneta: false, raisedArm: false)
+            .frame(width: fig * 0.9, height: figH * 0.9)
+            .rotationEffect(.degrees(i % 2 == 0 ? 72 : -72))
+            .frame(width: figH * 0.75, height: fig * 1.1)
+            .transition(reduceMotion ? .opacity : .asymmetric(
+                insertion: .offset(y: -figH * 1.2).combined(with: .opacity),
+                // Climbs back up.
+                removal: .offset(y: -figH * 1.5).combined(with: .opacity)))
     }
 
     static var total: Int { tiers.reduce(0, +) }

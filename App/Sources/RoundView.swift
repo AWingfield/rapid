@@ -18,9 +18,9 @@ struct RoundView: View {
             topBar
             Group {
                 if let run = round.speedRun {
-                    TowerView(run: run, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                    TowerView(run: run, caught: round.caught, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
                 } else {
-                    TowerView(practiceHeight: round.rightCount, misses: round.wrongCount,
+                    TowerView(practiceHeight: round.rightCount, misses: round.wrongCount, caught: round.caught,
                               shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
                 }
             }
@@ -352,7 +352,7 @@ struct SpeedRunIntro: View {
     var body: some View {
         VStack(spacing: 18) {
             Text("Speed run").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Paper.ink)
-            Text("30 cards. Each right answer adds a casteller. Miss five and the tower falls.")
+            Text("30 cards. Each right answer adds a casteller. Miss four and the tower falls.")
                 .fixedSize(horizontal: false, vertical: true)
                 .font(.body).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
             if steady {

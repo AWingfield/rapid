@@ -175,7 +175,7 @@ final class RapidUITests: XCTestCase {
         XCTAssertNotEqual(el("block.5").value as? String, "fallen", "Blocks above come back after the rebuild")
     }
 
-    /// Miss five in a speed run: wobbles, then the tower falls.
+    /// Miss four in a speed run: castellers fall into the pinya, then the tower falls.
     func testSpeedRunFall() {
         launch("speedRun")
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
@@ -187,11 +187,11 @@ final class RapidUITests: XCTestCase {
         tapOption(correct: true); usleep(600_000)
         tapOption(correct: true); usleep(600_000)
         shot("04-speedrun-two-up")
-        for i in 1...5 {
+        for i in 1...4 {
             XCTAssertTrue(tapOption(correct: false))
             usleep(500_000)
-            if i == 1 || i == 4 { shot("04-wobble-\(i)") }
-            if i < 5 { usleep(1_300_000) }
+            if i == 1 || i == 3 { shot("04-wobble-\(i)") }
+            if i < 4 { usleep(1_300_000) }
         }
         shot("04-caigut")
         XCTAssertTrue(el("summary.score").waitForExistence(timeout: 8))

@@ -28,9 +28,10 @@ struct LevelUpView: View {
             tower
                 .frame(height: 300)
             VStack(spacing: 8) {
-                Text("Level \(level)")
-                    .font(.system(size: 44, weight: .heavy, design: .serif))
-                Text(startsStage ? "A new stage: \(stage.name)" : "On the tower")
+                Text("Level \(level) complete")
+                    .font(.system(size: 40, weight: .heavy, design: .serif))
+                    .multilineTextAlignment(.center)
+                Text(startsStage ? "A new stage: \(stage.name)" : "Take a breath")
                     .font(.title3).foregroundStyle(Paper.softInk)
             }
             .opacity(landed ? 1 : 0)
@@ -41,6 +42,9 @@ struct LevelUpView: View {
         }
         .foregroundStyle(Paper.ink)
         .padding(24)
+        .overlay {
+            if landed && !reduceMotion { Confetti().allowsHitTesting(false).ignoresSafeArea() }
+        }
         .sensoryFeedback(trigger: landed) { (_: Bool, new: Bool) -> SensoryFeedback? in
             new && app.profile.hapticsOn ? .impact(weight: .heavy, intensity: 1) : nil
         }
@@ -92,5 +96,42 @@ struct LevelUpView: View {
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 3))
         .shadow(color: .black.opacity(isNew ? 0.25 : 0.1), radius: isNew ? 10 : 3, y: isNew ? 6 : 2)
         .opacity(isNew ? 1 : 0.9)
+    }
+}
+
+/// Paper confetti that bursts up from the bottom and flutters down, once.
+struct Confetti: View {
+    private struct Bit { let x, vx, vy, spin, size: Double; let colour: Color; let wide: Bool }
+    private static let colours = [Paper.coral, Paper.gold, Paper.sky, Color.white, Paper.ink.opacity(0.7)]
+    @State private var start = Date()
+    private let bits: [Bit] = (0..<90).map { i in
+        var g = SystemRandomNumberGenerator()
+        return Bit(x: .random(in: 0.05...0.95, using: &g), vx: .random(in: -0.25...0.25, using: &g),
+                   vy: .random(in: 0.9...1.5, using: &g), spin: .random(in: 2...9, using: &g),
+                   size: .random(in: 6...11, using: &g), colour: Confetti.colours[i % Confetti.colours.count], wide: i % 3 == 0)
+    }
+
+    var body: some View {
+        TimelineView(.animation) { tl in
+            let t = tl.date.timeIntervalSince(start)
+            Canvas { ctx, size in
+                guard t < 3.5 else { return }
+                for b in bits {
+                    // Shot up, then gravity, with a little air drag on the sideways drift.
+                    let x = (b.x + b.vx * t * 0.6) * size.width
+                    let y = size.height * (1.02 - b.vy * t + 0.55 * t * t)
+                    var c = ctx
+                    c.opacity = t > 2.6 ? max(0, 1 - (t - 2.6) / 0.9) : 1
+                    c.translateBy(x: x, y: y)
+                    c.rotate(by: .radians(b.spin * t))
+                    let w = b.wide ? b.size * 1.6 : b.size * 0.7
+                    let h = b.wide ? b.size * 0.5 : b.size
+                    // Squash the width with the spin so the paper flips.
+                    let flip = abs(cos(b.spin * t * 1.3))
+                    c.fill(Path(CGRect(x: -w * flip / 2, y: -h / 2, width: w * flip, height: h)), with: .color(b.colour))
+                }
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

@@ -37,6 +37,8 @@ final class RoundModel {
     private(set) var lastEvent: SpeedRun.Event?
     private(set) var rightCount = 0
     private(set) var wrongCount = 0
+    /// Castellers in the pinya: a miss knocks one off the tower, a right answer climbs one back.
+    private(set) var caught = 0
     private(set) var answered = 0
     private(set) var newWords: [String] = []
     private(set) var missed: [RoundResult.Missed] = []
@@ -170,12 +172,14 @@ final class RoundModel {
             if option != nil && ms < 2000 { stats.fast += 1 }
             if card.freshness < tuning.blockCracked && card.freshness > 0 { stats.revived += 1 }
             rightCount += 1
+            caught = max(0, caught - 1)
             streak += 1
             bestRun = max(bestRun, streak)
             if option != nil { fastestMs = min(fastestMs ?? ms, ms) }
         } else {
             streak = 0
             wrongCount += 1
+            caught += 1
             if missedIds.insert(card.card.id).inserted {
                 missed.append(.init(english: card.card.english, catalan: card.card.catalan, picked: option))
             }
