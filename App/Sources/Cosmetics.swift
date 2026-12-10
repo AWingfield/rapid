@@ -63,18 +63,107 @@ struct CosmeticSwatch: View {
 /// The kraft wrapper torn back as far as the progress goes.
 struct KraftPeek: View {
     let item: AlmostYours
+    /// Peel the paper back slowly when the card appears.
+    var animated = true
+
+    var body: some View {
+        KraftParcel(cosmetic: item.cosmetic, peeled: item.progress, animated: animated)
+            .accessibilityElement()
+            .accessibilityLabel(Text("\(item.cosmetic.name), \(item.have) of \(item.need)"))
+    }
+}
+
+/// A cosmetic wrapped in kraft paper and twine. The paper peels up from the bottom,
+/// curling as it goes, to show `peeled` of what's inside (1 = unwrapped).
+struct KraftParcel: View {
+    let cosmetic: Cosmetic
+    let peeled: Double
+    var animated = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Double = 0
 
     var body: some View {
         GeometryReader { geo in
+            let w = geo.size.width, h = geo.size.height
+            let corner = w * 0.18
+            let edge = h * (1 - shown)          // where the paper ends
+            let curl = max(6, h * 0.11) * (shown > 0.01 && shown < 0.99 ? 1 : 0)
             ZStack(alignment: .top) {
-                CosmeticSwatch(cosmetic: item.cosmetic)
-                Rectangle().fill(Paper.kraft)
-                    .overlay(Rectangle().fill(.black.opacity(0.06)).frame(height: 2), alignment: .bottom)
-                    .frame(height: geo.size.height * (1 - item.progress))
-                    .clipShape(RoundedRectangle(cornerRadius: geo.size.width * 0.18))
+                CosmeticSwatch(cosmetic: cosmetic)
+                // The wrap: kraft with fibres, crossed twine, a torn bottom edge.
+                ZStack {
+                    LinearGradient(colors: [Paper.kraft.opacity(0.92), Paper.kraft, Color(red: 0.70, green: 0.57, blue: 0.41)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing)
+                    Canvas { ctx, size in
+                        // Paper fibres.
+                        var g = SplitMix(seed: 7)
+                        for _ in 0..<60 {
+                            let x = Double(g.next() % 1000) / 1000 * size.width
+                            let y = Double(g.next() % 1000) / 1000 * size.height
+                            let l = 4 + Double(g.next() % 10)
+                            var p = Path(); p.move(to: CGPoint(x: x, y: y)); p.addLine(to: CGPoint(x: x + l, y: y + l * 0.3))
+                            ctx.stroke(p, with: .color(.black.opacity(0.06)), lineWidth: 1)
+                        }
+                    }
+                    // Twine.
+                    Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.78)).frame(width: max(2, w * 0.035))
+                    Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.78)).frame(height: max(2, w * 0.035))
+                        .offset(y: -h * 0.12)
+                }
+                .frame(width: w, height: h)
+                .mask(alignment: .top) { TornEdge(depth: max(3, h * 0.03)).frame(height: max(0, edge)) }
+                // The curl: the peeled paper rolled up just under the torn edge.
+                Capsule()
+                    .fill(LinearGradient(colors: [Color(red: 0.89, green: 0.80, blue: 0.66), Paper.kraft, Color(red: 0.58, green: 0.46, blue: 0.32)],
+                                         startPoint: .top, endPoint: .bottom))
+                    .frame(width: w * 0.98, height: curl)
+                    .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
+                    .offset(y: max(0, edge - curl * 0.55))
+                    .opacity(curl > 0 ? 1 : 0)
             }
+            .clipShape(RoundedRectangle(cornerRadius: corner))
+            .overlay(RoundedRectangle(cornerRadius: corner).stroke(.white, lineWidth: max(2, w * 0.03)))
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
         }
-        .accessibilityLabel(Text("\(item.cosmetic.name), \(item.have) of \(item.need)"))
+        .onAppear {
+            guard animated && !reduceMotion else { shown = peeled; return }
+            shown = max(0, peeled - 0.35)
+            withAnimation(.easeInOut(duration: 1.6).delay(0.35)) { shown = peeled }
+        }
+        .onChange(of: peeled) { _, new in withAnimation(.easeInOut(duration: 1.2)) { shown = new } }
+    }
+}
+
+/// A rectangle with a ragged, torn bottom edge.
+struct TornEdge: Shape {
+    var depth: CGFloat
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: .zero)
+        p.addLine(to: CGPoint(x: r.maxX, y: 0))
+        p.addLine(to: CGPoint(x: r.maxX, y: max(0, r.maxY - depth)))
+        let steps = 14
+        var g = SplitMix(seed: 3)
+        for i in stride(from: steps, through: 0, by: -1) {
+            let x = r.maxX * CGFloat(i) / CGFloat(steps)
+            let y = r.maxY - (i % 2 == 0 ? depth : 0) * (0.6 + CGFloat(g.next() % 40) / 100)
+            p.addLine(to: CGPoint(x: x, y: max(0, y)))
+        }
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Tiny fixed-seed random numbers so paper texture looks the same every time.
+struct SplitMix {
+    var state: UInt64
+    init(seed: UInt64) { state = seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
     }
 }
 
