@@ -4,8 +4,25 @@ import Game
 /// The speed-run castell: cut-paper castellers stack up in tiers as right answers land.
 /// The view zooms out as the tower grows, so the first figures are big enough to see.
 struct TowerView: View {
-    let run: SpeedRun
-    let event: SpeedRun.Event?
+    /// Castellers on the tower: one per right answer.
+    let height: Int
+    /// Bumped on every miss, to wobble the tower.
+    let wobbles: Int
+    let fallen: Bool
+    /// The enxaneta raises an arm.
+    let topped: Bool
+
+    /// A speed run's tower: misses wobble it and the fifth brings it down.
+    init(run: SpeedRun, shirt: Color) {
+        height = run.right; wobbles = run.wobbles; fallen = run.fallen
+        topped = run.finished && run.cleared; self.shirt = shirt
+    }
+
+    /// Warm-ups and reviews: every right answer still adds a casteller, misses only wobble.
+    init(practiceHeight: Int, misses: Int, shirt: Color) {
+        height = min(practiceHeight, Self.total); wobbles = misses; fallen = false
+        topped = practiceHeight >= Self.total; self.shirt = shirt
+    }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Figures per tier, bottom to top. Adds up to 30.
@@ -14,7 +31,7 @@ struct TowerView: View {
     var shirt: Color = Paper.coral
 
     var body: some View {
-        let rows = Self.rows(height: run.right)
+        let rows = Self.rows(height: height)
         GeometryReader { geo in
             // Tiers stand on shoulders: each tier adds 62% of a figure's height.
             // Frame the built tiers plus one, at least four, at most all nine.
@@ -29,7 +46,7 @@ struct TowerView: View {
                             ForEach(row, id: \.self) { index in
                                 Casteller(shirt: shirt, index: index,
                                           enxaneta: index == Self.total - 1,
-                                          raisedArm: index == Self.total - 1 && run.finished && run.cleared)
+                                          raisedArm: index == Self.total - 1 && topped)
                                     .frame(width: fig * (index == Self.total - 1 ? 0.75 : 1),
                                            height: figH * (index == Self.total - 1 ? 0.75 : 1))
                                     .transition(reduceMotion ? .opacity : .offset(y: -figH * 1.4).combined(with: .opacity))
@@ -40,20 +57,20 @@ struct TowerView: View {
                     }
                 }
                 .padding(.bottom, 4)
-                .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.6), value: run.right)
-                .phaseAnimator([0.0, -3, 3, -1.5, 0], trigger: run.wobbles) { content, angle in
+                .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.6), value: height)
+                .phaseAnimator([0.0, -3, 3, -1.5, 0], trigger: wobbles) { content, angle in
                     content.rotationEffect(.degrees(reduceMotion ? 0 : angle), anchor: .bottom)
                 }
-                .rotationEffect(.degrees(run.fallen && !reduceMotion ? 14 : 0), anchor: .bottomLeading)
-                .offset(y: run.fallen && !reduceMotion ? 40 : 0)
-                .opacity(run.fallen ? 0.35 : 1)
-                .animation(.easeIn(duration: 0.6), value: run.fallen)
+                .rotationEffect(.degrees(fallen && !reduceMotion ? 14 : 0), anchor: .bottomLeading)
+                .offset(y: fallen && !reduceMotion ? 40 : 0)
+                .opacity(fallen ? 0.35 : 1)
+                .animation(.easeIn(duration: 0.6), value: fallen)
             }
             .clipShape(RoundedRectangle(cornerRadius: 18))
             .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white, lineWidth: 3))
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("Tower: \(run.right) castellers"))
+        .accessibilityLabel(Text("Tower: \(height) castellers"))
     }
 
     static var total: Int { tiers.reduce(0, +) }

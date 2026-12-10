@@ -16,10 +16,15 @@ struct RoundView: View {
     private var roundBody: some View {
         VStack(spacing: 16) {
             topBar
-            if let run = round.speedRun {
-                TowerView(run: run, event: round.lastEvent,
-                          shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
-                    .frame(height: 220)
+            Group {
+                if let run = round.speedRun {
+                    TowerView(run: run, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                } else {
+                    TowerView(practiceHeight: round.rightCount, misses: round.wrongCount,
+                              shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                }
+            }
+            .frame(height: 220)
             }
             Spacer(minLength: 0)
             if round.phase == .countdown {
