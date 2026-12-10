@@ -235,8 +235,10 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5))
         usleep(1_200_000)
         el("levelup.continue").tap()
-        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 5), "Continue starts the next level")
-        usleep(800_000)
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
+        shot("05b-countdown")
+        XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
+        usleep(500_000)
         shot("05b-next-level")
     }
 

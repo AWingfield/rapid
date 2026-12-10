@@ -57,6 +57,16 @@ import Foundation
         #expect(t.speedLevel == 0)
     }
 
+    @Test func nextLevelPicksUpTheSpeedFourStepsEasier() {
+        var t = RoundTimer(kind: .speedRun, level: 5)
+        for _ in 0..<12 { t.record(correct: true) }
+        #expect(t.carriedSpeed == 8)
+        let next = RoundTimer(kind: .warmUp, level: 6, speedLevel: t.carriedSpeed)
+        #expect(next.speedLevel == 8)
+        #expect(abs(next.rollFactor - pow(0.95, 8)) < 1e-9)
+        #expect(RoundTimer(kind: .speedRun, level: 1).carriedSpeed == 0)
+    }
+
     @Test func neverBelowTheAbsoluteMinimum() {
         var t = RoundTimer(kind: .speedRun, level: 57)
         for _ in 0..<30 { t.record(correct: true) }

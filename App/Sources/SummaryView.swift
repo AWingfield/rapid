@@ -294,7 +294,7 @@ struct SummaryView: View {
                         .accessibilityIdentifier("summary.done")
                 } else if result.kind == .warmUp && !result.stoppedEarly && !app.tower.isDown {
                     // Warm-up done: keep the session moving towards this level's speed run.
-                    PaperButton(title: "Keep going") { app.play(level: result.level) }
+                    PaperButton(title: "Keep going") { app.carry(result); app.play(level: result.level) }
                         .accessibilityIdentifier("summary.keepGoing")
                     PaperButton(title: "Done", prominent: false) { app.summaryDone(result) }
                         .accessibilityIdentifier("summary.done")

@@ -10,6 +10,8 @@ final class RoundModel {
     enum Phase: Equatable {
         /// Speed runs open on a short intro card.
         case intro
+        /// Carrying on from the last level: 3, 2, 1, go.
+        case countdown
         case asking
         case feedback(picked: String?, correct: Bool)
     }
@@ -66,10 +68,16 @@ final class RoundModel {
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
         self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
+        let carried = app.takeCarriedSpeed()
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
-                           timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady)
+                           timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady,
+                           speedLevel: carried ?? 0)
         if kind == .speedRun {
             speedRun = SpeedRun(total: tuning.speedRunLevelCards + tuning.speedRunRecentCards, steady: steady)
+        }
+        if carried != nil {
+            phase = .countdown
+        } else if kind == .speedRun {
             phase = .intro
         } else {
             advance()
@@ -79,7 +87,7 @@ final class RoundModel {
     var relaxed: Bool { app?.profile.relaxedMode ?? false }
 
     func begin() {
-        guard phase == .intro else { return }
+        guard phase == .intro || phase == .countdown else { return }
         advance()
     }
 
@@ -209,7 +217,7 @@ final class RoundModel {
             kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
             rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
             answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
-            stoppedEarly: stopped, stats: stats))
+            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed))
     }
 
     // MARK: For the view

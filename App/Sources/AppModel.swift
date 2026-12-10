@@ -318,6 +318,11 @@ final class AppModel {
         if result.speedRun?.cleared == true { show(.levelUp(result)) } else { show(.summary(result)) }
     }
 
+    /// Keep the session's speed for the next round (a few steps easier), opened with a countdown.
+    @ObservationIgnored private var carriedSpeed: Int?
+    func carry(_ result: RoundResult) { carriedSpeed = result.carriedSpeed }
+    func takeCarriedSpeed() -> Int? { defer { carriedSpeed = nil }; return carriedSpeed }
+
     /// Level-up screen, cross: end the session with this round's summary.
     func levelUpClose(_ result: RoundResult) {
         if case .levelUp = screen { show(.summary(result)) }
@@ -329,6 +334,7 @@ final class AppModel {
         guard case .levelUp = screen else { return }
         let bigUnlock = result.rewards?.unlocked.contains { $0.id == "trophy.carregat" || $0.id == "finish.trencadis" } ?? false
         if result.level < deck.maxLevel && !tower.isDown && !bigUnlock {
+            carry(result)
             play(level: result.level + 1)
         } else {
             show(.summary(result))
@@ -483,6 +489,8 @@ struct RoundResult {
     /// Filled in by the app: reviews due in the next 24 hours.
     var tomorrow = 0
     var stats = RoundStats()
+    /// Where the next round in this session starts on the speed scale.
+    var carriedSpeed = 0
     var rewards: RoundRewards?
     var almost: [AlmostYours] = []
 }

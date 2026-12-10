@@ -22,7 +22,9 @@ struct RoundView: View {
                     .frame(height: 220)
             }
             Spacer(minLength: 0)
-            if round.phase == .intro {
+            if round.phase == .countdown {
+                Countdown { round.begin() }
+            } else if round.phase == .intro {
                 ScrollView {
                     SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
                 }
@@ -84,11 +86,11 @@ struct RoundView: View {
             VStack(spacing: 1) {
                 Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                if let run = round.speedRun, round.phase != .intro {
+                if let run = round.speedRun, round.phase != .intro, round.phase != .countdown {
                     Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
                 }
-                if !round.firstRound && round.phase != .intro { ComboMeter(multiplier: round.combo.multiplier) }
+                if !round.firstRound && round.phase != .intro && round.phase != .countdown { ComboMeter(multiplier: round.combo.multiplier) }
             }
             Spacer()
             if let run = round.speedRun {
@@ -176,7 +178,7 @@ struct RoundView: View {
     private func state(of option: String, in card: PlannedCard) -> OptionButton.Style {
         let isAnswer = option == card.card.catalan
         switch round.phase {
-        case .intro: return .normal
+        case .intro, .countdown: return .normal
         case .asking:
             if card.isFirstSight { return isAnswer ? .glow : .dimmed }
             return .normal
@@ -306,6 +308,34 @@ struct ComboMeter: View {
         .animation(.easeOut(duration: 0.2), value: multiplier)
         .accessibilityElement()
         .accessibilityLabel(Text("Combo times \(multiplier)"))
+    }
+}
+
+/// 3, 2, 1 before the first card when carrying on from the last level.
+struct Countdown: View {
+    let done: () -> Void
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var n = 3
+
+    var body: some View {
+        Text(verbatim: "\(n)")
+            .font(.system(size: 120, weight: .heavy, design: .serif).monospacedDigit())
+            .foregroundStyle(Paper.coral)
+            .contentTransition(reduceMotion ? .opacity : .numericText(countsDown: true))
+            .frame(maxWidth: .infinity, minHeight: 260)
+            .accessibilityIdentifier("round.countdown")
+            .sensoryFeedback(trigger: n) { (_: Int, _: Int) -> SensoryFeedback? in
+                app.profile.hapticsOn ? .impact(weight: .light) : nil
+            }
+            .task {
+                for next in [2, 1] {
+                    try? await Task.sleep(for: .milliseconds(650))
+                    withAnimation(.snappy) { n = next }
+                }
+                try? await Task.sleep(for: .milliseconds(650))
+                if !Task.isCancelled { done() }
+            }
     }
 }
 
