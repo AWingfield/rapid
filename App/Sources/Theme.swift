@@ -10,6 +10,7 @@ enum Paper {
     static let right = Color(red: 0.24, green: 0.55, blue: 0.37)
     static let wrong = Color(red: 0.74, green: 0.25, blue: 0.21)
     static let gold = Color(red: 0.86, green: 0.66, blue: 0.24)
+    static let sky = Color(red: 0.18, green: 0.29, blue: 0.36)
     static let kraft = Color(red: 0.78, green: 0.65, blue: 0.48)
     static let shirt = Color(red: 0.28, green: 0.42, blue: 0.62)
 

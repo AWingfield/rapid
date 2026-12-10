@@ -35,7 +35,7 @@ struct ShareCard: View {
                             Text(verbatim: score).font(.system(size: 120, weight: .bold).monospacedDigit())
                         }
                     case .punch(let p):
-                        PunchCardView(track: p.track, punched: p.hole, highlight: p.hole).frame(width: 860)
+                        PunchCardView(track: p.track, punched: p.hole, highlight: nil).frame(width: 860)
                     case .summit(let name):
                         VStack(spacing: 30) {
                             Image(systemName: "trophy.fill").font(.system(size: 300)).foregroundStyle(Paper.gold)
