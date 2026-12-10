@@ -15,23 +15,18 @@ struct PunchCardView: View {
 
     var body: some View {
         card
-            // The stamp lands: the card gives a little jolt.
-            .keyframeAnimator(initialValue: 0.0, trigger: popped) { view, y in
-                view.offset(y: y)
-            } keyframes: { _ in
-                if popped && !reduceMotion {
-                    KeyframeTrack {
-                        CubicKeyframe(0, duration: 0.08)
-                        SpringKeyframe(5, duration: 0.06)
-                        SpringKeyframe(0, duration: 0.3, spring: .bouncy)
-                    }
-                }
+            .modifier(StampJolt(trigger: popped, enabled: highlight != nil && !reduceMotion))
+            .sensoryFeedback(trigger: popped) { (_: Bool, new: Bool) -> SensoryFeedback? in
+                guard new, highlight != nil, app?.profile.hapticsOn ?? false else { return nil }
+                return .impact(weight: .heavy, intensity: 1)
             }
-            .sensoryFeedback(.impact(weight: .heavy, intensity: 1), trigger: popped) { _, new in new && highlight != nil && (app?.profile.hapticsOn ?? false) }
             .onChange(of: popped) { _, new in
                 if new && highlight != nil { Sound.shared.play(.punch, enabled: app?.profile.soundOn ?? false) }
             }
     }
+
+    private static let kraft = LinearGradient(colors: [Color(red: 0.90, green: 0.83, blue: 0.72), Color(red: 0.84, green: 0.75, blue: 0.62)],
+                                              startPoint: .top, endPoint: .bottom)
 
     private var card: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -54,10 +49,7 @@ struct PunchCardView: View {
         }
         .foregroundStyle(Paper.ink)
         .padding(.vertical, 18).padding(.horizontal, 22)
-        .background(
-            TicketShape().fill(LinearGradient(colors: [Color(red: 0.90, green: 0.83, blue: 0.72), Color(red: 0.84, green: 0.75, blue: 0.62)],
-                                              startPoint: .top, endPoint: .bottom))
-        )
+        .background(TicketShape().fill(Self.kraft))
         .overlay(
             TicketShape().stroke(.white, lineWidth: 3)
         )
@@ -69,6 +61,23 @@ struct PunchCardView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(track.name) card, \(punched) of 10 holes"))
+    }
+}
+
+/// The card gives a little jolt as the stamp lands.
+private struct StampJolt: ViewModifier {
+    let trigger: Bool
+    let enabled: Bool
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: CGFloat(0), trigger: trigger) { view, y in
+            view.offset(y: enabled ? y : 0)
+        } keyframes: { _ in
+            KeyframeTrack {
+                LinearKeyframe(CGFloat(0), duration: 0.08)
+                SpringKeyframe(CGFloat(5), duration: 0.06)
+                SpringKeyframe(CGFloat(0), duration: 0.3)
+            }
+        }
     }
 }
 
