@@ -218,7 +218,7 @@ struct Plaça: View {
                 }
                 x += bw; i += 1
             }
-            Plaça.drawBanner(banner, ctx: ctx, w: w, h: h)
+            Casteller.drawBanner(banner, ctx: ctx, w: w, h: h)
         }
         .accessibilityHidden(true)
     }
