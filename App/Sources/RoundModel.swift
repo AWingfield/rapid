@@ -47,6 +47,10 @@ final class RoundModel {
     private(set) var speedLevel = 0
     /// Warm-ups: the level's words not met yet when the round began.
     let newToMeet: Int
+    /// About how many cards this warm-up or review holds, for the header. Nil for speed runs and round one.
+    let plannedCards: Int?
+    /// Cards shown so far.
+    private(set) var shownCount = 0
     private(set) var missed: [RoundResult.Missed] = []
     private(set) var streak = 0
     private(set) var bestRun = 0
@@ -77,6 +81,13 @@ final class RoundModel {
         self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
         newToMeet = kind == .warmUp ? app.unseenCount(level: level) : 0
+        switch kind {
+        case .warmUp: plannedCards = firstRound ? nil : Tuning.standard.warmUpMaxCards
+        case .review, .blitz:
+            let pool = onlyLevel.map { app.deck.cards(level: $0).count } ?? app.dueCount
+            plannedCards = max(1, min(Tuning.standard.reviewRoundSize, pool))
+        case .speedRun: plannedCards = nil
+        }
         let carried = app.takeCarriedSpeed()
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
                            timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady,
@@ -110,6 +121,7 @@ final class RoundModel {
         let now = Date()
         guard let next = session.next(at: now) else { end(stopped: false); return }
         card = next
+        shownCount += 1
         phase = .asking
         cardStartedAt = now
         (timeLimit, timerCanRunOut) = limit(for: next)

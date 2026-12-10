@@ -104,6 +104,12 @@ struct RoundView: View {
                     Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
                 }
+                if let planned = round.plannedCards, round.phase != .countdown {
+                    Text("\(min(max(round.shownCount, 1), planned)) / \(planned)")
+                        .font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityLabel(Text("Card \(min(max(round.shownCount, 1), planned)) of about \(planned)"))
+                        .accessibilityIdentifier("round.count")
+                }
                 if round.kind == .warmUp && round.newToMeet > 0 {
                     Text("New words \(min(round.newWords.count, round.newToMeet)) / \(round.newToMeet)")
                         .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Paper.softInk)
