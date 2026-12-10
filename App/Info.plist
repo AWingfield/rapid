@@ -28,8 +28,6 @@
 	<string>$(REPO_URL)</string>
 	<key>ReportsEmail</key>
 	<string>$(REPORTS_EMAIL)</string>
-	<key>SummitURL</key>
-	<string>$(SUMMIT_URL)</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

@@ -45,7 +45,13 @@ Without a Mac: the TestFlight workflow builds on GitHub's Macs and uploads to Te
 
 ## Secrets
 
-No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL` and `REPO_URL` from `Config/Secrets.xcconfig` at build time.
+The app has no server and sends nothing. What it needs:
+
+- To build: your bundle id and team id in `Config/Secrets.xcconfig`.
+- For TestFlight uploads: the five App Store Connect repository secrets listed in `.github/workflows/testflight.yml`.
+- Optional: `REPORTS_EMAIL` (the Report a mistake button opens Mail with this address) and `REPO_URL` (a link in Settings). Leave them out and those buttons are hidden.
+
+No real email address, account name or URL belongs in this repository.
 
 ## Licences
 
