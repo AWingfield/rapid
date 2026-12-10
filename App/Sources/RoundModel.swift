@@ -41,6 +41,8 @@ final class RoundModel {
     private(set) var caught = 0
     private(set) var answered = 0
     private(set) var newWords: [String] = []
+    /// Right answers in under a second.
+    private(set) var lightning = 0
     /// How far up the speed scale: one step per right answer, a miss drops four. No top.
     private(set) var speedLevel = 0
     /// Warm-ups: the level's words not met yet when the round began.
@@ -182,6 +184,7 @@ final class RoundModel {
             streak += 1
             bestRun = max(bestRun, streak)
             if option != nil { fastestMs = min(fastestMs ?? ms, ms) }
+            if option != nil && ms < Self.lightningMs { lightning += 1 }
         } else {
             streak = 0
             wrongCount += 1
@@ -215,6 +218,9 @@ final class RoundModel {
     /// Stop now. Everything answered so far is already saved.
     func stop() { end(stopped: true) }
 
+    /// A lightning answer: right in under a second.
+    static let lightningMs = 1000
+
     private func end(stopped: Bool) {
         pending?.cancel()
         guard let app else { return }
@@ -228,7 +234,7 @@ final class RoundModel {
             kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
             rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
             answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
-            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed))
+            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed, lightning: lightning))
     }
 
     // MARK: For the view

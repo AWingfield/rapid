@@ -491,6 +491,8 @@ struct RoundResult {
     var stats = RoundStats()
     /// Where the next round in this session starts on the speed scale.
     var carriedSpeed = 0
+    /// Right answers in under a second.
+    var lightning = 0
     var rewards: RoundRewards?
     var almost: [AlmostYours] = []
 }

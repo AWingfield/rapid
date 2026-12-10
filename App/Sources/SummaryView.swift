@@ -182,7 +182,8 @@ struct SummaryView: View {
         HStack(spacing: 28) {
             if let coins = result.rewards?.totalCoins, coins > 0 { Stat(value: "+\(coins)", label: "coins") }
             if result.bestRun > 1 { Stat(value: "\(result.bestRun)", label: "in a row") }
-            if let ms = result.fastestMs {
+            if result.lightning > 0 { Stat(value: "\(result.lightning)", label: "lightning") }
+            if result.lightning == 0, let ms = result.fastestMs {
                 Stat(value: (Double(ms) / 1000).formatted(.number.precision(.fractionLength(1))) + " s", label: "fastest")
             }
         }

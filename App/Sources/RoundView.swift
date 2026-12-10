@@ -48,6 +48,10 @@ struct RoundView: View {
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 16)
+        .overlay { LightningFlash(trigger: round.lightning) }
+        .sensoryFeedback(trigger: round.lightning) { (_: Int, _: Int) -> SensoryFeedback? in
+            app.profile.hapticsOn ? .impact(flexibility: .rigid, intensity: 1) : nil
+        }
         .overlay {
             if round.speedRun?.fallen == true {
                 // Dim the card behind so the banner reads cleanly.
@@ -330,6 +334,33 @@ struct SpeedMeter: View {
         .accessibilityElement()
         .accessibilityLabel(Text("Speed \(level)"))
         .accessibilityIdentifier("round.speed")
+    }
+}
+
+/// A lightning answer: a gold flash across the screen and a bolt that pops and fades.
+struct LightningFlash: View {
+    let trigger: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var on = false
+
+    var body: some View {
+        ZStack {
+            Paper.gold.opacity(on ? 0.22 : 0).ignoresSafeArea()
+            Image(systemName: "bolt.fill")
+                .font(.system(size: 96, weight: .black))
+                .foregroundStyle(Paper.gold)
+                .shadow(color: .white, radius: 0, x: 3, y: 3)
+                .scaleEffect(on ? 1 : (reduceMotion ? 1 : 0.4))
+                .rotationEffect(.degrees(on || reduceMotion ? -8 : -30))
+                .opacity(on ? 1 : 0)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onChange(of: trigger) { old, new in
+            guard new > old else { return }
+            withAnimation(.spring(response: 0.18, dampingFraction: 0.55)) { on = true }
+            withAnimation(.easeOut(duration: 0.35).delay(0.28)) { on = false }
+        }
     }
 }
 
