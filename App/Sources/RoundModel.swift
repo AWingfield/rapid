@@ -116,8 +116,9 @@ final class RoundModel {
         }
         switch kind {
         case .warmUp:
-            // Warm-ups have no limit; the bar only sets the pace.
-            return (levelSeconds * tuning.reviewRoundFactor * (app?.profile.timerScale ?? 1), false)
+            // First sight is untimed (above). Repeats are on the clock, so recall becomes a reflex.
+            if relaxed { return (nil, false) }
+            return (max(levelSeconds * timer.rollFactor * (app?.profile.timerScale ?? 1), tuning.absoluteMinSeconds), true)
         default:
             let s = timer.seconds(prompt: p.card.english, freshness: p.freshness)
             return (s, s != nil)
