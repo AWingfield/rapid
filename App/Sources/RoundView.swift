@@ -9,6 +9,11 @@ struct RoundView: View {
     @State private var showDetails = false
 
     var body: some View {
+        // A round has to fit on one screen, so cap the largest text sizes here.
+        roundBody.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    private var roundBody: some View {
         VStack(spacing: 16) {
             topBar
             if let run = round.speedRun {

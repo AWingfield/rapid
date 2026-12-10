@@ -165,9 +165,13 @@ struct SummaryView: View {
 
     private var fixTheseCard: some View {
         StoryCard(alignment: .leading) {
-            Text("Fix these").font(.title2.weight(.bold))
             // Short lists sit in the middle; long ones scroll.
-            ScrollView { missedList }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Fix these").font(.title2.weight(.bold))
+                    missedList
+                }
+            }
                 .defaultScrollAnchor(.center, for: .alignment)
                 .scrollBounceBehavior(.basedOnSize)
         }
