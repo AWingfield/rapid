@@ -32,7 +32,7 @@ struct LibraryView: View {
                 Section {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("\(app.metCount) words").font(.title3.weight(.bold))
+                            Text("^[\(app.metCount) word](inflect: true)").font(.title3.weight(.bold))
                             if let health = app.libraryHealth {
                                 Text("\(Int((health * 100).rounded()))% fresh").foregroundStyle(Paper.softInk)
                             }

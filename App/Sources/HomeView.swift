@@ -95,14 +95,14 @@ struct HomeView: View {
                 Note(text: Text("You've reached the top. More words are coming soon."), color: Paper.softInk)
                     .accessibilityIdentifier("home.top")
                 if app.dueCount > 0 {
-                    PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
+                    PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)") { app.startReview() }
                         .accessibilityIdentifier("home.review")
                 }
             } else {
                 PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
                     .accessibilityIdentifier("home.play")
                 if app.dueCount > 0 {
-                    PaperButton(title: "Review \(app.dueCount) words", prominent: false) { app.startReview() }
+                    PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)", prominent: false) { app.startReview() }
                         .accessibilityIdentifier("home.review")
                 }
             }

@@ -151,9 +151,10 @@ public enum SecretTask: String, CaseIterable, Codable, Sendable {
 // MARK: - Cosmetics
 
 public enum Rarity: String, Codable, Sendable, Comparable {
-    case common, rare, legendary
+    /// `mythic`: one item, bought with a near-impossible number of coins.
+    case common, rare, legendary, mythic
     public static func < (a: Rarity, b: Rarity) -> Bool {
-        let order: [Rarity] = [.common, .rare, .legendary]
+        let order: [Rarity] = [.common, .rare, .legendary, .mythic]
         return order.firstIndex(of: a)! < order.firstIndex(of: b)!
     }
 }
@@ -208,6 +209,22 @@ public enum Catalogue {
         .init(id: "finish.diccionari", name: "Diccionari", slot: .finish, rarity: .legendary, rule: .hole(.topStrength, 6), inDailyRotation: false),
         .init(id: "trophy.carregat", name: "Carregat", slot: .banner, rarity: .legendary, rule: .carregat, inDailyRotation: false),
         .init(id: "finish.trencadis", name: "Trencadís", slot: .finish, rarity: .legendary, rule: .descarregat, inDailyRotation: false),
+        // More to save up for. Cheap ones join the daily rotation; dearer ones are coins only.
+        .init(id: "shirt.negre", name: "Negre", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "shirt.rosa", name: "Rosa", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "shirt.turquesa", name: "Turquesa", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "shirt.ratlles", name: "Ratlles", slot: .shirt, rarity: .common, rule: .coins(900), inDailyRotation: false),
+        .init(id: "shirt.quadres", name: "Quadres", slot: .shirt, rarity: .common, rule: .coins(1_500), inDailyRotation: false),
+        .init(id: "timer.faixa", name: "Faixa", slot: .timer, rarity: .common, rule: .coins(300), inDailyRotation: false),
+        .init(id: "timer.gold", name: "Gold thread", slot: .timer, rarity: .common, rule: .coins(2_000), inDailyRotation: false),
+        .init(id: "banner.garlands", name: "Paper garlands", slot: .banner, rarity: .common, rule: .coins(400), inDailyRotation: false),
+        .init(id: "banner.fanalets", name: "Fanalets", slot: .banner, rarity: .common, rule: .coins(900), inDailyRotation: false),
+        .init(id: "finish.diari", name: "Newsprint", slot: .finish, rarity: .common, rule: .coins(600), inDailyRotation: false),
+        .init(id: "finish.aquarella", name: "Aquarel·la", slot: .finish, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
+        .init(id: "finish.marbrejat", name: "Marbled paper", slot: .finish, rarity: .common, rule: .coins(2_500), inDailyRotation: false),
+        .init(id: "finish.paor", name: "Gold leaf", slot: .finish, rarity: .common, rule: .coins(8_000), inDailyRotation: false),
+        // The one nobody is meant to get.
+        .init(id: "shirt.orpur", name: "Or Pur", slot: .shirt, rarity: .mythic, rule: .coins(250_000), inDailyRotation: false),
     ]
 
     public static let byId: [String: Cosmetic] = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })

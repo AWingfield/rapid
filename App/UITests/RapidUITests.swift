@@ -313,6 +313,19 @@ final class RapidUITests: XCTestCase {
         shot("09-trophies-cards")
         app.swipeUp(); app.swipeUp()
         shot("09-trophies-colla")
+        // Buy something: the parcel, then the moment.
+        let kraft = el("cosmetic.finish.kraft")
+        for _ in 0..<3 where !kraft.isHittable { app.swipeUp() }
+        if kraft.waitForExistence(timeout: 3) {
+            kraft.tap()
+            XCTAssertTrue(el("purchase.buy").waitForExistence(timeout: 5))
+            shot("09-purchase-ask")
+            el("purchase.buy").tap()
+            XCTAssertTrue(el("purchase.wear").waitForExistence(timeout: 5))
+            usleep(1_200_000)
+            shot("09-purchase-yours")
+            el("purchase.wear").tap()
+        }
         el("trophies.done").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }

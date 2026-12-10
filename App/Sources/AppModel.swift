@@ -81,6 +81,7 @@ final class AppModel {
             deck = Deck(try store.allCards())
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
+            if launch.demo == .home { profile.coins = max(profile.coins, 1_340) }
         } catch {
             show(.failed(String(localized: "Ràpid couldn't open its words. Try closing and opening it again.")))
             return
