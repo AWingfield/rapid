@@ -24,25 +24,25 @@ jobs:
 
   macos:
     name: Build (macOS, SwiftData)
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
       - name: Use Xcode 26
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26'
+          xcode-version: '27'
       - name: Build everything, including the SwiftData store
         run: swift build --build-tests
 
   ios-app:
     name: Build iOS app
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
       - name: Use Xcode 26
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26'
+          xcode-version: '27'
       - name: Build for the simulator (no signing)
         run: |
           xcodebuild -version
@@ -52,7 +52,7 @@ jobs:
 
   ui-tests:
     name: UI tests and screenshots (iPhone simulator)
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 60
     permissions:
       contents: write
@@ -61,7 +61,7 @@ jobs:
       - name: Use Xcode 26
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '26'
+          xcode-version: '27'
       - name: Pick an iPhone simulator
         id: sim
         run: |
@@ -71,10 +71,16 @@ jobs:
           d = json.load(sys.stdin)["devices"]
           ios = sorted([k for k in d if "iOS" in k], key=lambda k: [int(x) for x in k.split("iOS-")[1].split("-")])
           for rt in reversed(ios):
-              for name in ("iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro", "iPhone 16"):
+              for name in ("iPhone 18 Pro", "iPhone 18", "iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro", "iPhone 16"):
                   for dev in d[rt]:
                       if dev["name"] == name:
                           print(dev["udid"]); sys.exit()
+          # Otherwise any non-Plus/Max iPhone on the newest runtime.
+          for rt in reversed(ios):
+              for dev in d[rt]:
+                  n = dev["name"]
+                  if n.startswith("iPhone") and not any(w in n for w in ("Plus", "Max", "SE")):
+                      print(dev["udid"]); sys.exit()
           ')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$UDID" || true

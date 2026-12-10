@@ -39,7 +39,7 @@ Card ids never change once shipped. A card removed from the CSV is hidden on dev
 
 ## Running the app
 
-On a Mac with Xcode 26: copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
+On a Mac with Xcode 27 (App Store uploads need the iOS 27 SDK from April 2027): copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
 
 Without a Mac: the TestFlight workflow builds on GitHub's Macs and uploads to TestFlight on every push to `main`, or on demand from the Actions tab. It needs the repository secrets listed at the top of `.github/workflows/testflight.yml`.
 
