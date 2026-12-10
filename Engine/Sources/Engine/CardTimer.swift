@@ -51,15 +51,17 @@ public struct RoundTimer: Sendable {
         return max(s, tuning.absoluteMinSeconds)
     }
 
+    /// How far up the speed scale this round is.
+    public private(set) var speedLevel = 0
+
     public mutating func record(correct: Bool) {
         rightInARow = correct ? rightInARow + 1 : 0
-        hot = rightInARow >= tuning.hotStreakLength  // a wrong answer ends the roll
+        hot = rightInARow >= tuning.hotStreakLength
+        speedLevel = correct ? speedLevel + 1 : max(0, speedLevel - tuning.missDrop)
     }
 
-    /// 1 until 5 right in a row, then 0.90, 0.87, 0.84 … down to 0.60. Resets on a miss.
+    /// 0.95 per step up the scale: 10 right in a row is 60% of the time, 20 is 36%.
     public var rollFactor: Double {
-        guard rightInARow >= tuning.hotStreakLength else { return 1 }
-        let extra = Double(rightInARow - tuning.hotStreakLength) * tuning.rollStep
-        return max(tuning.rollFloor, tuning.hotStreakFactor - extra)
+        pow(1 - tuning.speedStep, Double(speedLevel))
     }
 }
