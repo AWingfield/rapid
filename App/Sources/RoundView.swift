@@ -17,7 +17,11 @@ struct RoundView: View {
         VStack(spacing: 16) {
             topBar
             Group {
-                if let run = round.speedRun {
+                if round.kind == .warmUp {
+                    WarmUpScene(warmth: Double(round.rightCount) / Double(max(1, min(round.newToMeet * 2, 30))),
+                                arrived: round.rightCount, misses: round.wrongCount,
+                                shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                } else if let run = round.speedRun {
                     TowerView(run: run, caught: round.caught, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
                 } else {
                     TowerView(practiceHeight: round.rightCount, misses: round.wrongCount, caught: round.caught,
@@ -94,7 +98,14 @@ struct RoundView: View {
                     Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
                 }
-                if !round.firstRound && round.phase != .intro && round.phase != .countdown { ComboMeter(multiplier: round.combo.multiplier) }
+                if round.kind == .warmUp && round.newToMeet > 0 {
+                    Text("New words \(min(round.newWords.count, round.newToMeet)) / \(round.newToMeet)")
+                        .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityIdentifier("round.newCount")
+                }
+                if !round.firstRound && round.phase != .intro && round.phase != .countdown && round.combo.multiplier > 1 {
+                    ComboMeter(multiplier: round.combo.multiplier)
+                }
             }
             Spacer()
             if let run = round.speedRun {
@@ -294,24 +305,26 @@ struct WobbleDots: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) wobbles"))
+        .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) misses"))
     }
 }
 
-/// The combo multiplier: five small pips that fill as quick answers stack up.
+/// Quick right answers in a row multiply your points. Shows only once it's going.
 struct ComboMeter: View {
     let multiplier: Int
     var body: some View {
-        HStack(spacing: 3) {
-            ForEach(1...Combo.maxMultiplier, id: \.self) { i in
-                Capsule().fill(i <= multiplier ? Paper.coral : Paper.ink.opacity(0.12)).frame(width: 12, height: 4)
-            }
-            Text("×\(multiplier)").font(.caption2.weight(.bold).monospacedDigit())
-                .foregroundStyle(multiplier > 1 ? Paper.coral : Paper.softInk)
+        HStack(spacing: 4) {
+            Image(systemName: "flame.fill").font(.caption2)
+            Text("\(multiplier)× points").font(.caption2.weight(.bold).monospacedDigit())
         }
-        .animation(.easeOut(duration: 0.2), value: multiplier)
+        .foregroundStyle(.white)
+        .padding(.horizontal, 8).padding(.vertical, 3)
+        .background(Capsule().fill(Paper.coral))
+        .contentTransition(.numericText())
+        .animation(.snappy, value: multiplier)
+        .transition(.scale.combined(with: .opacity))
         .accessibilityElement()
-        .accessibilityLabel(Text("Combo times \(multiplier)"))
+        .accessibilityLabel(Text("Combo: \(multiplier) times points"))
     }
 }
 

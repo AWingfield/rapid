@@ -41,6 +41,8 @@ final class RoundModel {
     private(set) var caught = 0
     private(set) var answered = 0
     private(set) var newWords: [String] = []
+    /// Warm-ups: the level's words not met yet when the round began.
+    let newToMeet: Int
     private(set) var missed: [RoundResult.Missed] = []
     private(set) var streak = 0
     private(set) var bestRun = 0
@@ -70,6 +72,7 @@ final class RoundModel {
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
         self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
+        newToMeet = kind == .warmUp ? app.unseenCount(level: level) : 0
         let carried = app.takeCarriedSpeed()
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
                            timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady,
