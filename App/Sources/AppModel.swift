@@ -15,6 +15,7 @@ final class AppModel {
         case failed(String)
         case round(RoundModel)
         case summary(RoundResult)
+        case levelUp(RoundResult)
         case summit(descarregat: Bool)
         case home
     }
@@ -80,6 +81,7 @@ final class AppModel {
             deck = Deck(try store.allCards())
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
+            if launch.demo == .home { profile.coins = max(profile.coins, 1_340) }
         } catch {
             show(.failed(String(localized: "Ràpid couldn't open its words. Try closing and opening it again.")))
             return
@@ -314,7 +316,30 @@ final class AppModel {
         result.tomorrow = Memory.tomorrowForecast(items.values, at: Date())
         if !result.stoppedEarly || result.answered > 0 { settleRewards(&result) }
         reminders.played()
-        show(.summary(result))
+        if result.speedRun?.cleared == true { show(.levelUp(result)) } else { show(.summary(result)) }
+    }
+
+    /// Keep the session's speed for the next round (a few steps easier), opened with a countdown.
+    @ObservationIgnored private var carriedSpeed: Int?
+    func carry(_ result: RoundResult) { carriedSpeed = result.carriedSpeed }
+    func takeCarriedSpeed() -> Int? { defer { carriedSpeed = nil }; return carriedSpeed }
+
+    /// Level-up screen, cross: end the session with this round's summary.
+    func levelUpClose(_ result: RoundResult) {
+        if case .levelUp = screen { show(.summary(result)) }
+    }
+
+    /// Level-up screen, Continue: straight into the next level, unless this was the top
+    /// (or a big unlock is waiting), which goes through the summary first.
+    func levelUpContinue(_ result: RoundResult) {
+        guard case .levelUp = screen else { return }
+        let bigUnlock = result.rewards?.unlocked.contains { $0.id == "trophy.carregat" || $0.id == "finish.trencadis" } ?? false
+        if result.level < deck.maxLevel && !tower.isDown && !bigUnlock {
+            carry(result)
+            play(level: result.level + 1)
+        } else {
+            show(.summary(result))
+        }
     }
 
     private func settleRewards(_ result: inout RoundResult) {
@@ -465,6 +490,10 @@ struct RoundResult {
     /// Filled in by the app: reviews due in the next 24 hours.
     var tomorrow = 0
     var stats = RoundStats()
+    /// Where the next round in this session starts on the speed scale.
+    var carriedSpeed = 0
+    /// Right answers in under a second.
+    var lightning = 0
     var rewards: RoundRewards?
     var almost: [AlmostYours] = []
 }

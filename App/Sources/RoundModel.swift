@@ -10,6 +10,8 @@ final class RoundModel {
     enum Phase: Equatable {
         /// Speed runs open on a short intro card.
         case intro
+        /// Carrying on from the last level: 3, 2, 1, go.
+        case countdown
         case asking
         case feedback(picked: String?, correct: Bool)
     }
@@ -35,8 +37,20 @@ final class RoundModel {
     private(set) var lastEvent: SpeedRun.Event?
     private(set) var rightCount = 0
     private(set) var wrongCount = 0
+    /// Castellers in the pinya: a miss knocks one off the tower, a right answer climbs one back.
+    private(set) var caught = 0
     private(set) var answered = 0
     private(set) var newWords: [String] = []
+    /// Right answers in under a second.
+    private(set) var lightning = 0
+    /// How far up the speed scale: one step per right answer, a miss drops four. No top.
+    private(set) var speedLevel = 0
+    /// Warm-ups: the level's words not met yet when the round began.
+    let newToMeet: Int
+    /// About how many cards this warm-up or review holds, for the header. Nil for speed runs and round one.
+    let plannedCards: Int?
+    /// Cards shown so far.
+    private(set) var shownCount = 0
     private(set) var missed: [RoundResult.Missed] = []
     private(set) var streak = 0
     private(set) var bestRun = 0
@@ -66,10 +80,25 @@ final class RoundModel {
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
         self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
+        newToMeet = kind == .warmUp ? app.unseenCount(level: level) : 0
+        switch kind {
+        case .warmUp: plannedCards = firstRound ? nil : Tuning.standard.warmUpMaxCards
+        case .review, .blitz:
+            let pool = onlyLevel.map { app.deck.cards(level: $0).count } ?? app.dueCount
+            plannedCards = max(1, min(Tuning.standard.reviewRoundSize, pool))
+        case .speedRun: plannedCards = nil
+        }
+        let carried = app.takeCarriedSpeed()
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
-                           timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady)
+                           timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady,
+                           speedLevel: carried ?? 0)
+        speedLevel = carried ?? 0
         if kind == .speedRun {
             speedRun = SpeedRun(total: tuning.speedRunLevelCards + tuning.speedRunRecentCards, steady: steady)
+        }
+        if carried != nil {
+            phase = .countdown
+        } else if kind == .speedRun {
             phase = .intro
         } else {
             advance()
@@ -79,7 +108,7 @@ final class RoundModel {
     var relaxed: Bool { app?.profile.relaxedMode ?? false }
 
     func begin() {
-        guard phase == .intro else { return }
+        guard phase == .intro || phase == .countdown else { return }
         advance()
     }
 
@@ -92,9 +121,12 @@ final class RoundModel {
         let now = Date()
         guard let next = session.next(at: now) else { end(stopped: false); return }
         card = next
+        shownCount += 1
         phase = .asking
         cardStartedAt = now
         (timeLimit, timerCanRunOut) = limit(for: next)
+        // UI tests tap slowly on CI simulators: give them time so a slow tap isn't a miss.
+        if app?.launch.uiTesting == true, let t = timeLimit { timeLimit = max(t, 4) }
         if timerCanRunOut, let limit = timeLimit {
             let shown = next
             pending = Task { [weak self] in
@@ -162,17 +194,21 @@ final class RoundModel {
             if option != nil && ms < 2000 { stats.fast += 1 }
             if card.freshness < tuning.blockCracked && card.freshness > 0 { stats.revived += 1 }
             rightCount += 1
+            caught = max(0, caught - 1)
             streak += 1
             bestRun = max(bestRun, streak)
             if option != nil { fastestMs = min(fastestMs ?? ms, ms) }
+            if option != nil && ms < Self.lightningMs { lightning += 1 }
         } else {
             streak = 0
             wrongCount += 1
+            caught += 1
             if missedIds.insert(card.card.id).inserted {
                 missed.append(.init(english: card.card.english, catalan: card.card.catalan, picked: option))
             }
         }
         timer.record(correct: outcome.correct)
+        speedLevel = timer.speedLevel
         if var run = speedRun {
             lastEvent = run.record(correct: outcome.correct, isRetry: card.isRetry)
             speedRun = run
@@ -196,6 +232,9 @@ final class RoundModel {
     /// Stop now. Everything answered so far is already saved.
     func stop() { end(stopped: true) }
 
+    /// A lightning answer: right in under a second.
+    static let lightningMs = 1000
+
     private func end(stopped: Bool) {
         pending?.cancel()
         guard let app else { return }
@@ -209,7 +248,7 @@ final class RoundModel {
             kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
             rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
             answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
-            stoppedEarly: stopped, stats: stats))
+            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed, lightning: lightning))
     }
 
     // MARK: For the view

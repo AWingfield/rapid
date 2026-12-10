@@ -3,71 +3,329 @@ import Game
 
 /// What a shared picture shows. No name, no missed words, no personal data.
 enum ShareSubject {
-    case score(title: String, score: String, level: Int)
+    case score(title: String, score: String, level: Int, height: Int)
     case punch(Punch)
     case summit(String)
     case badge(Track)
 
+    /// Short alt text and file title.
     var line: String {
         switch self {
-        case .score(let title, let score, let level): "\(title) \(score) · Level \(level)"
+        case .score(_, _, let level, _): "Level \(level)"
         case .punch(let p): "\(p.track.name): hole \(p.hole)"
         case .summit(let name): name
         case .badge(let t): "\(t.name): full card"
         }
     }
+
+    /// The text that goes with the picture in messages.
+    var message: String {
+        switch self {
+        case .score(let title, let score, let level, _):
+            title == "Caigut" ? "Level \(level) knocked my tower down. Learning Catalan on Ràpid."
+                              : "\(score) on level \(level). Learning Catalan on Ràpid. Can you beat it?"
+        case .punch(let p): "\(Self.brag(p.track, hole: p.hole)). Learning Catalan on Ràpid."
+        case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
+        case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
+        }
+    }
+
+    /// "50 answers under 2 seconds": the number the hole stands for, in plain words.
+    static func brag(_ t: Track, hole: Int) -> String {
+        let n = t.holes[max(0, min(9, hole - 1))]
+        return "\(n.formatted()) \(Self.noun(t, n))"
+    }
+
+    static func noun(_ t: Track, _ n: Int) -> String {
+        switch t {
+        case .sessions: n == 1 ? "session played" : "sessions played"
+        case .daysPlayed: n == 1 ? "day played" : "days played"
+        case .topStrength: "words at top strength"
+        case .perfectRuns: n == 1 ? "perfect speed run" : "perfect speed runs"
+        case .fastAnswers: "answers under 2 seconds"
+        case .levelsCleared: n == 1 ? "tower level cleared" : "tower levels cleared"
+        case .correctAnswers: "right answers"
+        case .festivals: n == 1 ? "festival" : "seasons and festivals"
+        case .rescued: "words rescued"
+        case .secret: "secret holes"
+        }
+    }
 }
 
-/// The story-sized picture, drawn on the phone.
+/// The story-sized picture (1080 × 1920), drawn on the phone.
+/// Built for Instagram and WhatsApp stories: one hero, one big brag line, the name, and nothing
+/// important in the top 250 or bottom 340 pixels where the apps put their own buttons.
 struct ShareCard: View {
     let subject: ShareSubject
 
+    static let cream = Color(red: 0.99, green: 0.95, blue: 0.86)
+    static let night = Color(red: 0.13, green: 0.17, blue: 0.24)
+
     var body: some View {
         ZStack {
-            Paper.background
-            VStack(spacing: 60) {
-                Spacer()
-                Group {
-                    switch subject {
-                    case .score(let title, let score, _):
-                        VStack(spacing: 24) {
-                            Text(verbatim: title).font(.system(size: 150, weight: .heavy, design: .serif))
-                            Text(verbatim: score).font(.system(size: 120, weight: .bold).monospacedDigit())
-                        }
-                    case .punch(let p):
-                        PunchCardView(track: p.track, punched: p.hole, highlight: nil).frame(width: 860)
-                    case .summit(let name):
-                        VStack(spacing: 30) {
-                            Image(systemName: "trophy.fill").font(.system(size: 300)).foregroundStyle(Paper.gold)
-                            Text(verbatim: name).font(.system(size: 130, weight: .heavy, design: .serif))
-                        }
-                    case .badge(let t):
-                        PunchCardView(track: t, punched: 10, highlight: nil).frame(width: 860)
-                    }
-                }
-                .foregroundStyle(Paper.ink)
-                Text(verbatim: subject.line).font(.system(size: 54, weight: .semibold)).foregroundStyle(Paper.softInk)
-                Spacer()
-                Text(verbatim: "Ràpid").font(.system(size: 64, weight: .heavy, design: .serif)).foregroundStyle(Paper.coral)
-                    .padding(.bottom, 90)
+            ShareBackdrop(gold: isGold)
+            VStack(spacing: 0) {
+                Color.clear.frame(height: 250)           // top safe zone
+                header
+                Spacer(minLength: 30)
+                hero
+                Spacer(minLength: 30)
+                brag
+                Spacer(minLength: 40)
+                footer
+                Color.clear.frame(height: 340)           // bottom safe zone
             }
-            .padding(80)
+            .padding(.horizontal, 80)
         }
         .frame(width: 1080, height: 1920)
+        .environment(\.colorScheme, .light)
     }
+
+    private var isGold: Bool {
+        switch subject {
+        case .summit, .badge: true
+        case .punch(let p): p.hole == 10
+        case .score: false
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: 22) {
+            Text(verbatim: "Ràpid")
+                .font(.system(size: 64, weight: .heavy, design: .serif))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 34).padding(.vertical, 10)
+                .background(Rectangle().fill(Paper.coral))
+                .overlay(Rectangle().stroke(.white, lineWidth: 6))
+                .rotationEffect(.degrees(-3))
+                .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 6)
+            Text(verbatim: "I'm learning Catalan")
+                .font(.system(size: 40, weight: .bold))
+                .foregroundStyle(Self.cream)
+            Spacer(minLength: 0)
+        }
+    }
+
+    @ViewBuilder private var hero: some View {
+        switch subject {
+        case .score(let title, let score, let level, let height):
+            ZStack(alignment: .topTrailing) {
+                VStack(spacing: 6) {
+                    Text(verbatim: "LEVEL \(level)")
+                        .font(.system(size: 44, weight: .heavy)).tracking(8)
+                        .foregroundStyle(Paper.coral)
+                    Text(verbatim: score)
+                        .font(.system(size: 230, weight: .heavy, design: .serif).monospacedDigit())
+                        .minimumScaleFactor(0.5).lineLimit(1)
+                        .foregroundStyle(Paper.ink)
+                    TowerView(practiceHeight: height, misses: 0, caught: 0, shirt: Paper.coral)
+                        .frame(height: 520)
+                }
+                .padding(44)
+                .background(PaperSheet())
+                .rotationEffect(.degrees(-2))
+                StampBadge(text: title, colour: title == "Caigut" ? Paper.wrong : Paper.right)
+                    .rotationEffect(.degrees(12))
+                    .offset(x: 30, y: -50)
+            }
+        case .punch(let p):
+            VStack(spacing: 34) {
+                BigNumber(p.track.holes[max(0, min(9, p.hole - 1))])
+                PunchCardView(track: p.track, punched: p.hole, highlight: nil)
+                    .frame(width: 900)
+                    .rotationEffect(.degrees(-4))
+                    .shadow(color: .black.opacity(0.4), radius: 0, x: 10, y: 14)
+            }
+        case .badge(let t):
+            VStack(spacing: 34) {
+                BigNumber(t.holes[9])
+                PunchCardView(track: t, punched: 10, highlight: nil)
+                    .frame(width: 900)
+                    .rotationEffect(.degrees(3))
+                    .shadow(color: .black.opacity(0.4), radius: 0, x: 10, y: 14)
+            }
+        case .summit(let name):
+            VStack(spacing: 20) {
+                Image(systemName: "trophy.fill")
+                    .font(.system(size: 420))
+                    .foregroundStyle(LinearGradient(colors: [Color(red: 1, green: 0.88, blue: 0.5), Paper.gold, Color(red: 0.7, green: 0.48, blue: 0.1)],
+                                                    startPoint: .top, endPoint: .bottom))
+                    .shadow(color: .black.opacity(0.35), radius: 0, x: 10, y: 12)
+                Text(verbatim: name)
+                    .font(.system(size: 170, weight: .heavy, design: .serif))
+                    .foregroundStyle(Self.cream)
+                    .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 6)
+            }
+        }
+    }
+
+    private var brag: some View {
+        let text: String = switch subject {
+        case .score(let title, _, _, _): title == "Caigut" ? "The tower fell. Next time." : "Can you beat it?"
+        case .punch(let p): ShareSubject.noun(p.track, p.track.holes[max(0, min(9, p.hole - 1))])
+        case .badge(let t): ShareSubject.noun(t, t.holes[9]) + ". Full card."
+        case .summit: "Every level of the castell"
+        }
+        return Text(verbatim: text)
+            .font(.system(size: 72, weight: .heavy, design: .serif))
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Self.cream)
+            .shadow(color: .black.opacity(0.3), radius: 0, x: 4, y: 4)
+            .frame(maxWidth: .infinity)
+    }
+
+    private var footer: some View {
+        HStack(spacing: 18) {
+            Image(systemName: "bolt.fill").font(.system(size: 40)).foregroundStyle(Paper.coral)
+            Text(verbatim: "Learn Catalan free on iPhone").font(.system(size: 40, weight: .bold))
+        }
+        .foregroundStyle(Self.night)
+        .padding(.horizontal, 48).padding(.vertical, 26)
+        .background(Capsule().fill(Self.cream))
+        .overlay(Capsule().stroke(.white, lineWidth: 5))
+        .shadow(color: .black.opacity(0.25), radius: 0, x: 5, y: 6)
+    }
+}
+
+/// A huge cream number with a hard paper shadow.
+private struct BigNumber: View {
+    let n: Int
+    init(_ n: Int) { self.n = n }
+    var body: some View {
+        Text(verbatim: n.formatted())
+            .font(.system(size: 260, weight: .heavy, design: .serif).monospacedDigit())
+            .minimumScaleFactor(0.5).lineLimit(1)
+            .foregroundStyle(ShareCard.cream)
+            .shadow(color: .black.opacity(0.35), radius: 0, x: 10, y: 10)
+    }
+}
+
+/// A cream sheet of paper with a white die-cut edge and a hard shadow.
+private struct PaperSheet: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 36)
+            .fill(ShareCard.cream)
+            .overlay(RoundedRectangle(cornerRadius: 36).stroke(.white, lineWidth: 10))
+            .shadow(color: .black.opacity(0.35), radius: 0, x: 12, y: 16)
+    }
+}
+
+/// A rubber-stamp word: Carregat! or Caigut.
+private struct StampBadge: View {
+    let text: String
+    let colour: Color
+    var body: some View {
+        Text(verbatim: text)
+            .font(.system(size: 76, weight: .heavy, design: .serif))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 36).padding(.vertical, 14)
+            .background(RoundedRectangle(cornerRadius: 14).fill(colour))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: 7))
+            .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 8)
+    }
+}
+
+/// Dusk over the plaça in cut paper: sky, sun rays, rooftops with white edges, paper grain.
+struct ShareBackdrop: View {
+    var gold = false
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            let sky: [Color] = gold
+                ? [Color(red: 0.20, green: 0.16, blue: 0.30), Color(red: 0.55, green: 0.28, blue: 0.32), Paper.gold]
+                : [Paper.sky, Color(red: 0.42, green: 0.30, blue: 0.40), Paper.coral, Color(red: 0.93, green: 0.62, blue: 0.36)]
+            ctx.fill(Path(CGRect(origin: .zero, size: size)),
+                     with: .linearGradient(Gradient(colors: sky), startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
+            // Sun rays from behind the hero.
+            let c = CGPoint(x: w / 2, y: h * 0.47)
+            for i in 0..<18 {
+                let a = Double(i) / 18 * 2 * .pi
+                var p = Path()
+                p.move(to: c)
+                p.addLine(to: CGPoint(x: c.x + cos(a - 0.07) * 2000, y: c.y + sin(a - 0.07) * 2000))
+                p.addLine(to: CGPoint(x: c.x + cos(a + 0.07) * 2000, y: c.y + sin(a + 0.07) * 2000))
+                p.closeSubpath()
+                ctx.fill(p, with: .color(.white.opacity(gold ? 0.09 : 0.06)))
+            }
+            ctx.fill(Path(ellipseIn: CGRect(x: c.x - 420, y: c.y - 420, width: 840, height: 840)),
+                     with: .radialGradient(Gradient(colors: [.white.opacity(0.22), .clear]), center: c, startRadius: 0, endRadius: 420))
+            // Rooftops, two layers, cut paper with white edges.
+            for layer in 0..<2 {
+                let base = h - (layer == 0 ? 330 : 190)
+                let colour = layer == 0 ? Color(red: 0.30, green: 0.22, blue: 0.30).opacity(0.85) : ShareCard.night
+                var path = Path()
+                path.move(to: CGPoint(x: 0, y: h))
+                var x = -20.0; var i = layer * 3
+                while x < w + 40 {
+                    let bw = 110.0 + Double((i * 37) % 70)
+                    let bh = 60.0 + Double((i * 53) % 120)
+                    path.addLine(to: CGPoint(x: x, y: base - bh))
+                    if i % 4 == 1 {   // a little bell tower
+                        path.addLine(to: CGPoint(x: x + bw * 0.35, y: base - bh))
+                        path.addLine(to: CGPoint(x: x + bw * 0.35, y: base - bh - 90))
+                        path.addLine(to: CGPoint(x: x + bw * 0.5, y: base - bh - 130))
+                        path.addLine(to: CGPoint(x: x + bw * 0.65, y: base - bh - 90))
+                        path.addLine(to: CGPoint(x: x + bw * 0.65, y: base - bh))
+                    }
+                    path.addLine(to: CGPoint(x: x + bw, y: base - bh))
+                    x += bw; i += 1
+                }
+                path.addLine(to: CGPoint(x: w, y: h))
+                path.closeSubpath()
+                ctx.stroke(path, with: .color(.white.opacity(0.9)), lineWidth: 8)
+                ctx.fill(path, with: .color(colour))
+            }
+            // Paper grain.
+            var g = SplitMix(seed: 11)
+            for _ in 0..<1400 {
+                let x = Double(g.next() % 10_800) / 10
+                let y = Double(g.next() % 19_200) / 10
+                ctx.fill(Path(CGRect(x: x, y: y, width: 2, height: 2)), with: .color(.white.opacity(0.05)))
+            }
+        }
+    }
+}
+
+/// UI tests only: every share picture, scaled to fit, for screenshots.
+struct ShareGallery: View {
+    let index: Int
+    static let subjects: [ShareSubject] = [
+        .score(title: "Carregat!", score: "28 / 30", level: 5, height: 28),
+        .punch(Punch(track: .fastAnswers, hole: 2)),
+        .badge(.topStrength),
+        .summit("Carregat"),
+    ]
+    var body: some View {
+        GeometryReader { geo in
+            let s = min(geo.size.width / 1080, geo.size.height / 1920)
+            ShareCard(subject: Self.subjects[index % Self.subjects.count])
+                .scaleEffect(s)
+                .frame(width: geo.size.width, height: geo.size.height)
+        }
+        .ignoresSafeArea()
+        .accessibilityIdentifier("share.gallery")
+    }
+}
+
+extension EnvironmentValues {
+    /// Called when a Share button is tapped, so a running story can pause under the share sheet.
+    @Entry var shareStarted: () -> Void = {}
 }
 
 /// A small Share button. Draws the picture when tapped and opens the share sheet.
 struct ShareButton: View {
     let subject: ShareSubject
     @State private var image: Image?
+    @Environment(\.shareStarted) private var shareStarted
 
     var body: some View {
         Group {
             if let image {
-                ShareLink(item: image, preview: SharePreview(Text(verbatim: "Ràpid"), image: image)) {
+                ShareLink(item: image, subject: Text(verbatim: "Ràpid"), message: Text(verbatim: subject.message),
+                          preview: SharePreview(Text(verbatim: subject.line), image: image)) {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
+                .simultaneousGesture(TapGesture().onEnded { shareStarted() })
             } else {
                 ProgressView()
             }

@@ -11,8 +11,12 @@ struct SummaryView: View {
     @State private var index = 0
     /// Seconds shown of the current card. Holding a finger down pauses it, like stories.
     @State private var elapsed: Double = 0
-    @State private var paused = false
+    /// Held down right now.
+    @State private var holding = false
+    /// Paused with the button, or by sharing. Stays until play or a tap.
+    @State private var userPaused = false
     @State private var pressStart: Date?
+    private var paused: Bool { holding || userPaused }
 
     enum Story: Hashable { case score, fixThese, newWords, punch, almost, end }
 
@@ -29,7 +33,11 @@ struct SummaryView: View {
 
     private let tick = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
+    /// Stopped before answering anything: nothing to recap.
+    var stoppedEmpty: Bool { result.stoppedEarly && result.answered == 0 && result.newWords.isEmpty }
+
     var stories: [Story] {
+        if stoppedEmpty { return [.end] }
         var s: [Story] = [.score]
         if !result.missed.isEmpty { s.append(.fixThese) }
         if !result.newWords.isEmpty { s.append(.newWords) }
@@ -43,14 +51,30 @@ struct SummaryView: View {
         let stories = stories
         VStack(spacing: 12) {
             HStack(spacing: 4) {
-                ForEach(stories.indices, id: \.self) { i in
+                ForEach(stories.count > 1 ? Array(stories.indices) : [], id: \.self) { i in
                     Segment(fill: i < index ? 1 : (i == index ? (seconds(stories[i]).map { min(1, elapsed / $0) } ?? 1) : 0))
                 }
             }
             .frame(height: 3)
             .accessibilityHidden(true)
             HStack {
+                if index > 0 {
+                    Button { go(to: index - 1) } label: {
+                        Image(systemName: "chevron.left").font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                    }
+                    .foregroundStyle(Paper.ink)
+                    .accessibilityLabel(Text("Back"))
+                    .accessibilityIdentifier("summary.back")
+                }
                 Spacer()
+                if seconds(stories[index]) != nil {
+                    Button { userPaused.toggle() } label: {
+                        Image(systemName: userPaused ? "play.fill" : "pause.fill").font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                    }
+                    .foregroundStyle(Paper.ink)
+                    .accessibilityLabel(Text(userPaused ? "Play" : "Pause"))
+                    .accessibilityIdentifier("summary.pause")
+                }
                 if stories[index] != .end {
                     Button { go(to: stories.count - 1) } label: {
                         Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44)
@@ -74,6 +98,7 @@ struct SummaryView: View {
             .accessibilityAction(named: Text("Next")) { go(to: index + 1) }
         }
         .padding(20)
+        .environment(\.shareStarted) { userPaused = true }
         .onReceive(tick) { _ in
             guard !paused, !app.launch.uiTesting, let limit = seconds(stories[index]) else { return }
             elapsed += 0.05
@@ -86,12 +111,12 @@ struct SummaryView: View {
         DragGesture(minimumDistance: 0)
             .onChanged { _ in
                 if pressStart == nil { pressStart = Date() }
-                paused = true
+                holding = true
             }
             .onEnded { value in
                 let held = pressStart.map { Date().timeIntervalSince($0) } ?? 0
                 pressStart = nil
-                paused = false
+                holding = false
                 guard held < 0.3 else { return }
                 guard abs(value.translation.width) < 30, abs(value.translation.height) < 30 else { return }
                 if value.location.x < 120 { go(to: index - 1) } else { go(to: index + 1) }
@@ -101,6 +126,7 @@ struct SummaryView: View {
     private func go(to i: Int) {
         let i = min(max(i, 0), stories.count - 1)
         elapsed = 0
+        userPaused = false
         guard i != index else { return }
         index = i
     }
@@ -130,7 +156,7 @@ struct SummaryView: View {
                 Text("\(run.score) / \(run.total)").font(.system(size: 40, weight: .bold).monospacedDigit())
                 stats
                 ShareButton(subject: .score(title: run.cleared ? "Carregat!" : "Caigut", score: "\(run.score) / \(run.total)",
-                                            level: result.level))
+                                            level: result.level, height: run.score))
                     .padding(.top, 8)
             } else if result.rebuild {
                 Big(result.backUp.isEmpty ? "Nearly there" : "Back up")
@@ -156,7 +182,8 @@ struct SummaryView: View {
         HStack(spacing: 28) {
             if let coins = result.rewards?.totalCoins, coins > 0 { Stat(value: "+\(coins)", label: "coins") }
             if result.bestRun > 1 { Stat(value: "\(result.bestRun)", label: "in a row") }
-            if let ms = result.fastestMs {
+            if result.lightning > 0 { Stat(value: "\(result.lightning)", label: "lightning") }
+            if result.lightning == 0, let ms = result.fastestMs {
                 Stat(value: (Double(ms) / 1000).formatted(.number.precision(.fractionLength(1))) + " s", label: "fastest")
             }
         }
@@ -227,7 +254,8 @@ struct SummaryView: View {
         StoryCard {
             if let got = result.rewards?.unlocked.first ?? result.rewards?.dailyBonus {
                 Text("Yours").font(.title2.weight(.bold))
-                CosmeticSwatch(cosmetic: got).frame(width: 120, height: 120)
+                // Fully unwrapped: the paper peels all the way off.
+                KraftParcel(cosmetic: got, peeled: 1).frame(width: 140, height: 140)
                 Text(verbatim: got.name).font(.title3.weight(.semibold))
                 if result.rewards?.dailyBonus?.id == got.id { Text("Today's gift").font(.callout).foregroundStyle(Paper.softInk) }
             } else if let a = result.almost.first {
@@ -239,7 +267,7 @@ struct SummaryView: View {
                 if result.almost.count > 1 {
                     let b = result.almost[1]
                     HStack(spacing: 10) {
-                        KraftPeek(item: b).frame(width: 44, height: 44)
+                        KraftPeek(item: b, animated: false).frame(width: 44, height: 44)
                         Text(verbatim: "\(b.cosmetic.name)  \(b.have) / \(b.need)").font(.footnote).foregroundStyle(Paper.softInk)
                     }
                     .padding(.top, 10)
@@ -257,6 +285,7 @@ struct SummaryView: View {
                                : ("Good try", "Every round makes your words stronger.")
         }
         if result.rebuild { return ("Well done", "Your tower is getting stronger.") }
+        if stoppedEmpty { return ("Stopped", "Come back any time.") }
         if result.stoppedEarly { return ("See you soon", "Every answer counts.") }
         return ("Well done", "Your words are stronger now. Keep going.")
     }
@@ -290,6 +319,12 @@ struct SummaryView: View {
                     if app.dueCount > 0 {
                         PaperButton(title: "Review round", prominent: false) { app.startReview() }
                     }
+                    PaperButton(title: "Done", prominent: false) { app.summaryDone(result) }
+                        .accessibilityIdentifier("summary.done")
+                } else if result.kind == .warmUp && !result.stoppedEarly && !app.tower.isDown {
+                    // Warm-up done: keep the session moving towards this level's speed run.
+                    PaperButton(title: "Keep going") { app.carry(result); app.play(level: result.level) }
+                        .accessibilityIdentifier("summary.keepGoing")
                     PaperButton(title: "Done", prominent: false) { app.summaryDone(result) }
                         .accessibilityIdentifier("summary.done")
                 } else {

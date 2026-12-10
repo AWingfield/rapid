@@ -16,13 +16,25 @@ struct RoundView: View {
     private var roundBody: some View {
         VStack(spacing: 16) {
             topBar
-            if let run = round.speedRun {
-                TowerView(run: run, event: round.lastEvent,
-                          shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
-                    .frame(height: 220)
+            Group {
+                if round.kind == .warmUp {
+                    WarmUpScene(warmth: Double(round.rightCount) / Double(max(1, min(round.newToMeet * 2, 30))),
+                                arrived: round.rightCount, misses: round.wrongCount,
+                                shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                } else if let run = round.speedRun {
+                    TowerView(run: run, caught: round.caught, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                } else {
+                    TowerView(practiceHeight: round.rightCount, misses: round.wrongCount, caught: round.caught,
+                              shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
+                }
             }
+            // The tower gives way first when a long phrase needs the room.
+            .frame(minHeight: 90, idealHeight: 220, maxHeight: 220)
+            .layoutPriority(-1)
             Spacer(minLength: 0)
-            if round.phase == .intro {
+            if round.phase == .countdown {
+                Countdown { round.begin() }
+            } else if round.phase == .intro {
                 ScrollView {
                     SpeedRunIntro(level: round.level, steady: round.steady) { round.begin() }
                 }
@@ -38,6 +50,10 @@ struct RoundView: View {
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 16)
+        .overlay { LightningFlash(trigger: round.lightning) }
+        .sensoryFeedback(trigger: round.lightning) { (_: Int, _: Int) -> SensoryFeedback? in
+            app.profile.hapticsOn ? .impact(flexibility: .rigid, intensity: 1) : nil
+        }
         .overlay {
             if round.speedRun?.fallen == true {
                 // Dim the card behind so the banner reads cleanly.
@@ -65,7 +81,7 @@ struct RoundView: View {
     // MARK: Parts
 
     private var topBar: some View {
-        topBarContent.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        topBarContent.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private var topBarContent: some View {
@@ -84,11 +100,24 @@ struct RoundView: View {
             VStack(spacing: 1) {
                 Text(round.title).font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
                     .lineLimit(1).minimumScaleFactor(0.6)
-                if let run = round.speedRun, round.phase != .intro {
+                if let run = round.speedRun, round.phase != .intro, round.phase != .countdown {
                     Text("\(min(run.answered + 1, run.total)) / \(run.total)").font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityLabel(Text("Card \(min(run.answered + 1, run.total)) of \(run.total)"))
                 }
-                if !round.firstRound && round.phase != .intro { ComboMeter(multiplier: round.combo.multiplier) }
+                if let planned = round.plannedCards, round.phase != .countdown {
+                    Text("\(min(max(round.shownCount, 1), planned)) / \(planned)")
+                        .font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityLabel(Text("Card \(min(max(round.shownCount, 1), planned)) of about \(planned)"))
+                        .accessibilityIdentifier("round.count")
+                }
+                if round.kind == .warmUp && round.newToMeet > 0 {
+                    Text("New words \(min(round.newWords.count, round.newToMeet)) / \(round.newToMeet)")
+                        .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Paper.softInk)
+                        .accessibilityIdentifier("round.newCount")
+                }
+                if !round.firstRound && round.phase != .intro && round.phase != .countdown && round.speedLevel > 1 {
+                    SpeedMeter(level: round.speedLevel)
+                }
             }
             Spacer()
             if let run = round.speedRun {
@@ -115,15 +144,23 @@ struct RoundView: View {
                 .font(.system(.largeTitle, design: .serif).weight(.semibold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Paper.ink)
-                .minimumScaleFactor(0.6)
+                .lineLimit(3)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
             if showHelp {
                 VStack(spacing: 4) {
                     if card.isFirstSight || wrongFeedback {
                         Text(card.card.catalan).font(.title3.weight(.semibold)).foregroundStyle(Paper.right)
+                            .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
                     }
                     Text(card.card.hint).font(.callout.monospaced()).foregroundStyle(Paper.softInk)
+                        .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+                    if card.card.hint.lowercased().contains("ny") {
+                        Text("ny as in canyon").font(.caption).foregroundStyle(Paper.softInk)
+                    }
                     if let hook = card.card.hook {
                         Text(hook).font(.callout).italic().foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+                            .lineLimit(3).minimumScaleFactor(0.8)
                     }
                     if showDetails, let note = card.card.note {
                         Text(note).font(.footnote).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
@@ -133,7 +170,7 @@ struct RoundView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, 18)
         .padding(.horizontal, 16)
         .paperCut()
         .overlay {
@@ -176,7 +213,7 @@ struct RoundView: View {
     private func state(of option: String, in card: PlannedCard) -> OptionButton.Style {
         let isAnswer = option == card.card.catalan
         switch round.phase {
-        case .intro: return .normal
+        case .intro, .countdown: return .normal
         case .asking:
             if card.isFirstSight { return isAnswer ? .glow : .dimmed }
             return .normal
@@ -216,6 +253,8 @@ struct OptionButton: View {
                     .font(.title3.weight(.medium))
                     .foregroundStyle(foreground)
                     .multilineTextAlignment(.leading)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 8)
                 switch style {
                 case .right: Image(systemName: "checkmark.circle.fill").foregroundStyle(.white)
@@ -261,6 +300,7 @@ struct TimerBar: View {
     let start: Date
     let limit: Double?
     let frozenAt: Date?
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: frozenAt != nil || limit == nil)) { context in
@@ -269,10 +309,43 @@ struct TimerBar: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Paper.ink.opacity(0.08))
-                    Capsule().fill(remaining < 0.25 ? Paper.wrong : Paper.coral)
+                    TimerFill(style: app.equipped(.timer), low: remaining < 0.25)
                         .frame(width: geo.size.width * remaining)
+                        .clipShape(Capsule())
                 }
             }
+        }
+    }
+}
+
+/// The timer bar's fill, in the equipped style.
+struct TimerFill: View {
+    let style: String
+    let low: Bool
+    var body: some View {
+        let base = low ? Paper.wrong : Paper.coral
+        switch style {
+        case "timer.rope":
+            // Twisted rope: diagonal strands.
+            Canvas { ctx, size in
+                ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(low ? Paper.wrong : Color(red: 0.62, green: 0.45, blue: 0.28)))
+                var x = -size.height
+                while x < size.width {
+                    var p = Path()
+                    p.move(to: CGPoint(x: x, y: size.height)); p.addLine(to: CGPoint(x: x + size.height, y: 0))
+                    ctx.stroke(p, with: .color(.white.opacity(0.45)), lineWidth: 2)
+                    x += 6
+                }
+            }
+        case "timer.ribbon":
+            base.overlay(Rectangle().fill(.white.opacity(0.7)).frame(height: 1.5), alignment: .center)
+        case "timer.faixa":
+            (low ? Paper.wrong : Color(red: 0.12, green: 0.12, blue: 0.13))
+                .overlay(HStack(spacing: 10) { ForEach(0..<40, id: \.self) { _ in Rectangle().fill(.white.opacity(0.18)).frame(width: 1) } })
+        case "timer.gold":
+            if low { Paper.wrong } else { GoldFoil(cornerRadius: 0) }
+        default:
+            base
         }
     }
 }
@@ -288,24 +361,86 @@ struct WobbleDots: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) wobbles"))
+        .accessibilityLabel(Text("\(wobbles) of \(SpeedRun.allowedWobbles) misses"))
     }
 }
 
-/// The combo multiplier: five small pips that fill as quick answers stack up.
-struct ComboMeter: View {
-    let multiplier: Int
+/// The speed scale: climbs one step with every right answer and has no top.
+/// The chip heats from coral to deep red and gets more flames as it climbs.
+struct SpeedMeter: View {
+    let level: Int
+    private var heat: Double { min(1, Double(level) / 25) }
     var body: some View {
         HStack(spacing: 3) {
-            ForEach(1...Combo.maxMultiplier, id: \.self) { i in
-                Capsule().fill(i <= multiplier ? Paper.coral : Paper.ink.opacity(0.12)).frame(width: 12, height: 4)
+            ForEach(0..<min(3, 1 + level / 10), id: \.self) { _ in
+                Image(systemName: "flame.fill").font(.caption2)
             }
-            Text("×\(multiplier)").font(.caption2.weight(.bold).monospacedDigit())
-                .foregroundStyle(multiplier > 1 ? Paper.coral : Paper.softInk)
+            Text("Speed \(level)").font(.caption2.weight(.bold).monospacedDigit())
         }
-        .animation(.easeOut(duration: 0.2), value: multiplier)
+        .foregroundStyle(.white)
+        .padding(.horizontal, 8).padding(.vertical, 3)
+        .background(Capsule().fill(Paper.coral.mix(with: Color(red: 0.45, green: 0.05, blue: 0.08), by: heat)))
+        .contentTransition(.numericText())
+        .animation(.snappy, value: level)
+        .transition(.scale.combined(with: .opacity))
         .accessibilityElement()
-        .accessibilityLabel(Text("Combo times \(multiplier)"))
+        .accessibilityLabel(Text("Speed \(level)"))
+        .accessibilityIdentifier("round.speed")
+    }
+}
+
+/// A lightning answer: a gold flash across the screen and a bolt that pops and fades.
+struct LightningFlash: View {
+    let trigger: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var on = false
+
+    var body: some View {
+        ZStack {
+            Paper.gold.opacity(on ? 0.22 : 0).ignoresSafeArea()
+            Image(systemName: "bolt.fill")
+                .font(.system(size: 96, weight: .black))
+                .foregroundStyle(Paper.gold)
+                .shadow(color: .white, radius: 0, x: 3, y: 3)
+                .scaleEffect(on ? 1 : (reduceMotion ? 1 : 0.4))
+                .rotationEffect(.degrees(on || reduceMotion ? -8 : -30))
+                .opacity(on ? 1 : 0)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onChange(of: trigger) { old, new in
+            guard new > old else { return }
+            withAnimation(.spring(response: 0.18, dampingFraction: 0.55)) { on = true }
+            withAnimation(.easeOut(duration: 0.35).delay(0.28)) { on = false }
+        }
+    }
+}
+
+/// 3, 2, 1 before the first card when carrying on from the last level.
+struct Countdown: View {
+    let done: () -> Void
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var n = 3
+
+    var body: some View {
+        Text(verbatim: "\(n)")
+            .font(.system(size: 120, weight: .heavy, design: .serif).monospacedDigit())
+            .foregroundStyle(Paper.coral)
+            .contentTransition(reduceMotion ? .opacity : .numericText(countsDown: true))
+            .frame(maxWidth: .infinity, minHeight: 260)
+            .accessibilityIdentifier("round.countdown")
+            .sensoryFeedback(trigger: n) { (_: Int, _: Int) -> SensoryFeedback? in
+                app.profile.hapticsOn ? .impact(weight: .light) : nil
+            }
+            .task {
+                for next in [2, 1] {
+                    try? await Task.sleep(for: .milliseconds(650))
+                    withAnimation(.snappy) { n = next }
+                }
+                try? await Task.sleep(for: .milliseconds(650))
+                if !Task.isCancelled { done() }
+            }
     }
 }
 
@@ -317,7 +452,7 @@ struct SpeedRunIntro: View {
     var body: some View {
         VStack(spacing: 18) {
             Text("Speed run").font(.system(.largeTitle, design: .serif).weight(.bold)).foregroundStyle(Paper.ink)
-            Text("30 cards. Each right answer adds a casteller. Miss five and the tower falls.")
+            Text("30 cards. Each right answer adds a casteller. Miss four and the tower falls.")
                 .fixedSize(horizontal: false, vertical: true)
                 .font(.body).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
             if steady {

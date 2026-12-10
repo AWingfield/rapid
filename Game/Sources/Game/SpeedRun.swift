@@ -1,9 +1,9 @@
 import Foundation
 
 /// The castell during one speed run. Each right answer drops a casteller;
-/// each wrong answer is a wobble; the fifth wobble brings it down.
+/// each wrong answer knocks a casteller into the pinya; the fourth brings the tower down.
 public struct SpeedRun: Sendable, Equatable {
-    public static let allowedWobbles = 4
+    public static let allowedWobbles = 3
     public static let clearShare = 0.85
 
     public let total: Int
@@ -15,9 +15,9 @@ public struct SpeedRun: Sendable, Equatable {
     public enum Event: Sendable, Equatable {
         /// A casteller lands; `height` counts castellers on the tower.
         case drop(height: Int)
-        /// The tower wobbles; `count` is wobbles so far (1 to 4).
+        /// A casteller falls into the pinya; `count` is misses so far (1 to 3).
         case wobble(count: Int)
-        /// The fifth wobble. The tower falls softly into the pinya: Caigut.
+        /// The fourth miss. The tower falls softly into the pinya: Caigut.
         case fall
     }
 

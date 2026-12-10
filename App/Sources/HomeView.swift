@@ -2,15 +2,19 @@ import SwiftUI
 import Engine
 import Game
 
-/// The plaça: one tall tower of 57 blocks, from the pinya up to the pom de dalt.
+/// The plaça at dusk: one tall tower of 57 blocks, from the pinya up to the pom de dalt,
+/// standing in front of the rooftops. Coins and words up top, today's goals by the Play button.
 /// Opens at the player's current level.
 struct HomeView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         @Bindable var app = app
+        ZStack {
+        ShareBackdrop().ignoresSafeArea()
         VStack(spacing: 0) {
             header
+            counts
             ScrollViewReader { proxy in
                 ScrollView {
                     TowerColumn()
@@ -22,6 +26,7 @@ struct HomeView: View {
                 }
             }
             footer
+        }
         }
         .sheet(item: $app.sheet) { sheet in
             switch sheet {
@@ -40,7 +45,8 @@ struct HomeView: View {
         HStack(spacing: 4) {
             Text(verbatim: "Ràpid")
                 .font(.system(.title, design: .serif).weight(.heavy))
-                .foregroundStyle(Paper.ink)
+                .foregroundStyle(ShareCard.cream)
+                .shadow(color: .black.opacity(0.3), radius: 0, x: 2, y: 2)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button { app.sheet = .trophies } label: {
@@ -68,13 +74,35 @@ struct HomeView: View {
             .accessibilityIdentifier("home.settings")
         }
         .font(.title3)
-        .foregroundStyle(Paper.ink)
+        .foregroundStyle(ShareCard.cream)
         .padding(.horizontal, 16)
         .padding(.top, 8)
     }
 
+    /// Coins, words and levels: cream paper chips.
+    private var counts: some View {
+        HStack(spacing: 8) {
+            Chip {
+                Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                             startPoint: .top, endPoint: .bottom))
+                    .overlay(Circle().stroke(.white, lineWidth: 1.5)).frame(width: 16, height: 16)
+                Text(verbatim: app.profile.coins.formatted())
+            }
+            .accessibilityLabel(Text("\(app.profile.coins) coins"))
+            Chip { Text("^[\(app.metCount) word](inflect: true)") }
+            Chip { Text("^[\(app.clearedLevels.count) level](inflect: true)") }
+            Spacer(minLength: 0)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .padding(.horizontal, 20)
+        .padding(.top, 2)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("home.counts")
+    }
+
     private var footer: some View {
         VStack(spacing: 10) {
+            TodayCard()
             if app.askAboutReminders {
                 ReminderAsk()
             } else if let message = app.towerMessage {
@@ -95,22 +123,77 @@ struct HomeView: View {
                 Note(text: Text("You've reached the top. More words are coming soon."), color: Paper.softInk)
                     .accessibilityIdentifier("home.top")
                 if app.dueCount > 0 {
-                    PaperButton(title: "Review \(app.dueCount) words") { app.startReview() }
+                    PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)") { app.startReview() }
                         .accessibilityIdentifier("home.review")
                 }
             } else {
                 PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
                     .accessibilityIdentifier("home.play")
                 if app.dueCount > 0 {
-                    PaperButton(title: "Review \(app.dueCount) words", prominent: false) { app.startReview() }
+                    PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)", prominent: false) { app.startReview() }
                         .accessibilityIdentifier("home.review")
                 }
             }
         }
         .padding(.horizontal, 20)
-        .padding(.top, 12)
+        .padding(.top, 14)
         .padding(.bottom, 16)
-        .background(Paper.background.shadow(.drop(color: .black.opacity(0.06), radius: 8, y: -4)))
+        .background(
+            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
+                .fill(Paper.background)
+                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
+                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
+                .ignoresSafeArea(edges: .bottom))
+    }
+}
+
+/// A cream paper chip on the dusk sky.
+private struct Chip<Content: View>: View {
+    @ViewBuilder let content: Content
+    var body: some View {
+        HStack(spacing: 6) { content }
+            .font(.subheadline.weight(.bold).monospacedDigit())
+            .foregroundStyle(Paper.ink)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Capsule().fill(ShareCard.cream))
+            .overlay(Capsule().stroke(.white, lineWidth: 2))
+            .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            .accessibilityElement(children: .combine)
+    }
+}
+
+/// Today's three goals as small paper tags. They reset each day; nothing counts days in a row.
+private struct TodayCard: View {
+    @Environment(AppModel.self) private var app
+    var body: some View {
+        let goals = app.todaysGoals
+        if !goals.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text("Today").font(.subheadline.weight(.bold))
+                    Spacer()
+                    Text("\(goals.filter(\.done).count) of \(goals.count) · 20 coins each")
+                        .font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
+                }
+                HStack(spacing: 6) {
+                    ForEach(goals, id: \.goalId) { g in
+                        HStack(spacing: 4) {
+                            Image(systemName: g.done ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(g.done ? Paper.right : Paper.softInk)
+                            Text(verbatim: g.kind?.title ?? g.goalId).lineLimit(2).minimumScaleFactor(0.8)
+                        }
+                        .font(.caption.weight(.medium))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(8)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(g.done ? Paper.right.opacity(0.12) : Paper.ink.opacity(0.06)))
+                        .accessibilityElement(children: .combine)
+                        .accessibilityValue(Text(g.done ? "Done" : "\(min(g.progress, g.target)) of \(g.target)"))
+                    }
+                }
+            }
+            .foregroundStyle(Paper.ink)
+            .accessibilityIdentifier("home.today")
+        }
     }
 }
 
@@ -165,10 +248,11 @@ private struct TowerColumn: View {
                                 .id(level)
                         }
                         Text(verbatim: stage.name)
-                            .font(.caption.weight(.semibold))
+                            .font(.caption.weight(.bold))
                             .textCase(.uppercase)
                             .tracking(1.5)
-                            .foregroundStyle(Paper.softInk)
+                            .foregroundStyle(ShareCard.cream)
+                            .shadow(color: .black.opacity(0.35), radius: 0, x: 1, y: 1)
                             .padding(.top, 4)
                             .accessibilityAddTraits(.isHeader)
                     }
@@ -245,7 +329,7 @@ private struct Block: View {
         let r = RoundedRectangle(cornerRadius: 6)
         switch look {
         case .locked:
-            r.fill(Paper.card.opacity(0.55))
+            r.fill(Paper.card.opacity(0.82))
         case .next:
             r.fill(Paper.card)
                 .overlay(r.strokeBorder(Paper.coral, style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
@@ -255,7 +339,7 @@ private struct Block: View {
                 .overlay { if state == .cracked || state == .loose { Crack().stroke(Paper.ink.opacity(0.55), lineWidth: 1.5) } }
                 .shadow(color: .black.opacity(0.12), radius: 2, y: 2)
         case .fallen:
-            r.fill(Paper.softInk.opacity(0.18))
+            r.fill(Paper.card.opacity(0.6))
                 .overlay(r.strokeBorder(Paper.softInk.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
         }
     }

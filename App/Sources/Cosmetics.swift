@@ -28,6 +28,18 @@ struct CosmeticSwatch: View {
         case "finish.diccionari": Color(red: 0.95, green: 0.92, blue: 0.80)
         case "finish.trencadis": Color(red: 0.20, green: 0.55, blue: 0.62)
         case "trophy.carregat": Paper.gold
+        case "shirt.negre": Color(red: 0.16, green: 0.16, blue: 0.18)
+        case "shirt.rosa": Color(red: 0.90, green: 0.55, blue: 0.65)
+        case "shirt.turquesa": Color(red: 0.18, green: 0.62, blue: 0.62)
+        case "shirt.ratlles": Color(red: 0.20, green: 0.30, blue: 0.55)
+        case "shirt.quadres": Color(red: 0.62, green: 0.18, blue: 0.20)
+        case "timer.faixa": Color(red: 0.12, green: 0.12, blue: 0.13)
+        case "timer.gold", "finish.paor", "shirt.orpur": Paper.gold
+        case "banner.garlands": Color(red: 0.36, green: 0.60, blue: 0.42)
+        case "banner.fanalets": Color(red: 0.90, green: 0.48, blue: 0.24)
+        case "finish.diari": Color(red: 0.86, green: 0.85, blue: 0.80)
+        case "finish.aquarella": Color(red: 0.55, green: 0.70, blue: 0.85)
+        case "finish.marbrejat": Color(red: 0.42, green: 0.36, blue: 0.58)
         default: Paper.card
         }
     }
@@ -50,7 +62,18 @@ struct CosmeticSwatch: View {
         GeometryReader { geo in
             ZStack {
                 RoundedRectangle(cornerRadius: geo.size.width * 0.18).fill(colour)
-                RoundedRectangle(cornerRadius: geo.size.width * 0.18).stroke(.white, lineWidth: 3)
+                if cosmetic.id == "shirt.orpur" || cosmetic.id == "finish.paor" || cosmetic.id == "timer.gold" {
+                    // Gold foil with a slow shine.
+                    GoldFoil(cornerRadius: geo.size.width * 0.18)
+                }
+                if cosmetic.id == "shirt.ratlles" {
+                    HStack(spacing: geo.size.width * 0.08) {
+                        ForEach(0..<6, id: \.self) { _ in Rectangle().fill(.white.opacity(0.35)) }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: geo.size.width * 0.18))
+                }
+                RoundedRectangle(cornerRadius: geo.size.width * 0.18).stroke(cosmetic.rarity == .mythic ? Paper.gold : .white,
+                                                                               lineWidth: cosmetic.rarity == .mythic ? 4 : 3)
                 Image(systemName: symbol).font(.system(size: geo.size.width * 0.38))
                     .foregroundStyle(colour == Paper.card || colour == Paper.gold ? Paper.ink : .white)
             }
@@ -63,18 +86,124 @@ struct CosmeticSwatch: View {
 /// The kraft wrapper torn back as far as the progress goes.
 struct KraftPeek: View {
     let item: AlmostYours
+    /// Peel the paper back slowly when the card appears.
+    var animated = true
+
+    var body: some View {
+        KraftParcel(cosmetic: item.cosmetic, peeled: item.progress, animated: animated)
+            .accessibilityElement()
+            .accessibilityLabel(Text("\(item.cosmetic.name), \(item.have) of \(item.need)"))
+    }
+}
+
+/// A cosmetic wrapped in kraft paper and twine. The paper peels up from the bottom,
+/// curling as it goes, to show `peeled` of what's inside (1 = unwrapped).
+struct KraftParcel: View {
+    let cosmetic: Cosmetic
+    let peeled: Double
+    var animated = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Double = 0
 
     var body: some View {
         GeometryReader { geo in
+            let w = geo.size.width, h = geo.size.height
+            let corner = w * 0.18
+            let edge = h * (1 - shown)          // where the paper ends
+            let curl = max(6, h * 0.11) * (shown > 0.01 && shown < 0.99 ? 1 : 0)
             ZStack(alignment: .top) {
-                CosmeticSwatch(cosmetic: item.cosmetic)
-                Rectangle().fill(Paper.kraft)
-                    .overlay(Rectangle().fill(.black.opacity(0.06)).frame(height: 2), alignment: .bottom)
-                    .frame(height: geo.size.height * (1 - item.progress))
-                    .clipShape(RoundedRectangle(cornerRadius: geo.size.width * 0.18))
+                CosmeticSwatch(cosmetic: cosmetic)
+                // The wrap: kraft with fibres, crossed twine, a torn bottom edge.
+                ZStack {
+                    LinearGradient(colors: [Paper.kraft.opacity(0.92), Paper.kraft, Color(red: 0.70, green: 0.57, blue: 0.41)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing)
+                    Canvas { ctx, size in
+                        // Paper fibres.
+                        var g = SplitMix(seed: 7)
+                        for _ in 0..<60 {
+                            let x = Double(g.next() % 1000) / 1000 * size.width
+                            let y = Double(g.next() % 1000) / 1000 * size.height
+                            let l = 4 + Double(g.next() % 10)
+                            var p = Path(); p.move(to: CGPoint(x: x, y: y)); p.addLine(to: CGPoint(x: x + l, y: y + l * 0.3))
+                            ctx.stroke(p, with: .color(.black.opacity(0.06)), lineWidth: 1)
+                        }
+                    }
+                    // Twine.
+                    Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.78)).frame(width: max(2, w * 0.035))
+                    Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.78)).frame(height: max(2, w * 0.035))
+                        .offset(y: -h * 0.12)
+                }
+                .frame(width: w, height: h)
+                .mask(alignment: .top) { TornEdge(depth: max(3, h * 0.03)).frame(height: max(0, edge)) }
+                // The curl: the peeled paper rolled up just under the torn edge.
+                Capsule()
+                    .fill(LinearGradient(colors: [Color(red: 0.89, green: 0.80, blue: 0.66), Paper.kraft, Color(red: 0.58, green: 0.46, blue: 0.32)],
+                                         startPoint: .top, endPoint: .bottom))
+                    .frame(width: w * 0.98, height: curl)
+                    .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
+                    .offset(y: max(0, edge - curl * 0.55))
+                    .opacity(curl > 0 ? 1 : 0)
             }
+            .clipShape(RoundedRectangle(cornerRadius: corner))
+            .overlay(RoundedRectangle(cornerRadius: corner).stroke(.white, lineWidth: max(2, w * 0.03)))
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
         }
-        .accessibilityLabel(Text("\(item.cosmetic.name), \(item.have) of \(item.need)"))
+        .onAppear {
+            guard animated && !reduceMotion else { shown = peeled; return }
+            shown = max(0, peeled - 0.35)
+            withAnimation(.easeInOut(duration: 1.6).delay(0.35)) { shown = peeled }
+        }
+        .onChange(of: peeled) { _, new in withAnimation(.easeInOut(duration: 1.2)) { shown = new } }
+    }
+}
+
+/// A rectangle with a ragged, torn bottom edge.
+struct TornEdge: Shape {
+    var depth: CGFloat
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: .zero)
+        p.addLine(to: CGPoint(x: r.maxX, y: 0))
+        p.addLine(to: CGPoint(x: r.maxX, y: max(0, r.maxY - depth)))
+        let steps = 14
+        var g = SplitMix(seed: 3)
+        for i in stride(from: steps, through: 0, by: -1) {
+            let x = r.maxX * CGFloat(i) / CGFloat(steps)
+            let y = r.maxY - (i % 2 == 0 ? depth : 0) * (0.6 + CGFloat(g.next() % 40) / 100)
+            p.addLine(to: CGPoint(x: x, y: max(0, y)))
+        }
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Tiny fixed-seed random numbers so paper texture looks the same every time.
+struct SplitMix {
+    var state: UInt64
+    init(seed: UInt64) { state = seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+}
+
+/// Shimmering gold for the gold items.
+struct GoldFoil: View {
+    let cornerRadius: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { tl in
+            let t = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3) / 3
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .fill(LinearGradient(stops: [
+                    .init(color: Color(red: 0.72, green: 0.50, blue: 0.10), location: 0),
+                    .init(color: Color(red: 1.0, green: 0.90, blue: 0.55), location: max(0.01, min(0.98, t))),
+                    .init(color: Color(red: 0.80, green: 0.58, blue: 0.14), location: 1),
+                ], startPoint: .topLeading, endPoint: .bottomTrailing))
+        }
     }
 }
 
@@ -82,6 +211,7 @@ struct KraftPeek: View {
 struct TrophyRoomView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
+    @State private var shopping: Cosmetic?
 
     var body: some View {
         NavigationStack {
@@ -134,7 +264,7 @@ struct TrophyRoomView: View {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 12) {
                                     ForEach(Catalogue.all.filter { $0.slot == slot && $0.id != "trophy.carregat" }) { c in
-                                        CosmeticTile(cosmetic: c)
+                                        CosmeticTile(cosmetic: c) { shopping = $0 }
                                     }
                                 }
                                 .padding(.vertical, 4)
@@ -163,6 +293,7 @@ struct TrophyRoomView: View {
             }
         }
         .tint(Paper.ink)
+        .fullScreenCover(item: $shopping) { PurchaseView(cosmetic: $0) }
         .onAppear { app.clearInbox() }
     }
 }
@@ -170,12 +301,13 @@ struct TrophyRoomView: View {
 private struct CosmeticTile: View {
     @Environment(AppModel.self) private var app
     let cosmetic: Cosmetic
+    var shop: (Cosmetic) -> Void = { _ in }
 
     var body: some View {
         let owned = app.owned.contains(cosmetic.id)
         let on = app.equipped(cosmetic.slot) == cosmetic.id
         Button {
-            if owned { app.equip(cosmetic.id) } else { _ = app.buy(cosmetic.id) }
+            if owned { app.equip(cosmetic.id) } else if Catalogue.price(cosmetic.id) != nil { shop(cosmetic) }
         } label: {
             VStack(spacing: 6) {
                 ZStack(alignment: .topTrailing) {
@@ -189,15 +321,16 @@ private struct CosmeticTile: View {
             .frame(width: 86)
         }
         .buttonStyle(.plain)
-        .disabled(!owned && !(Catalogue.price(cosmetic.id).map { app.profile.coins >= $0 } ?? false))
+        .disabled(!owned && Catalogue.price(cosmetic.id) == nil)
         .accessibilityElement(children: .combine)
         .accessibilityValue(Text(on ? "On" : caption(owned: owned)))
+        .accessibilityIdentifier("cosmetic.\(cosmetic.id)")
     }
 
     func caption(owned: Bool) -> LocalizedStringKey {
         if owned { return "Owned" }
         switch cosmetic.rule {
-        case .coins(let p): return "\(p) coins"
+        case .coins(let p): return "\(p.formatted()) coins"
         case .hole(let t, let h): return LocalizedStringKey("\(t.name) \(t.holes[h - 1])")
         case .carregat: return "Clear level 57"
         case .descarregat: return "Every word fresh"
@@ -209,5 +342,104 @@ private struct CosmeticTile: View {
 extension Slot {
     var title: LocalizedStringKey {
         switch self { case .shirt: "Shirts"; case .finish: "Paper"; case .timer: "Timer bar"; case .banner: "Banners" }
+    }
+}
+
+/// Buying a cosmetic with coins: the wrapped parcel, the price, then the big moment.
+/// The paper tears off, coins tick down, confetti, a heavy thud and a chime.
+struct PurchaseView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let cosmetic: Cosmetic
+    @State private var bought = false
+    @State private var shake = 0
+    @State private var coinsShown = 0
+
+    private var price: Int { Catalogue.price(cosmetic.id) ?? 0 }
+    private var canAfford: Bool { app.profile.coins >= price }
+
+    var body: some View {
+        ZStack {
+            if cosmetic.rarity == .mythic { ShareBackdrop(gold: true).ignoresSafeArea() }
+            else { Paper.background.ignoresSafeArea() }
+            VStack(spacing: 22) {
+                HStack {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(Text("Close"))
+                    .accessibilityIdentifier("purchase.close")
+                    Spacer()
+                    HStack(spacing: 8) {
+                        Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                                     startPoint: .top, endPoint: .bottom))
+                            .overlay(Circle().stroke(.white, lineWidth: 2)).frame(width: 22, height: 22)
+                        Text(verbatim: coinsShown.formatted()).contentTransition(.numericText(countsDown: true))
+                    }
+                    .font(.headline.monospacedDigit())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text("\(coinsShown) coins"))
+                }
+                Spacer()
+                Text(bought ? "Yours" : rarityLabel)
+                    .font(.system(size: bought ? 44 : 18, weight: .heavy, design: .serif))
+                    .tracking(bought ? 0 : 4)
+                    .foregroundStyle(bought ? Paper.ink : Paper.softInk)
+                    .contentTransition(.opacity)
+                KraftParcel(cosmetic: cosmetic, peeled: bought ? 1 : 0, animated: false)
+                    .frame(width: 210, height: 210)
+                    .scaleEffect(bought && !reduceMotion ? 1.08 : 1)
+                    .keyframeAnimator(initialValue: 0.0, trigger: shake) { v, x in v.rotationEffect(.degrees(reduceMotion ? 0 : x)) } keyframes: { _ in
+                        KeyframeTrack {
+                            LinearKeyframe(-6, duration: 0.06); LinearKeyframe(6, duration: 0.08)
+                            LinearKeyframe(-4, duration: 0.08); LinearKeyframe(0, duration: 0.1)
+                        }
+                    }
+                Text(verbatim: cosmetic.name).font(.title2.weight(.bold))
+                Spacer()
+                if bought {
+                    PaperButton(title: "Wear it") { app.equip(cosmetic.id); dismiss() }
+                        .accessibilityIdentifier("purchase.wear")
+                    PaperButton(title: "Done", prominent: false) { dismiss() }
+                } else if canAfford {
+                    PaperButton(title: "Buy for \(price.formatted()) coins") { buy() }
+                        .accessibilityIdentifier("purchase.buy")
+                } else {
+                    Text("\((price - app.profile.coins).formatted()) more coins to go")
+                        .font(.headline).foregroundStyle(Paper.softInk)
+                        .frame(minHeight: 52)
+                }
+            }
+            .foregroundStyle(cosmetic.rarity == .mythic && !bought ? .white : Paper.ink)
+            .padding(24)
+            if bought && !reduceMotion { Confetti().allowsHitTesting(false).ignoresSafeArea() }
+        }
+        .sensoryFeedback(trigger: shake) { (_: Int, _: Int) -> SensoryFeedback? in app.profile.hapticsOn ? .impact(weight: .medium) : nil }
+        .sensoryFeedback(trigger: bought) { (_: Bool, new: Bool) -> SensoryFeedback? in new && app.profile.hapticsOn ? .impact(weight: .heavy, intensity: 1) : nil }
+        .onAppear { coinsShown = app.profile.coins }
+    }
+
+    private var rarityLabel: LocalizedStringKey {
+        switch cosmetic.rarity {
+        case .mythic: "THE ONE NOBODY GETS"
+        case .legendary: "LEGENDARY"
+        case .rare: "RARE"
+        case .common: "NEW"
+        }
+    }
+
+    private func buy() {
+        guard app.buy(cosmetic.id) else { return }
+        Task { @MainActor in
+            // A little shake as you tear in, then it opens.
+            shake += 1
+            try? await Task.sleep(for: .milliseconds(320))
+            shake += 1
+            try? await Task.sleep(for: .milliseconds(320))
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { bought = true }
+            Sound.shared.play(.cleared, enabled: app.profile.soundOn)
+            withAnimation(.easeOut(duration: 0.9)) { coinsShown = app.profile.coins }
+        }
     }
 }

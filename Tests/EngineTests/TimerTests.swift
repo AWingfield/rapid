@@ -43,23 +43,33 @@ import Foundation
         #expect(abs(s - 6.9) < 1e-9)
     }
 
-    @Test func onARollItKeepsGettingQuickerUntilAMiss() {
+    @Test func speedScaleClimbsWithRightAnswersAndAMissDropsFourSteps() {
         var t = RoundTimer(kind: .speedRun, level: 1)
-        for _ in 0..<4 { t.record(correct: true) }
         #expect(t.seconds(prompt: "Hello", freshness: 1) == 6)
-        t.record(correct: true)   // 5 in a row
-        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 5.4) < 1e-9)
-        t.record(correct: true)   // 6
-        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * 0.87) < 1e-9)
-        for _ in 0..<20 { t.record(correct: true) }
-        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * 0.6) < 1e-9)
-        t.record(correct: false)  // back to normal speed
-        #expect(t.seconds(prompt: "Hello", freshness: 1) == 6)
+        t.record(correct: true)
+        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * 0.95) < 1e-9)
+        for _ in 0..<9 { t.record(correct: true) }   // 10 steps up
+        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * pow(0.95, 10)) < 1e-9)
+        t.record(correct: false)                      // back to step 6, not to the start
+        #expect(t.speedLevel == 6)
+        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * pow(0.95, 6)) < 1e-9)
+        for _ in 0..<3 { t.record(correct: false) }
+        #expect(t.speedLevel == 0)
+    }
+
+    @Test func nextLevelPicksUpTheSpeedFourStepsEasier() {
+        var t = RoundTimer(kind: .speedRun, level: 5)
+        for _ in 0..<12 { t.record(correct: true) }
+        #expect(t.carriedSpeed == 8)
+        let next = RoundTimer(kind: .warmUp, level: 6, speedLevel: t.carriedSpeed)
+        #expect(next.speedLevel == 8)
+        #expect(abs(next.rollFactor - pow(0.95, 8)) < 1e-9)
+        #expect(RoundTimer(kind: .speedRun, level: 1).carriedSpeed == 0)
     }
 
     @Test func neverBelowTheAbsoluteMinimum() {
         var t = RoundTimer(kind: .speedRun, level: 57)
         for _ in 0..<30 { t.record(correct: true) }
-        #expect(t.seconds(prompt: "Hi", freshness: 1) == 1.8)
+        #expect(t.seconds(prompt: "Hi", freshness: 1) == 1.2)
     }
 }

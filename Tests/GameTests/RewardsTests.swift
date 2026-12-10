@@ -109,9 +109,13 @@ import Engine
     }
 
     @Test func rareOnesComeOnlyFromMilestones() {
-        for c in Catalogue.all where c.rarity != .common {
+        for c in Catalogue.all where c.rarity == .rare || c.rarity == .legendary {
             if case .coins = c.rule { Issue.record("\(c.id) can be bought") }
         }
+        // The one mythic is coins only, and a lot of them.
+        let mythic = Catalogue.all.filter { $0.rarity == .mythic }
+        #expect(mythic.map(\.id) == ["shirt.orpur"])
+        #expect((Catalogue.price("shirt.orpur") ?? 0) >= 100_000)
         let p = [Punch(track: .daysPlayed, hole: 5)]
         #expect(Catalogue.unlocked(by: p).map(\.id) == ["finish.risograf"])
     }

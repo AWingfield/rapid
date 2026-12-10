@@ -9,20 +9,20 @@ import Foundation
         #expect(r.record(correct: true) == .drop(height: 2))
     }
 
-    @Test func fourWobblesAllowedTheFifthFalls() {
+    @Test func threeMissesAllowedTheFourthFalls() {
         var r = SpeedRun()
-        for n in 1...4 { #expect(r.record(correct: false) == .wobble(count: n)) }
+        for n in 1...3 { #expect(r.record(correct: false) == .wobble(count: n)) }
         #expect(!r.fallen)
         #expect(r.record(correct: false) == .fall)
         #expect(r.fallen && r.finished && !r.cleared)
         #expect(r.record(correct: true) == nil)  // nothing after a fall
     }
 
-    @Test func fourMissesStillClears() {
+    @Test func threeMissesStillClears() {
         var r = SpeedRun()
-        for _ in 0..<4 { _ = r.record(correct: false) }
-        for _ in 0..<26 { _ = r.record(correct: true) }
-        #expect(r.finished && r.cleared && r.score == 26 && !r.perfect)
+        for _ in 0..<3 { _ = r.record(correct: false) }
+        for _ in 0..<27 { _ = r.record(correct: true) }
+        #expect(r.finished && r.cleared && r.score == 27 && !r.perfect)
     }
 
     @Test func extrasAddNoScoreButMissesStillWobble() {

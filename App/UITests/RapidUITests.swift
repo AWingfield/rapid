@@ -45,7 +45,8 @@ final class RapidUITests: XCTestCase {
     }
 
     /// Any summary card is on screen.
-    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists }
+    /// The round is over: a summary, or the level-up screen before it.
+    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists }
 
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
@@ -53,8 +54,9 @@ final class RapidUITests: XCTestCase {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             // Read the frame once and tap that point, so a card changing mid-tap can't fail the test.
-            if b.exists {
-                let f = b.frame
+            // A snapshot can fail if the card changes under it; that just means try again.
+            if let snap = try? b.snapshot() {
+                let f = snap.frame
                 if !f.isEmpty && f.minY > 0 {
                     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
                     // Let the feedback finish and the next card arrive, so the next tap can't land on a stale spot.
@@ -174,7 +176,7 @@ final class RapidUITests: XCTestCase {
         XCTAssertNotEqual(el("block.5").value as? String, "fallen", "Blocks above come back after the rebuild")
     }
 
-    /// Miss five in a speed run: wobbles, then the tower falls.
+    /// Miss four in a speed run: castellers fall into the pinya, then the tower falls.
     func testSpeedRunFall() {
         launch("speedRun")
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
@@ -186,11 +188,11 @@ final class RapidUITests: XCTestCase {
         tapOption(correct: true); usleep(600_000)
         tapOption(correct: true); usleep(600_000)
         shot("04-speedrun-two-up")
-        for i in 1...5 {
+        for i in 1...4 {
             XCTAssertTrue(tapOption(correct: false))
             usleep(500_000)
-            if i == 1 || i == 4 { shot("04-wobble-\(i)") }
-            if i < 5 { usleep(1_300_000) }
+            if i == 1 || i == 3 { shot("04-wobble-\(i)") }
+            if i < 4 { usleep(1_300_000) }
         }
         shot("04-caigut")
         XCTAssertTrue(el("summary.score").waitForExistence(timeout: 8))
@@ -209,11 +211,62 @@ final class RapidUITests: XCTestCase {
         usleep(500_000)
         el("speedrun.start").tap()
         playUntilSummary(prefix: "05-speedrun", shotsAt: [10, 25])
+        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5), "A cleared run shows the level-up")
+        usleep(1_200_000)
+        shot("05-levelup")
+        audit("levelup")
+        el("levelup.close").tap()
+        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 5), "The cross ends the session with the summary")
         walkSummary(prefix: "05-clear")
         XCTAssertTrue(el("summary.next").exists, "Offers the next level")
         el("summary.done").tap()
         XCTAssertEqual(el("block.5").value as? String, "cleared-crisp")
         shot("05-home-after-clear")
+    }
+
+    /// Clear a speed run, then Continue goes straight into the next level.
+    func testLevelUpContinue() {
+        launch("speedRun")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        usleep(500_000)
+        el("speedrun.start").tap()
+        playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
+        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5))
+        usleep(1_200_000)
+        el("levelup.continue").tap()
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
+        shot("05b-countdown")
+        XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
+        usleep(500_000)
+        shot("05b-next-level")
+    }
+
+    /// Every share picture, rendered on the phone.
+    func testSharePictures() {
+        for i in 0..<4 {
+            launch(nil, extra: ["-shareGallery", "\(i)"])
+            XCTAssertTrue(el("share.gallery").waitForExistence(timeout: 15))
+            sleep(1)
+            shot("11-share-\(i)")
+            app.terminate()
+        }
+    }
+
+    /// Stop a round before answering anything: one plain screen, then home.
+    func testQuickStop() {
+        launch("home")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 5))
+        usleep(400_000)
+        el("round.stop").tap()
+        XCTAssertTrue(el("summary.end").waitForExistence(timeout: 5), "Goes straight to the end card")
+        XCTAssertFalse(el("summary.score").exists)
+        shot("09-quick-stop")
+        el("summary.done").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }
 
     func testLibraryAndSettings() {
@@ -261,6 +314,19 @@ final class RapidUITests: XCTestCase {
         shot("09-trophies-cards")
         app.swipeUp(); app.swipeUp()
         shot("09-trophies-colla")
+        // Buy something: the parcel, then the moment.
+        let kraft = el("cosmetic.finish.kraft")
+        for _ in 0..<3 where !kraft.isHittable { app.swipeUp() }
+        if kraft.waitForExistence(timeout: 3) {
+            kraft.tap()
+            XCTAssertTrue(el("purchase.buy").waitForExistence(timeout: 5))
+            shot("09-purchase-ask")
+            el("purchase.buy").tap()
+            XCTAssertTrue(el("purchase.wear").waitForExistence(timeout: 5))
+            usleep(1_200_000)
+            shot("09-purchase-yours")
+            el("purchase.wear").tap()
+        }
         el("trophies.done").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }

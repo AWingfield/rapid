@@ -32,12 +32,13 @@ public struct Tuning: Sendable, Equatable {
     public var hotStreakLength: Int = 5
     public var hotStreakFactor: Double = 0.90   // the first step once on a roll
     public var steadyRetryFactor: Double = 1.15
-    /// On a roll: from 5 right in a row, each further right answer takes this share off the clock,
-    /// down to `rollFloor`. One wrong answer and it's back to normal speed.
-    public var rollStep: Double = 0.03
-    public var rollFloor: Double = 0.60
+    /// Speed scale: each right answer moves one step up the scale, each step takes this share off
+    /// the clock. A wrong answer drops `missDrop` steps, not all the way back. No floor but the
+    /// absolute minimum, so the top of the scale gets too hard on purpose.
+    public var speedStep: Double = 0.05
+    public var missDrop: Int = 4
     /// Never shorter than this, whatever else applies.
-    public var absoluteMinSeconds: Double = 1.8
+    public var absoluteMinSeconds: Double = 1.2
     public var timerScaleRange: ClosedRange<Double> = 1.0...2.0
 
     // Picking cards
