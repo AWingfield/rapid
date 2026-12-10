@@ -54,8 +54,9 @@ final class RapidUITests: XCTestCase {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             // Read the frame once and tap that point, so a card changing mid-tap can't fail the test.
-            if b.exists {
-                let f = b.frame
+            // A snapshot can fail if the card changes under it; that just means try again.
+            if let snap = try? b.snapshot() {
+                let f = snap.frame
                 if !f.isEmpty && f.minY > 0 {
                     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY)).tap()
                     // Let the feedback finish and the next card arrive, so the next tap can't land on a stale spot.
