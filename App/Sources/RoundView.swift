@@ -7,6 +7,9 @@ struct RoundView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let round: RoundModel
     @State private var showDetails = false
+    /// How the last card leaves the stack: flies off to a side when right, tucks behind when wrong.
+    @State private var exit: CardExit = .tuck
+    @Environment(\.accessibilityReduceMotion) private var reduceMotionRound
 
     var body: some View {
         // A round has to fit on one screen, so cap the largest text sizes here.
@@ -40,7 +43,16 @@ struct RoundView: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
             } else if let card = round.card {
-                prompt(card)
+                ZStack {
+                    CardStack(remaining: cardsLeft)
+                    prompt(card)
+                        .id(round.shownCount)
+                        .transition(reduceMotionRound ? .opacity : .asymmetric(
+                            insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .offset(y: 8)),
+                            removal: exit.transition))
+                        .zIndex(Double(round.shownCount))
+                }
+                .animation(reduceMotionRound ? .easeOut(duration: 0.12) : .spring(response: 0.28, dampingFraction: 0.82), value: round.shownCount)
                 TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
                     .frame(height: 8)
                     .opacity(round.timeLimit == nil ? 0 : 1)
@@ -73,12 +85,22 @@ struct RoundView: View {
         }
         .sensoryFeedback(.error, trigger: round.wrongCount) { _, _ in app.profile.hapticsOn }
         .onChange(of: round.phase) { _, phase in
+            if case .feedback(_, let correct) = phase {
+                exit = correct ? (round.shownCount.isMultiple(of: 2) ? .left : .right) : .tuck
+            }
             showDetails = false
             announce(phase)
         }
     }
 
     // MARK: Parts
+
+    /// Cards still to come in this round, for the stack under the prompt.
+    private var cardsLeft: Int {
+        if let run = round.speedRun { return max(0, run.total - run.answered - 1) }
+        if let planned = round.plannedCards { return max(0, planned - round.shownCount) }
+        return 3
+    }
 
     private var topBar: some View {
         topBarContent.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -232,6 +254,40 @@ struct RoundView: View {
 }
 
 // MARK: - Pieces
+
+enum CardExit {
+    case left, right, tuck
+    var transition: AnyTransition {
+        switch self {
+        case .left: .offset(x: -520, y: -30).combined(with: .opacity)
+        case .right: .offset(x: 520, y: -30).combined(with: .opacity)
+        // Wrong: slides down behind the stack.
+        case .tuck: .scale(scale: 0.9, anchor: .bottom).combined(with: .offset(y: 26)).combined(with: .opacity)
+        }
+    }
+}
+
+/// The paper cards still to come, peeking out under the prompt. Up to four show; the last few thin out.
+struct CardStack: View {
+    let remaining: Int
+    var body: some View {
+        let shown = min(remaining, 4)
+        ZStack {
+            ForEach(0..<shown, id: \.self) { i in
+                let depth = CGFloat(shown - i)
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(Paper.card.mix(with: Paper.background, by: 0.25 * Double(depth)))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: 2))
+                    .shadow(color: .black.opacity(0.06), radius: 2, y: 1)
+                    .scaleEffect(x: 1 - 0.035 * depth, y: 1, anchor: .bottom)
+                    .offset(y: 6 * depth)
+                    .rotationEffect(.degrees(Double(i % 2 == 0 ? 1 : -1) * 0.6 * Double(depth)), anchor: .bottom)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: shown)
+        .accessibilityHidden(true)
+    }
+}
 
 struct OptionButton: View {
     enum Style { case normal, glow, dimmed, right, wrong }
