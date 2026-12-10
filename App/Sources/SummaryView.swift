@@ -165,8 +165,20 @@ struct SummaryView: View {
 
     private var fixTheseCard: some View {
         StoryCard(alignment: .leading) {
-            Text("Fix these").font(.title2.weight(.bold))
+            // Short lists sit in the middle; long ones scroll.
             ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Fix these").font(.title2.weight(.bold))
+                    missedList
+                }
+            }
+                .defaultScrollAnchor(.center, for: .alignment)
+                .scrollBounceBehavior(.basedOnSize)
+        }
+        .accessibilityIdentifier("summary.fix")
+    }
+
+    private var missedList: some View {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(result.missed) { m in
                         VStack(alignment: .leading, spacing: 2) {
@@ -183,9 +195,6 @@ struct SummaryView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
-        .accessibilityIdentifier("summary.fix")
     }
 
     private var newWordsCard: some View {
@@ -318,7 +327,7 @@ private struct StoryCard<Content: View>: View {
         VStack(alignment: alignment, spacing: 12) { content }
             .foregroundStyle(Paper.ink)
             .multilineTextAlignment(alignment == .center ? .center : .leading)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment == .center ? .center : .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment == .center ? .center : .leading)
             .padding(28)
             .paperCut(corner: 22)
             .accessibilityElement(children: .contain)

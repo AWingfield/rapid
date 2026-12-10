@@ -33,6 +33,10 @@ struct HomeView: View {
     }
 
     private var header: some View {
+        headerContent.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private var headerContent: some View {
         HStack(spacing: 4) {
             Text(verbatim: "Ràpid")
                 .font(.system(.title, design: .serif).weight(.heavy))

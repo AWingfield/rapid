@@ -9,6 +9,11 @@ struct RoundView: View {
     @State private var showDetails = false
 
     var body: some View {
+        // A round has to fit on one screen, so cap the largest text sizes here.
+        roundBody.dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    private var roundBody: some View {
         VStack(spacing: 16) {
             topBar
             if let run = round.speedRun {
@@ -34,7 +39,14 @@ struct RoundView: View {
         .padding(.horizontal, 20)
         .padding(.bottom, 16)
         .overlay {
-            if round.speedRun?.fallen == true { CaigutBanner().transition(.opacity) }
+            if round.speedRun?.fallen == true {
+                // Dim the card behind so the banner reads cleanly.
+                ZStack {
+                    Paper.background.opacity(0.82).ignoresSafeArea()
+                    CaigutBanner()
+                }
+                .transition(.opacity)
+            }
         }
         .sensoryFeedback(.success, trigger: round.rightCount) { _, _ in app.profile.hapticsOn }
         .onChange(of: round.rightCount) { _, _ in
@@ -53,6 +65,10 @@ struct RoundView: View {
     // MARK: Parts
 
     private var topBar: some View {
+        topBarContent.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    private var topBarContent: some View {
         HStack {
             Button { round.stop() } label: {
                 Image(systemName: "xmark")
@@ -88,7 +104,7 @@ struct RoundView: View {
         let showHelp = card.isFirstSight || card.showHintAndHook || wrongFeedback || showDetails
         return VStack(spacing: 10) {
             if card.isFirstSight {
-                Text("New word")
+                Text(card.card.type == .phrase ? "New phrase" : "New word")
                     .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
                     .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(Capsule().fill(Paper.coral))

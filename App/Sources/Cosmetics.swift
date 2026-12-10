@@ -88,7 +88,13 @@ struct TrophyRoomView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     HStack {
-                        Label("\(app.profile.coins)", systemImage: "circle.circle.fill")
+                        HStack(spacing: 8) {
+                            Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                                         startPoint: .top, endPoint: .bottom))
+                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                                .frame(width: 22, height: 22)
+                            Text("\(app.profile.coins) coins")
+                        }
                             .font(.title3.weight(.bold).monospacedDigit())
                             .accessibilityLabel(Text("\(app.profile.coins) coins"))
                         Spacer()

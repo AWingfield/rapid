@@ -110,7 +110,7 @@ final class RapidUITests: XCTestCase {
         launch()
         XCTAssertTrue(el("option.correct").waitForExistence(timeout: 15), "First launch opens on a card")
         XCTAssertFalse(el("round.stop").isHittable, "First round can't be stopped")
-        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "New word")).firstMatch.exists, "First sight shows the New word tag")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "New ")).firstMatch.exists, "First sight shows the New word tag")
         shot("01-first-card")
         audit("first-card")
         // A wrong tap on the first card does nothing: only the glowing answer works.

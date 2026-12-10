@@ -1,7 +1,7 @@
 import Foundation
 
 public enum CardTimer {
-    /// Level timer in seconds: max(3, 10 × 0.97^(n − 1)).
+    /// Level timer in seconds: max(2.5, 6 × 0.97^(n − 1)).
     public static func levelSeconds(_ level: Int, tuning: Tuning = .standard) -> Double {
         max(tuning.timerFloorSeconds, tuning.baseTimerSeconds * pow(tuning.timerDecay, Double(max(level, 1) - 1)))
     }
@@ -47,12 +47,19 @@ public struct RoundTimer: Sendable {
         var s = CardTimer.levelSeconds(level, tuning: tuning)
             * CardTimer.readingFactor(prompt, tuning: tuning) * roundFactor * timerScale
         if steady { s *= tuning.steadyRetryFactor }
-        if hot { s *= tuning.hotStreakFactor }
-        return s
+        s *= rollFactor
+        return max(s, tuning.absoluteMinSeconds)
     }
 
     public mutating func record(correct: Bool) {
         rightInARow = correct ? rightInARow + 1 : 0
-        if rightInARow >= tuning.hotStreakLength { hot = true }  // stays on for the rest of the round
+        hot = rightInARow >= tuning.hotStreakLength  // a wrong answer ends the roll
+    }
+
+    /// 1 until 5 right in a row, then 0.90, 0.87, 0.84 … down to 0.60. Resets on a miss.
+    public var rollFactor: Double {
+        guard rightInARow >= tuning.hotStreakLength else { return 1 }
+        let extra = Double(rightInARow - tuning.hotStreakLength) * tuning.rollStep
+        return max(tuning.rollFloor, tuning.hotStreakFactor - extra)
     }
 }

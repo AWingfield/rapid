@@ -45,10 +45,12 @@ import Foundation
         for (a, b) in zip(cards, cards.dropFirst()) {
             #expect(!(a.isFirstSight && b.isFirstSight), "two new in a row at \(b.position)")
         }
-        let introduced = Set(cards.filter(\.isFirstSight).map(\.card.id))
-        #expect(introduced == Set(Fixture.sample.cards(level: 1).map(\.id)))
+        // A warm-up is short (at most 30 cards); the rest of the level's words come next time.
+        #expect(cards.count <= 32)  // 30, plus a retry still owed at the end
+        let firstSights = cards.filter(\.isFirstSight).map(\.card.order)
+        #expect(firstSights.count >= 10)
         // New cards enter in level order.
-        #expect(cards.filter(\.isFirstSight).map(\.card.order) == Array(1...20))
+        #expect(firstSights == Array(1...firstSights.count))
     }
 
     @Test func firstSightIsFollowedUpTwoOrThreeCardsLater() {
