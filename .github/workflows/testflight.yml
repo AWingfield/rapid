@@ -9,7 +9,7 @@ name: TestFlight
 #   ASC_KEY_ID         App Store Connect API key id
 #   ASC_ISSUER_ID      App Store Connect API issuer id
 #   ASC_KEY_P8         The API key file (.p8) contents
-# Optional: REPORTS_EMAIL, REPO_URL, SUMMIT_URL
+# Optional: REPORTS_EMAIL, REPO_URL
 
 on:
   push:

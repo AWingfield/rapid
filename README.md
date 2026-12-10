@@ -13,15 +13,15 @@ v1 teaches Central (Barcelona) Catalan to English speakers: 57 levels, 1,140 wor
 | `Store/` | SwiftData storage for the app. Builds empty on Linux. |
 | `Content/` | `items.csv` (the deck), `DECK_VERSION`, and the generated `packs/*.json`. CC BY-SA 4.0, see `Content/LICENSE`. |
 | `Tools/PackBuilder/` | Command-line tool: CSV in, checked JSON packs out. Writes nothing if any row fails. |
+| `App/` | The SwiftUI app, its UI tests (`App/UITests`) and resources, including the privacy manifest. |
 | `Tests/` | Swift Testing suites for Engine, PackBuilder and Game. |
+| `docs/site/` | The one-page privacy and support site, for GitHub Pages. |
 | `Art/` | Written art briefs. Every asset is made from these. |
 | `Config/` | `Secrets.example.xcconfig`. Copy it to `Secrets.xcconfig` (gitignored) and fill in real values. |
 
-The iOS app target arrives with milestone 2.
-
 ## Build and test
 
-Needs Swift 6 (Xcode 16 or later, or a Swift 6 toolchain on Linux).
+Needs Swift 6 (Xcode 26 or later, or a Swift 6 toolchain on Linux).
 
 ```sh
 swift test
@@ -39,15 +39,23 @@ Card ids never change once shipped. A card removed from the CSV is hidden on dev
 
 ## Running the app
 
-On a Mac with Xcode 16: copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
+On a Mac with Xcode 26: copy `Config/Secrets.example.xcconfig` to `Config/Secrets.xcconfig`, set your bundle id and team id, open `Rapid.xcodeproj` and press Run. If you edit `project.yml`, run `xcodegen` to regenerate the project.
 
 Without a Mac: the TestFlight workflow builds on GitHub's Macs and uploads to TestFlight on every push to `main`, or on demand from the Actions tab. It needs the repository secrets listed at the top of `.github/workflows/testflight.yml`.
 
 ## Secrets
 
-No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL`, `REPO_URL` and `SUMMIT_URL` from `Config/Secrets.xcconfig` at build time.
+No real email address, account name or URL belongs in this repository. The app reads `REPORTS_EMAIL` and `REPO_URL` from `Config/Secrets.xcconfig` at build time.
 
 ## Licences
 
 - Code: MIT, see `LICENSE`.
 - Deck (`Content/`): CC BY-SA 4.0, see `Content/LICENSE`. Word frequency ranks come from wordfreq.
+
+## The name
+
+Ràpid is Catalan for fast. The name, castell art and copy are this project's own; the timed four-choice mechanic is common to many quiz games.
+
+## Contributing
+
+See `CONTRIBUTING.md`. Commits need a DCO sign-off.

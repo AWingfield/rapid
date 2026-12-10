@@ -20,6 +20,7 @@
 		46D7248B582A576A1D7326D4 /* TowerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5BBD47799F5A5F22304626B /* TowerView.swift */; };
 		4ADB95248A945441432C4CE6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F857CA6E37222D901BB518 /* HomeView.swift */; };
 		60B115BB915EE60153FC8F05 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78846F391CDC480EEFCCBF0 /* Reminders.swift */; };
+		645CCDBDAD01D8E61C1E5D7B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2AFBB0F483355E19223B1DE6 /* PrivacyInfo.xcprivacy */; };
 		6467D45B4D9E33A0B0A2A0ED /* RapidApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9357A3FA740ABA07A6AB76C0 /* RapidApp.swift */; };
 		64A35FF6AD1D817634658301 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4437644FA207CADDA557F8BF /* SummaryView.swift */; };
 		6C5A1F8618173D80B4470024 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AC7C778D2ED8F8C59B5E2259 /* Localizable.xcstrings */; };
@@ -49,6 +50,7 @@
 		19CDA6D2D392FEAF8711EB61 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		25F857CA6E37222D901BB518 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		26E95ED1F9E6D81FB8413FEC /* packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = packs; path = Content/packs; sourceTree = SOURCE_ROOT; };
+		2AFBB0F483355E19223B1DE6 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2C911352A2C0D806DB967578 /* SummitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummitView.swift; sourceTree = "<group>"; };
 		3103C72828C2FAAEDC863922 /* RapidUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RapidUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		323F501D317434720556B281 /* rapid */ = {isa = PBXFileReference; lastKnownFileType = folder; name = rapid; path = .; sourceTree = SOURCE_ROOT; };
@@ -94,6 +96,7 @@
 			children = (
 				C5B318EA39E4B6E8494D1D2E /* Assets.xcassets */,
 				AC7C778D2ED8F8C59B5E2259 /* Localizable.xcstrings */,
+				2AFBB0F483355E19223B1DE6 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -287,6 +290,7 @@
 			files = (
 				76F1EF39BF474C433AE76509 /* Assets.xcassets in Resources */,
 				6C5A1F8618173D80B4470024 /* Localizable.xcstrings in Resources */,
+				645CCDBDAD01D8E61C1E5D7B /* PrivacyInfo.xcprivacy in Resources */,
 				134BAF6A4B6C23A96965DF57 /* packs in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
