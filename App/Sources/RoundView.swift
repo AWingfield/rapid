@@ -9,7 +9,6 @@ struct RoundView: View {
     @State private var showDetails = false
     /// How the last card leaves the stack: flies off to a side when right, tucks behind when wrong.
     @State private var exit: CardExit = .tuck
-    @Environment(\.accessibilityReduceMotion) private var reduceMotionRound
 
     var body: some View {
         // A round has to fit on one screen, so cap the largest text sizes here.
@@ -46,13 +45,13 @@ struct RoundView: View {
                 ZStack {
                     prompt(card)
                         .id(round.shownCount)
-                        .transition(reduceMotionRound ? .opacity : .asymmetric(
+                        .transition(reduceMotion ? .opacity : .asymmetric(
                             insertion: .scale(scale: 0.94, anchor: .bottom).combined(with: .offset(y: 8)),
                             removal: exit.transition))
                         .zIndex(Double(round.shownCount))
                 }
                 .background(CardStack(remaining: cardsLeft))
-                .animation(reduceMotionRound ? .easeOut(duration: 0.12) : .spring(response: 0.28, dampingFraction: 0.82), value: round.shownCount)
+                .animation(reduceMotion ? .easeOut(duration: 0.12) : .spring(response: 0.28, dampingFraction: 0.82), value: round.shownCount)
                 TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
                     .frame(height: 8)
                     .opacity(round.timeLimit == nil ? 0 : 1)
