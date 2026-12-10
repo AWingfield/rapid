@@ -137,8 +137,9 @@ public struct RoundSession: Sendable {
 
     private mutating func buildSpeedRun(now: Date) -> [String] {
         let target = tuning.speedRunLevelCards + tuning.speedRunRecentCards
+        // New words are met in warm-ups only: a speed run never shows a word for the first time.
         let levelIds = deck.cards(level: setup.level).map(\.id).filter { id in
-            guard let item = items[id], item.isMet else { return true }
+            guard let item = items[id], item.isMet else { return false }
             return scheduler.retrievability(item, at: now) >= tuning.speedRunMinFreshness
         }
         let levelSet = Set(levelIds)
@@ -192,7 +193,8 @@ public struct RoundSession: Sendable {
         case .warmUp:
             if served.count >= tuning.warmUpMaxCards || firstRoundDone { return nil }
             let share = served.isEmpty ? 0 : Double(newServed) / Double(served.count)
-            if canIntroduceNew, share < newShare, let id = popNew() { return plan(id, now: now, retry: false) }
+            let newRoom = setup.firstRound || newServed < tuning.warmUpNewCards
+            if canIntroduceNew, newRoom, share < newShare, let id = popNew() { return plan(id, now: now, retry: false) }
             if let id = practiceCard() { return plan(id, now: now, retry: false) }
             // A warm-up mixes in a few reviews, or as many as it takes while a block is cracked.
             let reviewLimit = anyBlockCracked ? Int.max : tuning.warmUpReviewCount

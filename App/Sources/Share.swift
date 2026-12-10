@@ -109,7 +109,7 @@ struct ShareCard: View {
     @ViewBuilder private var hero: some View {
         switch subject {
         case .score(let title, let score, let level, let height):
-            ZStack(alignment: .topTrailing) {
+            ZStack(alignment: .bottomTrailing) {
                 VStack(spacing: 6) {
                     Text(verbatim: "LEVEL \(level)")
                         .font(.system(size: 44, weight: .heavy)).tracking(8)
@@ -126,7 +126,7 @@ struct ShareCard: View {
                 .rotationEffect(.degrees(-2))
                 StampBadge(text: title, colour: title == "Caigut" ? Paper.wrong : Paper.right)
                     .rotationEffect(.degrees(12))
-                    .offset(x: 24, y: 24)  // on the sheet, clear of the tag line above
+                    .offset(x: 28, y: -70)  // over the photo's corner, clear of the title and the level
             }
         case .punch(let p):
             VStack(spacing: 34) {

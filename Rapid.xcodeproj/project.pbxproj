@@ -21,6 +21,7 @@
 		46D7248B582A576A1D7326D4 /* TowerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5BBD47799F5A5F22304626B /* TowerView.swift */; };
 		4ADB95248A945441432C4CE6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F857CA6E37222D901BB518 /* HomeView.swift */; };
 		60B115BB915EE60153FC8F05 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78846F391CDC480EEFCCBF0 /* Reminders.swift */; };
+		63532B6CB2135FEC84E9F4A7 /* Climb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 859FF8F480CAA4467EE4D9EB /* Climb.swift */; };
 		645CCDBDAD01D8E61C1E5D7B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2AFBB0F483355E19223B1DE6 /* PrivacyInfo.xcprivacy */; };
 		6467D45B4D9E33A0B0A2A0ED /* RapidApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9357A3FA740ABA07A6AB76C0 /* RapidApp.swift */; };
 		64A35FF6AD1D817634658301 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4437644FA207CADDA557F8BF /* SummaryView.swift */; };
@@ -29,6 +30,7 @@
 		86A8B472968C468878B15846 /* RapidUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAA6EA197977D21E49054EC5 /* RapidUITests.swift */; };
 		9EC94B5F0272E1E89DC2971A /* RoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01FFEE50676418353CCD9C1 /* RoundView.swift */; };
 		A4CAF04201B5004A7A072DA2 /* Cosmetics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D9BFCE42E210A64751A22A /* Cosmetics.swift */; };
+		B20B0F377F7E047814844CCD /* GatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE78ECF9EEED610C2402281 /* GatherView.swift */; };
 		B696585E32E3B1E2A7FAABA4 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494308205B7F8A225132E5E /* AppModel.swift */; };
 		C8BE2848DD26E696EAE7CA3F /* PunchCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A31AE6E6F39AB9773883AE5 /* PunchCardView.swift */; };
 		CD63831AD197D82090E306DA /* Launch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AAEBED7B8F87ED83E86F881 /* Launch.swift */; };
@@ -49,6 +51,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0EE78ECF9EEED610C2402281 /* GatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatherView.swift; sourceTree = "<group>"; };
 		19CDA6D2D392FEAF8711EB61 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		25F857CA6E37222D901BB518 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		26E95ED1F9E6D81FB8413FEC /* packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = packs; path = Content/packs; sourceTree = SOURCE_ROOT; };
@@ -65,6 +68,7 @@
 		5D6FB5983C69F7CE1F36D03C /* Rapid.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rapid.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E2D6574C83778E5E39D1F10 /* Casteller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Casteller.swift; sourceTree = "<group>"; };
 		729C94CE762A38E1697B9CA3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		859FF8F480CAA4467EE4D9EB /* Climb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Climb.swift; sourceTree = "<group>"; };
 		8AAEBED7B8F87ED83E86F881 /* Launch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Launch.swift; sourceTree = "<group>"; };
 		91700E51C3E3C43794EAA26A /* LevelUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelUpView.swift; sourceTree = "<group>"; };
 		9357A3FA740ABA07A6AB76C0 /* RapidApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RapidApp.swift; sourceTree = "<group>"; };
@@ -121,6 +125,7 @@
 			children = (
 				5494308205B7F8A225132E5E /* AppModel.swift */,
 				42D9BFCE42E210A64751A22A /* Cosmetics.swift */,
+				0EE78ECF9EEED610C2402281 /* GatherView.swift */,
 				25F857CA6E37222D901BB518 /* HomeView.swift */,
 				8AAEBED7B8F87ED83E86F881 /* Launch.swift */,
 				91700E51C3E3C43794EAA26A /* LevelUpView.swift */,
@@ -181,6 +186,7 @@
 			isa = PBXGroup;
 			children = (
 				5E2D6574C83778E5E39D1F10 /* Casteller.swift */,
+				859FF8F480CAA4467EE4D9EB /* Climb.swift */,
 				B3025C3422DA570432360DE4 /* WarmUpScene.swift */,
 			);
 			path = Art;
@@ -310,7 +316,9 @@
 			files = (
 				B696585E32E3B1E2A7FAABA4 /* AppModel.swift in Sources */,
 				1D618DF8E96B8A5A957F9B75 /* Casteller.swift in Sources */,
+				63532B6CB2135FEC84E9F4A7 /* Climb.swift in Sources */,
 				A4CAF04201B5004A7A072DA2 /* Cosmetics.swift in Sources */,
+				B20B0F377F7E047814844CCD /* GatherView.swift in Sources */,
 				4ADB95248A945441432C4CE6 /* HomeView.swift in Sources */,
 				CD63831AD197D82090E306DA /* Launch.swift in Sources */,
 				D84DC496B0D185ADAD4D145F /* LevelUpView.swift in Sources */,

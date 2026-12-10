@@ -46,7 +46,12 @@ final class RapidUITests: XCTestCase {
 
     /// Any summary card is on screen.
     /// The round is over: a summary, or the level-up screen before it.
-    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists }
+    /// One query for all of them: each separate check costs about a second on CI, which is
+    /// longer than a speed-run card gives.
+    var inSummary: Bool {
+        let ids = ["summary.score", "summary.end", "summary.skip", "levelup.continue", "gather.close"]
+        return app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ids)).firstMatch.exists
+    }
 
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
@@ -142,9 +147,14 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.cracking").exists, "Warns about the cracked block")
         shot("02-home")
         audit("home")
-        app.swipeDown(); app.swipeDown()
+        // Climb the tower: the scenery changes stage by stage, up to the fireworks.
+        for i in 1...3 { app.swipeDown(); usleep(700_000); shot("02-home-climb-\(i)") }
+        for _ in 0..<4 { app.swipeDown() }
+        usleep(900_000)
         shot("02-home-top")
-        app.swipeUp(); app.swipeUp(); app.swipeUp()
+        audit("home-top")
+        for _ in 0..<9 { app.swipeUp() }
+        usleep(700_000)
         shot("02-home-bottom")
 
         el("block.4").tap()
@@ -233,7 +243,8 @@ final class RapidUITests: XCTestCase {
         usleep(500_000)
         el("speedrun.start").tap()
         playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
-        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5))
+        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05b-no-levelup") }
+        XCTAssertTrue(el("levelup.continue").exists, "A cleared run shows the level-up")
         usleep(1_200_000)
         el("levelup.continue").tap()
         XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
@@ -241,6 +252,31 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
         usleep(500_000)
         shot("05b-next-level")
+    }
+
+    /// Warm-ups gather the colla word by word; once everyone is here, "Som-hi" leads into the tower.
+    func testWarmUpToTower() {
+        launch("warmUp")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        var rounds = 0
+        while rounds < 5 {
+            playUntilSummary(prefix: "12-warmup-\(rounds)", maxTaps: 40, shotsAt: rounds == 0 ? [3] : [])
+            XCTAssertTrue(el("gather.close").waitForExistence(timeout: 5), "A warm-up ends on the gather screen")
+            usleep(900_000)
+            if el("gather.somhi").exists { break }
+            if rounds == 0 { shot("12-gather"); audit("gather") }
+            el("gather.continue").tap()
+            rounds += 1
+        }
+        XCTAssertTrue(el("gather.somhi").exists, "Everyone gathered: Som-hi")
+        shot("12-somhi")
+        audit("somhi")
+        el("gather.build").tap()
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "Build the tower counts down into the speed run")
+        XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6))
+        usleep(500_000)
+        shot("12-tower-start")
     }
 
     /// Every share picture, rendered on the phone.

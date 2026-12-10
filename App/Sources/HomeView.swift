@@ -7,11 +7,15 @@ import Game
 /// Opens at the player's current level.
 struct HomeView: View {
     @Environment(AppModel.self) private var app
+    /// How far up the tower the scroll is, for the scenery behind and in front of it.
+    @State private var climb = Climb(progress: 0, range: 1)
+
+    private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
         ZStack {
-        ShareBackdrop().ignoresSafeArea()
+        ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
         VStack(spacing: 0) {
             header
             counts
@@ -21,6 +25,12 @@ struct HomeView: View {
                         .padding(.vertical, 24)
                 }
                 .defaultScrollAnchor(.bottom)
+                .onScrollGeometryChange(for: Climb.self) { g in
+                    let range = max(1, g.contentSize.height - g.containerSize.height)
+                    return Climb(progress: min(1, max(0, 1 - g.contentOffset.y / range)), range: range)
+                } action: { _, new in
+                    climb = new
+                }
                 .onAppear {
                     proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
                 }
@@ -28,6 +38,8 @@ struct HomeView: View {
             footer
         }
         }
+        // A soft tick on reaching each new stage.
+        .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn }
         .sheet(item: $app.sheet) { sheet in
             switch sheet {
             case .library: LibraryView()
@@ -127,8 +139,14 @@ struct HomeView: View {
                         .accessibilityIdentifier("home.review")
                 }
             } else {
-                PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
-                    .accessibilityIdentifier("home.play")
+                Group {
+                    if app.unseenCount(level: app.currentLevel) == 0 {
+                        PaperButton(title: "Level \(app.currentLevel): build the tower") { app.playMain() }
+                    } else {
+                        PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
+                    }
+                }
+                .accessibilityIdentifier("home.play")
                 if app.dueCount > 0 {
                     PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)", prominent: false) { app.startReview() }
                         .accessibilityIdentifier("home.review")
@@ -329,15 +347,17 @@ private struct Block: View {
         let r = RoundedRectangle(cornerRadius: 6)
         switch look {
         case .locked:
-            r.fill(Paper.card.opacity(0.82))
+            r.fill(Paper.card.mix(with: Paper.background, by: 0.35))
+                .overlay(r.stroke(.white.opacity(0.7), lineWidth: 1.5))
         case .next:
             r.fill(Paper.card)
                 .overlay(r.strokeBorder(Paper.coral, style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
         case .cleared(let state):
-            r.fill(stage.colour.opacity(state == .crisp ? 1 : 0.62))
+            // Solid paper, so the scenery behind never shows through a block.
+            r.fill(state == .crisp ? stage.colour : stage.colour.mix(with: Paper.card, by: 0.45))
                 .overlay(r.stroke(.white, lineWidth: 2.5))
                 .overlay { if state == .cracked || state == .loose { Crack().stroke(Paper.ink.opacity(0.55), lineWidth: 1.5) } }
-                .shadow(color: .black.opacity(0.12), radius: 2, y: 2)
+                .shadow(color: .black.opacity(0.28), radius: 3, y: 2)
         case .fallen:
             r.fill(Paper.card.opacity(0.6))
                 .overlay(r.strokeBorder(Paper.softInk.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
@@ -359,7 +379,7 @@ private struct Block: View {
         case .cleared(.crisp): stage.lightBlock ? Paper.ink : .white
         case .cleared: Paper.ink
         case .next: Paper.coral
-        default: Paper.softInk
+        default: Paper.ink.opacity(0.72)
         }
     }
 
