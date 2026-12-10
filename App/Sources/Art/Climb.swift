@@ -113,9 +113,12 @@ struct ClimbBackdrop: View {
     private func layer<V: View>(_ s: TowerStage, speed: Double, size: CGSize, @ViewBuilder _ content: () -> V) -> some View {
         let b = Climb.band(s, max: maxLevel), mid = (b.lowerBound + b.upperBound) / 2
         let f = reduceMotion ? 1 : speed
+        var d = climb.progress - mid
+        // The plaça rests on the ground at the bottom, and the night sky stays put at the top.
+        if (s == .pinya && d < 0) || (s == .pomDeDalt && d > 0) { d = 0 }
         return content()
             .frame(width: size.width, height: size.height)
-            .offset(y: (climb.progress - mid) * climb.range * f)
+            .offset(y: d * climb.range * f)
             .opacity(fade(s))
     }
 }
@@ -190,12 +193,12 @@ private struct MidScene: View {
                 var x = -10.0, k = stage.rawValue * 17
                 let colours = [Color(red: 0.95, green: 0.82, blue: 0.62), Color(red: 0.91, green: 0.74, blue: 0.56), Color(red: 0.97, green: 0.88, blue: 0.70)]
                 while x < w {
-                    let bw = 64 + rnd(k) * 46, bh = (tall ? 0.92 : 0.45) * h + rnd(k + 1) * 50
+                    let bw = 64 + rnd(k) * 46, bh = (tall ? 0.92 : 0.72) * h + rnd(k + 1) * 50
                     let r = CGRect(x: x, y: h - bh, width: bw, height: bh)
                     ctx.fill(Path(r), with: .color(colours[k % 3]))
                     ctx.stroke(Path(r), with: .color(paperEdge), lineWidth: 2)
                     var wy = r.minY + 18
-                    while wy < r.maxY - (tall ? 30 : 80) {
+                    while wy < (tall ? r.maxY - 30 : h * 0.62 - 70) {
                         var wx = r.minX + 12
                         while wx < r.maxX - 18 {
                             window(wx, wy, lit: rnd(Int(wx * 3 + wy)) > 0.93)
@@ -211,7 +214,7 @@ private struct MidScene: View {
                         wy += tall ? 42 : 34
                     }
                     if !tall {
-                        ctx.fill(Path(roundedRect: CGRect(x: r.midX - 12, y: h - 52, width: 24, height: 52), cornerRadius: 11), with: .color(Color(red: 0.35, green: 0.23, blue: 0.17)))
+                        ctx.fill(Path(roundedRect: CGRect(x: r.midX - 12, y: h * 0.62 - 52, width: 24, height: 52), cornerRadius: 11), with: .color(Color(red: 0.35, green: 0.23, blue: 0.17)))
                     }
                     x += bw; k += 1
                 }
@@ -228,7 +231,7 @@ private struct MidScene: View {
                     }
                 } else {
                     // Cobbles.
-                    ctx.fill(Path(CGRect(x: 0, y: h - 18, width: w, height: 18)), with: .color(Color(red: 0.45, green: 0.36, blue: 0.33)))
+                    ctx.fill(Path(CGRect(x: 0, y: h * 0.62, width: w, height: h * 0.38)), with: .color(Color(red: 0.45, green: 0.36, blue: 0.33)))
                 }
             case .manilles:
                 // Terracotta roofs, chimneys and a bell tower.
@@ -296,7 +299,7 @@ private struct NearScene: View {
         case .pinya:
             // Bunting across the plaça.
             var line = Path()
-            let y0 = h * 0.30
+            let y0 = h * 0.34
             line.move(to: CGPoint(x: 0, y: y0)); line.addQuadCurve(to: CGPoint(x: w, y: y0 - 6), control: CGPoint(x: w / 2, y: y0 + 60))
             ctx.stroke(line, with: .color(ink.opacity(0.5)), lineWidth: 1)
             let colours = [Paper.coral, Paper.gold, ShareCard.cream]
