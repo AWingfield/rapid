@@ -46,7 +46,12 @@ final class RapidUITests: XCTestCase {
 
     /// Any summary card is on screen.
     /// The round is over: a summary, or the level-up screen before it.
-    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists || el("gather.close").exists }
+    /// One query for all of them: each separate check costs about a second on CI, which is
+    /// longer than a speed-run card gives.
+    var inSummary: Bool {
+        let ids = ["summary.score", "summary.end", "summary.skip", "levelup.continue", "gather.close"]
+        return app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ids)).firstMatch.exists
+    }
 
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
