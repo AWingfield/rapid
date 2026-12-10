@@ -7,11 +7,15 @@ import Game
 /// Opens at the player's current level.
 struct HomeView: View {
     @Environment(AppModel.self) private var app
+    /// How far up the tower the scroll is, for the scenery behind and in front of it.
+    @State private var climb = Climb(progress: 0, range: 1)
+
+    private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
         ZStack {
-        ShareBackdrop().ignoresSafeArea()
+        ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
         VStack(spacing: 0) {
             header
             counts
@@ -21,13 +25,24 @@ struct HomeView: View {
                         .padding(.vertical, 24)
                 }
                 .defaultScrollAnchor(.bottom)
+                .onScrollGeometryChange(for: Climb.self) { g in
+                    let range = max(1, g.contentSize.height - g.containerSize.height)
+                    return Climb(progress: min(1, max(0, 1 - g.contentOffset.y / range)), range: range)
+                } action: { _, new in
+                    climb = new
+                }
                 .onAppear {
                     proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
+                }
+                .overlay {
+                    ClimbForeground(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
                 }
             }
             footer
         }
         }
+        // A soft tick on reaching each new stage.
+        .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn }
         .sheet(item: $app.sheet) { sheet in
             switch sheet {
             case .library: LibraryView()

@@ -142,9 +142,14 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.cracking").exists, "Warns about the cracked block")
         shot("02-home")
         audit("home")
-        app.swipeDown(); app.swipeDown()
+        // Climb the tower: the scenery changes stage by stage, up to the fireworks.
+        for i in 1...3 { app.swipeDown(); usleep(700_000); shot("02-home-climb-\(i)") }
+        for _ in 0..<4 { app.swipeDown() }
+        usleep(900_000)
         shot("02-home-top")
-        app.swipeUp(); app.swipeUp(); app.swipeUp()
+        audit("home-top")
+        for _ in 0..<9 { app.swipeUp() }
+        usleep(700_000)
         shot("02-home-bottom")
 
         el("block.4").tap()
