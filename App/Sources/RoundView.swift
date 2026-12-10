@@ -88,7 +88,7 @@ struct RoundView: View {
         let showHelp = card.isFirstSight || card.showHintAndHook || wrongFeedback || showDetails
         return VStack(spacing: 10) {
             if card.isFirstSight {
-                Text("New word")
+                Text(card.card.type == .phrase ? "New phrase" : "New word")
                     .font(.caption.weight(.bold)).textCase(.uppercase).tracking(0.8)
                     .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(Capsule().fill(Paper.coral))
