@@ -126,7 +126,7 @@ struct ShareCard: View {
                 .rotationEffect(.degrees(-2))
                 StampBadge(text: title, colour: title == "Caigut" ? Paper.wrong : Paper.right)
                     .rotationEffect(.degrees(12))
-                    .offset(x: 30, y: -50)
+                    .offset(x: 24, y: 24)  // on the sheet, clear of the tag line above
             }
         case .punch(let p):
             VStack(spacing: 34) {
