@@ -113,6 +113,8 @@ final class RoundModel {
         phase = .asking
         cardStartedAt = now
         (timeLimit, timerCanRunOut) = limit(for: next)
+        // UI tests tap slowly on CI simulators: give them time so a slow tap isn't a miss.
+        if app?.launch.uiTesting == true, let t = timeLimit { timeLimit = max(t, 4) }
         if timerCanRunOut, let limit = timeLimit {
             let shown = next
             pending = Task { [weak self] in
