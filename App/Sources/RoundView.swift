@@ -28,7 +28,9 @@ struct RoundView: View {
                               shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
                 }
             }
-            .frame(height: 220)
+            // The tower gives way first when a long phrase needs the room.
+            .frame(minHeight: 90, idealHeight: 220, maxHeight: 220)
+            .layoutPriority(-1)
             Spacer(minLength: 0)
             if round.phase == .countdown {
                 Countdown { round.begin() }
@@ -136,15 +138,23 @@ struct RoundView: View {
                 .font(.system(.largeTitle, design: .serif).weight(.semibold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Paper.ink)
-                .minimumScaleFactor(0.6)
+                .lineLimit(3)
+                .minimumScaleFactor(0.5)
+                .fixedSize(horizontal: false, vertical: true)
             if showHelp {
                 VStack(spacing: 4) {
                     if card.isFirstSight || wrongFeedback {
                         Text(card.card.catalan).font(.title3.weight(.semibold)).foregroundStyle(Paper.right)
+                            .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
                     }
                     Text(card.card.hint).font(.callout.monospaced()).foregroundStyle(Paper.softInk)
+                        .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
+                    if card.card.hint.lowercased().contains("ny") {
+                        Text("ny as in canyon").font(.caption).foregroundStyle(Paper.softInk)
+                    }
                     if let hook = card.card.hook {
                         Text(hook).font(.callout).italic().foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+                            .lineLimit(3).minimumScaleFactor(0.8)
                     }
                     if showDetails, let note = card.card.note {
                         Text(note).font(.footnote).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
@@ -154,7 +164,7 @@ struct RoundView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, 18)
         .padding(.horizontal, 16)
         .paperCut()
         .overlay {
@@ -237,6 +247,8 @@ struct OptionButton: View {
                     .font(.title3.weight(.medium))
                     .foregroundStyle(foreground)
                     .multilineTextAlignment(.leading)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                 Spacer(minLength: 8)
                 switch style {
                 case .right: Image(systemName: "checkmark.circle.fill").foregroundStyle(.white)
