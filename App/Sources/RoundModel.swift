@@ -41,6 +41,8 @@ final class RoundModel {
     private(set) var caught = 0
     private(set) var answered = 0
     private(set) var newWords: [String] = []
+    /// How far up the speed scale: one step per right answer, a miss drops four. No top.
+    private(set) var speedLevel = 0
     /// Warm-ups: the level's words not met yet when the round began.
     let newToMeet: Int
     private(set) var missed: [RoundResult.Missed] = []
@@ -77,6 +79,7 @@ final class RoundModel {
         timer = RoundTimer(kind: kind, level: kind == .review ? max(app.highestCleared, 1) : level,
                            timerScale: app.profile.timerScale, relaxed: app.profile.relaxedMode, steady: steady,
                            speedLevel: carried ?? 0)
+        speedLevel = carried ?? 0
         if kind == .speedRun {
             speedRun = SpeedRun(total: tuning.speedRunLevelCards + tuning.speedRunRecentCards, steady: steady)
         }
@@ -188,6 +191,7 @@ final class RoundModel {
             }
         }
         timer.record(correct: outcome.correct)
+        speedLevel = timer.speedLevel
         if var run = speedRun {
             lastEvent = run.record(correct: outcome.correct, isRetry: card.isRetry)
             speedRun = run

@@ -103,8 +103,8 @@ struct RoundView: View {
                         .font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Paper.softInk)
                         .accessibilityIdentifier("round.newCount")
                 }
-                if !round.firstRound && round.phase != .intro && round.phase != .countdown && round.combo.multiplier > 1 {
-                    ComboMeter(multiplier: round.combo.multiplier)
+                if !round.firstRound && round.phase != .intro && round.phase != .countdown && round.speedLevel > 1 {
+                    SpeedMeter(level: round.speedLevel)
                 }
             }
             Spacer()
@@ -309,22 +309,27 @@ struct WobbleDots: View {
     }
 }
 
-/// Quick right answers in a row multiply your points. Shows only once it's going.
-struct ComboMeter: View {
-    let multiplier: Int
+/// The speed scale: climbs one step with every right answer and has no top.
+/// The chip heats from coral to deep red and gets more flames as it climbs.
+struct SpeedMeter: View {
+    let level: Int
+    private var heat: Double { min(1, Double(level) / 25) }
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "flame.fill").font(.caption2)
-            Text("\(multiplier)× points").font(.caption2.weight(.bold).monospacedDigit())
+        HStack(spacing: 3) {
+            ForEach(0..<min(3, 1 + level / 10), id: \.self) { _ in
+                Image(systemName: "flame.fill").font(.caption2)
+            }
+            Text("Speed \(level)").font(.caption2.weight(.bold).monospacedDigit())
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 8).padding(.vertical, 3)
-        .background(Capsule().fill(Paper.coral))
+        .background(Capsule().fill(Paper.coral.mix(with: Color(red: 0.45, green: 0.05, blue: 0.08), by: heat)))
         .contentTransition(.numericText())
-        .animation(.snappy, value: multiplier)
+        .animation(.snappy, value: level)
         .transition(.scale.combined(with: .opacity))
         .accessibilityElement()
-        .accessibilityLabel(Text("Combo: \(multiplier) times points"))
+        .accessibilityLabel(Text("Speed \(level)"))
+        .accessibilityIdentifier("round.speed")
     }
 }
 
