@@ -20,8 +20,8 @@ struct RoundView: View {
             topBar
             Group {
                 if round.kind == .warmUp {
-                    WarmUpScene(warmth: Double(round.rightCount) / Double(max(1, min(round.newToMeet * 2, 30))),
-                                arrived: round.rightCount, misses: round.wrongCount,
+                    WarmUpScene(warmth: Double(round.gatheredCount) / Double(max(1, round.levelTotal)),
+                                arrived: round.gatheredCount, misses: round.wrongCount,
                                 shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
                 } else if let run = round.speedRun {
                     TowerView(run: run, caught: round.caught, shirt: CosmeticSwatch.shirtColour(app.equipped(.shirt)))
@@ -151,7 +151,10 @@ struct RoundView: View {
 
     private func prompt(_ card: PlannedCard) -> some View {
         let wrongFeedback: Bool = { if case .feedback(_, false) = round.phase { return true }; return false }()
-        let showHelp = card.isFirstSight || card.showHintAndHook || wrongFeedback || showDetails
+        let answered: Bool = { if case .feedback = round.phase { return true }; return false }()
+        // Before an answer, only a first sighting shows the hint (its answer glows anyway). Hard words get
+        // their hint and hook after the answer, so the pronunciation never gives the answer away.
+        let showHelp = card.isFirstSight || (card.showHintAndHook && answered) || wrongFeedback || showDetails
         return VStack(spacing: 10) {
             if card.isFirstSight {
                 Text(card.card.type == .phrase ? "New phrase" : "New word")

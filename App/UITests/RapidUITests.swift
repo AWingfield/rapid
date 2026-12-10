@@ -46,7 +46,7 @@ final class RapidUITests: XCTestCase {
 
     /// Any summary card is on screen.
     /// The round is over: a summary, or the level-up screen before it.
-    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists }
+    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists || el("gather.close").exists }
 
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
@@ -241,6 +241,31 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
         usleep(500_000)
         shot("05b-next-level")
+    }
+
+    /// Warm-ups gather the colla word by word; once everyone is here, "Som-hi" leads into the tower.
+    func testWarmUpToTower() {
+        launch("warmUp")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        var rounds = 0
+        while rounds < 5 {
+            playUntilSummary(prefix: "12-warmup-\(rounds)", maxTaps: 40, shotsAt: rounds == 0 ? [3] : [])
+            XCTAssertTrue(el("gather.close").waitForExistence(timeout: 5), "A warm-up ends on the gather screen")
+            usleep(900_000)
+            if el("gather.somhi").exists { break }
+            if rounds == 0 { shot("12-gather"); audit("gather") }
+            el("gather.continue").tap()
+            rounds += 1
+        }
+        XCTAssertTrue(el("gather.somhi").exists, "Everyone gathered: Som-hi")
+        shot("12-somhi")
+        audit("somhi")
+        el("gather.build").tap()
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "Build the tower counts down into the speed run")
+        XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6))
+        usleep(500_000)
+        shot("12-tower-start")
     }
 
     /// Every share picture, rendered on the phone.

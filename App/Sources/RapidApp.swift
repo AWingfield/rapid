@@ -49,6 +49,8 @@ struct RootView: View {
                 SummaryView(result: result)
             case .levelUp(let result):
                 LevelUpView(result: result)
+            case .gather(let result):
+                GatherView(result: result)
             case .summit(let descarregat):
                 SummitView(descarregat: descarregat)
             case .home:

@@ -5,14 +5,14 @@ import SwiftUI
 struct WarmUpScene: View {
     /// 0 at the start of the warm-up, 1 when it's done.
     let warmth: Double
-    /// Castellers in the pinya: one per right answer.
+    /// Castellers in the pinya: one per word of the level met.
     let arrived: Int
     /// Bumped on every miss: the pinya shuffles.
     let misses: Int
     var shirt: Color = Paper.coral
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    static let maxShown = 18
+    static let maxShown = 20
 
     var body: some View {
         GeometryReader { geo in

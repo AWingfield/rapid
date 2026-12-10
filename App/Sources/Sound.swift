@@ -6,7 +6,7 @@ import AVFoundation
 final class Sound {
     static let shared = Sound()
 
-    enum Cue { case right(combo: Int), wrong, drop, fall, punch, cleared }
+    enum Cue { case right(combo: Int), wrong, drop, fall, punch, cleared, cheer }
 
     private let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
@@ -34,7 +34,7 @@ final class Sound {
     private func key(_ cue: Cue) -> String {
         switch cue {
         case .right(let c): "right\(min(c, 5))"
-        case .wrong: "wrong"; case .drop: "drop"; case .fall: "fall"; case .punch: "punch"; case .cleared: "cleared"
+        case .wrong: "wrong"; case .drop: "drop"; case .fall: "fall"; case .punch: "punch"; case .cleared: "cleared"; case .cheer: "cheer"
         }
     }
 
@@ -53,6 +53,7 @@ final class Sound {
         case .fall: notes = [(110, 0.25), (82, 0.35)]; noise = 0.35
         case .punch: notes = [(900, 0.03)]; noise = 0.8
         case .cleared: notes = [(523.25, 0.1), (659.25, 0.1), (783.99, 0.1), (1046.5, 0.3)]
+        case .cheer: notes = [(392, 0.12), (392, 0.12), (523.25, 0.35)]; noise = 0.25
         }
         let sr = format.sampleRate
         let frames = AVAudioFrameCount(notes.reduce(0) { $0 + $1.dur } * sr)

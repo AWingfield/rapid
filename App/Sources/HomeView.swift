@@ -127,8 +127,14 @@ struct HomeView: View {
                         .accessibilityIdentifier("home.review")
                 }
             } else {
-                PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
-                    .accessibilityIdentifier("home.play")
+                Group {
+                    if app.unseenCount(level: app.currentLevel) == 0 {
+                        PaperButton(title: "Level \(app.currentLevel): build the tower") { app.playMain() }
+                    } else {
+                        PaperButton(title: "Play level \(app.currentLevel)") { app.playMain() }
+                    }
+                }
+                .accessibilityIdentifier("home.play")
                 if app.dueCount > 0 {
                     PaperButton(title: "Review ^[\(app.dueCount) word](inflect: true)", prominent: false) { app.startReview() }
                         .accessibilityIdentifier("home.review")

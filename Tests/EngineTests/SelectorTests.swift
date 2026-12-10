@@ -45,10 +45,10 @@ import Foundation
         for (a, b) in zip(cards, cards.dropFirst()) {
             #expect(!(a.isFirstSight && b.isFirstSight), "two new in a row at \(b.position)")
         }
-        // A warm-up is short (at most 30 cards); the rest of the level's words come next time.
-        #expect(cards.count <= 32)  // 30, plus a retry still owed at the end
+        // A warm-up is short (at most 18 cards, 6 new words); the rest of the level's words come next time.
+        #expect(cards.count <= 20)  // 18, plus a retry still owed at the end
         let firstSights = cards.filter(\.isFirstSight).map(\.card.order)
-        #expect(firstSights.count >= 10)
+        #expect(firstSights.count == 6)
         // New cards enter in level order.
         #expect(firstSights == Array(1...firstSights.count))
     }
@@ -167,6 +167,15 @@ import Foundation
         let cards = play(&s) { _ in defer { first = false }; return !first }
         #expect(cards.count == 31)
         #expect(cards.filter(\.isRetry).count == 1)
+    }
+
+    @Test func speedRunNeverShowsANewWord() {
+        // Half the level met, half never seen: only met words appear.
+        let all = ids(level: 1), met = Array(all.prefix(all.count / 2))
+        var s = session(.speedRun, level: 1, items: items(met, stability: 1, daysAgo: 0.01))
+        let cards = play(&s)
+        #expect(!cards.isEmpty)
+        #expect(cards.allSatisfy { !$0.isFirstSight && met.contains($0.card.id) })
     }
 
     // MARK: Foundations first

@@ -16,6 +16,8 @@ final class AppModel {
         case round(RoundModel)
         case summary(RoundResult)
         case levelUp(RoundResult)
+        /// After a warm-up: the colla gathering, or everyone here and ready to build.
+        case gather(RoundResult)
         case summit(descarregat: Bool)
         case home
     }
@@ -278,7 +280,33 @@ final class AppModel {
 
     /// A warm-up hands its words to the speed run that follows, so the summary shows both.
     func carryOver(stats: RoundStats, newWords: [String], missed: [RoundResult.Missed]) {
-        carried = (stats, newWords, missed)
+        guard let c = carried else { carried = (stats, newWords, missed); return }
+        var s = c.stats
+        s.newWords += stats.newWords; s.right += stats.right; s.revived += stats.revived
+        s.fast += stats.fast; s.points += stats.points; s.bestInARow = max(s.bestInARow, stats.bestInARow)
+        carried = (s, c.newWords + newWords, c.missed + missed)
+    }
+
+    /// A warm-up finished: show how much of the colla is here, or the "Som-hi" moment once everyone is.
+    func warmUpDone(_ result: RoundResult) { show(.gather(result)) }
+
+    /// Words of a level met so far, out of all of them: the crowd in the plaça.
+    func gathered(level: Int) -> (here: Int, total: Int) {
+        let total = deck.cards(level: level).count
+        return (total - unseenCount(level: level), total)
+    }
+
+    /// Gather screen, Build the tower / Keep going: on to the speed run or the next warm-up.
+    func gatherContinue(_ result: RoundResult) {
+        guard case .gather = screen else { return }
+        carryOver(stats: result.stats, newWords: result.newWords, missed: result.missed)
+        carry(result)
+        if unseenCount(level: result.level) == 0 { startSpeedRun(level: result.level) } else { play(level: result.level) }
+    }
+
+    /// Gather screen, cross: end the session with a summary of the warm-ups so far.
+    func gatherClose(_ result: RoundResult) {
+        if case .gather = screen { finish(result) }
     }
 
     /// Words above 90% freshness right now.
@@ -292,7 +320,7 @@ final class AppModel {
     /// The round is over: work out what changed and show the summary.
     func finish(_ result: RoundResult) {
         var result = result
-        if let c = carried, result.kind == .speedRun {
+        if let c = carried {
             result.newWords = c.newWords + result.newWords
             result.missed = c.missed + result.missed
             result.stats.newWords += c.stats.newWords

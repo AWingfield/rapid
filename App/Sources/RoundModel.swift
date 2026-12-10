@@ -47,6 +47,8 @@ final class RoundModel {
     private(set) var speedLevel = 0
     /// Warm-ups: the level's words not met yet when the round began.
     let newToMeet: Int
+    /// The level's words, for the crowd in the warm-up plaça.
+    let levelTotal: Int
     /// About how many cards this warm-up or review holds, for the header. Nil for speed runs and round one.
     let plannedCards: Int?
     /// Cards shown so far.
@@ -81,6 +83,7 @@ final class RoundModel {
         self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
         session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
         newToMeet = kind == .warmUp ? app.unseenCount(level: level) : 0
+        levelTotal = app.gathered(level: level).total
         switch kind {
         case .warmUp: plannedCards = firstRound ? nil : Tuning.standard.warmUpMaxCards
         case .review, .blitz:
@@ -238,20 +241,23 @@ final class RoundModel {
     private func end(stopped: Bool) {
         pending?.cancel()
         guard let app else { return }
-        // A finished warm-up goes straight into the level's speed run.
-        if kind == .warmUp && !firstRound && !stopped {
-            app.carryOver(stats: stats, newWords: newWords, missed: missed)
-            app.startSpeedRun(level: level)
-            return
-        }
-        app.finish(RoundResult(
+        let result = RoundResult(
             kind: kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, steady: steady,
             rebuild: rebuild && !stopped, speedRun: stopped ? nil : speedRun, right: rightCount - newWords.count,
             answered: answered, bestRun: bestRun, fastestMs: fastestMs, newWords: newWords, missed: missed,
-            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed, lightning: lightning))
+            stoppedEarly: stopped, stats: stats, carriedSpeed: timer.carriedSpeed, lightning: lightning)
+        // A finished warm-up shows the colla gathering, then the speed run once everyone is here.
+        if kind == .warmUp && !firstRound && !stopped {
+            app.warmUpDone(result)
+            return
+        }
+        app.finish(result)
     }
 
     // MARK: For the view
+
+    /// Castellers in the plaça: the level's words met so far, this round's included.
+    var gatheredCount: Int { levelTotal - newToMeet + newWords.count }
 
     var title: String {
         if firstRound { return String(localized: "Level 1") }

@@ -41,6 +41,8 @@ enum Demo {
         case speedRun
         /// Every level cleared and fresh: opens on the Carregat screen.
         case summit
+        /// Levels 1 to 4 cleared, 12 of level 5's 20 words met: two short warm-ups from the tower.
+        case warmUp
     }
 
     @MainActor
@@ -63,6 +65,10 @@ enum Demo {
         case .summit:
             cleared = 1...app.deck.maxLevel
             for l in cleared { fresh[l] = 0.95 }
+        case .warmUp:
+            cleared = 1...4
+            for l in 1...4 { fresh[l] = 0.93 }
+            for card in app.deck.cards(level: 5).prefix(12) { try store.upsert(item(card.id, freshness: 0.9, now: now)) }
         }
         for (level, r) in fresh {
             for card in app.deck.cards(level: level) {

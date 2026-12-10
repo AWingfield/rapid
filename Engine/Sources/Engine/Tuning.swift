@@ -52,7 +52,9 @@ public struct Tuning: Sendable, Equatable {
     public var speedRunMinFreshness: Double = 0.60
     public var reviewRoundSize: Int = 20
     public var warmUpReviewCount: Int = 4
-    public var warmUpMaxCards: Int = 30
+    public var warmUpMaxCards: Int = 18
+    /// New words a warm-up meets, so each gets its first sight, a follow-up and a last check.
+    public var warmUpNewCards: Int = 6
     public var leechMisses: Int = 6
     public var firstRoundNewCards: Int = 8       // round one teaches 6 to 8 words
     public var firstRoundOpening: Int = 4        // glowing new cards back to back at the very start
