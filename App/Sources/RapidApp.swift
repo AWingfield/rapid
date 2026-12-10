@@ -34,6 +34,9 @@ struct RootView: View {
     var body: some View {
         ZStack {
             Paper.background.ignoresSafeArea()
+            if let n = app.launch.shareGallery {
+                ShareGallery(index: n)
+            } else {
             switch app.screen {
             case .loading:
                 ProgressView().tint(Paper.ink)
@@ -50,6 +53,7 @@ struct RootView: View {
                 SummitView(descarregat: descarregat)
             case .home:
                 HomeView()
+            }
             }
         }
         .animation(.easeInOut(duration: 0.25), value: app.screenKey)

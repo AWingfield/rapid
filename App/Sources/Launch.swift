@@ -11,6 +11,8 @@ struct LaunchOptions {
     var inMemory = false
     var seed: UInt64?
     var demo: Demo.Scene?
+    /// UI tests: show share picture N instead of the app.
+    var shareGallery: Int?
 
     static let current: LaunchOptions = {
         let args = ProcessInfo.processInfo.arguments
@@ -23,6 +25,7 @@ struct LaunchOptions {
         if let i = args.firstIndex(of: "-demo"), i + 1 < args.count {
             o.demo = Demo.Scene(rawValue: args[i + 1])
         }
+        if let i = args.firstIndex(of: "-shareGallery"), i + 1 < args.count { o.shareGallery = Int(args[i + 1]) }
         return o
     }()
 }

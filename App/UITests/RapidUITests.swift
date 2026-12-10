@@ -242,6 +242,17 @@ final class RapidUITests: XCTestCase {
         shot("05b-next-level")
     }
 
+    /// Every share picture, rendered on the phone.
+    func testSharePictures() {
+        for i in 0..<4 {
+            launch(nil, extra: ["-shareGallery", "\(i)"])
+            XCTAssertTrue(el("share.gallery").waitForExistence(timeout: 15))
+            sleep(1)
+            shot("11-share-\(i)")
+            app.terminate()
+        }
+    }
+
     /// Stop a round before answering anything: one plain screen, then home.
     func testQuickStop() {
         launch("home")
