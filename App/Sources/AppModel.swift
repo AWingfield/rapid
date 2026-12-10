@@ -15,6 +15,7 @@ final class AppModel {
         case failed(String)
         case round(RoundModel)
         case summary(RoundResult)
+        case levelUp(RoundResult)
         case summit(descarregat: Bool)
         case home
     }
@@ -314,7 +315,24 @@ final class AppModel {
         result.tomorrow = Memory.tomorrowForecast(items.values, at: Date())
         if !result.stoppedEarly || result.answered > 0 { settleRewards(&result) }
         reminders.played()
-        show(.summary(result))
+        if result.speedRun?.cleared == true { show(.levelUp(result)) } else { show(.summary(result)) }
+    }
+
+    /// Level-up screen, cross: end the session with this round's summary.
+    func levelUpClose(_ result: RoundResult) {
+        if case .levelUp = screen { show(.summary(result)) }
+    }
+
+    /// Level-up screen, Continue: straight into the next level, unless this was the top
+    /// (or a big unlock is waiting), which goes through the summary first.
+    func levelUpContinue(_ result: RoundResult) {
+        guard case .levelUp = screen else { return }
+        let bigUnlock = result.rewards?.unlocked.contains { $0.id == "trophy.carregat" || $0.id == "finish.trencadis" } ?? false
+        if result.level < deck.maxLevel && !tower.isDown && !bigUnlock {
+            play(level: result.level + 1)
+        } else {
+            show(.summary(result))
+        }
     }
 
     private func settleRewards(_ result: inout RoundResult) {

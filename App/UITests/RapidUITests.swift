@@ -45,7 +45,8 @@ final class RapidUITests: XCTestCase {
     }
 
     /// Any summary card is on screen.
-    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists }
+    /// The round is over: a summary, or the level-up screen before it.
+    var inSummary: Bool { el("summary.score").exists || el("summary.end").exists || el("summary.skip").exists || el("levelup.continue").exists }
 
     @discardableResult
     func tapOption(correct: Bool, timeout: TimeInterval = 6) -> Bool {
@@ -209,11 +210,34 @@ final class RapidUITests: XCTestCase {
         usleep(500_000)
         el("speedrun.start").tap()
         playUntilSummary(prefix: "05-speedrun", shotsAt: [10, 25])
+        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5), "A cleared run shows the level-up")
+        usleep(1_200_000)
+        shot("05-levelup")
+        audit("levelup")
+        el("levelup.close").tap()
+        XCTAssertTrue(el("summary.score").waitForExistence(timeout: 5), "The cross ends the session with the summary")
         walkSummary(prefix: "05-clear")
         XCTAssertTrue(el("summary.next").exists, "Offers the next level")
         el("summary.done").tap()
         XCTAssertEqual(el("block.5").value as? String, "cleared-crisp")
         shot("05-home-after-clear")
+    }
+
+    /// Clear a speed run, then Continue goes straight into the next level.
+    func testLevelUpContinue() {
+        launch("speedRun")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        usleep(500_000)
+        el("speedrun.start").tap()
+        playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
+        XCTAssertTrue(el("levelup.continue").waitForExistence(timeout: 5))
+        usleep(1_200_000)
+        el("levelup.continue").tap()
+        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 5), "Continue starts the next level")
+        usleep(800_000)
+        shot("05b-next-level")
     }
 
     func testLibraryAndSettings() {
