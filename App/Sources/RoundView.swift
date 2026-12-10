@@ -65,7 +65,7 @@ struct RoundView: View {
     // MARK: Parts
 
     private var topBar: some View {
-        topBarContent.dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        topBarContent.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
     private var topBarContent: some View {

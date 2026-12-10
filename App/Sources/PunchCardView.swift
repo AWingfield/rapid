@@ -162,9 +162,9 @@ private struct HoleView: View {
         }
     }
 
-    /// 1,000 → 1k, 7,500 → 7.5k. Small numbers stay as they are.
+    /// 1,000 → 1k, 7,500 → 7.5k. Other numbers stay exact (1,140).
     static func compact(_ n: Int) -> String {
-        guard n >= 1000 else { return "\(n)" }
+        guard n >= 1000, n % 500 == 0 else { return n.formatted() }
         let k = Double(n) / 1000
         return k == k.rounded() ? "\(Int(k))k" : String(format: "%.1fk", k)
     }
