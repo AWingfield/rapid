@@ -117,6 +117,50 @@ struct Casteller: View {
         .aspectRatio(1 / 2.6, contentMode: .fit)
         .accessibilityHidden(true)
     }
+
+    static func drawBanner(_ id: String, ctx: GraphicsContext, w: CGFloat, h: CGFloat) {
+        guard id != "banner.none" else { return }
+        func y(_ t: CGFloat) -> CGFloat { h * 0.18 + (h * 0.12) * 4 * t * (1 - t) - h * 0.02 * t }
+        var line = Path()
+        line.move(to: CGPoint(x: 0, y: h * 0.18))
+        line.addQuadCurve(to: CGPoint(x: w, y: h * 0.16), control: CGPoint(x: w / 2, y: h * 0.30))
+        let leaf = Color(red: 0.30, green: 0.55, blue: 0.36)
+        ctx.stroke(line, with: .color(id == "banner.garlands" ? leaf : Paper.ink.opacity(0.35)), lineWidth: id == "banner.garlands" ? 3 : 1)
+        let step: CGFloat = id == "banner.fanalets" ? 40 : 22
+        let n = Int(w / step)
+        for k in 0..<n {
+            let t: CGFloat = (CGFloat(k) + 0.5) / CGFloat(n)
+            let px = w * t, py = y(t)
+            switch id {
+            case "banner.flags":
+                let colours = [Paper.coral, Paper.sky, Paper.gold, Color(red: 0.30, green: 0.55, blue: 0.36)]
+                let r = CGRect(x: px - 6, y: py, width: 12, height: 15)
+                ctx.fill(Path(r), with: .color(colours[k % 4]))
+                ctx.stroke(Path(r), with: .color(.white), lineWidth: 1)
+            case "banner.garlands":
+                for d in [-5.0, 0, 5] {
+                    ctx.fill(Path(ellipseIn: CGRect(x: px + d - 3, y: py - 2 + abs(d) * 0.3, width: 7, height: 5)), with: .color(leaf))
+                }
+                if k % 3 == 0 {
+                    ctx.fill(Path(ellipseIn: CGRect(x: px - 3, y: py + 2, width: 6, height: 6)), with: .color(Paper.coral))
+                }
+            case "banner.fanalets":
+                var string = Path(); string.move(to: CGPoint(x: px, y: py)); string.addLine(to: CGPoint(x: px, y: py + 5))
+                ctx.stroke(string, with: .color(Paper.ink.opacity(0.4)), lineWidth: 1)
+                let body = CGRect(x: px - 7, y: py + 5, width: 14, height: 16)
+                ctx.fill(Path(roundedRect: body, cornerRadius: 6), with: .color(k % 2 == 0 ? Color(red: 0.95, green: 0.55, blue: 0.25) : Paper.coral))
+                ctx.fill(Path(ellipseIn: body.insetBy(dx: 4, dy: 5)), with: .color(Color(red: 1, green: 0.9, blue: 0.6).opacity(0.8)))
+                ctx.stroke(Path(roundedRect: body, cornerRadius: 6), with: .color(.white), lineWidth: 1)
+            default:
+                // Bunting; gold for the Carregat trophy.
+                let colours = id == "trophy.carregat" ? [Paper.gold, Paper.gold, Paper.card] : [Paper.coral, Paper.gold, Paper.card]
+                var flag = Path()
+                flag.move(to: CGPoint(x: px - 7, y: py)); flag.addLine(to: CGPoint(x: px + 7, y: py)); flag.addLine(to: CGPoint(x: px, y: py + 14)); flag.closeSubpath()
+                ctx.fill(flag, with: .color(colours[k % 3]))
+                ctx.stroke(flag, with: .color(.white), lineWidth: 1)
+            }
+        }
+    }
 }
 
 extension Color {
@@ -134,7 +178,12 @@ extension Color {
 
 /// The plaça behind the tower: golden-hour sky, two rows of façades and bunting.
 struct Plaça: View {
+    @Environment(AppModel.self) private var app: AppModel?
+    /// The banner strung across the plaça; the equipped one in the app, bunting in share pictures.
+    var banner: String?
+
     var body: some View {
+        let banner = banner ?? app?.equipped(.banner) ?? "banner.bunting"
         Canvas { ctx, size in
             let w = size.width, h = size.height
             ctx.fill(Path(CGRect(origin: .zero, size: size)),
@@ -169,21 +218,7 @@ struct Plaça: View {
                 }
                 x += bw; i += 1
             }
-            // Bunting.
-            var line = Path()
-            line.move(to: CGPoint(x: 0, y: h * 0.18))
-            line.addQuadCurve(to: CGPoint(x: w, y: h * 0.16), control: CGPoint(x: w / 2, y: h * 0.30))
-            ctx.stroke(line, with: .color(Paper.ink.opacity(0.35)), lineWidth: 1)
-            let colours = [Paper.coral, Paper.gold, Paper.card]
-            for k in 0..<Int(w / 22) {
-                let t: CGFloat = (CGFloat(k) + 0.5) / (w / 22)
-                let px = w * t
-                let py = h * 0.18 + (h * 0.12) * 4 * t * (1 - t) - h * 0.02 * t
-                var flag = Path()
-                flag.move(to: CGPoint(x: px - 7, y: py)); flag.addLine(to: CGPoint(x: px + 7, y: py)); flag.addLine(to: CGPoint(x: px, y: py + 14)); flag.closeSubpath()
-                ctx.fill(flag, with: .color(colours[k % 3]))
-                ctx.stroke(flag, with: .color(.white), lineWidth: 1)
-            }
+            Plaça.drawBanner(banner, ctx: ctx, w: w, h: h)
         }
         .accessibilityHidden(true)
     }

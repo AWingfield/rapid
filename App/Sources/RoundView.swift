@@ -294,6 +294,7 @@ struct TimerBar: View {
     let start: Date
     let limit: Double?
     let frozenAt: Date?
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30, paused: frozenAt != nil || limit == nil)) { context in
@@ -302,10 +303,43 @@ struct TimerBar: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Paper.ink.opacity(0.08))
-                    Capsule().fill(remaining < 0.25 ? Paper.wrong : Paper.coral)
+                    TimerFill(style: app.equipped(.timer), low: remaining < 0.25)
                         .frame(width: geo.size.width * remaining)
+                        .clipShape(Capsule())
                 }
             }
+        }
+    }
+}
+
+/// The timer bar's fill, in the equipped style.
+struct TimerFill: View {
+    let style: String
+    let low: Bool
+    var body: some View {
+        let base = low ? Paper.wrong : Paper.coral
+        switch style {
+        case "timer.rope":
+            // Twisted rope: diagonal strands.
+            Canvas { ctx, size in
+                ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(low ? Paper.wrong : Color(red: 0.62, green: 0.45, blue: 0.28)))
+                var x = -size.height
+                while x < size.width {
+                    var p = Path()
+                    p.move(to: CGPoint(x: x, y: size.height)); p.addLine(to: CGPoint(x: x + size.height, y: 0))
+                    ctx.stroke(p, with: .color(.white.opacity(0.45)), lineWidth: 2)
+                    x += 6
+                }
+            }
+        case "timer.ribbon":
+            base.overlay(Rectangle().fill(.white.opacity(0.7)).frame(height: 1.5), alignment: .center)
+        case "timer.faixa":
+            (low ? Paper.wrong : Color(red: 0.12, green: 0.12, blue: 0.13))
+                .overlay(HStack(spacing: 10) { ForEach(0..<40, id: \.self) { _ in Rectangle().fill(.white.opacity(0.18)).frame(width: 1) } })
+        case "timer.gold":
+            if low { Paper.wrong } else { GoldFoil(cornerRadius: 0) }
+        default:
+            base
         }
     }
 }

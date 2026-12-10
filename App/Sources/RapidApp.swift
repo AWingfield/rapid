@@ -33,7 +33,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            Paper.background.ignoresSafeArea()
+            PaperFinish(id: app.equipped(.finish)).ignoresSafeArea()
             if let n = app.launch.shareGallery {
                 ShareGallery(index: n)
             } else {

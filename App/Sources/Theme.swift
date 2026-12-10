@@ -1,4 +1,5 @@
 import SwiftUI
+import Game
 
 /// Placeholder palette for the cut-paper look. Final art arrives in milestone 5.
 enum Paper {
@@ -48,5 +49,33 @@ struct PaperButton: View {
                 .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// The app's background in the equipped paper finish: a light wash of its colour, with a little texture.
+struct PaperFinish: View {
+    let id: String
+    var body: some View {
+        switch id {
+        case "finish.plain": Paper.background
+        case "finish.paor":
+            ZStack { Paper.background; GoldFoil(cornerRadius: 0).opacity(0.22) }
+        default:
+            let c = Catalogue.byId[id].map { CosmeticSwatch(cosmetic: $0).colour } ?? Paper.background
+            let dark = ["finish.linograbat", "finish.cianotip", "finish.marbrejat", "finish.trencadis"].contains(id)
+            Paper.background.mix(with: c, by: dark ? 0.12 : 0.28)
+                .overlay {
+                    if id == "finish.diari" || id == "finish.risograf" {
+                        Canvas { ctx, size in
+                            var g = SplitMix(seed: 5)
+                            for _ in 0..<500 {
+                                let x = Double(g.next() % 1000) / 1000 * size.width
+                                let y = Double(g.next() % 1000) / 1000 * size.height
+                                ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 2, height: 2)), with: .color(Paper.ink.opacity(0.06)))
+                            }
+                        }
+                    }
+                }
+        }
     }
 }
