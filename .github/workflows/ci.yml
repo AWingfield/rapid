@@ -69,7 +69,12 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           d = json.load(sys.stdin)["devices"]
-          ios = sorted([k for k in d if "iOS" in k], key=lambda k: [int(x) for x in k.split("iOS-")[1].split("-")])
+          import re
+          # Runtime keys look like ...SimRuntime.iOS-27-2, sometimes with a device suffix; sort by the version numbers only.
+          def ver(k):
+              m = re.search(r"iOS-(\d+)(?:-(\d+))?", k)
+              return [int(m.group(1)), int(m.group(2) or 0)] if m else [0, 0]
+          ios = sorted([k for k in d if "iOS" in k], key=ver)
           for rt in reversed(ios):
               for name in ("iPhone 18 Pro", "iPhone 18", "iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro", "iPhone 16"):
                   for dev in d[rt]:
