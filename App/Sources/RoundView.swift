@@ -44,7 +44,6 @@ struct RoundView: View {
                 .scrollBounceBehavior(.basedOnSize)
             } else if let card = round.card {
                 ZStack {
-                    CardStack(remaining: cardsLeft)
                     prompt(card)
                         .id(round.shownCount)
                         .transition(reduceMotionRound ? .opacity : .asymmetric(
@@ -52,6 +51,7 @@ struct RoundView: View {
                             removal: exit.transition))
                         .zIndex(Double(round.shownCount))
                 }
+                .background(CardStack(remaining: cardsLeft))
                 .animation(reduceMotionRound ? .easeOut(duration: 0.12) : .spring(response: 0.28, dampingFraction: 0.82), value: round.shownCount)
                 TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
                     .frame(height: 8)
