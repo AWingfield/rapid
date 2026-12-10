@@ -25,7 +25,6 @@ struct RoundView: View {
                 }
             }
             .frame(height: 220)
-            }
             Spacer(minLength: 0)
             if round.phase == .countdown {
                 Countdown { round.begin() }
