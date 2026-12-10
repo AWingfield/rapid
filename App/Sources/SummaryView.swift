@@ -167,10 +167,9 @@ struct SummaryView: View {
         StoryCard(alignment: .leading) {
             Text("Fix these").font(.title2.weight(.bold))
             // Short lists sit in the middle; long ones scroll.
-            ViewThatFits(in: .vertical) {
-                missedList
-                ScrollView { missedList }
-            }
+            ScrollView { missedList }
+                .defaultScrollAnchor(.center, for: .alignment)
+                .scrollBounceBehavior(.basedOnSize)
         }
         .accessibilityIdentifier("summary.fix")
     }
