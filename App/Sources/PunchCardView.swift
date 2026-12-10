@@ -19,7 +19,7 @@ struct PunchCardView: View {
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 12) {
                 ForEach(1...10, id: \.self) { hole in
-                    HoleView(track: track, hole: hole, punched: hole <= punched,
+                    HoleView(track: track, hole: hole, punched: hole < punched || (hole == punched && (highlight != hole || popped)),
                              isNew: hole == highlight && popped)
                 }
             }
@@ -31,7 +31,7 @@ struct PunchCardView: View {
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(.white, lineWidth: 3))
         .shadow(color: .black.opacity(0.1), radius: 6, y: 3)
         .onAppear {
-            if reduceMotion { popped = true } else { withAnimation(.spring(response: 0.3, dampingFraction: 0.5).delay(0.4)) { popped = true } }
+            if reduceMotion { popped = true } else { withAnimation(.spring(response: 0.3, dampingFraction: 0.5).delay(0.9)) { popped = true } }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(track.name) card, \(punched) of 10 holes"))

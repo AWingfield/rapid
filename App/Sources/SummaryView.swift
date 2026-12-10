@@ -9,11 +9,25 @@ struct SummaryView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let result: RoundResult
     @State private var index = 0
-    @State private var startedAt = Date()
+    /// Seconds shown of the current card. Holding a finger down pauses it, like stories.
+    @State private var elapsed: Double = 0
+    @State private var paused = false
+    @State private var pressStart: Date?
 
     enum Story: Hashable { case score, fixThese, newWords, punch, almost, end }
 
     static let secondsPerCard = 2.6
+
+    func seconds(_ story: Story) -> Double? {
+        switch story {
+        case .end: nil
+        case .fixThese: max(Self.secondsPerCard, 1.2 + Double(result.missed.count) * 0.6)
+        case .punch: 3.6
+        default: Self.secondsPerCard
+        }
+    }
+
+    private let tick = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     var stories: [Story] {
         var s: [Story] = [.score]
@@ -30,11 +44,10 @@ struct SummaryView: View {
         VStack(spacing: 12) {
             HStack(spacing: 4) {
                 ForEach(stories.indices, id: \.self) { i in
-                    Segment(state: i < index ? .done : (i == index ? .current : .todo),
-                            startedAt: startedAt, seconds: stories[i] == .end ? nil : Self.secondsPerCard)
+                    Segment(fill: i < index ? 1 : (i == index ? (seconds(stories[i]).map { min(1, elapsed / $0) } ?? 1) : 0))
                 }
             }
-            .frame(height: 4)
+            .frame(height: 3)
             .accessibilityHidden(true)
             HStack {
                 Spacer()
@@ -50,32 +63,46 @@ struct SummaryView: View {
             .frame(height: 44)
 
             ZStack {
+                // Like stories: the card cuts straight to the next; what's on it animates in.
                 card(stories[index])
                     .id(stories[index])
-                    .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                                         removal: .move(edge: .leading).combined(with: .opacity)))
+                    .transition(.opacity.animation(.easeOut(duration: 0.12)))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
-            .gesture(stories[index] == .end ? nil : SpatialTapGesture().onEnded { value in
-                // Tap zones: left third goes back, the rest goes on.
-                if value.location.x < 120 { go(to: index - 1) } else { go(to: index + 1) }
-            })
+            .gesture(stories[index] == .end ? nil : press)
             .accessibilityAction(named: Text("Next")) { go(to: index + 1) }
         }
         .padding(20)
-        .task(id: index) {
-            guard stories[index] != .end, !app.launch.uiTesting else { return }
-            try? await Task.sleep(for: .seconds(Self.secondsPerCard))
-            if !Task.isCancelled { go(to: index + 1) }
+        .onReceive(tick) { _ in
+            guard !paused, !app.launch.uiTesting, let limit = seconds(stories[index]) else { return }
+            elapsed += 0.05
+            if elapsed >= limit { go(to: index + 1) }
         }
+    }
+
+    /// Tap the left third to go back, anywhere else to go on. Hold to pause.
+    private var press: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .onChanged { _ in
+                if pressStart == nil { pressStart = Date() }
+                paused = true
+            }
+            .onEnded { value in
+                let held = pressStart.map { Date().timeIntervalSince($0) } ?? 0
+                pressStart = nil
+                paused = false
+                guard held < 0.3 else { return }
+                guard abs(value.translation.width) < 30, abs(value.translation.height) < 30 else { return }
+                if value.location.x < 120 { go(to: index - 1) } else { go(to: index + 1) }
+            }
     }
 
     private func go(to i: Int) {
         let i = min(max(i, 0), stories.count - 1)
+        elapsed = 0
         guard i != index else { return }
-        withAnimation(.easeInOut(duration: 0.25)) { index = i }
-        startedAt = Date()
+        index = i
     }
 
     // MARK: Cards
@@ -173,6 +200,7 @@ struct SummaryView: View {
         StoryCard {
             if let p = result.rewards?.headlinePunch {
                 PunchCardView(track: p.track, punched: p.hole, highlight: p.hole)
+                    .modifier(FlyIn(reduceMotion: reduceMotion))
                 if let stamp = p.stamp {
                     Text(stamp == .gold ? "Gold seal" : stamp == .colour ? "Colour stamp" : "Ink stamp")
                         .font(.title3.weight(.bold))
@@ -212,12 +240,24 @@ struct SummaryView: View {
         .accessibilityIdentifier("summary.almost")
     }
 
+    /// A short word of encouragement for the last card.
+    private var cheer: (title: LocalizedStringKey, line: LocalizedStringKey) {
+        if result.firstRound { return ("Well done", "You know \(result.newWords.count) Catalan words now.") }
+        if let run = result.speedRun {
+            return run.cleared ? ("Well done", "Level \(result.level) is on the tower. Keep going.")
+                               : ("Good try", "Every round makes your words stronger.")
+        }
+        if result.rebuild { return ("Well done", "Your tower is getting stronger.") }
+        if result.stoppedEarly { return ("See you soon", "Every answer counts.") }
+        return ("Well done", "Your words are stronger now. Keep going.")
+    }
+
     private var endCard: some View {
         StoryCard {
-            if result.tomorrow > 0 {
-                Text("Tomorrow: about \(result.tomorrow) reviews").font(.title3).foregroundStyle(Paper.softInk)
-                    .padding(.bottom, 8)
-            }
+            Big(cheer.title)
+            Text(cheer.line).font(.title3).foregroundStyle(Paper.softInk)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 16)
             VStack(spacing: 12) {
                 if result.firstRound {
                     PaperButton(title: "Keep going") { app.summaryDone(result) }
@@ -255,6 +295,21 @@ struct SummaryView: View {
 
 // MARK: - Pieces
 
+/// Slides in from the right with a little tilt, then settles.
+private struct FlyIn: ViewModifier {
+    let reduceMotion: Bool
+    @State private var shown = false
+    func body(content: Content) -> some View {
+        content
+            .offset(x: shown || reduceMotion ? 0 : 420)
+            .rotationEffect(.degrees(shown || reduceMotion ? 0 : 8))
+            .opacity(shown || !reduceMotion ? 1 : 0)
+            .onAppear {
+                withAnimation(reduceMotion ? .easeIn(duration: 0.2) : .spring(response: 0.5, dampingFraction: 0.75)) { shown = true }
+            }
+    }
+}
+
 private struct StoryCard<Content: View>: View {
     var alignment: HorizontalAlignment = .center
     @ViewBuilder let content: Content
@@ -289,23 +344,13 @@ private struct Stat: View {
 }
 
 private struct Segment: View {
-    enum State { case done, current, todo }
-    let state: State
-    let startedAt: Date
-    let seconds: Double?
+    let fill: Double
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: state != .current)) { ctx in
-            let fill: Double = switch state {
-            case .done: 1
-            case .todo: 0
-            case .current: seconds.map { min(1, ctx.date.timeIntervalSince(startedAt) / $0) } ?? 1
-            }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Paper.ink.opacity(0.12))
-                    Capsule().fill(Paper.ink.opacity(0.7)).frame(width: geo.size.width * fill)
-                }
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Paper.ink.opacity(0.15))
+                Capsule().fill(Paper.ink.opacity(0.75)).frame(width: geo.size.width * fill)
             }
         }
     }
