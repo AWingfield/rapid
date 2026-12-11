@@ -132,13 +132,13 @@ struct ShareCard: View {
             VStack(spacing: 34) {
                 BigNumber(p.track.holes[max(0, min(9, p.hole - 1))])
                 PunchCardView(track: p.track, punched: p.hole, highlight: nil)
-                    .modifier(ShareCard(tilt: -4))
+                    .modifier(SharePunchCard(tilt: -4))
             }
         case .badge(let t):
             VStack(spacing: 34) {
                 BigNumber(t.holes[9])
                 PunchCardView(track: t, punched: 10, highlight: nil)
-                    .modifier(ShareCard(tilt: 3))
+                    .modifier(SharePunchCard(tilt: 3))
             }
         case .summit(let name):
             VStack(spacing: 20) {
@@ -342,7 +342,7 @@ struct ShareButton: View {
 
 /// A punch card on a share image: laid out at its in-app width, then scaled up whole,
 /// so it keeps the same shape as in the app. One hard shadow under the whole card.
-private struct ShareCard: ViewModifier {
+private struct SharePunchCard: ViewModifier {
     var tilt: Double
     private let appWidth: CGFloat = 360
     private let scale: CGFloat = 2.5
