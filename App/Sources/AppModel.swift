@@ -24,6 +24,8 @@ final class AppModel {
         case crossword(CrosswordModel)
         /// A finished crossword.
         case crosswordDone(CrosswordResult)
+        /// El diari: the rack of daily puzzles.
+        case diari
     }
 
     enum Sheet: String, Identifiable {
@@ -65,6 +67,10 @@ final class AppModel {
     // Crossword
     /// The puzzle for each size, finished or not. One per size at a time.
     var crosswords: [CrosswordSize: CrosswordPlay] = [:]
+    /// El diari puzzles opened so far, by day and band ("2026-12-11-band1").
+    var dailies: [String: CrosswordPlay] = [:]
+    /// The band the rack shows.
+    var diariBand: DailyBand = .one
     /// The local day each word last counted as a crossword review: at most one a day.
     var crosswordReviewed: [String: String] = [:]
     /// Expert crosswords: every clue in Catalan, accents typed. Opens at level 20.
@@ -103,7 +109,7 @@ final class AppModel {
             deck = Deck(try store.allCards())
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
-            if launch.demo == .home { profile.coins = max(profile.coins, 1_340) }
+            if launch.demo == .home || launch.demo == .diari { profile.coins = max(profile.coins, 1_340) }
         } catch {
             show(.failed(String(localized: "Ràpid couldn't open its words. Try closing and opening it again.")))
             return
@@ -133,6 +139,9 @@ final class AppModel {
         goals = try store.games(kind: "dailyGoal", as: DailyGoal.self)
         owned = Set(Catalogue.starters.map(\.id)).union(try store.games(kind: "unlock", as: Unlock.self).map(\.cosmeticId))
         crosswords = Dictionary(try store.games(kind: "crossword", as: CrosswordPlay.self).map { ($0.puzzle.size, $0) }) { a, _ in a }
+        dailies = Dictionary(try store.games(kind: "daily", as: CrosswordPlay.self).compactMap { p in
+            p.puzzle.daily.map { (CrosswordDaily.key(day: $0, band: DailyBand(rawValue: p.puzzle.band ?? 1) ?? .one), p) }
+        }) { a, _ in a }
         crosswordReviewed = try store.game(kind: "state", id: "crosswordReviewed", as: [String: String].self) ?? [:]
         if lifetime.sessions == 0 {
             // After an import, rebuild the running totals from the punch cards.

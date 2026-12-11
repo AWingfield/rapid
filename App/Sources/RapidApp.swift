@@ -60,6 +60,8 @@ struct RootView: View {
                     .id(ObjectIdentifier(model))
             case .crosswordDone(let result):
                 CrosswordSummaryView(result: result)
+            case .diari:
+                DiariView()
             }
             }
         }

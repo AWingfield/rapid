@@ -45,6 +45,8 @@ enum Demo {
         case warmUp
         /// Levels 1 to 22 cleared and fresh: Expert crosswords are open.
         case expert
+        /// Levels 1 to 30 cleared and fresh: two bands of El diari.
+        case diari
     }
 
     @MainActor
@@ -69,6 +71,9 @@ enum Demo {
             for l in cleared { fresh[l] = 0.95 }
         case .expert:
             cleared = 1...22
+            for l in cleared { fresh[l] = 0.95 }
+        case .diari:
+            cleared = 1...30
             for l in cleared { fresh[l] = 0.95 }
         case .warmUp:
             cleared = 1...4

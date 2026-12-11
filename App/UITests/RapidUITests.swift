@@ -353,9 +353,51 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("kiosk.carryOn").waitForExistence(timeout: 5))
     }
 
+    /// El diari: the rack, today's shared puzzle, a day in progress, the band switch and a finished day.
+    func testDiari() {
+        launch("diari")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.diari").waitForExistence(timeout: 5), "El diari is on the kiosk")
+        usleep(400_000)
+        shot("15-kiosk-diari")
+        el("kiosk.diari").tap()
+        XCTAssertTrue(el("diari.today").waitForExistence(timeout: 5), "The rack opens on today")
+        usleep(400_000)
+        shot("15-diari-rack")
+        audit("diari")
+        // An earlier day, typed into and closed: it keeps its place on the rack.
+        el("diari.day.2026-12-03").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15), "An earlier day opens")
+        usleep(400_000)
+        shot("15-diari-xw")
+        for k in ["A", "E", "S"] { el("xw.key.\(k)").tap() }
+        el("xw.close").tap()
+        XCTAssertTrue(el("diari.today").waitForExistence(timeout: 5), "Closing a day goes back to the rack")
+        // Words from levels 1 to 10, then today's puzzle finished with Show word.
+        if el("diari.band").exists { app.buttons["Levels 1–10"].firstMatch.tap() }
+        usleep(400_000)
+        shot("15-diari-band")
+        el("diari.today").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15))
+        for _ in 0..<40 where !el("xwdone.title").exists {
+            if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
+            usleep(400_000)
+        }
+        XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing a day shows the summary")
+        usleep(800_000)
+        shot("15-diari-done")
+        el("xwdone.done").tap()
+        XCTAssertTrue(el("diari.close").waitForExistence(timeout: 5), "Done goes back to the rack")
+        usleep(400_000)
+        shot("15-diari-solved")
+        el("diari.close").tap()
+        XCTAssertTrue(el("kiosk.diari").waitForExistence(timeout: 5))
+    }
+
     /// Every share picture, rendered on the phone.
     func testSharePictures() {
-        for i in 0..<4 {
+        for i in 0..<6 {
             launch(nil, extra: ["-shareGallery", "\(i)"])
             XCTAssertTrue(el("share.gallery").waitForExistence(timeout: 15))
             sleep(1)

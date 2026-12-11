@@ -249,6 +249,7 @@ extension Track {
         case .festivals: "camera.macro"
         case .rescued: "lifepreserver.fill"
         case .crosswords: "square.grid.3x3.fill"
+        case .dailies: "newspaper.fill"
         case .secret: "questionmark"
         }
     }

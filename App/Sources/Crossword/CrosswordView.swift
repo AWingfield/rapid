@@ -57,8 +57,10 @@ struct CrosswordView: View {
             .accessibilityIdentifier("xw.close")
             Spacer()
             VStack(spacing: 0) {
-                Text(verbatim: "\(model.size.name) \(model.size.side) × \(model.size.side)")
+                Text(verbatim: model.play.puzzle.daily.map { "El diari, \(DiariView.shortDate($0))" }
+                     ?? "\(model.size.name) \(model.size.side) × \(model.size.side)")
                     .font(.system(.title3, design: .serif).weight(.heavy))
+                    .accessibilityIdentifier("xw.title")
                 if model.play.expert {
                     Text("Expert").font(.caption.weight(.heavy)).foregroundStyle(Paper.coral)
                         .accessibilityIdentifier("xw.expert")

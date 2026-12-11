@@ -91,6 +91,9 @@ public struct CrosswordPuzzle: Codable, Hashable, Sendable {
     public var words: [CrosswordWord]
     /// Expert: every clue in Catalan where there is one, and accents must be typed.
     public var expert = false
+    /// El diari: the day this puzzle belongs to ("2026-12-11") and its band. Nil for the player's own puzzles.
+    public var daily: String? = nil
+    public var band: Int? = nil
 
     public var side: Int { size.side }
 

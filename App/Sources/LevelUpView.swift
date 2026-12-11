@@ -35,9 +35,8 @@ struct LevelUpView: View {
                 Text(startsStage ? "A new stage: \(stage.name)" : "Take a breath")
                     .font(.title3).foregroundStyle(Paper.softInk)
                 // Only when a new crossword size opens, not every level.
-                if let size = CrosswordSize.allCases.first(where: { $0.unlockLevel == level }) {
-                    Text(size == .mini ? "New: crosswords in Mots, starting with \(size.name)"
-                                       : "New in Mots: \(size.name) \(size.side) × \(size.side)")
+                if let line = Self.motsLine(level) {
+                    Text(verbatim: line)
                         .font(.callout.weight(.semibold)).foregroundStyle(Paper.coral)
                         .multilineTextAlignment(.center)
                         .accessibilityIdentifier("levelup.crossword")
@@ -142,5 +141,21 @@ struct Confetti: View {
             }
         }
         .accessibilityHidden(true)
+    }
+}
+
+extension LevelUpView {
+    /// What opens in Mots at this level, if anything: a crossword size, El diari, or both.
+    static func motsLine(_ level: Int) -> String? {
+        let size = CrosswordSize.allCases.first { $0.unlockLevel == level }
+        let band = DailyBand.allCases.first { $0.opensAtLevel == level }
+        switch (size, band) {
+        case (.mini?, _): return String(localized: "New: crosswords in Mots, starting with Mini")
+        case (let s?, .one?): return String(localized: "New in Mots: \(s.name) \(s.side) × \(s.side) and El diari, a puzzle a day")
+        case (let s?, let b?): return String(localized: "New in Mots: \(s.name) \(s.side) × \(s.side), and El diari with words from \(b.name.lowercased())")
+        case (let s?, nil): return String(localized: "New in Mots: \(s.name) \(s.side) × \(s.side)")
+        case (nil, let b?): return String(localized: "New in El diari: words from \(b.name.lowercased())")
+        case (nil, nil): return nil
+        }
     }
 }

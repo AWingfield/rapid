@@ -99,6 +99,7 @@ public enum Ledger {
             .correctAnswers: l.correct, .rescued: l.rescued, .secret: l.secrets.count,
         ]
         if s.crosswordFinished { counts[.crosswords] = (milestones[.crosswords]?.count ?? 0) + 1 }
+        if s.dailyFinished { counts[.dailies] = (milestones[.dailies]?.count ?? 0) + 1 }
         for (t, n) in counts {
             var m = milestones[t] ?? Milestone(track: t.rawValue)
             r.punches += m.update(count: n)

@@ -6,6 +6,8 @@ import Game
 /// What a finished crossword hands to its summary.
 struct CrosswordResult {
     let size: CrosswordSize
+    /// El diari's day, if it was one.
+    var daily: String? { puzzle.daily }
     let puzzle: CrosswordPuzzle
     /// Words solved without being shown.
     let solved: Int
@@ -33,10 +35,49 @@ extension AppModel {
     /// New puzzles are Expert when the switch is on and it has opened.
     var expertNow: Bool { crosswordExpert && crosswordExpertOpen }
 
-    /// The unfinished puzzle touched last, for "Carry on".
+    /// The unfinished puzzle touched last, for "Carry on". Your own puzzles and El diari both count.
     var carryOnCrossword: CrosswordPlay? {
-        crosswords.values.filter { !$0.isFinished && $0.doneCount < $0.words.count }
+        (Array(crosswords.values) + Array(dailies.values)).filter { !$0.isFinished && $0.doneCount < $0.words.count }
             .max { $0.updatedAt < $1.updatedAt }
+    }
+
+    /// Open a puzzle from "Carry on", whichever kind it is.
+    func carryOn(_ play: CrosswordPlay) {
+        show(.crossword(CrosswordModel(app: self, play: play)))
+    }
+
+    // MARK: El diari
+
+    var openDailyBands: [DailyBand] { DailyBand.open(highestCleared: highestCleared) }
+    var diariOpen: Bool { !openDailyBands.isEmpty }
+    /// Today, as the rack counts days. UI tests use a fixed day so screenshots stay the same.
+    var today: String { launch.uiTesting ? "2026-12-11" : TowerSupport.day(Date(), calendar) }
+    var diariDays: [String] { CrosswordDaily.days(through: today, calendar: calendar) }
+
+    func daily(_ day: String, _ band: DailyBand) -> CrosswordPlay? { dailies[CrosswordDaily.key(day: day, band: band)] }
+
+    func openDiari() {
+        if !openDailyBands.contains(diariBand) { diariBand = openDailyBands.last ?? .one }
+        show(.diari)
+    }
+
+    /// Open a day's puzzle: the saved one, or the shared grid with this player's clues.
+    @discardableResult
+    func openDaily(_ day: String, band: DailyBand) -> Bool {
+        guard openDailyBands.contains(band), day <= today else { return false }
+        if let play = daily(day, band) {
+            show(.crossword(CrosswordModel(app: self, play: play)))
+            return true
+        }
+        guard let shared = CrosswordDaily.puzzle(cards: deck.cards, day: day, band: band) else { return false }
+        let now = Date()
+        let strong = Set(shared.words.map(\.cardId).filter { id in
+            items[id].map { $0.isMet && scheduler.retrievability($0, at: now) > CrosswordWords.strongFreshness } ?? false
+        })
+        let play = CrosswordPlay(puzzle: CrosswordDaily.personal(shared, strong: strong, expert: expertNow), now: now)
+        saveCrossword(play)
+        show(.crossword(CrosswordModel(app: self, play: play)))
+        return true
     }
 
     func unfinishedCrossword(_ size: CrosswordSize) -> CrosswordPlay? {
@@ -71,6 +112,13 @@ extension AppModel {
     }
 
     func saveCrossword(_ play: CrosswordPlay) {
+        if let day = play.puzzle.daily {
+            let key = CrosswordDaily.key(day: day, band: DailyBand(rawValue: play.puzzle.band ?? 1) ?? .one)
+            dailies[key] = play
+            try? store?.setGame(kind: "daily", id: key, value: play)
+            try? store?.context.save()
+            return
+        }
         crosswords[play.puzzle.size] = play
         try? store?.setGame(kind: "crossword", id: play.puzzle.size.rawValue, value: play)
         try? store?.context.save()
@@ -98,14 +146,19 @@ extension AppModel {
         return review != .miss
     }
 
-    func crosswordSummaryDone(toTower: Bool) {
+    func crosswordSummaryDone(toTower: Bool, daily: Bool = false) {
         homeSide = toTower ? .torre : .mots
-        show(.home)
+        show(daily && !toTower ? .diari : .home)
     }
 
-    /// Closing a puzzle keeps it for later.
+    /// Closing a puzzle keeps it for later. A daily goes back to the rack.
     func closeCrossword(_ play: CrosswordPlay) {
         saveCrossword(play)
+        show(play.puzzle.daily == nil ? .home : .diari)
+    }
+
+    func closeDiari() {
+        homeSide = .mots
         show(.home)
     }
 
@@ -114,6 +167,7 @@ extension AppModel {
         saveCrossword(play)
         var stats = RoundStats()
         stats.crosswordFinished = true
+        stats.dailyFinished = play.puzzle.daily != nil
         stats.crosswordWords = play.wordsEarned
         stats.crosswordCoins = play.finishCoins
         let rewards = settle(stats)

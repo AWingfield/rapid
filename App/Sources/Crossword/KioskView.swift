@@ -49,9 +49,9 @@ struct KioskView: View {
 
     @ViewBuilder private var open: some View {
         if let c = app.carryOnCrossword {
-            Button { go(c.puzzle.size) } label: {
+            Button { app.carryOn(c) } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Carry on: \(c.puzzle.size.name) \(c.puzzle.side) × \(c.puzzle.side)")
+                    Text(verbatim: Self.carryOnTitle(c))
                         .font(.system(.headline, design: .serif).weight(.heavy))
                     Text("\(c.doneCount) of \(c.words.count) words solved").font(.subheadline).foregroundStyle(Paper.softInk)
                 }
@@ -69,6 +69,7 @@ struct KioskView: View {
                          play: app.unfinishedCrossword(size)) { fresh in go(size, fresh: fresh) }
             }
         }
+        DiariTile()
         expertSwitch
         if let message {
             Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
@@ -103,6 +104,13 @@ struct KioskView: View {
         .accessibilityIdentifier("kiosk.expert")
     }
 
+    static func carryOnTitle(_ c: CrosswordPlay) -> String {
+        if let day = c.puzzle.daily {
+            return String(localized: "Carry on: El diari, \(DiariView.shortDate(day))")
+        }
+        return String(localized: "Carry on: \(c.puzzle.size.name) \(c.puzzle.side) × \(c.puzzle.side)")
+    }
+
     private func go(_ size: CrosswordSize, fresh: Bool = false) {
         message = nil
         if !app.openCrossword(size, fresh: fresh) {
@@ -114,7 +122,7 @@ struct KioskView: View {
         VStack(spacing: 10) {
             if app.crosswordOpen {
                 if let c = app.carryOnCrossword {
-                    PaperButton(title: "Carry on") { go(c.puzzle.size) }
+                    PaperButton(title: "Carry on") { app.carryOn(c) }
                         .accessibilityIdentifier("kiosk.main")
                 } else if let size = app.openCrosswordSizes.last {
                     PaperButton(title: "New puzzle: \(size.name)") { go(size) }
@@ -134,6 +142,43 @@ struct KioskView: View {
                 .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
                 .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
                 .ignoresSafeArea(edges: .bottom))
+    }
+}
+
+/// El diari on the counter: today's shared puzzle.
+private struct DiariTile: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        Button { app.openDiari() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "newspaper.fill").font(.title).foregroundStyle(app.diariOpen ? Paper.coral : ShareCard.cream)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: "El diari").font(.system(.title3, design: .serif).weight(.heavy))
+                    Group {
+                        if app.diariOpen { Text("A new puzzle every day, the same for everyone") }
+                        else { Text("Opens at level \(DailyBand.one.opensAtLevel)") }
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(app.diariOpen ? Paper.softInk : ShareCard.cream)
+                }
+                Spacer(minLength: 0)
+                if app.diariOpen {
+                    Image(systemName: "chevron.right").font(.headline).foregroundStyle(Paper.softInk)
+                }
+            }
+            .padding(12)
+            .foregroundStyle(app.diariOpen ? Paper.ink : ShareCard.cream)
+            .background(RoundedRectangle(cornerRadius: 8).fill(app.diariOpen ? Paper.card : ShareCard.night.opacity(0.85)))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(app.diariOpen ? 1 : 0.4), lineWidth: app.diariOpen ? 3 : 1.5))
+            .compositingGroup()
+            .shadow(color: .black.opacity(app.diariOpen ? 0.25 : 0), radius: 0, x: 2, y: 3)
+        }
+        .buttonStyle(.plain)
+        .disabled(!app.diariOpen)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("kiosk.diari")
     }
 }
 

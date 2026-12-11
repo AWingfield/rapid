@@ -16,8 +16,10 @@ struct CrosswordSummaryView: View {
                     .foregroundStyle(Paper.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("xwdone.title")
-                Text(verbatim: "\(result.size.name) \(result.size.side) × \(result.size.side)")
+                Text(verbatim: result.daily.map { "El diari, \(DiariView.longDate($0))" }
+                     ?? "\(result.size.name) \(result.size.side) × \(result.size.side)")
                     .font(.headline).foregroundStyle(Paper.softInk)
+                    .accessibilityIdentifier("xwdone.subtitle")
 
                 VStack(alignment: .leading, spacing: 12) {
                     row("checkmark.circle.fill", Paper.right, "\(result.solved) of \(result.total) words solved")
@@ -46,10 +48,10 @@ struct CrosswordSummaryView: View {
                 }
 
                 ShareButton(subject: .crossword(size: result.size, cells: Array(result.puzzle.solution.keys),
-                                                words: result.solved, hints: result.hintsUsed))
+                                                words: result.solved, hints: result.hintsUsed, day: result.daily))
 
                 VStack(spacing: 10) {
-                    PaperButton(title: "Done") { app.crosswordSummaryDone(toTower: false) }
+                    PaperButton(title: "Done") { app.crosswordSummaryDone(toTower: false, daily: result.daily != nil) }
                         .accessibilityIdentifier("xwdone.done")
                     PaperButton(title: "Back to the tower", prominent: false) { app.crosswordSummaryDone(toTower: true) }
                         .accessibilityIdentifier("xwdone.tower")

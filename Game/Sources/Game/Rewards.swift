@@ -59,7 +59,7 @@ public struct LuckyCards: Sendable, Equatable {
 // MARK: - Punch cards
 
 public enum Track: String, CaseIterable, Codable, Sendable {
-    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, crosswords, secret
+    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, crosswords, dailies, secret
 
     public var name: String {
         switch self {
@@ -73,6 +73,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .festivals: "Seasons and festivals"
         case .rescued: "Words rescued"
         case .crosswords: "Crosswords solved"
+        case .dailies: "Daily crosswords"
         case .secret: "Secret card"
         }
     }
@@ -90,6 +91,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .festivals: [1, 2, 3, 4, 6, 8, 10, 12, 16, 24]
         case .rescued: [10, 25, 50, 100, 200, 300, 400, 500, 750, 1000]
         case .crosswords: [1, 3, 5, 10, 25, 50, 100, 150, 200, 250]
+        case .dailies: [1, 3, 7, 14, 30, 60, 100, 150, 250, 365]
         case .secret: Array(1...10)
         }
     }
@@ -343,6 +345,8 @@ public struct RoundStats: Sendable, Equatable {
     public var rebuiltBlocks = 0
     /// A finished crossword.
     public var crosswordFinished = false
+    /// The finished crossword was a day of El diari.
+    public var dailyFinished = false
     /// Words solved in a crossword, for the daily goal.
     public var crosswordWords = 0
     /// Coins a finished crossword pays.

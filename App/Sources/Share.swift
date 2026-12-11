@@ -8,7 +8,8 @@ enum ShareSubject {
     case summit(String)
     case badge(Track)
     /// A finished crossword: the grid's shape, filled in, with no answers.
-    case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int)
+    /// `day` is El diari's date, when it was one.
+    case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int, day: String? = nil)
 
     /// Short alt text and file title.
     var line: String {
@@ -17,7 +18,7 @@ enum ShareSubject {
         case .punch(let p): "\(p.track.name): hole \(p.hole)"
         case .summit(let name): name
         case .badge(let t): "\(t.name): full card"
-        case .crossword(let size, _, _, _): "Crossword: \(size.name)"
+        case .crossword(let size, _, _, _, let day): day.map { "El diari, \(DiariView.longDate($0))" } ?? "Crossword: \(size.name)"
         }
     }
 
@@ -30,9 +31,14 @@ enum ShareSubject {
         case .punch(let p): "\(Self.brag(p.track, hole: p.hole)). Learning Catalan on Ràpid."
         case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
         case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
-        case .crossword(_, _, let words, let hints):
-            hints == 0 ? "A Catalan crossword, \(words) words, no hints. Learning Catalan on Ràpid."
-                       : "A Catalan crossword, \(words) words. Learning Catalan on Ràpid."
+        case .crossword(_, _, let words, let hints, let day):
+            if let day {
+                hints == 0 ? "The Catalan crossword for \(DiariView.longDate(day)), \(words) words, no hints. On Ràpid. Can you do it?"
+                           : "The Catalan crossword for \(DiariView.longDate(day)), \(words) words. On Ràpid. Can you do it?"
+            } else {
+                hints == 0 ? "A Catalan crossword, \(words) words, no hints. Learning Catalan on Ràpid."
+                           : "A Catalan crossword, \(words) words. Learning Catalan on Ràpid."
+            }
         }
     }
 
@@ -54,6 +60,7 @@ enum ShareSubject {
         case .festivals: n == 1 ? "festival" : "seasons and festivals"
         case .rescued: "words rescued"
         case .crosswords: n == 1 ? "crossword solved" : "crosswords solved"
+        case .dailies: n == 1 ? "daily crossword" : "daily crosswords"
         case .secret: "secret holes"
         }
     }
@@ -147,11 +154,16 @@ struct ShareCard: View {
                 PunchCardView(track: t, punched: 10, highlight: nil)
                     .modifier(SharePunchCard(tilt: 3))
             }
-        case .crossword(let size, let cells, _, _):
+        case .crossword(let size, let cells, _, _, let day):
             VStack(spacing: 24) {
-                Text(verbatim: "MOTS ENCREUATS")
+                Text(verbatim: day == nil ? "MOTS ENCREUATS" : "EL DIARI")
                     .font(.system(size: 44, weight: .heavy)).tracking(8)
                     .foregroundStyle(Paper.coral)
+                if let day {
+                    Text(verbatim: DiariView.longDate(day))
+                        .font(.system(size: 40, weight: .bold, design: .serif))
+                        .foregroundStyle(Paper.ink)
+                }
                 ShareGridShape(side: size.side, cells: Set(cells))
                     .frame(width: 640, height: 640)
             }
@@ -178,7 +190,7 @@ struct ShareCard: View {
         case .score(let title, _, _, _): title == "Caigut" ? "The tower fell. Next time." : "Can you beat it?"
         case .punch(let p): ShareSubject.noun(p.track, p.track.holes[max(0, min(9, p.hole - 1))])
         case .badge(let t): ShareSubject.noun(t, t.holes[9]) + ". Full card."
-        case .crossword(_, _, let words, let hints): hints == 0 ? "\(words) words, no hints" : "\(words) words solved"
+        case .crossword(_, _, let words, let hints, _): hints == 0 ? "\(words) words, no hints" : "\(words) words solved"
         case .summit: "Every level of the castell"
         }
         return Text(verbatim: text)
@@ -333,6 +345,9 @@ struct ShareGallery: View {
                                          GridCell(1, 2), GridCell(2, 2), GridCell(4, 2), GridCell(5, 2),
                                          GridCell(0, 4), GridCell(1, 4), GridCell(2, 4), GridCell(4, 4)],
                    words: 9, hints: 0),
+        .crossword(size: .mitja, cells: (0..<11).map { GridCell(5, $0) } + (0..<9).map { GridCell($0 + 1, 3) }
+                       + (2..<8).map { GridCell($0, 8) } + (0..<5).map { GridCell(8, $0 + 4) },
+                   words: 14, hints: 2, day: "2026-12-11"),
     ]
     var body: some View {
         GeometryReader { geo in
