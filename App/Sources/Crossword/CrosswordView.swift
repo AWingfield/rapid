@@ -17,7 +17,7 @@ struct CrosswordView: View {
                 clueCard
                 hints
                 Spacer(minLength: 0)
-                PaperKeyboard(type: model.type, delete: model.delete, accent: model.play.expert ? model.accent : nil)
+                keyboard
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 6)
@@ -38,6 +38,12 @@ struct CrosswordView: View {
         }
         .onAppear { focused = true }
         .sensoryFeedback(trigger: model.solvedTick) { _, _ in app.profile.hapticsOn ? .success : nil }
+    }
+
+    private var keyboard: PaperKeyboard {
+        let m = model
+        let accent: (() -> Void)? = m.play.expert ? { m.accent() } : nil
+        return PaperKeyboard(type: { m.type($0) }, delete: { m.delete() }, accent: accent)
     }
 
     // MARK: Top
