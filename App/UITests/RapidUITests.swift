@@ -325,6 +325,34 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }
 
+    /// Expert: all clues in Catalan, the accent key, and the English as a paid hint.
+    func testCrosswordExpert() {
+        launch("expert")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.expert").waitForExistence(timeout: 5))
+        let toggle = app.switches["kiosk.expert"].firstMatch
+        if toggle.exists { toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap() } else { el("kiosk.expert").tap() }
+        usleep(400_000)
+        shot("14-kiosk-expert")
+        el("kiosk.size.petit").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10))
+        XCTAssertTrue(el("xw.expert").exists, "The puzzle is Expert")
+        XCTAssertTrue(el("xw.key.accent").exists, "Expert has an accent key")
+        el("xw.key.E").tap()
+        el("xw.key.accent").tap()
+        usleep(300_000)
+        shot("14-xw-expert")
+        audit("crossword-expert")
+        if el("xw.english.hint").isEnabled {
+            el("xw.english.hint").tap()
+            XCTAssertTrue(el("xw.english").waitForExistence(timeout: 3), "The English shows under the Catalan clue")
+        }
+        shot("14-xw-english")
+        el("xw.close").tap()
+        XCTAssertTrue(el("kiosk.carryOn").waitForExistence(timeout: 5))
+    }
+
     /// Every share picture, rendered on the phone.
     func testSharePictures() {
         for i in 0..<4 {

@@ -89,6 +89,10 @@ private struct WordRow: View {
                 if let hook = row.card.hook, !hook.isEmpty {
                     Text(hook).font(.callout).foregroundStyle(Paper.softInk)
                 }
+                // Once a word is known well, its Catalan crossword clue shows here too.
+                if row.freshness > CrosswordWords.strongFreshness, let clue = CrosswordWords.catalanClue(row.card) {
+                    Text("Clue: \(clue)").font(.callout.italic())
+                }
                 if let url = Report.mailURL(for: row.card) {
                     Link("Report a mistake", destination: url)
                         .font(.callout.weight(.medium))

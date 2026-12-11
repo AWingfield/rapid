@@ -5,6 +5,7 @@
 
       ],
       "catalan" : "la música",
+      "clueCa" : "La toquem i l'escoltem",
       "deckDifficulty" : 1,
       "distractors" : [
         "la pel·lícula",
@@ -33,6 +34,7 @@
 
       ],
       "catalan" : "l'esport",
+      "clueCa" : "Nedar és un ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'afició",
@@ -61,6 +63,7 @@
 
       ],
       "catalan" : "la cançó",
+      "clueCa" : "La cantem i la ballem",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cantonada",
@@ -90,6 +93,7 @@
 
       ],
       "catalan" : "tocar",
+      "clueCa" : "Vull ___ una cançó",
       "deckDifficulty" : 3,
       "distractors" : [
         "dibuixar",
@@ -119,6 +123,7 @@
         "el lleure"
       ],
       "catalan" : "el temps lliure",
+      "clueCa" : "Les hores que no treballo",
       "deckDifficulty" : 3,
       "distractors" : [
         "el joc",
@@ -148,6 +153,7 @@
 
       ],
       "catalan" : "la pel·lícula",
+      "clueCa" : "La mirem al cinema",
       "deckDifficulty" : 4,
       "distractors" : [
         "la música",
@@ -178,6 +184,7 @@
 
       ],
       "catalan" : "jugar",
+      "clueCa" : "Anem a ___ al parc!",
       "deckDifficulty" : 4,
       "distractors" : [
         "dibuixar",
@@ -207,6 +214,7 @@
 
       ],
       "catalan" : "M'encanta",
+      "clueCa" : "La xocolata? ___!",
       "deckDifficulty" : 4,
       "distractors" : [
         "T'agrada?",
@@ -237,6 +245,7 @@
         "favorita"
       ],
       "catalan" : "preferit",
+      "clueCa" : "El que m'agrada més",
       "deckDifficulty" : 4,
       "distractors" : [
         "avorrit",
@@ -266,6 +275,7 @@
         "divertida"
       ],
       "catalan" : "divertit",
+      "clueCa" : "Gens avorrit",
       "deckDifficulty" : 4,
       "distractors" : [
         "preferit",
@@ -295,6 +305,7 @@
         "el passatemps"
       ],
       "catalan" : "l'afició",
+      "clueCa" : "Llegir és la meva ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'esport",
@@ -324,6 +335,7 @@
         "avorrida"
       ],
       "catalan" : "avorrit",
+      "clueCa" : "No és divertit, és ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "preferit",
@@ -353,6 +365,7 @@
         "la peresa"
       ],
       "catalan" : "la mandra",
+      "clueCa" : "Treballar? Quina ___!",
       "deckDifficulty" : 4,
       "distractors" : [
         "la música",
@@ -382,6 +395,7 @@
 
       ],
       "catalan" : "el joc",
+      "clueCa" : "Hi juguen els nens",
       "deckDifficulty" : 5,
       "distractors" : [
         "el temps lliure",
@@ -411,6 +425,7 @@
 
       ],
       "catalan" : "M'agrada",
+      "clueCa" : "El cafè? Sí, ___ molt",
       "deckDifficulty" : 5,
       "distractors" : [
         "No m'agrada",
@@ -439,6 +454,7 @@
 
       ],
       "catalan" : "llegir",
+      "clueCa" : "Vull ___ aquest llibre",
       "deckDifficulty" : 5,
       "distractors" : [
         "jugar",
@@ -467,6 +483,7 @@
 
       ],
       "catalan" : "No m'agrada",
+      "clueCa" : "Que avorrit! ___ gens",
       "deckDifficulty" : 5,
       "distractors" : [
         "M'agrada",
@@ -493,6 +510,7 @@
 
       ],
       "catalan" : "T'agrada?",
+      "clueCa" : "___ el cafè?",
       "deckDifficulty" : 5,
       "distractors" : [
         "M'agrada",
@@ -520,6 +538,7 @@
 
       ],
       "catalan" : "dibuixar",
+      "clueCa" : "Vull ___ una casa",
       "deckDifficulty" : 5,
       "distractors" : [
         "jugar",
@@ -547,6 +566,7 @@
 
       ],
       "catalan" : "gens",
+      "clueCa" : "No és ___ divertit",
       "deckDifficulty" : 6,
       "distractors" : [
         "menys",
@@ -575,6 +595,7 @@
 
       ],
       "catalan" : "els diners",
+      "clueCa" : "Amb ells pots comprar",
       "deckDifficulty" : 1,
       "distractors" : [
         "els mitjons",
@@ -604,6 +625,7 @@
 
       ],
       "catalan" : "el canvi",
+      "clueCa" : "Quedi's el ___, gràcies",
       "deckDifficulty" : 1,
       "distractors" : [
         "el caixer",
@@ -634,6 +656,7 @@
 
       ],
       "catalan" : "el supermercat",
+      "clueCa" : "Hi comprem llet, pa i fruita",
       "deckDifficulty" : 2,
       "distractors" : [
         "el caixer",
@@ -663,6 +686,7 @@
         "la promoció"
       ],
       "catalan" : "l'oferta",
+      "clueCa" : "Dos per un: quina ___!",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'esport",
@@ -692,6 +716,7 @@
 
       ],
       "catalan" : "la botiga",
+      "clueCa" : "La llibreria és una ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la talla",
@@ -721,6 +746,7 @@
 
       ],
       "catalan" : "la moneda",
+      "clueCa" : "Tinc una ___ d'un euro",
       "deckDifficulty" : 3,
       "distractors" : [
         "la llibreria",
@@ -750,6 +776,7 @@
 
       ],
       "catalan" : "comprar",
+      "clueCa" : "Vull ___ pa a la fleca",
       "deckDifficulty" : 3,
       "distractors" : [
         "començar",
@@ -777,6 +804,7 @@
 
       ],
       "catalan" : "la caixa",
+      "clueCa" : "Hi pagues al supermercat",
       "deckDifficulty" : 3,
       "distractors" : [
         "la targeta",
@@ -807,6 +835,7 @@
         "el rebut"
       ],
       "catalan" : "el tiquet",
+      "clueCa" : "Té el canvi i el ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "el supermercat",
@@ -837,6 +866,7 @@
         "el forn de pa"
       ],
       "catalan" : "la fleca",
+      "clueCa" : "Botiga de pa",
       "deckDifficulty" : 3,
       "distractors" : [
         "la caixa",
@@ -866,6 +896,7 @@
         "Només estic mirant"
       ],
       "catalan" : "Només miro",
+      "clueCa" : "La puc ajudar? ___, gràcies",
       "deckDifficulty" : 3,
       "distractors" : [
         "En efectiu",
@@ -894,6 +925,7 @@
         "En metàl·lic"
       ],
       "catalan" : "En efectiu",
+      "clueCa" : "Amb targeta o ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "Només miro",
@@ -921,6 +953,7 @@
         "la targeta bancària"
       ],
       "catalan" : "la targeta",
+      "clueCa" : "Paguem amb ella, no en efectiu",
       "deckDifficulty" : 4,
       "distractors" : [
         "la talla",
@@ -951,6 +984,7 @@
         "el caixer automàtic"
       ],
       "catalan" : "el caixer",
+      "clueCa" : "El ___ automàtic",
       "deckDifficulty" : 4,
       "distractors" : [
         "el canvi",
@@ -981,6 +1015,7 @@
 
       ],
       "catalan" : "les rebaixes",
+      "clueCa" : "Quan tot és més barat",
       "deckDifficulty" : 4,
       "distractors" : [
         "les sabates",
@@ -1011,6 +1046,7 @@
 
       ],
       "catalan" : "car",
+      "clueCa" : "Cent euros? Que ___!",
       "deckDifficulty" : 5,
       "distractors" : [
         "marró",
@@ -1040,6 +1076,7 @@
 
       ],
       "catalan" : "barat",
+      "clueCa" : "Gens car",
       "deckDifficulty" : 5,
       "distractors" : [
         "morat",
@@ -1069,6 +1106,7 @@
 
       ],
       "catalan" : "la talla",
+      "clueCa" : "Quina ___ fas?",
       "deckDifficulty" : 5,
       "distractors" : [
         "la targeta",
@@ -1098,6 +1136,7 @@
 
       ],
       "catalan" : "la llibreria",
+      "clueCa" : "Com la biblioteca, però hi compres",
       "deckDifficulty" : 6,
       "distractors" : [
         "la talla",
@@ -1154,6 +1193,7 @@
 
       ],
       "catalan" : "el dit",
+      "clueCa" : "La mà en té cinc",
       "deckDifficulty" : 1,
       "distractors" : [
         "el refredat",
@@ -1184,6 +1224,7 @@
 
       ],
       "catalan" : "el cap",
+      "clueCa" : "El tenim damunt del coll",
       "deckDifficulty" : 2,
       "distractors" : [
         "el cabell",
@@ -1213,6 +1254,7 @@
 
       ],
       "catalan" : "el cor",
+      "clueCa" : "Gràcies de tot ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "el coll",
@@ -1271,6 +1313,7 @@
 
       ],
       "catalan" : "el peu",
+      "clueCa" : "Hi van les sabates",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cap",
@@ -1300,6 +1343,7 @@
 
       ],
       "catalan" : "la boca",
+      "clueCa" : "Hi tenim les dents",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cara",
@@ -1328,6 +1372,7 @@
 
       ],
       "catalan" : "el nas",
+      "clueCa" : "Entre els ulls i la boca",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cap",
@@ -1357,6 +1402,7 @@
 
       ],
       "catalan" : "la cara",
+      "clueCa" : "Hi tenim nas, ulls i boca",
       "deckDifficulty" : 3,
       "distractors" : [
         "la boca",
@@ -1385,6 +1431,7 @@
 
       ],
       "catalan" : "el braç",
+      "clueCa" : "Va del coll a la mà",
       "deckDifficulty" : 3,
       "distractors" : [
         "el refredat",
@@ -1414,6 +1461,7 @@
 
       ],
       "catalan" : "el coll",
+      "clueCa" : "Hi va la bufanda",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cor",
@@ -1443,6 +1491,7 @@
 
       ],
       "catalan" : "l'esquena",
+      "clueCa" : "Com la panxa, però darrere",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'orella",
@@ -1471,6 +1520,7 @@
 
       ],
       "catalan" : "la febre",
+      "clueCa" : "Té trenta-nou de ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la dent",
@@ -1500,6 +1550,7 @@
         "el constipat"
       ],
       "catalan" : "el refredat",
+      "clueCa" : "Tinc un ___: mal de coll",
       "deckDifficulty" : 3,
       "distractors" : [
         "el braç",
@@ -1529,6 +1580,7 @@
 
       ],
       "catalan" : "Tinc febre",
+      "clueCa" : "No vaig a l'escola: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Em fa mal",
@@ -1557,6 +1609,7 @@
         "els cabells"
       ],
       "catalan" : "el cabell",
+      "clueCa" : "El pentino cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "el coll",
@@ -1586,6 +1639,7 @@
         "el ventre"
       ],
       "catalan" : "la panxa",
+      "clueCa" : "Està plena si sopo molt",
       "deckDifficulty" : 4,
       "distractors" : [
         "la cara",
@@ -1615,6 +1669,7 @@
         "Fa mal"
       ],
       "catalan" : "Em fa mal",
+      "clueCa" : "___ el cap",
       "deckDifficulty" : 4,
       "distractors" : [
         "Tinc febre",
@@ -1643,6 +1698,7 @@
 
       ],
       "catalan" : "l'ull",
+      "clueCa" : "La cara en té dos",
       "deckDifficulty" : 5,
       "distractors" : [
         "l'orella",
@@ -1672,6 +1728,7 @@
 
       ],
       "catalan" : "l'orella",
+      "clueCa" : "Amb ella escoltem",
       "deckDifficulty" : 5,
       "distractors" : [
         "l'ull",
@@ -1701,6 +1758,7 @@
 
       ],
       "catalan" : "la dent",
+      "clueCa" : "La boca en té moltes",
       "deckDifficulty" : 5,
       "distractors" : [
         "la panxa",
@@ -1730,6 +1788,7 @@
 
       ],
       "catalan" : "la porta",
+      "clueCa" : "Qui hi ha a la ___?",
       "deckDifficulty" : 2,
       "distractors" : [
         "la nevera",
@@ -1759,6 +1818,7 @@
 
       ],
       "catalan" : "el balcó",
+      "clueCa" : "Hi seiem per mirar el carrer",
       "deckDifficulty" : 2,
       "distractors" : [
         "el bany",
@@ -1787,6 +1847,7 @@
 
       ],
       "catalan" : "la casa",
+      "clueCa" : "Hi tenim cuina, llit i sofà",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cadira",
@@ -1816,6 +1877,7 @@
 
       ],
       "catalan" : "la cuina",
+      "clueCa" : "Hi tenim la nevera",
       "deckDifficulty" : 3,
       "distractors" : [
         "la finestra",
@@ -1845,6 +1907,7 @@
 
       ],
       "catalan" : "la finestra",
+      "clueCa" : "Miro per la ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la nevera",
@@ -1874,6 +1937,7 @@
         "el dormitori"
       ],
       "catalan" : "l'habitació",
+      "clueCa" : "Hi tinc el llit i l'armari",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'ascensor",
@@ -1904,6 +1968,7 @@
 
       ],
       "catalan" : "el menjador",
+      "clueCa" : "Hi dinem i hi sopem",
       "deckDifficulty" : 3,
       "distractors" : [
         "el mirall",
@@ -1934,6 +1999,7 @@
 
       ],
       "catalan" : "la taula",
+      "clueCa" : "Quatre cadires i una ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la casa",
@@ -1963,6 +2029,7 @@
 
       ],
       "catalan" : "la cadira",
+      "clueCa" : "Per seure a taula",
       "deckDifficulty" : 3,
       "distractors" : [
         "la casa",
@@ -1992,6 +2059,7 @@
 
       ],
       "catalan" : "el sofà",
+      "clueCa" : "Hi seuen tres o quatre",
       "deckDifficulty" : 3,
       "distractors" : [
         "el balcó",
@@ -2021,6 +2089,7 @@
         "el frigorífic"
       ],
       "catalan" : "la nevera",
+      "clueCa" : "Hi tenim la llet",
       "deckDifficulty" : 3,
       "distractors" : [
         "la finestra",
@@ -2050,6 +2119,7 @@
 
       ],
       "catalan" : "l'armari",
+      "clueCa" : "Hi tinc els vestits",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'habitació",
@@ -2080,6 +2150,7 @@
 
       ],
       "catalan" : "la llum",
+      "clueCa" : "La ___ del dia",
       "deckDifficulty" : 3,
       "distractors" : [
         "la taula",
@@ -2110,6 +2181,7 @@
         "les escales"
       ],
       "catalan" : "l'escala",
+      "clueCa" : "La pugem a peu",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'armari",
@@ -2140,6 +2212,7 @@
 
       ],
       "catalan" : "l'ascensor",
+      "clueCa" : "Puja i baixa els pisos",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'habitació",
@@ -2169,6 +2242,7 @@
 
       ],
       "catalan" : "la paret",
+      "clueCa" : "Una habitació en té quatre",
       "deckDifficulty" : 4,
       "distractors" : [
         "la porta",
@@ -2197,6 +2271,7 @@
 
       ],
       "catalan" : "el mirall",
+      "clueCa" : "M'hi miro cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "el llit",
@@ -2226,6 +2301,7 @@
 
       ],
       "catalan" : "A casa",
+      "clueCa" : "Soc ___, al sofà",
       "deckDifficulty" : 4,
       "distractors" : [
         "Vaig a casa",
@@ -2253,6 +2329,7 @@
 
       ],
       "catalan" : "el llit",
+      "clueCa" : "Hi dormo cada nit",
       "deckDifficulty" : 5,
       "distractors" : [
         "el mirall",
@@ -2281,6 +2358,7 @@
         "la cambra de bany"
       ],
       "catalan" : "el bany",
+      "clueCa" : "Hi tenim la dutxa",
       "deckDifficulty" : 5,
       "distractors" : [
         "el balcó",
@@ -2311,6 +2389,7 @@
 
       ],
       "catalan" : "nerviós",
+      "clueCa" : "Gens tranquil",
       "deckDifficulty" : 3,
       "distractors" : [
         "trist",
@@ -2339,6 +2418,7 @@
 
       ],
       "catalan" : "obert",
+      "clueCa" : "El bar està ___ fins tard",
       "deckDifficulty" : 3,
       "distractors" : [
         "despert",
@@ -2368,6 +2448,7 @@
         "alegre"
       ],
       "catalan" : "content",
+      "clueCa" : "Feliç o alegre",
       "deckDifficulty" : 4,
       "distractors" : [
         "obert",
@@ -2397,6 +2478,7 @@
 
       ],
       "catalan" : "trist",
+      "clueCa" : "No està content: està ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "nerviós",
@@ -2426,6 +2508,7 @@
 
       ],
       "catalan" : "malalt",
+      "clueCa" : "Té febre: està ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "cansat",
@@ -2454,6 +2537,7 @@
 
       ],
       "catalan" : "ocupat",
+      "clueCa" : "Ara no puc, estic ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "preparat",
@@ -2483,6 +2567,7 @@
 
       ],
       "catalan" : "tranquil",
+      "clueCa" : "Estic ___, no tinc pressa",
       "deckDifficulty" : 4,
       "distractors" : [
         "trist",
@@ -2513,6 +2598,7 @@
         "a punt"
       ],
       "catalan" : "preparat",
+      "clueCa" : "Estàs ___ per anar?",
       "deckDifficulty" : 4,
       "distractors" : [
         "despert",
@@ -2542,6 +2628,7 @@
 
       ],
       "catalan" : "net",
+      "clueCa" : "Gens brut",
       "deckDifficulty" : 4,
       "distractors" : [
         "cansat",
@@ -2571,6 +2658,7 @@
 
       ],
       "catalan" : "Estic bé",
+      "clueCa" : "Com va tot? ___, gràcies",
       "deckDifficulty" : 4,
       "distractors" : [
         "On estàs?",
@@ -2598,6 +2686,7 @@
         "On ets?"
       ],
       "catalan" : "On estàs?",
+      "clueCa" : "___? Soc a casa",
       "deckDifficulty" : 4,
       "distractors" : [
         "Estic bé",
@@ -2624,6 +2713,7 @@
 
       ],
       "catalan" : "cansat",
+      "clueCa" : "Vull dormir, estic molt ___",
       "deckDifficulty" : 5,
       "distractors" : [
         "ocupat",
@@ -2652,6 +2742,7 @@
 
       ],
       "catalan" : "brut",
+      "clueCa" : "Que ___! Vés a la dutxa",
       "deckDifficulty" : 5,
       "distractors" : [
         "obert",
@@ -2680,6 +2771,7 @@
 
       ],
       "catalan" : "despert",
+      "clueCa" : "No dormo: estic ___",
       "deckDifficulty" : 5,
       "distractors" : [
         "obert",
@@ -2708,6 +2800,7 @@
 
       ],
       "catalan" : "estic",
+      "clueCa" : "Jo ___ cansat",
       "deckDifficulty" : 5,
       "distractors" : [
         "tinc",
@@ -2737,6 +2830,7 @@
 
       ],
       "catalan" : "estem",
+      "clueCa" : "Nosaltres ___ contents",
       "deckDifficulty" : 5,
       "distractors" : [
         "esteu",
@@ -2764,6 +2858,7 @@
 
       ],
       "catalan" : "estan",
+      "clueCa" : "Ells ___ cansats",
       "deckDifficulty" : 5,
       "distractors" : [
         "estàs",
@@ -2791,6 +2886,7 @@
 
       ],
       "catalan" : "està",
+      "clueCa" : "Ella ___ malalta",
       "deckDifficulty" : 6,
       "distractors" : [
         "estan",
@@ -2819,6 +2915,7 @@
 
       ],
       "catalan" : "estàs",
+      "clueCa" : "Tu ___ ocupat?",
       "deckDifficulty" : 7,
       "distractors" : [
         "està",
@@ -2847,6 +2944,7 @@
 
       ],
       "catalan" : "esteu",
+      "clueCa" : "Vosaltres ___ preparats?",
       "deckDifficulty" : 7,
       "distractors" : [
         "estem",
@@ -2875,6 +2973,7 @@
 
       ],
       "catalan" : "el favor",
+      "clueCa" : "Em fas un ___?",
       "deckDifficulty" : 1,
       "distractors" : [
         "el pastís",
@@ -2905,6 +3004,7 @@
         "la fotografia"
       ],
       "catalan" : "la foto",
+      "clueCa" : "La fem amb el mòbil",
       "deckDifficulty" : 2,
       "distractors" : [
         "la festa",
@@ -2934,6 +3034,7 @@
         "Què estàs fent?"
       ],
       "catalan" : "Què fas?",
+      "clueCa" : "___? Dibuixo una casa",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa calor",
@@ -2961,6 +3062,7 @@
 
       ],
       "catalan" : "Què fem?",
+      "clueCa" : "És dissabte! ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa calor",
@@ -2987,6 +3089,7 @@
 
       ],
       "catalan" : "Fa calor",
+      "clueCa" : "Obre la finestra, que ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Què fas?",
@@ -3015,6 +3118,7 @@
 
       ],
       "catalan" : "l'exercici",
+      "clueCa" : "Faig ___ cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'afició",
@@ -3045,6 +3149,7 @@
 
       ],
       "catalan" : "la festa",
+      "clueCa" : "Hi ha música i pastís",
       "deckDifficulty" : 4,
       "distractors" : [
         "la foto",
@@ -3075,6 +3180,7 @@
 
       ],
       "catalan" : "el pastís",
+      "clueCa" : "Un ___ de xocolata",
       "deckDifficulty" : 4,
       "distractors" : [
         "el favor",
@@ -3104,6 +3210,7 @@
 
       ],
       "catalan" : "fem",
+      "clueCa" : "Nosaltres ___ una festa",
       "deckDifficulty" : 4,
       "distractors" : [
         "estem",
@@ -3131,6 +3238,7 @@
 
       ],
       "catalan" : "la compra",
+      "clueCa" : "Fem la ___ al supermercat",
       "deckDifficulty" : 5,
       "distractors" : [
         "la cua",
@@ -3160,6 +3268,7 @@
 
       ],
       "catalan" : "els deures",
+      "clueCa" : "Els nens els fan a casa",
       "deckDifficulty" : 5,
       "distractors" : [
         "els diners",
@@ -3190,6 +3299,7 @@
         "el passeig"
       ],
       "catalan" : "la passejada",
+      "clueCa" : "Fem una ___ al parc?",
       "deckDifficulty" : 5,
       "distractors" : [
         "la migdiada",
@@ -3220,6 +3330,7 @@
 
       ],
       "catalan" : "la cua",
+      "clueCa" : "Hi ha ___ a la caixa",
       "deckDifficulty" : 5,
       "distractors" : [
         "la compra",
@@ -3250,6 +3361,7 @@
 
       ],
       "catalan" : "el soroll",
+      "clueCa" : "No feu ___, si us plau",
       "deckDifficulty" : 5,
       "distractors" : [
         "el favor",
@@ -3279,6 +3391,7 @@
 
       ],
       "catalan" : "la migdiada",
+      "clueCa" : "Dormir una mica a la tarda",
       "deckDifficulty" : 5,
       "distractors" : [
         "la passejada",
@@ -3336,6 +3449,7 @@
 
       ],
       "catalan" : "feu",
+      "clueCa" : "Vosaltres ___ el dinar",
       "deckDifficulty" : 5,
       "distractors" : [
         "fem",
@@ -3364,6 +3478,7 @@
 
       ],
       "catalan" : "fan",
+      "clueCa" : "Ells ___ la compra",
       "deckDifficulty" : 5,
       "distractors" : [
         "fa",
@@ -3391,6 +3506,7 @@
 
       ],
       "catalan" : "faig",
+      "clueCa" : "Jo ___ exercici",
       "deckDifficulty" : 7,
       "distractors" : [
         "vaig",
@@ -3419,6 +3535,7 @@
 
       ],
       "catalan" : "fas",
+      "clueCa" : "Tu ___ el sopar avui?",
       "deckDifficulty" : 7,
       "distractors" : [
         "fa",
@@ -3447,6 +3564,7 @@
 
       ],
       "catalan" : "el sol",
+      "clueCa" : "Groc, al cel de dia",
       "deckDifficulty" : 1,
       "distractors" : [
         "el núvol",
@@ -3476,6 +3594,7 @@
 
       ],
       "catalan" : "el cel",
+      "clueCa" : "On són els núvols",
       "deckDifficulty" : 2,
       "distractors" : [
         "el sol",
@@ -3506,6 +3625,7 @@
 
       ],
       "catalan" : "l'estiu",
+      "clueCa" : "Temps de platja i calor",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'hivern",
@@ -3534,6 +3654,7 @@
 
       ],
       "catalan" : "l'hivern",
+      "clueCa" : "Bufanda, abric i neu",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'estiu",
@@ -3564,6 +3685,7 @@
 
       ],
       "catalan" : "la temperatura",
+      "clueCa" : "La ___ és de vint graus",
       "deckDifficulty" : 2,
       "distractors" : [
         "la tempesta",
@@ -3593,6 +3715,7 @@
 
       ],
       "catalan" : "la tempesta",
+      "clueCa" : "Molta pluja i molt soroll",
       "deckDifficulty" : 3,
       "distractors" : [
         "la temperatura",
@@ -3622,6 +3745,7 @@
 
       ],
       "catalan" : "la boira",
+      "clueCa" : "Hi ha ___: no hi veiem",
       "deckDifficulty" : 3,
       "distractors" : [
         "la primavera",
@@ -3650,6 +3774,7 @@
 
       ],
       "catalan" : "humit",
+      "clueCa" : "Amb pluja, tot està ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "ennuvolat",
@@ -3679,6 +3804,7 @@
 
       ],
       "catalan" : "Fa fred",
+      "clueCa" : "Abric i bufanda: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa bon temps",
@@ -3707,6 +3833,7 @@
 
       ],
       "catalan" : "Fa sol",
+      "clueCa" : "No hi ha núvols: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa fred",
@@ -3733,6 +3860,7 @@
 
       ],
       "catalan" : "Fa bon temps",
+      "clueCa" : "Sol i vint graus: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa sol",
@@ -3761,6 +3889,7 @@
 
       ],
       "catalan" : "la pluja",
+      "clueCa" : "Aigua del cel",
       "deckDifficulty" : 4,
       "distractors" : [
         "la tempesta",
@@ -3790,6 +3919,7 @@
 
       ],
       "catalan" : "la neu",
+      "clueCa" : "Blanca i freda, a l'hivern",
       "deckDifficulty" : 4,
       "distractors" : [
         "la pluja",
@@ -3818,6 +3948,7 @@
 
       ],
       "catalan" : "la primavera",
+      "clueCa" : "Entre l'hivern i l'estiu",
       "deckDifficulty" : 4,
       "distractors" : [
         "la boira",
@@ -3847,6 +3978,7 @@
 
       ],
       "catalan" : "la tardor",
+      "clueCa" : "Entre l'estiu i l'hivern",
       "deckDifficulty" : 4,
       "distractors" : [
         "la temperatura",
@@ -3876,6 +4008,7 @@
 
       ],
       "catalan" : "el núvol",
+      "clueCa" : "Al cel, blanc o negre",
       "deckDifficulty" : 4,
       "distractors" : [
         "el sol",
@@ -3904,6 +4037,7 @@
         "el paraigües"
       ],
       "catalan" : "el paraigua",
+      "clueCa" : "Per a la pluja",
       "deckDifficulty" : 4,
       "distractors" : [
         "el grau",
@@ -3933,6 +4067,7 @@
 
       ],
       "catalan" : "el grau",
+      "clueCa" : "Fa un ___ sota zero",
       "deckDifficulty" : 4,
       "distractors" : [
         "el paraigua",
@@ -3963,6 +4098,7 @@
 
       ],
       "catalan" : "ennuvolat",
+      "clueCa" : "El cel, quan no fa sol",
       "deckDifficulty" : 4,
       "distractors" : [
         "humit",
@@ -3991,6 +4127,7 @@
 
       ],
       "catalan" : "el vent",
+      "clueCa" : "El ___ del nord",
       "deckDifficulty" : 5,
       "distractors" : [
         "el cel",
@@ -4020,6 +4157,7 @@
         "Passi"
       ],
       "catalan" : "Endavant",
+      "clueCa" : "La porta és oberta: ___!",
       "deckDifficulty" : 3,
       "distractors" : [
         "Escolti",
@@ -4048,6 +4186,7 @@
 
       ],
       "catalan" : "la paciència",
+      "clueCa" : "Una mica de ___, senyor",
       "deckDifficulty" : 3,
       "distractors" : [
         "la senyora",
@@ -4077,6 +4216,7 @@
 
       ],
       "catalan" : "el permís",
+      "clueCa" : "Amb ___, puc seure?",
       "deckDifficulty" : 3,
       "distractors" : [
         "el senyor",
@@ -4107,6 +4247,7 @@
         "Passi vostè"
       ],
       "catalan" : "Vostè primer",
+      "clueCa" : "No, no, senyor, ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Com es diu?",
@@ -4134,6 +4275,7 @@
 
       ],
       "catalan" : "vostè",
+      "clueCa" : "Senyora, ___ és catalana?",
       "deckDifficulty" : 4,
       "distractors" : [
         "nosaltres",
@@ -4162,6 +4304,7 @@
 
       ],
       "catalan" : "amable",
+      "clueCa" : "Gràcies, és molt ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "estimat",
@@ -4191,6 +4334,7 @@
 
       ],
       "catalan" : "educat",
+      "clueCa" : "Diu sempre si us plau",
       "deckDifficulty" : 4,
       "distractors" : [
         "estimat",
@@ -4221,6 +4365,7 @@
         "Disculpin"
       ],
       "catalan" : "Disculpeu",
+      "clueCa" : "___, nois: on és l'estació?",
       "deckDifficulty" : 4,
       "distractors" : [
         "Endavant",
@@ -4249,6 +4394,7 @@
 
       ],
       "catalan" : "Com es diu?",
+      "clueCa" : "Quin és el seu nom?",
       "deckDifficulty" : 4,
       "distractors" : [
         "Com està?",
@@ -4276,6 +4422,7 @@
 
       ],
       "catalan" : "Com està?",
+      "clueCa" : "___, senyora? Molt bé",
       "deckDifficulty" : 4,
       "distractors" : [
         "Com es diu?",
@@ -4303,6 +4450,7 @@
 
       ],
       "catalan" : "el senyor",
+      "clueCa" : "Què vol, ___?",
       "deckDifficulty" : 5,
       "distractors" : [
         "el permís",
@@ -4333,6 +4481,7 @@
         "Perdoni"
       ],
       "catalan" : "Escolti",
+      "clueCa" : "___, cambrer! Un cafè",
       "deckDifficulty" : 5,
       "distractors" : [
         "Endavant",
@@ -4362,6 +4511,7 @@
 
       ],
       "catalan" : "Atentament",
+      "clueCa" : "Un adéu molt educat",
       "deckDifficulty" : 5,
       "distractors" : [
         "Endavant",
@@ -4393,6 +4543,7 @@
         "benvolgut"
       ],
       "catalan" : "estimat",
+      "clueCa" : "___ pare, com estàs?",
       "deckDifficulty" : 5,
       "distractors" : [
         "educat",
@@ -4422,6 +4573,7 @@
 
       ],
       "catalan" : "podria",
+      "clueCa" : "___ seure aquí?",
       "deckDifficulty" : 5,
       "distractors" : [
         "voldria",
@@ -4450,6 +4602,7 @@
         "Voldria..."
       ],
       "catalan" : "M'agradaria...",
+      "clueCa" : "___ anar al cinema",
       "deckDifficulty" : 5,
       "distractors" : [
         "Com està?",
@@ -4478,6 +4631,7 @@
 
       ],
       "catalan" : "vostès",
+      "clueCa" : "Senyors, ___ són de Catalunya?",
       "deckDifficulty" : 6,
       "distractors" : [
         "nosaltres",
@@ -4506,6 +4660,7 @@
 
       ],
       "catalan" : "la senyora",
+      "clueCa" : "La ___ vol un cafè",
       "deckDifficulty" : 6,
       "distractors" : [
         "la paciència",
@@ -4535,6 +4690,7 @@
 
       ],
       "catalan" : "Amb molt de gust",
+      "clueCa" : "Vol un cafè? Sí, ___",
       "deckDifficulty" : 6,
       "distractors" : [
         "Com està?",
@@ -4562,6 +4718,7 @@
 
       ],
       "catalan" : "voldria",
+      "clueCa" : "___ un cafè, si us plau",
       "deckDifficulty" : 7,
       "distractors" : [
         "podria",
@@ -4590,6 +4747,7 @@
 
       ],
       "catalan" : "l'aeroport",
+      "clueCa" : "Hi agafem l'avió",
       "deckDifficulty" : 1,
       "distractors" : [
         "l'avió",
@@ -4618,6 +4776,7 @@
         "la bici"
       ],
       "catalan" : "la bicicleta",
+      "clueCa" : "Com la moto, però més lenta",
       "deckDifficulty" : 2,
       "distractors" : [
         "la maleta",
@@ -4646,6 +4805,7 @@
 
       ],
       "catalan" : "la sortida",
+      "clueCa" : "La porta per on marxem",
       "deckDifficulty" : 2,
       "distractors" : [
         "la parada",
@@ -4675,6 +4835,7 @@
 
       ],
       "catalan" : "el metro",
+      "clueCa" : "Tren que va sota la ciutat",
       "deckDifficulty" : 3,
       "distractors" : [
         "el tren",
@@ -4703,6 +4864,7 @@
         "el bus"
       ],
       "catalan" : "l'autobús",
+      "clueCa" : "L'esperem a la parada",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'avió",
@@ -4731,6 +4893,7 @@
 
       ],
       "catalan" : "el seient",
+      "clueCa" : "Cadira del tren o de l'avió",
       "deckDifficulty" : 3,
       "distractors" : [
         "el metro",
@@ -4760,6 +4923,7 @@
 
       ],
       "catalan" : "la maleta",
+      "clueCa" : "La bossa gran per viatjar",
       "deckDifficulty" : 3,
       "distractors" : [
         "la bicicleta",
@@ -4788,6 +4952,7 @@
 
       ],
       "catalan" : "l'andana",
+      "clueCa" : "Hi esperem el tren a l'estació",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'autobús",
@@ -4843,6 +5008,7 @@
 
       ],
       "catalan" : "el tren",
+      "clueCa" : "L'agafem a l'andana",
       "deckDifficulty" : 4,
       "distractors" : [
         "el metro",
@@ -4871,6 +5037,7 @@
 
       ],
       "catalan" : "el taxi",
+      "clueCa" : "Cotxe que agafem i paguem",
       "deckDifficulty" : 4,
       "distractors" : [
         "el cotxe",
@@ -4900,6 +5067,7 @@
 
       ],
       "catalan" : "l'avió",
+      "clueCa" : "L'agafem a l'aeroport",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'aeroport",
@@ -4929,6 +5097,7 @@
 
       ],
       "catalan" : "la moto",
+      "clueCa" : "La bici que fa soroll",
       "deckDifficulty" : 4,
       "distractors" : [
         "la maleta",
@@ -4958,6 +5127,7 @@
 
       ],
       "catalan" : "el cotxe",
+      "clueCa" : "Un taxi és un ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "el taxi",
@@ -4987,6 +5157,7 @@
 
       ],
       "catalan" : "el bitllet",
+      "clueCa" : "El comprem per pujar al tren",
       "deckDifficulty" : 4,
       "distractors" : [
         "el vaixell",
@@ -5017,6 +5188,7 @@
 
       ],
       "catalan" : "la parada",
+      "clueCa" : "Hi esperem l'autobús",
       "deckDifficulty" : 4,
       "distractors" : [
         "la sortida",
@@ -5046,6 +5218,7 @@
 
       ],
       "catalan" : "A peu",
+      "clueCa" : "Caminant, no en cotxe",
       "deckDifficulty" : 4,
       "distractors" : [
         "A quina hora surt?",
@@ -5073,6 +5246,7 @@
 
       ],
       "catalan" : "el vaixell",
+      "clueCa" : "Com l'avió, però per l'aigua",
       "deckDifficulty" : 5,
       "distractors" : [
         "el taxi",
@@ -5153,6 +5327,7 @@
 
       ],
       "catalan" : "arribar",
+      "clueCa" : "Vull ___ aviat a casa",
       "deckDifficulty" : 2,
       "distractors" : [
         "dir",
@@ -5181,6 +5356,7 @@
 
       ],
       "catalan" : "fer",
+      "clueCa" : "Tinc molta feina per ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "beure",
@@ -5208,6 +5384,7 @@
 
       ],
       "catalan" : "dir",
+      "clueCa" : "Què vol ___ això?",
       "deckDifficulty" : 3,
       "distractors" : [
         "sortir",
@@ -5236,6 +5413,7 @@
 
       ],
       "catalan" : "aprendre",
+      "clueCa" : "Vull ___ català",
       "deckDifficulty" : 3,
       "distractors" : [
         "viure",
@@ -5264,6 +5442,7 @@
 
       ],
       "catalan" : "escriure",
+      "clueCa" : "Llegir i ___ en català",
       "deckDifficulty" : 3,
       "distractors" : [
         "veure",
@@ -5292,6 +5471,7 @@
 
       ],
       "catalan" : "viure",
+      "clueCa" : "Vull ___ cent anys",
       "deckDifficulty" : 3,
       "distractors" : [
         "veure",
@@ -5320,6 +5500,7 @@
 
       ],
       "catalan" : "menjar",
+      "clueCa" : "Esmorzar, dinar o sopar",
       "deckDifficulty" : 4,
       "distractors" : [
         "fer",
@@ -5347,6 +5528,7 @@
 
       ],
       "catalan" : "veure",
+      "clueCa" : "Ho fem amb els ulls",
       "deckDifficulty" : 4,
       "distractors" : [
         "beure",
@@ -5375,6 +5557,7 @@
 
       ],
       "catalan" : "sortir",
+      "clueCa" : "Vols ___ aquesta nit?",
       "deckDifficulty" : 4,
       "distractors" : [
         "escriure",
@@ -5403,6 +5586,7 @@
 
       ],
       "catalan" : "beure",
+      "clueCa" : "Vull ___ aigua",
       "deckDifficulty" : 5,
       "distractors" : [
         "veure",
@@ -5432,6 +5616,7 @@
 
       ],
       "catalan" : "veus",
+      "clueCa" : "Què ___ per la finestra?",
       "deckDifficulty" : 5,
       "distractors" : [
         "menges",
@@ -5459,6 +5644,7 @@
 
       ],
       "catalan" : "escric",
+      "clueCa" : "Jo ___ amb la mà esquerra",
       "deckDifficulty" : 6,
       "distractors" : [
         "veig",
@@ -5487,6 +5673,7 @@
 
       ],
       "catalan" : "obro",
+      "clueCa" : "Fa calor: ___ la finestra",
       "deckDifficulty" : 6,
       "distractors" : [
         "bec",
@@ -5515,6 +5702,7 @@
 
       ],
       "catalan" : "menjo",
+      "clueCa" : "Jo ___ fruita cada dia",
       "deckDifficulty" : 7,
       "distractors" : [
         "tanco",
@@ -5542,6 +5730,7 @@
 
       ],
       "catalan" : "menges",
+      "clueCa" : "Què ___ per esmorzar?",
       "deckDifficulty" : 7,
       "distractors" : [
         "veus",
@@ -5570,6 +5759,7 @@
 
       ],
       "catalan" : "bec",
+      "clueCa" : "Jo ___ aigua quan tinc set",
       "deckDifficulty" : 7,
       "distractors" : [
         "escric",
@@ -5598,6 +5788,7 @@
 
       ],
       "catalan" : "veig",
+      "clueCa" : "No hi ___ bé",
       "deckDifficulty" : 7,
       "distractors" : [
         "llegeixo",
@@ -5626,6 +5817,7 @@
 
       ],
       "catalan" : "dorm",
+      "clueCa" : "Ella ___ al llit",
       "deckDifficulty" : 7,
       "distractors" : [
         "obro",
@@ -5655,6 +5847,7 @@
 
       ],
       "catalan" : "tanco",
+      "clueCa" : "Fa fred: ___ la finestra",
       "deckDifficulty" : 7,
       "distractors" : [
         "menjo",
@@ -5683,6 +5876,7 @@
 
       ],
       "catalan" : "llegeixo",
+      "clueCa" : "Jo ___ un llibre",
       "deckDifficulty" : 8,
       "distractors" : [
         "veig",
@@ -5706,7 +5900,7 @@
       "type" : "verb_form"
     }
   ],
-  "deckVersion" : 4,
+  "deckVersion" : 5,
   "format" : 1,
   "stage" : 3
 }

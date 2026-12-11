@@ -261,3 +261,96 @@ enum XW {
         #expect(some)
     }
 }
+
+@Suite struct CrosswordCatalanTests {
+    static let now = G.t0
+
+    /// Every card up to a level met, at the given freshness (by stability).
+    static func items(upTo level: Int, stability: Double) -> [String: MemoryItem] {
+        var out: [String: MemoryItem] = [:]
+        for c in XW.all where c.level <= level {
+            var i = MemoryItem(cardId: c.id, now: now)
+            i.state = .review; i.stability = stability; i.difficulty = 5; i.reps = 3
+            i.lastReview = now.addingTimeInterval(-2 * 86_400); i.firstSeenAt = now.addingTimeInterval(-30 * 86_400)
+            out[c.id] = i
+        }
+        return out
+    }
+
+    @Test func deckHasCheckedCatalanClues() {
+        let with = XW.all.filter { $0.clueCa != nil }
+        #expect(with.count == 1_069)
+        #expect(with.allSatisfy { $0.gridAnswer != nil })
+        let water = XW.all.first { $0.catalan == "l'aigua" }!
+        #expect(CrosswordWords.catalanClue(water) != nil)
+    }
+
+    @Test func strongWordsGetCatalanCluesWeakOnesEnglish() {
+        let cards = XW.all.filter { $0.level <= 6 }
+        let strong = CrosswordWords.ranked(cards: cards, items: Self.items(upTo: 6, stability: 300), scheduler: FSRSScheduler(),
+                                           size: .petit, at: Self.now)
+        #expect(strong.allSatisfy { c in c.clueCa != nil || XW.all.first { $0.id == c.cardId }?.clueCa == nil })
+        let weak = CrosswordWords.ranked(cards: cards, items: Self.items(upTo: 6, stability: 0.5), scheduler: FSRSScheduler(),
+                                         size: .petit, at: Self.now)
+        #expect(weak.allSatisfy { $0.clueCa == nil })
+        // Same-as-English words only come with a Catalan clue.
+        #expect(!weak.contains { $0.clue.isEmpty })
+    }
+
+    @Test func expertGivesCatalanCluesEvenToWeakWordsAndAllowsSameAsEnglish() {
+        let cards = XW.all.filter { $0.level <= 12 }
+        let ranked = CrosswordWords.ranked(cards: cards, items: Self.items(upTo: 12, stability: 0.5), scheduler: FSRSScheduler(),
+                                           size: .mitja, at: Self.now, expert: true)
+        let byId = Dictionary(uniqueKeysWithValues: XW.all.map { ($0.id, $0) })
+        #expect(ranked.allSatisfy { $0.clueCa != nil || byId[$0.cardId]?.clueCa == nil })
+        let euro = ranked.first { $0.answer == "EURO" }
+        #expect(euro?.clueCa != nil)
+        #expect(euro?.clue == "")
+    }
+
+    static let puzzle = CrosswordPuzzle(generatorVersion: 1, seed: "hand", size: .mini, words: [
+        CrosswordWord(cardId: "a", answer: "MÉS", clue: "More", clueCa: "El contrari de menys", row: 0, col: 0, across: true, number: 1),
+        CrosswordWord(cardId: "b", answer: "SET", clue: "Seven", row: 0, col: 2, across: false, number: 2),
+    ], expert: true)
+
+    @Test func expertNeedsTheAccentAndPaysForIt() {
+        var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        p.type("M", at: GridCell(0, 0), active: 0, now: Self.now)
+        p.type("E", at: GridCell(0, 1), active: 0, now: Self.now)
+        let notYet = p.type("S", at: GridCell(0, 2), active: 0, now: Self.now)
+        #expect(notYet.isEmpty)                            // MES without the accent is wrong in Expert
+        let done = p.cycleAccent(at: GridCell(0, 1), active: 0, now: Self.now)   // E → É
+        #expect(done == [0])
+        #expect(p.review(word: 0) == .good)
+        p.type("E", at: GridCell(1, 2), active: 1, now: Self.now)
+        p.type("T", at: GridCell(2, 2), active: 1, now: Self.now)
+        #expect(p.isFinished)
+        #expect(p.accentsEarned == 1)
+        #expect(p.finishCoins == 2 * 2 + 1)
+    }
+
+    @Test func accentKeyCycles() {
+        var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        p.type("E", at: GridCell(0, 1), active: 0, now: Self.now)
+        p.cycleAccent(at: GridCell(0, 1), active: 0, now: Self.now)
+        #expect(p.letter(at: GridCell(0, 1)) == "É")
+        p.cycleAccent(at: GridCell(0, 1), active: 0, now: Self.now)
+        #expect(p.letter(at: GridCell(0, 1)) == "È")
+        p.cycleAccent(at: GridCell(0, 1), active: 0, now: Self.now)
+        #expect(p.letter(at: GridCell(0, 1)) == "E")
+    }
+
+    @Test func showEnglishCostsCoinsButNotTheReview() {
+        var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        var coins = 12
+        #expect(p.canShowEnglish(word: 0))
+        #expect(!p.canShowEnglish(word: 1))               // English clue already
+        let ok = p.showEnglish(word: 0, coins: &coins, now: Self.now)
+        #expect(ok)
+        #expect(coins == 2)
+        p.type("M", at: GridCell(0, 0), active: 0, now: Self.now)
+        p.type("É", at: GridCell(0, 1), active: 0, now: Self.now)
+        p.type("S", at: GridCell(0, 2), active: 0, now: Self.now)
+        #expect(p.review(word: 0) == .good)
+    }
+}

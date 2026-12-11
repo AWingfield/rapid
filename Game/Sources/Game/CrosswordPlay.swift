@@ -22,6 +22,8 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
         public var shown = false
         public var letterHint = false
         public var checkedWrong = false
+        /// Paid to see the English under a Catalan clue. Doesn't change the review.
+        public var englishShown = false
         /// Letters the player typed into this word while it was the word they were on.
         public var typedOwn = 0
         /// The tower has heard about this word already.
@@ -32,6 +34,7 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     public static let freeLettersPerPuzzle = 2
     public static let letterCost = 5
     public static let wordCost = 20
+    public static let englishCost = 10
 
     public var puzzle: CrosswordPuzzle
     /// What's in each square, "" when empty. Row by row.
@@ -63,6 +66,8 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     // MARK: Reading
 
     public var words: [CrosswordWord] { puzzle.words }
+    public var expert: Bool { puzzle.expert }
+    private func ok(_ typed: Character, _ answer: Character) -> Bool { CrosswordLetters.matches(typed, answer, expert: expert) }
     public func letter(at c: GridCell) -> String { typed[c.row][c.col] }
     public func isGiven(_ c: GridCell) -> Bool { given[c.row][c.col] }
     public func isWrong(_ c: GridCell) -> Bool { wrong[c.row][c.col] }
@@ -81,7 +86,8 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     @discardableResult
     public mutating func type(_ letter: Character, at c: GridCell, active: Int, now: Date) -> [Int] {
         guard !isLocked(c), puzzle.solution[c] != nil else { return [] }
-        typed[c.row][c.col] = String(CrosswordLetters.plain(letter))
+        // Normal mode stores plain letters (accents drop in when the word is right). Expert keeps what was typed.
+        typed[c.row][c.col] = expert ? String(letter).uppercased() : String(CrosswordLetters.plain(letter))
         typedBy[c.row][c.col] = active
         wrong[c.row][c.col] = false
         updatedAt = now
@@ -99,7 +105,35 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
         return true
     }
 
+    /// Expert: the accent key. Turns the letter in this square to its next accented form (E → É → È → E).
+    @discardableResult
+    public mutating func cycleAccent(at c: GridCell, active: Int, now: Date) -> [Int] {
+        guard expert, !isLocked(c), let ch = typed[c.row][c.col].first, let cycle = CrosswordLetters.accentCycle(ch),
+              let i = cycle.firstIndex(of: ch) else { return [] }
+        typed[c.row][c.col] = String(cycle[(i + 1) % cycle.count])
+        typedBy[c.row][c.col] = active
+        wrong[c.row][c.col] = false
+        updatedAt = now
+        return settle(around: [c])
+    }
+
     // MARK: Hints
+
+    /// Whether the English can be shown under this word's Catalan clue.
+    public func canShowEnglish(word w: Int) -> Bool {
+        words[w].inCatalan && !words[w].clue.isEmpty && !state[w].englishShown && !state[w].done
+    }
+
+    /// Show the English under a Catalan clue. Costs coins, doesn't change how the word counts.
+    @discardableResult
+    public mutating func showEnglish(word w: Int, coins: inout Int, now: Date) -> Bool {
+        guard canShowEnglish(word: w), coins >= Self.englishCost else { return false }
+        coins -= Self.englishCost
+        state[w].englishShown = true
+        hintsUsed += 1
+        updatedAt = now
+        return true
+    }
 
     /// Free: marks the wrong letters in a word. Returns how many are wrong.
     @discardableResult
@@ -107,7 +141,7 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
         var bad = 0
         for (c, l) in zip(words[w].cells, words[w].letters) {
             let t = typed[c.row][c.col]
-            if let ch = t.first, !CrosswordLetters.matches(ch, l) { wrong[c.row][c.col] = true; bad += 1 }
+            if let ch = t.first, !ok(ch, l) { wrong[c.row][c.col] = true; bad += 1 }
         }
         if bad > 0 { state[w].checkedWrong = true }
         updatedAt = now
@@ -125,7 +159,7 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
         guard let i = word.cells.indices.first(where: { i in
             let c = word.cells[i]
             guard !given[c.row][c.col], let t = typed[c.row][c.col].first else { return !given[c.row][c.col] }
-            return !CrosswordLetters.matches(t, word.letters[i])
+            return !ok(t, word.letters[i])
         }) else { return nil }
         let cost = nextLetterCost
         guard coins >= cost else { return nil }
@@ -180,7 +214,7 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
 
     private func isRight(_ w: Int) -> Bool {
         zip(words[w].cells, words[w].letters).allSatisfy { c, l in
-            typed[c.row][c.col].first.map { CrosswordLetters.matches($0, l) } ?? false
+            typed[c.row][c.col].first.map { ok($0, l) } ?? false
         }
     }
 
@@ -198,8 +232,20 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     /// Words solved without being shown.
     public var wordsEarned: Int { state.filter { $0.solved && !$0.shown }.count }
 
-    /// 1 coin per word solved (not shown), doubled with no hints at all.
-    public var finishCoins: Int { wordsEarned * (hintsUsed == 0 ? 2 : 1) }
+    /// Expert: accented letters the player typed right in solved words, 1 coin each.
+    public var accentsEarned: Int {
+        guard expert else { return 0 }
+        var cells: Set<GridCell> = []
+        for (w, s) in state.enumerated() where s.solved && !s.shown {
+            for (c, l) in zip(words[w].cells, words[w].letters) where CrosswordLetters.isAccented(l) && !given[c.row][c.col] {
+                cells.insert(c)
+            }
+        }
+        return cells.count
+    }
+
+    /// 1 coin per word solved (not shown), doubled with no hints at all, plus Expert's accent coins.
+    public var finishCoins: Int { wordsEarned * (hintsUsed == 0 ? 2 : 1) + accentsEarned }
 
     public mutating func markReported(_ w: Int) { state[w].reported = true }
 }

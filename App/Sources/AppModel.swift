@@ -67,6 +67,10 @@ final class AppModel {
     var crosswords: [CrosswordSize: CrosswordPlay] = [:]
     /// The local day each word last counted as a crossword review: at most one a day.
     var crosswordReviewed: [String: String] = [:]
+    /// Expert crosswords: every clue in Catalan, accents typed. Opens at level 20.
+    var crosswordExpert: Bool = LaunchOptions.current.uiTesting ? false : UserDefaults.standard.bool(forKey: "crosswordExpert") {
+        didSet { UserDefaults.standard.set(crosswordExpert, forKey: "crosswordExpert") }
+    }
     /// Which side of the plaça the home screen shows: the tower or the crossword kiosk. Opens where you were last.
     var homeSide: HomeSide = LaunchOptions.current.uiTesting ? .torre
         : HomeSide(rawValue: UserDefaults.standard.string(forKey: "homeSide") ?? "") ?? .torre {

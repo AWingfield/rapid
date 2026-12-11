@@ -28,6 +28,10 @@ enum HomeSide: String { case torre, mots }
 extension AppModel {
     var crosswordOpen: Bool { highestCleared >= CrosswordSize.opensAtLevel }
     var openCrosswordSizes: [CrosswordSize] { CrosswordSize.open(highestCleared: highestCleared) }
+    static let expertLevel = 20
+    var crosswordExpertOpen: Bool { highestCleared >= Self.expertLevel }
+    /// New puzzles are Expert when the switch is on and it has opened.
+    var expertNow: Bool { crosswordExpert && crosswordExpertOpen }
 
     /// The unfinished puzzle touched last, for "Carry on".
     var carryOnCrossword: CrosswordPlay? {
@@ -49,9 +53,11 @@ extension AppModel {
             return true
         }
         let now = Date()
-        let candidates = CrosswordWords.ranked(cards: deck.cards, items: items, scheduler: scheduler, size: size, at: now)
-        let seed = "mine-v\(CrosswordGenerator.version)-\(size.rawValue)-\(crosswordSeed())"
-        guard let puzzle = CrosswordGenerator.generate(candidates: candidates, size: size, seed: seed),
+        let expert = expertNow
+        let candidates = CrosswordWords.ranked(cards: deck.cards, items: items, scheduler: scheduler, size: size, at: now,
+                                               expert: expert)
+        let seed = "mine-v\(CrosswordGenerator.version)-\(size.rawValue)\(expert ? "-expert" : "")-\(crosswordSeed())"
+        guard let puzzle = CrosswordGenerator.generate(candidates: candidates, size: size, seed: seed, expert: expert),
               puzzle.words.count >= 4 else { return false }
         let play = CrosswordPlay(puzzle: puzzle, now: now)
         saveCrossword(play)
@@ -245,6 +251,28 @@ final class CrosswordModel {
 
     var canShowLetter: Bool { !play.state[active].done && coins >= play.nextLetterCost }
     var canShowWord: Bool { !play.state[active].done && coins >= CrosswordPlay.wordCost }
+    var canShowEnglish: Bool { play.canShowEnglish(word: active) && coins >= CrosswordPlay.englishCost }
+    /// The puzzle has Catalan clues, so the English hint has a place.
+    var hasCatalanClues: Bool { play.words.contains(where: \.inCatalan) }
+
+    func showEnglish() {
+        var c = app.profile.coins
+        guard play.showEnglish(word: active, coins: &c, now: Date()) else { return }
+        app.profile.coins = c
+        app.saveProfile()
+        save()
+    }
+
+    /// Expert's accent key: works on the square being typed in, or the one just typed.
+    func accent() {
+        note = nil
+        var target = cell
+        if play.letter(at: target).isEmpty || play.isLocked(target), pos > 0 { target = word.cells[pos - 1] }
+        let finished = play.cycleAccent(at: target, active: active, now: Date())
+        handle(finished)
+        if play.state[active].done { advanceWord() }
+        save()
+    }
 
     /// Free: marks wrong letters red.
     func check() -> Int {
@@ -315,7 +343,7 @@ final class CrosswordModel {
     /// What VoiceOver says for a square: its clue, and the letters so far.
     func spoken(_ c: GridCell) -> String {
         let ws = play.puzzle.words(at: c).map { play.words[$0] }
-        let clue = ws.map { "\(clueTitle($0)), \($0.clue), \($0.length) letters" }.joined(separator: "; ")
+        let clue = ws.map { "\(clueTitle($0)), \($0.shownClue), \($0.length) letters" }.joined(separator: "; ")
         let so = ws.first.map { w in w.cells.map { play.letter(at: $0).isEmpty ? "blank" : play.letter(at: $0) }.joined(separator: " ") } ?? ""
         return "\(clue). \(so)"
     }

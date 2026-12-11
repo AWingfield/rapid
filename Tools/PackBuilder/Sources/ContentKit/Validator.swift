@@ -85,7 +85,11 @@ public enum DeckValidator {
                 distractors: [row["distractor_1"], row["distractor_2"], row["distractor_3"]].map(\.trimmed),
                 note: row["note"].trimmed.nilIfEmpty,
                 gridAnswer: row["grid_answer"].trimmed.nilIfEmpty,
-                sameAsEnglish: row["same_as_english"].trimmed == "yes" ? true : nil))
+                sameAsEnglish: row["same_as_english"].trimmed == "yes" ? true : nil,
+                clueCa: row["clue_ca"].trimmed.nilIfEmpty))
+            if !row["clue_ca"].trimmed.isEmpty && row["grid_answer"].trimmed.isEmpty {
+                issues.append(DeckIssue(kind: .badValue, id: id, message: "clue_ca is set but the card has no grid_answer"))
+            }
             if let g = row["grid_answer"].trimmed.nilIfEmpty, let problem = GridAnswer.problem(g, catalan: row["catalan"].trimmed) {
                 issues.append(DeckIssue(kind: .badValue, id: id, message: "grid_answer \"\(g)\" \(problem)"))
             }

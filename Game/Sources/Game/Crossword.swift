@@ -48,22 +48,32 @@ public struct CrosswordCandidate: Sendable, Equatable {
     public var cardId: String
     /// Upper case, accents kept, composed Unicode form.
     public var answer: String
+    /// The English clue. Empty for words spelled the same in English, which never show it.
     public var clue: String
-    public init(cardId: String, answer: String, clue: String) {
+    /// The Catalan clue, when this word shows one.
+    public var clueCa: String?
+    public init(cardId: String, answer: String, clue: String, clueCa: String? = nil) {
         self.cardId = cardId; self.answer = answer.precomposedStringWithCanonicalMapping; self.clue = clue
+        self.clueCa = clueCa
     }
 }
 
 public struct CrosswordWord: Codable, Hashable, Sendable, Identifiable {
     public var cardId: String
     public var answer: String
+    /// The English clue ("" when it would give the answer away).
     public var clue: String
+    /// The Catalan clue, when this word shows one. Then the English is a paid hint.
+    public var clueCa: String?
     public var row: Int
     public var col: Int
     public var across: Bool
     public var number: Int
 
     public var id: String { cardId }
+    /// The clue on the clue bar.
+    public var shownClue: String { clueCa ?? clue }
+    public var inCatalan: Bool { clueCa != nil }
     public var letters: [Character] { Array(answer) }
     public var length: Int { answer.count }
     public var cells: [GridCell] {
@@ -79,6 +89,8 @@ public struct CrosswordPuzzle: Codable, Hashable, Sendable {
     public var size: CrosswordSize
     /// Numbered in reading order; across before down at the same number.
     public var words: [CrosswordWord]
+    /// Expert: every clue in Catalan where there is one, and accents must be typed.
+    public var expert = false
 
     public var side: Int { size.side }
 
@@ -121,8 +133,18 @@ public enum CrosswordLetters {
         }
     }
 
-    /// Whether a typed letter is right for this square, ignoring accents (normal mode).
-    public static func matches(_ typed: Character, _ answer: Character) -> Bool { plain(typed) == plain(answer) }
+    /// Whether a typed letter is right for this square. Normal mode ignores accents; Expert doesn't.
+    public static func matches(_ typed: Character, _ answer: Character, expert: Bool = false) -> Bool {
+        expert ? Character(String(typed).uppercased()) == Character(String(answer).uppercased()) : plain(typed) == plain(answer)
+    }
+
+    /// The accent key's cycle for a letter: E → É → È → E. Nil for letters that never carry one.
+    public static func accentCycle(_ ch: Character) -> [Character]? {
+        let all: [[Character]] = [["A", "À"], ["E", "É", "È"], ["I", "Í", "Ï"], ["O", "Ó", "Ò"], ["U", "Ú", "Ü"], ["C", "Ç"]]
+        return all.first { $0.contains(Character(String(ch).uppercased())) }
+    }
+
+    public static func isAccented(_ ch: Character) -> Bool { plain(ch) != Character(String(ch).uppercased()) }
 }
 
 // MARK: - Generator
@@ -139,7 +161,8 @@ public enum CrosswordGenerator {
     }
 
     /// Builds the fullest grid it can from the ranked candidates (best first), or nil if not even two words fit.
-    public static func generate(candidates: [CrosswordCandidate], size: CrosswordSize, seed: String) -> CrosswordPuzzle? {
+    public static func generate(candidates: [CrosswordCandidate], size: CrosswordSize, seed: String,
+                                expert: Bool = false) -> CrosswordPuzzle? {
         let side = size.side
         // One card per answer, and only answers that fit.
         var seen: Set<String> = []
@@ -168,7 +191,7 @@ public enum CrosswordGenerator {
             }
         }
         guard let b = best, b.placed.count >= 2 else { return nil }
-        return CrosswordPuzzle(generatorVersion: version, seed: seed, size: size, words: number(b.placed))
+        return CrosswordPuzzle(generatorVersion: version, seed: seed, size: size, words: number(b.placed), expert: expert)
     }
 
     // MARK: Building one grid
@@ -262,7 +285,8 @@ public enum CrosswordGenerator {
         let starts = Set(placed.map { GridCell($0.row, $0.col) }).sorted { ($0.row, $0.col) < ($1.row, $1.col) }
         let numbers = Dictionary(uniqueKeysWithValues: starts.enumerated().map { ($0.element, $0.offset + 1) })
         return placed
-            .map { CrosswordWord(cardId: $0.c.cardId, answer: $0.c.answer, clue: $0.c.clue, row: $0.row, col: $0.col,
+            .map { CrosswordWord(cardId: $0.c.cardId, answer: $0.c.answer, clue: $0.c.clue, clueCa: $0.c.clueCa,
+                                 row: $0.row, col: $0.col,
                                  across: $0.across, number: numbers[GridCell($0.row, $0.col)]!) }
             .sorted { ($0.number, $0.across ? 0 : 1) < ($1.number, $1.across ? 0 : 1) }
     }
@@ -271,10 +295,21 @@ public enum CrosswordGenerator {
 // MARK: - Picking words and writing clues
 
 public enum CrosswordWords {
-    /// Cards that can go in a grid at all: a checked grid answer, and an English clue that doesn't give it away.
-    public static func fits(_ card: Card, side: Int = 13) -> Bool {
+    /// A word at this freshness or above counts as known well: its clue turns Catalan.
+    public static let strongFreshness = 0.9
+
+    /// Whether a card can go in a grid: a checked grid answer that fits, and a clue that doesn't give it away.
+    /// Words spelled the same in English only appear with a Catalan clue.
+    public static func fits(_ card: Card, side: Int = 13, catalan: Bool = false) -> Bool {
         guard let g = card.gridAnswer, g.count >= 3, g.count <= side else { return false }
+        if catalan && card.clueCa != nil { return true }
         return card.sameAsEnglish != true
+    }
+
+    /// Word lengths for a multi-word answer, "(3,3)", or nil.
+    static func lengths(_ card: Card) -> String? {
+        let parts = phraseParts(card)
+        return parts.count > 1 ? "(" + parts.map(String.init).joined(separator: ",") + ")" : nil
     }
 
     /// The English clue: the deck's meaning, with gender for nouns ("Water (f)") and word lengths
@@ -282,13 +317,18 @@ public enum CrosswordWords {
     public static func englishClue(_ card: Card) -> String {
         var text = card.english.trimmingCharacters(in: .whitespaces)
         if let f = text.first { text = f.uppercased() + text.dropFirst() }
-        let parts = phraseParts(card)
-        if parts.count > 1 {
-            text += " (" + parts.map(String.init).joined(separator: ",") + ")"
+        if let l = lengths(card) {
+            text += " " + l
         } else if card.pos == "noun", let g = card.gender {
             text += " (\(g.rawValue))"
         }
         return text
+    }
+
+    /// The Catalan clue, with word lengths for phrases. Nil when the card has none.
+    public static func catalanClue(_ card: Card) -> String? {
+        guard let c = card.clueCa?.trimmingCharacters(in: .whitespaces), !c.isEmpty else { return nil }
+        return lengths(card).map { c + " " + $0 } ?? c
     }
 
     /// Letter counts of each word in a multi-word answer.
@@ -306,21 +346,26 @@ public enum CrosswordWords {
     }
 
     /// Ranked for the generator: fading words first, then words met in the last few days, then strong ones.
-    /// The same inputs always give the same order.
+    /// A strong word gets its Catalan clue; in Expert every word with one does. The same inputs always give
+    /// the same order.
     public static func ranked(cards: [Card], items: [String: MemoryItem], scheduler: Scheduler, size: CrosswordSize,
-                              at now: Date, tuning: Tuning = .standard) -> [CrosswordCandidate] {
-        var fading: [(Double, Card)] = [], recent: [(Date, Card)] = [], strong: [Card] = []
-        for card in cards where fits(card, side: size.side) {
-            guard let item = items[card.id], item.isMet else { continue }
+                              at now: Date, expert: Bool = false, tuning: Tuning = .standard) -> [CrosswordCandidate] {
+        var fading: [(Double, CrosswordCandidate)] = [], recent: [(Date, CrosswordCandidate)] = [], strong: [CrosswordCandidate] = []
+        for card in cards {
+            guard let item = items[card.id], item.isMet, let answer = card.gridAnswer else { continue }
             let r = scheduler.retrievability(item, at: now)
-            if r < tuning.freshBand { fading.append((r, card)) }
-            else if let first = item.firstSeenAt, now.timeIntervalSince(first) < 3 * 86_400 { recent.append((first, card)) }
-            else { strong.append(card) }
+            let catalan = expert || r > strongFreshness
+            guard fits(card, side: size.side, catalan: catalan) else { continue }
+            let cand = CrosswordCandidate(cardId: card.id, answer: answer,
+                                          clue: card.sameAsEnglish == true ? "" : englishClue(card),
+                                          clueCa: catalan ? catalanClue(card) : nil)
+            if r < tuning.freshBand { fading.append((r, cand)) }
+            else if let first = item.firstSeenAt, now.timeIntervalSince(first) < 3 * 86_400 { recent.append((first, cand)) }
+            else { strong.append(cand) }
         }
-        let ordered = fading.sorted { ($0.0, $0.1.id) < ($1.0, $1.1.id) }.map(\.1)
-            + recent.sorted { ($0.0, $0.1.id) > ($1.0, $1.1.id) }.map(\.1)
-            + strong.sorted { $0.id < $1.id }
-        return ordered.map { CrosswordCandidate(cardId: $0.id, answer: $0.gridAnswer!, clue: englishClue($0)) }
+        return fading.sorted { ($0.0, $0.1.cardId) < ($1.0, $1.1.cardId) }.map(\.1)
+            + recent.sorted { ($0.0, $0.1.cardId) > ($1.0, $1.1.cardId) }.map(\.1)
+            + strong.sorted { $0.cardId < $1.cardId }
     }
 }
 

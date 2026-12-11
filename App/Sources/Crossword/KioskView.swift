@@ -69,6 +69,7 @@ struct KioskView: View {
                          play: app.unfinishedCrossword(size)) { fresh in go(size, fresh: fresh) }
             }
         }
+        expertSwitch
         if let message {
             Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
                 .multilineTextAlignment(.center)
@@ -80,6 +81,26 @@ struct KioskView: View {
             .foregroundStyle(ShareCard.cream)
             .padding(.horizontal, 12).padding(.vertical, 6)
             .background(Capsule().fill(ShareCard.night.opacity(0.85)))
+    }
+
+    /// All clues in Catalan, accents typed. Opens at level 20; new puzzles follow the switch.
+    private var expertSwitch: some View {
+        @Bindable var app = app
+        return Toggle(isOn: $app.crosswordExpert) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("All clues in Catalan").font(.headline)
+                Text(app.crosswordExpertOpen ? "Type the accents too. 1 coin for each one you get right."
+                                             : "Opens at level \(AppModel.expertLevel)")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(ShareCard.cream.opacity(0.9))
+            }
+        }
+        .tint(Paper.right)
+        .disabled(!app.crosswordExpertOpen)
+        .foregroundStyle(ShareCard.cream)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 12).fill(ShareCard.night.opacity(0.85)))
+        .accessibilityIdentifier("kiosk.expert")
     }
 
     private func go(_ size: CrosswordSize, fresh: Bool = false) {

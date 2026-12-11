@@ -17,7 +17,7 @@ struct CrosswordView: View {
                 clueCard
                 hints
                 Spacer(minLength: 0)
-                PaperKeyboard(type: model.type, delete: model.delete)
+                PaperKeyboard(type: model.type, delete: model.delete, accent: model.play.expert ? model.accent : nil)
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 6)
@@ -50,9 +50,16 @@ struct CrosswordView: View {
             .accessibilityLabel(Text("Close and save"))
             .accessibilityIdentifier("xw.close")
             Spacer()
-            Text(verbatim: "\(model.size.name) \(model.size.side) × \(model.size.side)")
-                .font(.system(.title3, design: .serif).weight(.heavy))
-                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                Text(verbatim: "\(model.size.name) \(model.size.side) × \(model.size.side)")
+                    .font(.system(.title3, design: .serif).weight(.heavy))
+                if model.play.expert {
+                    Text("Expert").font(.caption.weight(.heavy)).foregroundStyle(Paper.coral)
+                        .accessibilityIdentifier("xw.expert")
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
             Spacer()
             HStack(spacing: 6) {
                 CoinDot(size: 16)
@@ -109,12 +116,18 @@ struct CrosswordView: View {
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(RoundedRectangle(cornerRadius: 8).fill(done ? Paper.right : Paper.coral))
                     .fixedSize()
-                Text(verbatim: w.clue)
-                    .font(.headline)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityIdentifier("xw.clue")
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: w.shownClue)
+                        .font(.headline)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .accessibilityIdentifier("xw.clue")
+                    if w.inCatalan && model.play.state[model.active].englishShown {
+                        Text(verbatim: w.clue).font(.footnote.weight(.semibold)).foregroundStyle(Paper.softInk)
+                            .accessibilityIdentifier("xw.english")
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Button { model.moveClue(by: 1) } label: {
                     Image(systemName: "chevron.right").frame(width: 36, height: 44)
                 }
@@ -147,6 +160,12 @@ struct CrosswordView: View {
                            : LocalizedStringKey("\(CrosswordPlay.letterCost) coins"),
                        enabled: model.canShowLetter) { model.showLetter() }
                 .accessibilityIdentifier("xw.letter")
+            if model.hasCatalanClues {
+                HintButton(title: "Show English", detail: "\(CrosswordPlay.englishCost) coins", enabled: model.canShowEnglish) {
+                    model.showEnglish()
+                }
+                .accessibilityIdentifier("xw.english.hint")
+            }
             HintButton(title: "Show word", detail: "\(CrosswordPlay.wordCost) coins", enabled: model.canShowWord) {
                 model.showWord()
             }
@@ -259,6 +278,8 @@ private struct HintButton: View {
 struct PaperKeyboard: View {
     let type: (Character) -> Void
     let delete: () -> Void
+    /// Expert only: the accent key.
+    var accent: (() -> Void)?
 
     var body: some View {
         VStack(spacing: 6) {
@@ -266,6 +287,10 @@ struct PaperKeyboard: View {
                 HStack(spacing: 4) {
                     ForEach(row, id: \.self) { k in
                         key(Text(verbatim: String(k)), id: String(k), accent: k == "Ç") { type(k) }
+                    }
+                    if i == 2, let accent {
+                        key(Text(verbatim: "´ `"), id: "accent", accent: true, wide: true) { accent() }
+                            .accessibilityLabel(Text("Accent"))
                     }
                     if i == 2 {
                         key(Text(Image(systemName: "delete.left")), id: "delete", wide: true) { delete() }
