@@ -84,3 +84,22 @@ import Engine
         #expect(r.punches.contains(Punch(track: .crosswords, hole: 1)))
     }
 }
+
+@Suite struct FadingGoalTests {
+    @Test func fadingGoalOnlyWhenEnoughWordsFade() {
+        let days = (1...200).map { "2027-02-\($0)" }
+        #expect(days.contains { DailyGoals.goals(for: $0, fadingCount: 12).contains { $0.kind == .revive5 } })
+        #expect(!days.contains { DailyGoals.goals(for: $0, fadingCount: 4).contains { $0.kind == .revive5 } })
+    }
+
+    @Test func anOutOfReachFadingGoalIsSwapped() {
+        let goals = [DailyGoal(date: "d", goalId: "revive5", target: 5), DailyGoal(date: "d", goalId: "review20", target: 20),
+                     DailyGoal(date: "d", goalId: "rounds3", target: 3)]
+        let fixed = DailyGoals.fit(goals, fadingCount: 0)
+        #expect(fixed.map(\.goalId) == ["correct50", "review20", "rounds3"])
+        // Enough fading words: it stays. Partly done: it only needs what's left.
+        #expect(DailyGoals.fit(goals, fadingCount: 5).map(\.goalId) == goals.map(\.goalId))
+        var half = goals; half[0].progress = 3
+        #expect(DailyGoals.fit(half, fadingCount: 2)[0].goalId == "revive5")
+    }
+}

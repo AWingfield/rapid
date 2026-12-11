@@ -315,8 +315,9 @@ public enum DailyGoals {
 
     /// Three goals for a local day, picked by the date, not at random: the same day always gives the same three.
     /// The crossword goal joins the pool only once the crossword is open.
-    public static func goals(for day: String, crosswordOpen: Bool = false) -> [DailyGoal] {
-        let all = GoalKind.allCases.filter { crosswordOpen || $0 != .crossword10 }
+    /// "Bring back 5 fading words" only comes up when at least 5 words are fading.
+    public static func goals(for day: String, crosswordOpen: Bool = false, fadingCount: Int = .max) -> [DailyGoal] {
+        let all = GoalKind.allCases.filter { (crosswordOpen || $0 != .crossword10) && (fadingCount >= GoalKind.revive5.target || $0 != .revive5) }
         var h: UInt64 = 1469598103934665603
         for b in day.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
         var r = SeededRandom(seed: h)
@@ -326,6 +327,22 @@ public enum DailyGoals {
             picked.append(pool.remove(at: Int(r.next() % UInt64(pool.count))))
         }
         return picked.map { DailyGoal(date: day, goalId: $0.rawValue, target: $0.target) }
+    }
+}
+
+extension DailyGoals {
+    /// Swaps out a fading-words goal that can't be done any more: fewer words are fading than it still needs.
+    /// The swap is fixed for the day (the first unused of a short list), so it never changes back and forth.
+    public static func fit(_ goals: [DailyGoal], fadingCount: Int, crosswordOpen: Bool = false) -> [DailyGoal] {
+        var out = goals
+        for i in out.indices where out[i].kind == .revive5 && !out[i].claimed
+            && fadingCount < out[i].target - out[i].progress {
+            let used = Set(out.compactMap(\.kind))
+            let spare: [GoalKind] = [.review20, .correct50, .rounds3, .fast10, .inARow15, .newWords10]
+            guard let k = spare.first(where: { !used.contains($0) }) else { continue }
+            out[i] = DailyGoal(date: out[i].date, goalId: k.rawValue, target: k.target)
+        }
+        return out
     }
 }
 

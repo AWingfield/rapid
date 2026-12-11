@@ -422,7 +422,7 @@ final class AppModel {
             && deck.cards.allSatisfy { c in items[c.id].map { $0.isMet && scheduler.retrievability($0, at: Date()) > 0.9 } ?? false }
         let ctx = RewardContext(now: Date(), calendar: calendar, topStrengthCount: topStrengthCount,
                                 levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat,
-                                crosswordOpen: crosswordOpen)
+                                crosswordOpen: crosswordOpen, fadingCount: fadingCount)
         let rewards = Ledger.settle(stats, context: ctx, lifetime: &lifetime, milestones: &milestones, goals: &goals, owned: owned)
         profile.coins += rewards.totalCoins
         let now = Date()
@@ -469,7 +469,14 @@ final class AppModel {
     var todaysGoals: [DailyGoal] {
         let day = TowerSupport.day(Date(), calendar)
         let g = goals.filter { $0.date == day }
-        return g.isEmpty ? DailyGoals.goals(for: day, crosswordOpen: crosswordOpen) : g
+        return g.isEmpty ? DailyGoals.goals(for: day, crosswordOpen: crosswordOpen, fadingCount: fadingCount)
+                         : DailyGoals.fit(g, fadingCount: fadingCount, crosswordOpen: crosswordOpen)
+    }
+
+    /// Met words below the cracked line: what "Bring back 5 fading words" can count.
+    var fadingCount: Int {
+        let now = Date()
+        return items.values.filter { $0.isMet && scheduler.retrievability($0, at: now) < Tuning.standard.blockCracked }.count
     }
 
     /// After the summary.
