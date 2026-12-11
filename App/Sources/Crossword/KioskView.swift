@@ -72,11 +72,14 @@ struct KioskView: View {
         if let message {
             Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
                 .multilineTextAlignment(.center)
+                .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night.opacity(0.85)))
                 .accessibilityIdentifier("kiosk.message")
         }
         Text("Made from your own words. No clock.")
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(ShareCard.cream.opacity(0.9))
+            .foregroundStyle(ShareCard.cream)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Capsule().fill(ShareCard.night.opacity(0.85)))
     }
 
     private func go(_ size: CrosswordSize, fresh: Bool = false) {
@@ -137,7 +140,7 @@ private struct SizeTile: View {
             .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
             .padding(12)
             .foregroundStyle(open ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.cream.opacity(0.18)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.night.opacity(0.85)))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(open ? 1 : 0.4), lineWidth: open ? 3 : 1.5))
             .compositingGroup()
             .shadow(color: .black.opacity(open ? 0.25 : 0), radius: 0, x: 2, y: 3)
@@ -175,6 +178,7 @@ private struct Awning: View {
         }
         .compositingGroup()
         .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: 4)
+        .padding(.bottom, 10)
         .accessibilityHidden(true)
     }
 }
