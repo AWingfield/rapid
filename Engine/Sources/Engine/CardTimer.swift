@@ -63,7 +63,7 @@ public struct RoundTimer: Sendable {
     }
 
     /// The speed the next round in the same session starts at: a little easier, like one miss.
-    public var carriedSpeed: Int { max(0, speedLevel - tuning.missDrop) }
+    public var carriedSpeed: Int { max(0, speedLevel - tuning.levelCarryDrop) }
 
     /// 0.95 per step up the scale: 10 right in a row is 60% of the time, 20 is 36%.
     public var rollFactor: Double {

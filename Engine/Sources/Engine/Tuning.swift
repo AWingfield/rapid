@@ -36,7 +36,9 @@ public struct Tuning: Sendable, Equatable {
     /// the clock. A wrong answer drops `missDrop` steps, not all the way back. No floor but the
     /// absolute minimum, so the top of the scale gets too hard on purpose.
     public var speedStep: Double = 0.05
-    public var missDrop: Int = 4
+    public var missDrop: Int = 6
+    /// The next level in a session starts this many steps below where the last one ended.
+    public var levelCarryDrop: Int = 4
     /// Never shorter than this, whatever else applies.
     public var absoluteMinSeconds: Double = 1.2
     public var timerScaleRange: ClosedRange<Double> = 1.0...2.0

@@ -4,6 +4,8 @@ import Game
 /// A placeholder swatch for a cosmetic until the final cut-paper art lands.
 struct CosmeticSwatch: View {
     let cosmetic: Cosmetic
+    /// Gold items shine. Off in long scrolling lists, where many shining tiles make scrolling stutter.
+    var shine = true
 
     static func shirtColour(_ id: String) -> Color {
         guard let c = Catalogue.byId[id], c.slot == .shirt else { return Paper.coral }
@@ -64,7 +66,7 @@ struct CosmeticSwatch: View {
                 RoundedRectangle(cornerRadius: geo.size.width * 0.18).fill(colour)
                 if cosmetic.id == "shirt.orpur" || cosmetic.id == "finish.paor" || cosmetic.id == "timer.gold" {
                     // Gold foil with a slow shine.
-                    GoldFoil(cornerRadius: geo.size.width * 0.18)
+                    GoldFoil(cornerRadius: geo.size.width * 0.18, shine: shine)
                 }
                 if cosmetic.id == "shirt.ratlles" {
                     HStack(spacing: geo.size.width * 0.08) {
@@ -193,9 +195,10 @@ struct SplitMix {
 /// Shimmering gold for the gold items.
 struct GoldFoil: View {
     let cornerRadius: CGFloat
+    var shine = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { tl in
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion || !shine)) { tl in
             let t = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3) / 3
             RoundedRectangle(cornerRadius: cornerRadius)
                 .fill(LinearGradient(stops: [
@@ -216,7 +219,7 @@ struct TrophyRoomView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                LazyVStack(alignment: .leading, spacing: 24) {
                     HStack {
                         HStack(spacing: 8) {
                             Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
@@ -311,7 +314,7 @@ private struct CosmeticTile: View {
         } label: {
             VStack(spacing: 6) {
                 ZStack(alignment: .topTrailing) {
-                    CosmeticSwatch(cosmetic: cosmetic).frame(width: 72, height: 72)
+                    CosmeticSwatch(cosmetic: cosmetic, shine: false).frame(width: 72, height: 72)
                         .opacity(owned ? 1 : 0.35)
                     if on { Image(systemName: "checkmark.circle.fill").foregroundStyle(Paper.right).background(Circle().fill(.white)).offset(x: 6, y: -6) }
                 }

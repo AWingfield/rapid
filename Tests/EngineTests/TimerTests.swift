@@ -43,17 +43,17 @@ import Foundation
         #expect(abs(s - 6.9) < 1e-9)
     }
 
-    @Test func speedScaleClimbsWithRightAnswersAndAMissDropsFourSteps() {
+    @Test func speedScaleClimbsWithRightAnswersAndAMissDropsSixSteps() {
         var t = RoundTimer(kind: .speedRun, level: 1)
         #expect(t.seconds(prompt: "Hello", freshness: 1) == 6)
         t.record(correct: true)
         #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * 0.95) < 1e-9)
         for _ in 0..<9 { t.record(correct: true) }   // 10 steps up
         #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * pow(0.95, 10)) < 1e-9)
-        t.record(correct: false)                      // back to step 6, not to the start
-        #expect(t.speedLevel == 6)
-        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * pow(0.95, 6)) < 1e-9)
-        for _ in 0..<3 { t.record(correct: false) }
+        t.record(correct: false)                      // back to step 4, not to the start
+        #expect(t.speedLevel == 4)
+        #expect(abs(t.seconds(prompt: "Hello", freshness: 1)! - 6 * pow(0.95, 4)) < 1e-9)
+        t.record(correct: false)
         #expect(t.speedLevel == 0)
     }
 
