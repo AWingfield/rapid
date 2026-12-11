@@ -74,14 +74,14 @@ struct KioskView: View {
         if let message {
             Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
                 .multilineTextAlignment(.center)
-                .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night.opacity(0.85)))
+                .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night))
                 .accessibilityIdentifier("kiosk.message")
         }
         Text("Made from your own words. No clock.")
             .font(.footnote.weight(.semibold))
             .foregroundStyle(ShareCard.cream)
             .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Capsule().fill(ShareCard.night.opacity(0.85)))
+            .background(Capsule().fill(ShareCard.night))
     }
 
     /// All clues in Catalan, accents typed. Opens at level 20; new puzzles follow the switch.
@@ -100,7 +100,7 @@ struct KioskView: View {
         .disabled(!app.crosswordExpertOpen)
         .foregroundStyle(ShareCard.cream)
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(ShareCard.night.opacity(0.85)))
+        .background(RoundedRectangle(cornerRadius: 12).fill(ShareCard.night))
         .accessibilityIdentifier("kiosk.expert")
     }
 
@@ -169,7 +169,7 @@ private struct DiariTile: View {
             }
             .padding(12)
             .foregroundStyle(app.diariOpen ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 8).fill(app.diariOpen ? Paper.card : ShareCard.night.opacity(0.85)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(app.diariOpen ? Paper.card : ShareCard.night))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(app.diariOpen ? 1 : 0.4), lineWidth: app.diariOpen ? 3 : 1.5))
             .compositingGroup()
             .shadow(color: .black.opacity(app.diariOpen ? 0.25 : 0), radius: 0, x: 2, y: 3)
@@ -206,7 +206,7 @@ private struct SizeTile: View {
             .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
             .padding(12)
             .foregroundStyle(open ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.night.opacity(0.85)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.night))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(open ? 1 : 0.4), lineWidth: open ? 3 : 1.5))
             .compositingGroup()
             .shadow(color: .black.opacity(open ? 0.25 : 0), radius: 0, x: 2, y: 3)
