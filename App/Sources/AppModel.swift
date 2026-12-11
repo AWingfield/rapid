@@ -37,7 +37,8 @@ final class AppModel {
     var sheet: Sheet?
 
     private(set) var deck = Deck([])
-    private(set) var items: [String: MemoryItem] = [:]
+    // Set by rounds and by finished crossword words.
+    var items: [String: MemoryItem] = [:]
     private(set) var confusions: [Confusion] = []
     private(set) var levels: [Int: LevelProgress] = [:]
     private(set) var recentAnswers: [Bool] = []
