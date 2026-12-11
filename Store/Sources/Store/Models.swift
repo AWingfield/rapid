@@ -25,12 +25,16 @@ import Game
     public var distractors: [String]
     public var note: String?
     public var hidden: Bool
+    // Added with the crossword (deck version 4). Optional, so older stores migrate on their own.
+    public var gridAnswer: String?
+    public var sameAsEnglish: Bool?
 
     public init(_ c: Card) {
         id = c.id; level = c.level; order = c.order; english = c.english; catalan = c.catalan
         alternates = c.alternates; doNotPair = c.doNotPair; pos = c.pos; gender = c.gender?.rawValue
         theme = c.theme; type = c.type.rawValue; deckDifficulty = c.deckDifficulty; freqRank = c.freqRank
         tier = c.tier; hint = c.hint; hook = c.hook; distractors = c.distractors; note = c.note; hidden = c.hidden
+        gridAnswer = c.gridAnswer; sameAsEnglish = c.sameAsEnglish
     }
 
     public func update(from c: Card) {
@@ -38,13 +42,15 @@ import Game
         alternates = c.alternates; doNotPair = c.doNotPair; pos = c.pos; gender = c.gender?.rawValue
         theme = c.theme; type = c.type.rawValue; deckDifficulty = c.deckDifficulty; freqRank = c.freqRank
         tier = c.tier; hint = c.hint; hook = c.hook; distractors = c.distractors; note = c.note; hidden = c.hidden
+        gridAnswer = c.gridAnswer; sameAsEnglish = c.sameAsEnglish
     }
 
     public var value: Card {
         Card(id: id, level: level, order: order, english: english, catalan: catalan, alternates: alternates,
              doNotPair: doNotPair, pos: pos, gender: gender.flatMap(Gender.init(rawValue:)), theme: theme,
              type: CardType(rawValue: type) ?? .word, deckDifficulty: deckDifficulty, freqRank: freqRank, tier: tier,
-             hint: hint, hook: hook, distractors: distractors, note: note, hidden: hidden)
+             hint: hint, hook: hook, distractors: distractors, note: note, hidden: hidden,
+             gridAnswer: gridAnswer, sameAsEnglish: sameAsEnglish)
     }
 }
 

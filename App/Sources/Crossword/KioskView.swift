@@ -1,0 +1,187 @@
+import SwiftUI
+import Game
+
+/// The Mots side of the plaça: a paper kiosk with the crosswords. Shutter down until level 3.
+struct KioskView: View {
+    @Environment(AppModel.self) private var app
+    @State private var message: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 14) {
+                    Awning()
+                    if app.crosswordOpen { open } else { shutter }
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+            }
+            footer
+        }
+    }
+
+    // MARK: Before level 3
+
+    private var shutter: some View {
+        VStack(spacing: 12) {
+            VStack(spacing: 6) {
+                ForEach(0..<7, id: \.self) { _ in
+                    Rectangle().fill(Color(red: 0.62, green: 0.60, blue: 0.58)).frame(height: 10)
+                        .overlay(Rectangle().fill(.black.opacity(0.15)).frame(height: 2), alignment: .bottom)
+                }
+            }
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.72, green: 0.70, blue: 0.68)))
+            .accessibilityHidden(true)
+            Text("Opens at level \(CrosswordSize.opensAtLevel)")
+                .font(.system(.title2, design: .serif).weight(.heavy))
+            Text("Crosswords made from the words you've unlocked on the tower.")
+                .font(.callout).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+        }
+        .foregroundStyle(Paper.ink)
+        .padding(18)
+        .paperCut()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("kiosk.shutter")
+    }
+
+    // MARK: Open
+
+    @ViewBuilder private var open: some View {
+        if let c = app.carryOnCrossword {
+            Button { go(c.puzzle.size) } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Carry on: \(c.puzzle.size.name) \(c.puzzle.side) × \(c.puzzle.side)")
+                        .font(.system(.headline, design: .serif).weight(.heavy))
+                    Text("\(c.doneCount) of \(c.words.count) words solved").font(.subheadline).foregroundStyle(Paper.softInk)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(14)
+                .foregroundStyle(Paper.ink)
+                .paperCut()
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("kiosk.carryOn")
+        }
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+            ForEach(Array(CrosswordSize.allCases.enumerated()), id: \.element) { i, size in
+                SizeTile(size: size, tilt: i.isMultiple(of: 2) ? -1 : 1, open: app.openCrosswordSizes.contains(size),
+                         play: app.unfinishedCrossword(size)) { fresh in go(size, fresh: fresh) }
+            }
+        }
+        if let message {
+            Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("kiosk.message")
+        }
+        Text("Made from your own words. No clock.")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(ShareCard.cream.opacity(0.9))
+    }
+
+    private func go(_ size: CrosswordSize, fresh: Bool = false) {
+        message = nil
+        if !app.openCrossword(size, fresh: fresh) {
+            message = String(localized: "Meet a few more words on the tower first.")
+        }
+    }
+
+    private var footer: some View {
+        VStack(spacing: 10) {
+            if app.crosswordOpen {
+                if let c = app.carryOnCrossword {
+                    PaperButton(title: "Carry on") { go(c.puzzle.size) }
+                        .accessibilityIdentifier("kiosk.main")
+                } else if let size = app.openCrosswordSizes.last {
+                    PaperButton(title: "New puzzle: \(size.name)") { go(size) }
+                        .accessibilityIdentifier("kiosk.main")
+                }
+            } else {
+                PaperButton(title: "Play level \(app.currentLevel)") { app.homeSide = .torre }
+                    .accessibilityIdentifier("kiosk.toTower")
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .padding(.bottom, 16)
+        .background(
+            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
+                .fill(Paper.background)
+                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
+                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
+                .ignoresSafeArea(edges: .bottom))
+    }
+}
+
+/// One grid size on the kiosk counter, like a folded newspaper.
+private struct SizeTile: View {
+    let size: CrosswordSize
+    let tilt: Double
+    let open: Bool
+    let play: CrosswordPlay?
+    let go: (_ fresh: Bool) -> Void
+
+    var body: some View {
+        Button { go(false) } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: size.name).font(.system(.title3, design: .serif).weight(.heavy))
+                Text(verbatim: "\(size.side) × \(size.side)").font(.subheadline.weight(.semibold))
+                Group {
+                    if !open { Text("Opens at level \(size.unlockLevel)") }
+                    else if let p = play { Text("\(p.doneCount) of \(p.words.count) solved") }
+                    else { Text("New puzzle") }
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(open ? Paper.softInk : ShareCard.cream)
+            }
+            .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
+            .padding(12)
+            .foregroundStyle(open ? Paper.ink : ShareCard.cream)
+            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.cream.opacity(0.18)))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(open ? 1 : 0.4), lineWidth: open ? 3 : 1.5))
+            .compositingGroup()
+            .shadow(color: .black.opacity(open ? 0.25 : 0), radius: 0, x: 2, y: 3)
+            .rotationEffect(.degrees(open ? tilt : 0))
+        }
+        .buttonStyle(.plain)
+        .disabled(!open)
+        .contextMenu {
+            if open && play != nil {
+                Button("Start a new one") { go(true) }
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("kiosk.size.\(size.rawValue)")
+    }
+}
+
+/// The kiosk's striped paper awning.
+private struct Awning: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<10, id: \.self) { i in
+                Rectangle().fill(i.isMultiple(of: 2) ? Paper.coral : ShareCard.cream)
+            }
+        }
+        .frame(height: 34)
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 10, bottomLeadingRadius: 4, bottomTrailingRadius: 4, topTrailingRadius: 10))
+        .overlay(alignment: .bottom) {
+            HStack(spacing: 0) {
+                ForEach(0..<10, id: \.self) { i in
+                    Circle().fill(i.isMultiple(of: 2) ? Paper.coral : ShareCard.cream).frame(height: 14)
+                }
+            }
+            .offset(y: 7)
+        }
+        .compositingGroup()
+        .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: 4)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Behind the kiosk: the plaça at night, rays and rooftops.
+struct KioskBackdrop: View {
+    var body: some View {
+        ShareBackdrop().ignoresSafeArea()
+    }
+}

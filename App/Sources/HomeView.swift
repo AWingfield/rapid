@@ -15,10 +15,36 @@ struct HomeView: View {
     var body: some View {
         @Bindable var app = app
         ZStack {
-        ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
+            ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
+            KioskBackdrop()
+                .opacity(app.homeSide == .mots ? 1 : 0)
+                .animation(.easeInOut(duration: 0.3), value: app.homeSide)
+            VStack(spacing: 0) {
+                header
+                counts
+                SideSwitch(side: $app.homeSide)
+                TabView(selection: $app.homeSide) {
+                    torre.tag(HomeSide.torre)
+                    KioskView().tag(HomeSide.mots)
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .ignoresSafeArea(edges: .bottom)
+            }
+        }
+        // A soft tick on reaching each new stage.
+        .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
+        .sheet(item: $app.sheet) { sheet in
+            switch sheet {
+            case .library: LibraryView()
+            case .settings: SettingsView()
+            case .trophies: TrophyRoomView()
+            }
+        }
+    }
+
+    /// The tower side: the castell and the Play button.
+    private var torre: some View {
         VStack(spacing: 0) {
-            header
-            counts
             ScrollViewReader { proxy in
                 ScrollView {
                     TowerColumn()
@@ -36,16 +62,6 @@ struct HomeView: View {
                 }
             }
             footer
-        }
-        }
-        // A soft tick on reaching each new stage.
-        .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn }
-        .sheet(item: $app.sheet) { sheet in
-            switch sheet {
-            case .library: LibraryView()
-            case .settings: SettingsView()
-            case .trophies: TrophyRoomView()
-            }
         }
     }
 
@@ -162,6 +178,42 @@ struct HomeView: View {
                 .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
                 .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
                 .ignoresSafeArea(edges: .bottom))
+    }
+}
+
+/// Torre or Mots: a paper switch under the coins. A sideways swipe does the same.
+private struct SideSwitch: View {
+    @Binding var side: HomeSide
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 4) {
+            button(.torre, "Torre")
+            button(.mots, "Mots")
+        }
+        .padding(4)
+        .background(RoundedRectangle(cornerRadius: 14).fill(.black.opacity(0.25)))
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+        .padding(.bottom, 4)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func button(_ s: HomeSide, _ title: LocalizedStringKey) -> some View {
+        Button {
+            if reduceMotion { side = s } else { withAnimation(.easeInOut(duration: 0.3)) { side = s } }
+        } label: {
+            Text(title)
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .foregroundStyle(side == s ? Paper.ink : ShareCard.cream)
+                .background(RoundedRectangle(cornerRadius: 10).fill(side == s ? ShareCard.cream : .clear)
+                    .shadow(color: .black.opacity(side == s ? 0.25 : 0), radius: 0, x: 0, y: 2))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(side == s ? .isSelected : [])
+        .accessibilityIdentifier("home.side.\(s.rawValue)")
     }
 }
 

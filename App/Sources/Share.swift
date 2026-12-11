@@ -7,6 +7,8 @@ enum ShareSubject {
     case punch(Punch)
     case summit(String)
     case badge(Track)
+    /// A finished crossword: the grid's shape, filled in, with no answers.
+    case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int)
 
     /// Short alt text and file title.
     var line: String {
@@ -15,6 +17,7 @@ enum ShareSubject {
         case .punch(let p): "\(p.track.name): hole \(p.hole)"
         case .summit(let name): name
         case .badge(let t): "\(t.name): full card"
+        case .crossword(let size, _, _, _): "Crossword: \(size.name)"
         }
     }
 
@@ -27,6 +30,9 @@ enum ShareSubject {
         case .punch(let p): "\(Self.brag(p.track, hole: p.hole)). Learning Catalan on Ràpid."
         case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
         case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
+        case .crossword(_, _, let words, let hints):
+            hints == 0 ? "A Catalan crossword, \(words) words, no hints. Learning Catalan on Ràpid."
+                       : "A Catalan crossword, \(words) words. Learning Catalan on Ràpid."
         }
     }
 
@@ -47,6 +53,7 @@ enum ShareSubject {
         case .correctAnswers: "right answers"
         case .festivals: n == 1 ? "festival" : "seasons and festivals"
         case .rescued: "words rescued"
+        case .crosswords: n == 1 ? "crossword solved" : "crosswords solved"
         case .secret: "secret holes"
         }
     }
@@ -85,7 +92,7 @@ struct ShareCard: View {
         switch subject {
         case .summit, .badge: true
         case .punch(let p): p.hole == 10
-        case .score: false
+        case .score, .crossword: false
         }
     }
 
@@ -140,6 +147,17 @@ struct ShareCard: View {
                 PunchCardView(track: t, punched: 10, highlight: nil)
                     .modifier(SharePunchCard(tilt: 3))
             }
+        case .crossword(let size, let cells, _, _):
+            VStack(spacing: 24) {
+                Text(verbatim: "MOTS ENCREUATS")
+                    .font(.system(size: 44, weight: .heavy)).tracking(8)
+                    .foregroundStyle(Paper.coral)
+                ShareGridShape(side: size.side, cells: Set(cells))
+                    .frame(width: 640, height: 640)
+            }
+            .padding(48)
+            .background(PaperSheet())
+            .rotationEffect(.degrees(-2))
         case .summit(let name):
             VStack(spacing: 20) {
                 Image(systemName: "trophy.fill")
@@ -160,6 +178,7 @@ struct ShareCard: View {
         case .score(let title, _, _, _): title == "Caigut" ? "The tower fell. Next time." : "Can you beat it?"
         case .punch(let p): ShareSubject.noun(p.track, p.track.holes[max(0, min(9, p.hole - 1))])
         case .badge(let t): ShareSubject.noun(t, t.holes[9]) + ". Full card."
+        case .crossword(_, _, let words, let hints): hints == 0 ? "\(words) words, no hints" : "\(words) words solved"
         case .summit: "Every level of the castell"
         }
         return Text(verbatim: text)
@@ -180,6 +199,26 @@ struct ShareCard: View {
         .background(Capsule().fill(Self.cream))
         .overlay(Capsule().stroke(.white, lineWidth: 5))
         .shadow(color: .black.opacity(0.25), radius: 0, x: 5, y: 6)
+    }
+}
+
+/// The shape of a finished grid: every used square filled with ink, no letters.
+private struct ShareGridShape: View {
+    let side: Int
+    let cells: Set<GridCell>
+    var body: some View {
+        GeometryReader { geo in
+            let gap: CGFloat = 6
+            let w = (geo.size.width - gap * CGFloat(side - 1)) / CGFloat(side)
+            ForEach(Array(cells), id: \.self) { c in
+                RoundedRectangle(cornerRadius: w * 0.14)
+                    .fill(Paper.right)
+                    .overlay(RoundedRectangle(cornerRadius: w * 0.14).stroke(.white, lineWidth: 3))
+                    .frame(width: w, height: w)
+                    .rotationEffect(.degrees(Double(((c.row * 7 + c.col * 13) % 5) - 2) * 0.8))
+                    .position(x: CGFloat(c.col) * (w + gap) + w / 2, y: CGFloat(c.row) * (w + gap) + w / 2)
+            }
+        }
     }
 }
 
@@ -290,6 +329,10 @@ struct ShareGallery: View {
         .punch(Punch(track: .fastAnswers, hole: 2)),
         .badge(.topStrength),
         .summit("Carregat"),
+        .crossword(size: .mini, cells: [GridCell(3, 0), GridCell(3, 1), GridCell(3, 2), GridCell(3, 3), GridCell(3, 4),
+                                         GridCell(1, 2), GridCell(2, 2), GridCell(4, 2), GridCell(5, 2),
+                                         GridCell(0, 4), GridCell(1, 4), GridCell(2, 4), GridCell(4, 4)],
+                   words: 9, hints: 0),
     ]
     var body: some View {
         GeometryReader { geo in
@@ -345,7 +388,7 @@ struct ShareButton: View {
 private struct SharePunchCard: ViewModifier {
     var tilt: Double
     private let appWidth: CGFloat = 360
-    private let scale: CGFloat = 2.5
+    private let scale: CGFloat = 2.2
     func body(content: Content) -> some View {
         ScaleBox(scale: scale) {
             content.frame(width: appWidth).scaleEffect(scale)

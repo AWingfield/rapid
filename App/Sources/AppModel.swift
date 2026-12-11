@@ -20,6 +20,10 @@ final class AppModel {
         case gather(RoundResult)
         case summit(descarregat: Bool)
         case home
+        /// A crossword, full screen. Closing it saves it.
+        case crossword(CrosswordModel)
+        /// A finished crossword.
+        case crosswordDone(CrosswordResult)
     }
 
     enum Sheet: String, Identifiable {
@@ -56,6 +60,17 @@ final class AppModel {
     /// Unlocks not yet seen in the trophy room.
     private(set) var inbox: [String] = []
     @ObservationIgnored private var carried: (stats: RoundStats, newWords: [String], missed: [RoundResult.Missed])?
+
+    // Crossword
+    /// The puzzle for each size, finished or not. One per size at a time.
+    var crosswords: [CrosswordSize: CrosswordPlay] = [:]
+    /// The local day each word last counted as a crossword review: at most one a day.
+    var crosswordReviewed: [String: String] = [:]
+    /// Which side of the plaça the home screen shows: the tower or the crossword kiosk. Opens where you were last.
+    var homeSide: HomeSide = LaunchOptions.current.uiTesting ? .torre
+        : HomeSide(rawValue: UserDefaults.standard.string(forKey: "homeSide") ?? "") ?? .torre {
+        didSet { UserDefaults.standard.set(homeSide.rawValue, forKey: "homeSide") }
+    }
 
     @ObservationIgnored private var container: ModelContainer?
     @ObservationIgnored private(set) var store: SwiftDataStore?
@@ -112,6 +127,8 @@ final class AppModel {
             .compactMap { m in m.trackKind.map { ($0, m) } })
         goals = try store.games(kind: "dailyGoal", as: DailyGoal.self)
         owned = Set(Catalogue.starters.map(\.id)).union(try store.games(kind: "unlock", as: Unlock.self).map(\.cosmeticId))
+        crosswords = Dictionary(try store.games(kind: "crossword", as: CrosswordPlay.self).map { ($0.puzzle.size, $0) }) { a, _ in a }
+        crosswordReviewed = try store.game(kind: "state", id: "crosswordReviewed", as: [String: String].self) ?? [:]
         if lifetime.sessions == 0 {
             // After an import, rebuild the running totals from the punch cards.
             lifetime.sessions = milestones[.sessions]?.count ?? 0
@@ -378,11 +395,20 @@ final class AppModel {
             stats.firstAttempt = progress(level: result.level).attempts == 1
         }
         stats.rebuiltBlocks = result.rebuild ? max(result.backUp.count, 0) : 0
+        let rewards = settle(stats)
+        result.stats = stats
+        result.rewards = rewards
+        result.almost = AlmostYours.closest(milestones: milestones, owned: owned, coins: profile.coins)
+    }
+
+    /// Coins, punch cards, goals and unlocks for anything played: a round or a crossword.
+    func settle(_ stats: RoundStats) -> RoundRewards {
         let carregat = !wasCarregat && clearedLevels.contains(deck.maxLevel) && deck.maxLevel >= 57
         let descarregat = !owned.contains("finish.trencadis") && clearedLevels.contains(deck.maxLevel)
             && deck.cards.allSatisfy { c in items[c.id].map { $0.isMet && scheduler.retrievability($0, at: Date()) > 0.9 } ?? false }
         let ctx = RewardContext(now: Date(), calendar: calendar, topStrengthCount: topStrengthCount,
-                                levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat)
+                                levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat,
+                                crosswordOpen: crosswordOpen)
         let rewards = Ledger.settle(stats, context: ctx, lifetime: &lifetime, milestones: &milestones, goals: &goals, owned: owned)
         profile.coins += rewards.totalCoins
         let now = Date()
@@ -397,9 +423,7 @@ final class AppModel {
         save(lifetime, id: "lifetime")
         save(inbox, id: "inbox")
         saveProfile()
-        result.stats = stats
-        result.rewards = rewards
-        result.almost = AlmostYours.closest(milestones: milestones, owned: owned, coins: profile.coins)
+        return rewards
     }
 
     // MARK: Cosmetics
@@ -431,7 +455,7 @@ final class AppModel {
     var todaysGoals: [DailyGoal] {
         let day = TowerSupport.day(Date(), calendar)
         let g = goals.filter { $0.date == day }
-        return g.isEmpty ? DailyGoals.goals(for: day) : g
+        return g.isEmpty ? DailyGoals.goals(for: day, crosswordOpen: crosswordOpen) : g
     }
 
     /// After the summary.

@@ -59,7 +59,7 @@ public struct LuckyCards: Sendable, Equatable {
 // MARK: - Punch cards
 
 public enum Track: String, CaseIterable, Codable, Sendable {
-    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, secret
+    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, crosswords, secret
 
     public var name: String {
         switch self {
@@ -72,6 +72,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .correctAnswers: "Correct answers"
         case .festivals: "Seasons and festivals"
         case .rescued: "Words rescued"
+        case .crosswords: "Crosswords solved"
         case .secret: "Secret card"
         }
     }
@@ -88,6 +89,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .correctAnswers: [100, 500, 1000, 2500, 5000, 10000, 20000, 30000, 40000, 50000]
         case .festivals: [1, 2, 3, 4, 6, 8, 10, 12, 16, 24]
         case .rescued: [10, 25, 50, 100, 200, 300, 400, 500, 750, 1000]
+        case .crosswords: [1, 3, 5, 10, 25, 50, 100, 150, 200, 250]
         case .secret: Array(1...10)
         }
     }
@@ -277,11 +279,14 @@ public struct AlmostYours: Sendable, Equatable {
 
 public enum GoalKind: String, CaseIterable, Codable, Sendable {
     case inARow15, newWords10, revive5, rounds3, correct50, fast10, review20, clearLevel
+    /// Only offered once the crossword is open.
+    case crossword10
 
     public var target: Int {
         switch self {
         case .inARow15: 15; case .newWords10: 10; case .revive5: 5; case .rounds3: 3
         case .correct50: 50; case .fast10: 10; case .review20: 20; case .clearLevel: 1
+        case .crossword10: 10
         }
     }
 
@@ -295,6 +300,7 @@ public enum GoalKind: String, CaseIterable, Codable, Sendable {
         case .fast10: "10 answers under 2 seconds"
         case .review20: "Review 20 words"
         case .clearLevel: "Clear a speed run"
+        case .crossword10: "Solve 10 words in a crossword"
         }
     }
 
@@ -306,8 +312,9 @@ public enum DailyGoals {
     public static let coinsEach = 20
 
     /// Three goals for a local day, picked by the date, not at random: the same day always gives the same three.
-    public static func goals(for day: String) -> [DailyGoal] {
-        let all = GoalKind.allCases
+    /// The crossword goal joins the pool only once the crossword is open.
+    public static func goals(for day: String, crosswordOpen: Bool = false) -> [DailyGoal] {
+        let all = GoalKind.allCases.filter { crosswordOpen || $0 != .crossword10 }
         var h: UInt64 = 1469598103934665603
         for b in day.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
         var r = SeededRandom(seed: h)
@@ -334,6 +341,12 @@ public struct RoundStats: Sendable, Equatable {
     public var firstAttempt = false
     public var points = 0
     public var rebuiltBlocks = 0
+    /// A finished crossword.
+    public var crosswordFinished = false
+    /// Words solved in a crossword, for the daily goal.
+    public var crosswordWords = 0
+    /// Coins a finished crossword pays.
+    public var crosswordCoins = 0
     public init() {}
 }
 
@@ -353,6 +366,7 @@ public extension DailyGoal {
         case .fast10: progress += s.fast
         case .review20: progress += s.reviewed
         case .clearLevel: progress += s.clearedLevel == nil ? 0 : 1
+        case .crossword10: progress += s.crosswordWords
         }
         return done
     }

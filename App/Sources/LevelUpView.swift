@@ -34,6 +34,14 @@ struct LevelUpView: View {
                     .multilineTextAlignment(.center)
                 Text(startsStage ? "A new stage: \(stage.name)" : "Take a breath")
                     .font(.title3).foregroundStyle(Paper.softInk)
+                // Only when a new crossword size opens, not every level.
+                if let size = CrosswordSize.allCases.first(where: { $0.unlockLevel == level }) {
+                    Text(size == .mini ? "New: crosswords in Mots, starting with \(size.name)"
+                                       : "New in Mots: \(size.name) \(size.side) × \(size.side)")
+                        .font(.callout.weight(.semibold)).foregroundStyle(Paper.coral)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("levelup.crossword")
+                }
             }
             .opacity(landed ? 1 : 0)
             Spacer()

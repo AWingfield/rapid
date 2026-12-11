@@ -25,11 +25,14 @@ public struct RewardContext: Sendable {
     public var levelsClearedCount: Int
     public var carregat: Bool
     public var descarregat: Bool
+    /// The crossword is open, so its daily goal can come up.
+    public var crosswordOpen: Bool
 
     public init(now: Date, calendar: Calendar, topStrengthCount: Int, levelsClearedCount: Int,
-                carregat: Bool = false, descarregat: Bool = false) {
+                carregat: Bool = false, descarregat: Bool = false, crosswordOpen: Bool = false) {
         self.now = now; self.calendar = calendar; self.topStrengthCount = topStrengthCount
         self.levelsClearedCount = levelsClearedCount; self.carregat = carregat; self.descarregat = descarregat
+        self.crosswordOpen = crosswordOpen
     }
 
     var day: String { TowerSupport.day(now, calendar) }
@@ -90,11 +93,12 @@ public enum Ledger {
         if s.perfect { l.perfectRuns += 1 }
         l.lastPlayedAt = c.now
 
-        let counts: [Track: Int] = [
+        var counts: [Track: Int] = [
             .sessions: l.sessions, .daysPlayed: l.days.count, .topStrength: c.topStrengthCount,
             .perfectRuns: l.perfectRuns, .fastAnswers: l.fast, .levelsCleared: c.levelsClearedCount,
             .correctAnswers: l.correct, .rescued: l.rescued, .secret: l.secrets.count,
         ]
+        if s.crosswordFinished { counts[.crosswords] = (milestones[.crosswords]?.count ?? 0) + 1 }
         for (t, n) in counts {
             var m = milestones[t] ?? Milestone(track: t.rawValue)
             r.punches += m.update(count: n)
@@ -118,7 +122,7 @@ public enum Ledger {
         }
 
         // Daily goals.
-        if !goals.contains(where: { $0.date == day }) { goals = DailyGoals.goals(for: day) }
+        if !goals.contains(where: { $0.date == day }) { goals = DailyGoals.goals(for: day, crosswordOpen: c.crosswordOpen) }
         goals.removeAll { $0.date != day }
         for i in goals.indices where goals[i].add(s) {
             if let k = goals[i].kind { r.goalsDone.append(k) }
@@ -126,7 +130,7 @@ public enum Ledger {
             r.goalCoins += DailyGoals.coinsEach
         }
 
-        r.roundCoins = s.points / 10
+        r.roundCoins = s.points / 10 + s.crosswordCoins
         return r
     }
 }

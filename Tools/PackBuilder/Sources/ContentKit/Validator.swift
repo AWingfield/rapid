@@ -83,7 +83,12 @@ public enum DeckValidator {
                 deckDifficulty: diff, freqRank: Int(freq), tier: tier,
                 hint: row["pronunciation_hint"].trimmed, hook: row["memory_hook"].trimmed.nilIfEmpty,
                 distractors: [row["distractor_1"], row["distractor_2"], row["distractor_3"]].map(\.trimmed),
-                note: row["note"].trimmed.nilIfEmpty))
+                note: row["note"].trimmed.nilIfEmpty,
+                gridAnswer: row["grid_answer"].trimmed.nilIfEmpty,
+                sameAsEnglish: row["same_as_english"].trimmed == "yes" ? true : nil))
+            if let g = row["grid_answer"].trimmed.nilIfEmpty, let problem = GridAnswer.problem(g, catalan: row["catalan"].trimmed) {
+                issues.append(DeckIssue(kind: .badValue, id: id, message: "grid_answer \"\(g)\" \(problem)"))
+            }
         }
 
         // Order gaps: each level's orders must be exactly 1...n.
@@ -138,4 +143,23 @@ public struct DeckErrors: Error, CustomStringConvertible, Sendable {
 extension String {
     var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
     var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+/// Checks on the deck's crossword answers.
+public enum GridAnswer {
+    public static let letters = Set("ABCDEFGHIJKLMNOPQRSTUVWXYZÀÉÈÍÏÒÓÚÜÇ")
+    public static let lengths = 3...13
+
+    /// What's wrong with a grid answer, or nil. It must be upper case letters only, in one Unicode form,
+    /// 3 to 13 long, and spell the end of the Catalan (the part after any article).
+    public static func problem(_ g: String, catalan: String) -> String? {
+        if g != g.precomposedStringWithCanonicalMapping { return "is not in composed Unicode form" }
+        if !g.allSatisfy({ letters.contains($0) }) { return "has a character that isn't an upper case letter" }
+        if !lengths.contains(g.count) { return "is \(g.count) letters; grid answers are 3 to 13" }
+        let spelled = catalan.precomposedStringWithCanonicalMapping
+            .replacingOccurrences(of: "l·l", with: "ll").replacingOccurrences(of: "L·L", with: "LL")
+            .uppercased().filter { letters.contains($0) }
+        if !spelled.hasSuffix(g) { return "doesn't spell the Catalan \"\(catalan)\"" }
+        return nil
+    }
 }

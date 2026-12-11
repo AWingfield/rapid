@@ -279,6 +279,52 @@ final class RapidUITests: XCTestCase {
         shot("12-tower-start")
     }
 
+    /// Mots: the kiosk, a Mini crossword typed into and finished with hints, the summary, then a bigger grid.
+    func testCrossword() {
+        launch("home")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        shot("13-home-torre")
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.size.mini").waitForExistence(timeout: 5), "The kiosk is open from level 3")
+        usleep(500_000)
+        shot("13-kiosk")
+        audit("kiosk")
+        el("kiosk.size.mini").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10), "A Mini puzzle opens")
+        usleep(400_000)
+        shot("13-xw-mini")
+        audit("crossword")
+        // Type a few letters, check them, then take a letter.
+        for k in ["A", "E", "S"] { el("xw.key.\(k)").tap() }
+        shot("13-xw-typed")
+        el("xw.check").tap()
+        usleep(300_000)
+        shot("13-xw-checked")
+        el("xw.letter").tap()
+        // Finish it with Show word.
+        for _ in 0..<20 where !el("xwdone.title").exists {
+            if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
+            usleep(500_000)
+            if !el("xwdone.title").exists { _ = el("xwdone.title").waitForExistence(timeout: 1) }
+        }
+        XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing shows the summary")
+        usleep(800_000)
+        shot("13-xw-done")
+        el("xwdone.done").tap()
+        XCTAssertTrue(el("kiosk.size.mitja").waitForExistence(timeout: 5), "Done goes back to the kiosk")
+        el("kiosk.size.mitja").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10))
+        el("xw.key.E").tap()
+        usleep(400_000)
+        shot("13-xw-mitja")
+        el("xw.close").tap()
+        XCTAssertTrue(el("kiosk.carryOn").waitForExistence(timeout: 5), "Closing keeps the puzzle for later")
+        shot("13-kiosk-carry-on")
+        // A sideways swipe goes back to the tower.
+        app.swipeRight()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
     /// Every share picture, rendered on the phone.
     func testSharePictures() {
         for i in 0..<4 {
