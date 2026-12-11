@@ -132,17 +132,13 @@ struct ShareCard: View {
             VStack(spacing: 34) {
                 BigNumber(p.track.holes[max(0, min(9, p.hole - 1))])
                 PunchCardView(track: p.track, punched: p.hole, highlight: nil)
-                    .frame(width: 900)
-                    .rotationEffect(.degrees(-4))
-                    .shadow(color: .black.opacity(0.4), radius: 0, x: 10, y: 14)
+                    .modifier(SharePunchCard(tilt: -4))
             }
         case .badge(let t):
             VStack(spacing: 34) {
                 BigNumber(t.holes[9])
                 PunchCardView(track: t, punched: 10, highlight: nil)
-                    .frame(width: 900)
-                    .rotationEffect(.degrees(3))
-                    .shadow(color: .black.opacity(0.4), radius: 0, x: 10, y: 14)
+                    .modifier(SharePunchCard(tilt: 3))
             }
         case .summit(let name):
             VStack(spacing: 20) {
@@ -341,5 +337,37 @@ struct ShareButton: View {
         r.scale = 1
         guard let ui = r.uiImage else { return nil }
         return Image(uiImage: ui)
+    }
+}
+
+/// A punch card on a share image: laid out at its in-app width, then scaled up whole,
+/// so it keeps the same shape as in the app. One hard shadow under the whole card.
+private struct SharePunchCard: ViewModifier {
+    var tilt: Double
+    private let appWidth: CGFloat = 360
+    private let scale: CGFloat = 2.5
+    func body(content: Content) -> some View {
+        ScaleBox(scale: scale) {
+            content.frame(width: appWidth).scaleEffect(scale)
+        }
+        .compositingGroup()
+        .rotationEffect(.degrees(tilt))
+        .shadow(color: .black.opacity(0.4), radius: 0, x: 10, y: 14)
+    }
+}
+
+/// Takes up the space of its child scaled by `scale`, and lays the child out at its natural size in the middle.
+/// Pair it with `.scaleEffect(scale)` on the child.
+private struct ScaleBox: Layout {
+    var scale: CGFloat
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let child = subviews.first else { return .zero }
+        let size = child.sizeThatFits(.unspecified)
+        return CGSize(width: size.width * scale, height: size.height * scale)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let child = subviews.first else { return }
+        let size = child.sizeThatFits(.unspecified)
+        child.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(size))
     }
 }

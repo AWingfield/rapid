@@ -53,6 +53,8 @@ struct PunchCardView: View {
         .overlay(
             TicketShape().stroke(.white, lineWidth: 3)
         )
+        // One shadow for the whole card, not one per hole and label: cheaper to draw while scrolling.
+        .compositingGroup()
         .shadow(color: .black.opacity(0.08), radius: 1, y: 1)
         .shadow(color: .black.opacity(0.10), radius: 8, y: 4)
         .onAppear {
