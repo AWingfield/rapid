@@ -22,6 +22,7 @@ enum Paper {
             content
                 .background(RoundedRectangle(cornerRadius: corner).fill(Paper.card))
                 .overlay(RoundedRectangle(cornerRadius: corner).stroke(.white, lineWidth: 3))
+                .compositingGroup()
                 .shadow(color: .black.opacity(0.10), radius: 1, x: 0, y: 1)
                 .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
         }

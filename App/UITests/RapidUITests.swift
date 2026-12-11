@@ -363,6 +363,18 @@ final class RapidUITests: XCTestCase {
             shot("09-purchase-yours")
             el("purchase.wear").tap()
         }
+        // The gold one: its label must read on the night sky.
+        let gold = el("cosmetic.shirt.orpur")
+        for _ in 0..<4 where !gold.exists || !gold.isHittable { app.swipeDown() }
+        for _ in 0..<6 where gold.exists && !gold.isHittable { app.scrollViews.element(boundBy: 1).swipeLeft() }
+        if gold.exists && gold.isHittable {
+            gold.tap()
+            if el("purchase.close").waitForExistence(timeout: 5) {
+                usleep(800_000)
+                shot("09-purchase-gold")
+                el("purchase.close").tap()
+            }
+        }
         el("trophies.done").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
     }

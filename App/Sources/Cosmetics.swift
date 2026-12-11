@@ -80,6 +80,7 @@ struct CosmeticSwatch: View {
                     .foregroundStyle(colour == Paper.card || colour == Paper.gold ? Paper.ink : .white)
             }
         }
+        .compositingGroup()
         .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
         .accessibilityLabel(Text(verbatim: cosmetic.name))
     }
@@ -265,7 +266,7 @@ struct TrophyRoomView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(slot.title).font(.headline)
                             ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 12) {
+                                LazyHStack(spacing: 12) {
                                     ForEach(Catalogue.all.filter { $0.slot == slot && $0.id != "trophy.carregat" }) { c in
                                         CosmeticTile(cosmetic: c) { shopping = $0 }
                                     }
@@ -360,6 +361,9 @@ struct PurchaseView: View {
     @State private var coinsShown = 0
 
     private var price: Int { Catalogue.price(cosmetic.id) ?? 0 }
+    private var mythic: Bool { cosmetic.rarity == .mythic }
+    private static let cream = Color(red: 1.0, green: 0.93, blue: 0.74)
+    private static let night = Color(red: 0.13, green: 0.16, blue: 0.24)
     private var canAfford: Bool { app.profile.coins >= price }
 
     var body: some View {
@@ -388,7 +392,13 @@ struct PurchaseView: View {
                 Text(bought ? "Yours" : rarityLabel)
                     .font(.system(size: bought ? 44 : 18, weight: .heavy, design: .serif))
                     .tracking(bought ? 0 : 4)
-                    .foregroundStyle(bought ? Paper.ink : Paper.softInk)
+                    .foregroundStyle(mythic ? Self.cream : (bought ? Paper.ink : Paper.softInk))
+                    .padding(.horizontal, mythic && !bought ? 14 : 0).padding(.vertical, mythic && !bought ? 8 : 0)
+                    .background {
+                        // On the night sky a dark paper strip keeps the label readable over the rays and rooftops.
+                        if mythic && !bought { RoundedRectangle(cornerRadius: 6).fill(Self.night.opacity(0.85)) }
+                    }
+                    .shadow(color: .black.opacity(mythic ? 0.45 : 0), radius: 0, x: 2, y: 2)
                     .contentTransition(.opacity)
                 KraftParcel(cosmetic: cosmetic, peeled: bought ? 1 : 0, animated: false)
                     .frame(width: 210, height: 210)
@@ -410,11 +420,11 @@ struct PurchaseView: View {
                         .accessibilityIdentifier("purchase.buy")
                 } else {
                     Text("\((price - app.profile.coins).formatted()) more coins to go")
-                        .font(.headline).foregroundStyle(Paper.softInk)
+                        .font(.headline).foregroundStyle(mythic ? Self.cream.opacity(0.9) : Paper.softInk)
                         .frame(minHeight: 52)
                 }
             }
-            .foregroundStyle(cosmetic.rarity == .mythic && !bought ? .white : Paper.ink)
+            .foregroundStyle(mythic ? .white : Paper.ink)
             .padding(24)
             if bought && !reduceMotion { Confetti().allowsHitTesting(false).ignoresSafeArea() }
         }
