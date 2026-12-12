@@ -171,7 +171,7 @@ extension AppModel {
         stats.crosswordWords = play.wordsEarned
         stats.crosswordCoins = play.finishCoins
         let rewards = settle(stats)
-        let shown = play.words.indices.filter { play.state[$0].shown }.map { play.words[$0].answer }
+        let shown = play.words.indices.filter { play.state[$0].shown }.map { deck.byId[play.words[$0].cardId]?.catalan ?? play.words[$0].answer }
         let minutes = max(1, Int(play.updatedAt.timeIntervalSince(play.startedAt) / 60))
         let result = CrosswordResult(size: play.puzzle.size, puzzle: play.puzzle, solved: play.wordsEarned,
                                      total: play.words.count, stronger: stronger, shown: shown,
@@ -355,7 +355,7 @@ final class CrosswordModel {
         app.saveProfile()
         handle(finished)
         advanceWord()
-        note = String(localized: "\(play.words[w].answer) is back in your next warm-up.")
+        note = String(localized: "\(app.deck.byId[play.words[w].cardId]?.catalan ?? play.words[w].answer) is back in your next warm-up.")
         save()
     }
 

@@ -43,7 +43,9 @@ struct CrosswordSummaryView: View {
                 .opacity(shown ? 1 : 0)
                 .offset(y: shown || reduceMotion ? 0 : 20)
 
-                if let p = result.rewards?.headlinePunch {
+                // A crossword's own card first: it's what this puzzle punched.
+                if let p = result.rewards.flatMap({ r in r.punches.filter { $0.track == .dailies || $0.track == .crosswords }
+                        .max { ($0.track == .dailies ? 1 : 0, $0.hole) < ($1.track == .dailies ? 1 : 0, $1.hole) } ?? r.headlinePunch }) {
                     PunchCardView(track: p.track, punched: p.hole, highlight: p.hole)
                 }
 
