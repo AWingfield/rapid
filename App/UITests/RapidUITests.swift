@@ -374,15 +374,18 @@ final class RapidUITests: XCTestCase {
         for k in ["A", "E", "S"] { el("xw.key.\(k)").tap() }
         el("xw.close").tap()
         XCTAssertTrue(el("diari.today").waitForExistence(timeout: 5), "Closing a day goes back to the rack")
-        // Words from levels 1 to 10, then today's puzzle finished with Show word.
-        if el("diari.band").exists { app.buttons["Levels 1–10"].firstMatch.tap() }
+        // Words from levels 1 to 25, then today's puzzle finished with Show word.
+        XCTAssertTrue(el("diari.band").exists, "Two bands are open at level 30")
+        app.buttons["Levels 1–25"].firstMatch.tap()
         usleep(400_000)
         shot("15-diari-band")
         el("diari.today").tap()
         XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15))
+        // Wait past the summary's 0.9 s delay after each tap, so the last tap never races the screen change.
         for _ in 0..<40 where !el("xwdone.title").exists {
-            if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
-            usleep(400_000)
+            let word = el("xw.word")
+            if word.exists && word.isEnabled { word.tap() }
+            usleep(1_100_000)
         }
         XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing a day shows the summary")
         usleep(800_000)

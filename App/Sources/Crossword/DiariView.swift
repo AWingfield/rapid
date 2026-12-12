@@ -181,7 +181,7 @@ private struct DaySquare: View {
                         .font(.system(size: 13)).foregroundStyle(Paper.right)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                         .padding(2)
-                } else if let play, play.doneCount > 0 {
+                } else if play != nil {
                     Circle().fill(Paper.gold).frame(width: 7, height: 7)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                         .padding(4)
