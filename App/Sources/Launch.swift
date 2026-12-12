@@ -43,6 +43,10 @@ enum Demo {
         case summit
         /// Levels 1 to 4 cleared, 12 of level 5's 20 words met: two short warm-ups from the tower.
         case warmUp
+        /// Levels 1 to 22 cleared and fresh: Expert crosswords are open.
+        case expert
+        /// Levels 1 to 30 cleared and fresh: two bands of El diari.
+        case diari
     }
 
     @MainActor
@@ -64,6 +68,12 @@ enum Demo {
             for l in 1...5 { fresh[l] = 0.93 }
         case .summit:
             cleared = 1...app.deck.maxLevel
+            for l in cleared { fresh[l] = 0.95 }
+        case .expert:
+            cleared = 1...22
+            for l in cleared { fresh[l] = 0.95 }
+        case .diari:
+            cleared = 1...30
             for l in cleared { fresh[l] = 0.95 }
         case .warmUp:
             cleared = 1...4

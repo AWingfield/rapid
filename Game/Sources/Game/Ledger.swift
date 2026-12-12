@@ -25,11 +25,17 @@ public struct RewardContext: Sendable {
     public var levelsClearedCount: Int
     public var carregat: Bool
     public var descarregat: Bool
+    /// The crossword is open, so its daily goal can come up.
+    public var crosswordOpen: Bool
+    /// Words below the cracked line right now: the fading-words goal needs enough of them.
+    public var fadingCount: Int
 
     public init(now: Date, calendar: Calendar, topStrengthCount: Int, levelsClearedCount: Int,
-                carregat: Bool = false, descarregat: Bool = false) {
+                carregat: Bool = false, descarregat: Bool = false, crosswordOpen: Bool = false, fadingCount: Int = .max) {
+        self.fadingCount = fadingCount
         self.now = now; self.calendar = calendar; self.topStrengthCount = topStrengthCount
         self.levelsClearedCount = levelsClearedCount; self.carregat = carregat; self.descarregat = descarregat
+        self.crosswordOpen = crosswordOpen
     }
 
     var day: String { TowerSupport.day(now, calendar) }
@@ -90,11 +96,13 @@ public enum Ledger {
         if s.perfect { l.perfectRuns += 1 }
         l.lastPlayedAt = c.now
 
-        let counts: [Track: Int] = [
+        var counts: [Track: Int] = [
             .sessions: l.sessions, .daysPlayed: l.days.count, .topStrength: c.topStrengthCount,
             .perfectRuns: l.perfectRuns, .fastAnswers: l.fast, .levelsCleared: c.levelsClearedCount,
             .correctAnswers: l.correct, .rescued: l.rescued, .secret: l.secrets.count,
         ]
+        if s.crosswordFinished { counts[.crosswords] = (milestones[.crosswords]?.count ?? 0) + 1 }
+        if s.dailyFinished { counts[.dailies] = (milestones[.dailies]?.count ?? 0) + 1 }
         for (t, n) in counts {
             var m = milestones[t] ?? Milestone(track: t.rawValue)
             r.punches += m.update(count: n)
@@ -118,15 +126,20 @@ public enum Ledger {
         }
 
         // Daily goals.
-        if !goals.contains(where: { $0.date == day }) { goals = DailyGoals.goals(for: day) }
+        if !goals.contains(where: { $0.date == day }) {
+            goals = DailyGoals.goals(for: day, crosswordOpen: c.crosswordOpen, fadingCount: c.fadingCount)
+        }
         goals.removeAll { $0.date != day }
+        // A fading-words goal that was out of reach before this round is shown as its swap, so count that.
+        goals = DailyGoals.fit(goals, fadingCount: c.fadingCount == .max ? .max : c.fadingCount + s.revived, crosswordOpen: c.crosswordOpen)
         for i in goals.indices where goals[i].add(s) {
             if let k = goals[i].kind { r.goalsDone.append(k) }
             goals[i].claimed = true
             r.goalCoins += DailyGoals.coinsEach
         }
+        goals = DailyGoals.fit(goals, fadingCount: c.fadingCount, crosswordOpen: c.crosswordOpen)
 
-        r.roundCoins = s.points / 10
+        r.roundCoins = s.points / 10 + s.crosswordCoins
         return r
     }
 }

@@ -5,6 +5,7 @@
 
       ],
       "catalan" : "Hola",
+      "clueCa" : "___! Què tal?",
       "deckDifficulty" : 2,
       "distractors" : [
         "Adéu",
@@ -16,6 +17,7 @@
       ],
       "english" : "Hello",
       "freqRank" : 1000,
+      "gridAnswer" : "HOLA",
       "hidden" : false,
       "hint" : "OH-luh",
       "id" : "L01-01",
@@ -83,6 +85,7 @@
         "Moltes gràcies"
       ],
       "catalan" : "Gràcies",
+      "clueCa" : "Moltes ___!",
       "deckDifficulty" : 1,
       "distractors" : [
         "Hola",
@@ -94,6 +97,7 @@
       ],
       "english" : "Thank you",
       "freqRank" : 96,
+      "gridAnswer" : "GRÀCIES",
       "hidden" : false,
       "hint" : "GRAH-see-uhs",
       "hook" : "Say thanks with grace: gràcies.",
@@ -111,6 +115,7 @@
         "Entesos"
       ],
       "catalan" : "D'acord",
+      "clueCa" : "Entesos, està bé",
       "deckDifficulty" : 1,
       "distractors" : [
         "Perdó",
@@ -121,6 +126,7 @@
 
       ],
       "english" : "OK",
+      "gridAnswer" : "DACORD",
       "hidden" : false,
       "hint" : "duh-KORT",
       "hook" : "In accord: agreed.",
@@ -137,6 +143,7 @@
 
       ],
       "catalan" : "Salut",
+      "clueCa" : "Bon profit i molta ___!",
       "deckDifficulty" : 1,
       "distractors" : [
         "Perdó",
@@ -148,6 +155,7 @@
       ],
       "english" : "Cheers",
       "freqRank" : 449,
+      "gridAnswer" : "SALUT",
       "hidden" : false,
       "hint" : "suh-LOOT",
       "hook" : "Raise a glass and salute.",
@@ -165,6 +173,7 @@
         "Adéu-siau"
       ],
       "catalan" : "Adéu",
+      "clueCa" : "___, fins aviat!",
       "deckDifficulty" : 2,
       "distractors" : [
         "Hola",
@@ -176,6 +185,7 @@
       ],
       "english" : "Goodbye",
       "freqRank" : 3248,
+      "gridAnswer" : "ADÉU",
       "hidden" : false,
       "hint" : "uh-DAY-oo",
       "hook" : "Like 'adieu': goodbye.",
@@ -192,6 +202,7 @@
         "Per favor"
       ],
       "catalan" : "Si us plau",
+      "clueCa" : "Per favor",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bon dia",
@@ -202,6 +213,7 @@
 
       ],
       "english" : "Please",
+      "gridAnswer" : "SIUSPLAU",
       "hidden" : false,
       "hint" : "see oos PLOW",
       "hook" : "Si us plau = if it pleases you.",
@@ -218,6 +230,7 @@
 
       ],
       "catalan" : "Bon dia",
+      "clueCa" : "Hola, ___! Com estàs?",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bona nit",
@@ -228,6 +241,7 @@
         "Bona tarda"
       ],
       "english" : "Good morning",
+      "gridAnswer" : "BONDIA",
       "hidden" : false,
       "hint" : "bon DEE-uh",
       "hook" : "Dia, as in diary: a good day.",
@@ -244,6 +258,7 @@
 
       ],
       "catalan" : "Bona nit",
+      "clueCa" : "___ i fins demà!",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bon dia",
@@ -254,6 +269,7 @@
         "Bona tarda"
       ],
       "english" : "Good night",
+      "gridAnswer" : "BONANIT",
       "hidden" : false,
       "hint" : "BOH-nuh NEET",
       "hook" : "Nit sounds like night.",
@@ -272,6 +288,7 @@
         "Perdona"
       ],
       "catalan" : "Perdó",
+      "clueCa" : "Ho sento",
       "deckDifficulty" : 2,
       "distractors" : [
         "Gràcies",
@@ -284,6 +301,7 @@
       ],
       "english" : "Sorry",
       "freqRank" : 2194,
+      "gridAnswer" : "PERDÓ",
       "hidden" : false,
       "hint" : "puhr-DOH",
       "hook" : "Asking for a pardon.",
@@ -300,6 +318,7 @@
 
       ],
       "catalan" : "Bona tarda",
+      "clueCa" : "Hola, ___! Com va?",
       "deckDifficulty" : 2,
       "distractors" : [
         "Molt bé",
@@ -311,6 +330,7 @@
         "Bona nit"
       ],
       "english" : "Good afternoon",
+      "gridAnswer" : "BONATARDA",
       "hidden" : false,
       "hint" : "BOH-nuh TAR-duh",
       "hook" : "Tarda is the tardy part of the day.",
@@ -328,6 +348,7 @@
 
       ],
       "catalan" : "Molt bé",
+      "clueCa" : "Com va? ___, gràcies",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bona nit",
@@ -338,6 +359,7 @@
 
       ],
       "english" : "Very good",
+      "gridAnswer" : "MOLTBÉ",
       "hidden" : false,
       "hint" : "mol BAY",
       "hook" : "Molt = very. Bé = well.",
@@ -356,6 +378,7 @@
         "Ens veiem demà"
       ],
       "catalan" : "Fins demà",
+      "clueCa" : "Bona nit i ___!",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bon dia",
@@ -366,6 +389,7 @@
         "Fins aviat"
       ],
       "english" : "See you tomorrow",
+      "gridAnswer" : "FINSDEMÀ",
       "hidden" : false,
       "hint" : "feenz duh-MAH",
       "hook" : "Fins = until. Demà = tomorrow.",
@@ -382,6 +406,7 @@
         "No hi ha de què"
       ],
       "catalan" : "De res",
+      "clueCa" : "Gràcies! — ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "Molt bé",
@@ -392,6 +417,7 @@
 
       ],
       "english" : "You're welcome",
+      "gridAnswer" : "DERES",
       "hidden" : false,
       "hint" : "duh RESS",
       "hook" : "Literally 'of nothing': it was nothing.",
@@ -409,6 +435,7 @@
         "Com estàs?"
       ],
       "catalan" : "Què tal?",
+      "clueCa" : "Com va?",
       "deckDifficulty" : 2,
       "distractors" : [
         "De res",
@@ -419,6 +446,7 @@
 
       ],
       "english" : "How's it going?",
+      "gridAnswer" : "QUÈTAL",
       "hidden" : false,
       "hint" : "keh TAL",
       "id" : "L01-17",
@@ -434,6 +462,7 @@
 
       ],
       "catalan" : "Bon profit",
+      "clueCa" : "Salut i ___!",
       "deckDifficulty" : 2,
       "distractors" : [
         "Bona nit",
@@ -444,6 +473,7 @@
 
       ],
       "english" : "Enjoy your meal",
+      "gridAnswer" : "BONPROFIT",
       "hidden" : false,
       "hint" : "bom proo-FEET",
       "hook" : "May the meal do you a profit.",
@@ -461,6 +491,7 @@
         "Ens veiem aviat"
       ],
       "catalan" : "Fins aviat",
+      "clueCa" : "Adéu, ens veiem",
       "deckDifficulty" : 3,
       "distractors" : [
         "Molt bé",
@@ -471,6 +502,7 @@
         "Fins demà"
       ],
       "english" : "See you soon",
+      "gridAnswer" : "FINSAVIAT",
       "hidden" : false,
       "hint" : "feenz uh-bee-AT",
       "hook" : "Fins = until. Aviat = soon.",
@@ -489,6 +521,7 @@
         "Perdona"
       ],
       "catalan" : "Disculpi",
+      "clueCa" : "Perdoni",
       "deckDifficulty" : 4,
       "distractors" : [
         "Gràcies",
@@ -500,6 +533,7 @@
       ],
       "english" : "Excuse me",
       "freqRank" : 32972,
+      "gridAnswer" : "DISCULPI",
       "hidden" : false,
       "hint" : "dees-KOOL-pee",
       "hook" : "Not the culprit: dis-culpi.",
@@ -519,6 +553,7 @@
         "Benvingudes"
       ],
       "catalan" : "Benvingut",
+      "clueCa" : "Bon dia i ___!",
       "deckDifficulty" : 4,
       "distractors" : [
         "Disculpi",
@@ -530,6 +565,7 @@
       ],
       "english" : "Welcome",
       "freqRank" : 4619,
+      "gridAnswer" : "BENVINGUT",
       "hidden" : false,
       "hint" : "buhm-bing-GOOT",
       "hook" : "Ben + vingut: well come.",
@@ -602,6 +638,7 @@
 
       ],
       "catalan" : "ell",
+      "clueCa" : "___ és el meu pare",
       "deckDifficulty" : 3,
       "distractors" : [
         "ella",
@@ -613,6 +650,7 @@
       ],
       "english" : "he",
       "freqRank" : 246,
+      "gridAnswer" : "ELL",
       "hidden" : false,
       "hint" : "AYLY",
       "hook" : "He'll: ell.",
@@ -629,6 +667,7 @@
 
       ],
       "catalan" : "ella",
+      "clueCa" : "___ és la mare",
       "deckDifficulty" : 3,
       "distractors" : [
         "ell",
@@ -640,6 +679,7 @@
       ],
       "english" : "she",
       "freqRank" : 456,
+      "gridAnswer" : "ELLA",
       "hidden" : false,
       "hint" : "AY-lyuh",
       "hook" : "Ella, like the name.",
@@ -656,6 +696,7 @@
 
       ],
       "catalan" : "nosaltres",
+      "clueCa" : "Jo i tu",
       "deckDifficulty" : 3,
       "distractors" : [
         "ella",
@@ -667,6 +708,7 @@
       ],
       "english" : "we",
       "freqRank" : 174,
+      "gridAnswer" : "NOSALTRES",
       "hidden" : false,
       "hint" : "noo-ZAL-truhs",
       "hook" : "Nos = us. Nosaltres: us others.",
@@ -683,6 +725,7 @@
 
       ],
       "catalan" : "l'home",
+      "clueCa" : "Pare, germà o fill",
       "deckDifficulty" : 1,
       "distractors" : [
         "la dona",
@@ -695,6 +738,7 @@
       "english" : "man",
       "freqRank" : 353,
       "gender" : "m",
+      "gridAnswer" : "HOME",
       "hidden" : false,
       "hint" : "LOH-muh",
       "hook" : "Homo sapiens: man.",
@@ -711,6 +755,7 @@
 
       ],
       "catalan" : "la dona",
+      "clueCa" : "Mare, germana o filla",
       "deckDifficulty" : 1,
       "distractors" : [
         "l'home",
@@ -723,6 +768,7 @@
       "english" : "woman",
       "freqRank" : 223,
       "gender" : "f",
+      "gridAnswer" : "DONA",
       "hidden" : false,
       "hint" : "luh DOH-nuh",
       "hook" : "Madonna: my lady.",
@@ -739,6 +785,7 @@
         "el nen"
       ],
       "catalan" : "el noi",
+      "clueCa" : "Un nen, no un home",
       "deckDifficulty" : 3,
       "distractors" : [
         "el pare",
@@ -751,6 +798,7 @@
       "english" : "boy",
       "freqRank" : 1802,
       "gender" : "m",
+      "gridAnswer" : "NOI",
       "hidden" : false,
       "hint" : "uhl NOY",
       "hook" : "Noi rhymes with boy.",
@@ -768,6 +816,7 @@
         "la nena"
       ],
       "catalan" : "la noia",
+      "clueCa" : "Una nena, no una dona",
       "deckDifficulty" : 3,
       "distractors" : [
         "la mare",
@@ -780,6 +829,7 @@
       "english" : "girl",
       "freqRank" : 1564,
       "gender" : "f",
+      "gridAnswer" : "NOIA",
       "hidden" : false,
       "hint" : "luh NOY-uh",
       "hook" : "A noi with an -a: a girl.",
@@ -797,6 +847,7 @@
         "l'amiga"
       ],
       "catalan" : "l'amic",
+      "clueCa" : "Un ___ de la família",
       "deckDifficulty" : 1,
       "distractors" : [
         "l'home",
@@ -809,6 +860,7 @@
       "english" : "friend",
       "freqRank" : 905,
       "gender" : "m",
+      "gridAnswer" : "AMIC",
       "hidden" : false,
       "hint" : "luh-MEEK",
       "hook" : "Amicable: friendly.",
@@ -826,6 +878,7 @@
 
       ],
       "catalan" : "la mare",
+      "clueCa" : "El pare i la ___",
       "deckDifficulty" : 1,
       "distractors" : [
         "la germana",
@@ -838,6 +891,7 @@
       "english" : "mother",
       "freqRank" : 376,
       "gender" : "f",
+      "gridAnswer" : "MARE",
       "hidden" : false,
       "hint" : "luh MAH-ruh",
       "hook" : "A mare is a female horse. La mare is the mother.",
@@ -854,6 +908,7 @@
 
       ],
       "catalan" : "el pare",
+      "clueCa" : "L'home de la mare",
       "deckDifficulty" : 1,
       "distractors" : [
         "el germà",
@@ -866,6 +921,7 @@
       "english" : "father",
       "freqRank" : 396,
       "gender" : "m",
+      "gridAnswer" : "PARE",
       "hidden" : false,
       "hint" : "uhl PAH-ruh",
       "hook" : "Pa, papa: pare.",
@@ -882,6 +938,7 @@
 
       ],
       "catalan" : "el germà",
+      "clueCa" : "El fill del meu pare",
       "deckDifficulty" : 3,
       "distractors" : [
         "el pare",
@@ -894,6 +951,7 @@
       "english" : "brother",
       "freqRank" : 834,
       "gender" : "m",
+      "gridAnswer" : "GERMÀ",
       "hidden" : false,
       "hint" : "uhl zhuhr-MAH",
       "hook" : "Germane: closely related.",
@@ -910,6 +968,7 @@
 
       ],
       "catalan" : "la germana",
+      "clueCa" : "La filla del meu pare",
       "deckDifficulty" : 4,
       "distractors" : [
         "la mare",
@@ -922,6 +981,7 @@
       "english" : "sister",
       "freqRank" : 1682,
       "gender" : "f",
+      "gridAnswer" : "GERMANA",
       "hidden" : false,
       "hint" : "luh zhuhr-MAH-nuh",
       "hook" : "Germà with an -a.",
@@ -938,6 +998,7 @@
 
       ],
       "catalan" : "el fill",
+      "clueCa" : "El nen de la mare",
       "deckDifficulty" : 2,
       "distractors" : [
         "el pare",
@@ -950,6 +1011,7 @@
       "english" : "son",
       "freqRank" : 305,
       "gender" : "m",
+      "gridAnswer" : "FILL",
       "hidden" : false,
       "hint" : "uhl FEELY",
       "hook" : "Filial: to do with a son or daughter.",
@@ -966,6 +1028,7 @@
 
       ],
       "catalan" : "la filla",
+      "clueCa" : "La nena del pare",
       "deckDifficulty" : 3,
       "distractors" : [
         "la mare",
@@ -978,6 +1041,7 @@
       "english" : "daughter",
       "freqRank" : 748,
       "gender" : "f",
+      "gridAnswer" : "FILLA",
       "hidden" : false,
       "hint" : "luh FEE-lyuh",
       "hook" : "Fill with an -a.",
@@ -994,6 +1058,7 @@
 
       ],
       "catalan" : "la família",
+      "clueCa" : "Pare, mare, fill i filla",
       "deckDifficulty" : 1,
       "distractors" : [
         "la germana",
@@ -1006,6 +1071,7 @@
       "english" : "family",
       "freqRank" : 203,
       "gender" : "f",
+      "gridAnswer" : "FAMÍLIA",
       "hidden" : false,
       "hint" : "luh fuh-MEE-lee-uh",
       "id" : "L02-17",
@@ -1021,6 +1087,7 @@
         "Quin és el teu nom?"
       ],
       "catalan" : "Com et dius?",
+      "clueCa" : "Quin és el teu nom?",
       "deckDifficulty" : 4,
       "distractors" : [
         "Em dic...",
@@ -1031,6 +1098,7 @@
 
       ],
       "english" : "What's your name?",
+      "gridAnswer" : "COMETDIUS",
       "hidden" : false,
       "hint" : "kom uht DEE-oos",
       "hook" : "Literally 'how do you call yourself?'",
@@ -1048,6 +1116,7 @@
         "El meu nom és..."
       ],
       "catalan" : "Em dic...",
+      "clueCa" : "El meu nom és...",
       "deckDifficulty" : 3,
       "distractors" : [
         "Com et dius?",
@@ -1058,6 +1127,7 @@
 
       ],
       "english" : "My name is...",
+      "gridAnswer" : "EMDIC",
       "hidden" : false,
       "hint" : "uhm DEEK",
       "hook" : "Literally 'I call myself...'",
@@ -1075,6 +1145,7 @@
         "Encantada"
       ],
       "catalan" : "Molt de gust",
+      "clueCa" : "Encantat, encantada",
       "deckDifficulty" : 3,
       "distractors" : [
         "Com et dius?",
@@ -1085,6 +1156,7 @@
 
       ],
       "english" : "Nice to meet you",
+      "gridAnswer" : "MOLTDEGUST",
       "hidden" : false,
       "hint" : "mol duh GOOST",
       "hook" : "With gusto: a real pleasure.",
@@ -1102,6 +1174,7 @@
 
       ],
       "catalan" : "zero",
+      "clueCa" : "Tres menys tres",
       "deckDifficulty" : 2,
       "distractors" : [
         "un",
@@ -1113,12 +1186,14 @@
       ],
       "english" : "zero",
       "freqRank" : 2428,
+      "gridAnswer" : "ZERO",
       "hidden" : false,
       "hint" : "ZEH-roo",
       "id" : "L03-01",
       "level" : 3,
       "order" : 1,
       "pos" : "number",
+      "sameAsEnglish" : true,
       "theme" : "numbers",
       "tier" : 1,
       "type" : "word"
@@ -1156,6 +1231,7 @@
         "dues"
       ],
       "catalan" : "dos",
+      "clueCa" : "Un més un",
       "deckDifficulty" : 1,
       "distractors" : [
         "tres",
@@ -1167,6 +1243,7 @@
       ],
       "english" : "two",
       "freqRank" : 85,
+      "gridAnswer" : "DOS",
       "hidden" : false,
       "hint" : "DOSS",
       "id" : "L03-03",
@@ -1183,6 +1260,7 @@
 
       ],
       "catalan" : "tres",
+      "clueCa" : "Dos més un",
       "deckDifficulty" : 1,
       "distractors" : [
         "dos",
@@ -1194,6 +1272,7 @@
       ],
       "english" : "three",
       "freqRank" : 124,
+      "gridAnswer" : "TRES",
       "hidden" : false,
       "hint" : "TRESS",
       "hook" : "Tres, tri, three.",
@@ -1210,6 +1289,7 @@
 
       ],
       "catalan" : "quatre",
+      "clueCa" : "Dos més dos",
       "deckDifficulty" : 1,
       "distractors" : [
         "cinc",
@@ -1221,6 +1301,7 @@
       ],
       "english" : "four",
       "freqRank" : 268,
+      "gridAnswer" : "QUATRE",
       "hidden" : false,
       "hint" : "KWA-truh",
       "hook" : "A quarter is one of four.",
@@ -1237,6 +1318,7 @@
 
       ],
       "catalan" : "cinc",
+      "clueCa" : "Tres més dos",
       "deckDifficulty" : 2,
       "distractors" : [
         "sis",
@@ -1248,6 +1330,7 @@
       ],
       "english" : "five",
       "freqRank" : 301,
+      "gridAnswer" : "CINC",
       "hidden" : false,
       "hint" : "SEENG",
       "hook" : "Five fingers in the sink: cinc.",
@@ -1265,6 +1348,7 @@
 
       ],
       "catalan" : "sis",
+      "clueCa" : "Tres més tres",
       "deckDifficulty" : 1,
       "distractors" : [
         "set",
@@ -1276,6 +1360,7 @@
       ],
       "english" : "six",
       "freqRank" : 505,
+      "gridAnswer" : "SIS",
       "hidden" : false,
       "hint" : "SEES",
       "hook" : "Six, minus the x.",
@@ -1292,6 +1377,7 @@
 
       ],
       "catalan" : "set",
+      "clueCa" : "Quatre més tres",
       "deckDifficulty" : 2,
       "distractors" : [
         "sis",
@@ -1303,6 +1389,7 @@
       ],
       "english" : "seven",
       "freqRank" : 705,
+      "gridAnswer" : "SET",
       "hidden" : false,
       "hint" : "SET",
       "hook" : "A set of seven.",
@@ -1319,6 +1406,7 @@
 
       ],
       "catalan" : "vuit",
+      "clueCa" : "Quatre més quatre",
       "deckDifficulty" : 3,
       "distractors" : [
         "nou",
@@ -1330,6 +1418,7 @@
       ],
       "english" : "eight",
       "freqRank" : 937,
+      "gridAnswer" : "VUIT",
       "hidden" : false,
       "hint" : "BOOYT",
       "id" : "L03-09",
@@ -1346,6 +1435,7 @@
 
       ],
       "catalan" : "nou",
+      "clueCa" : "Cinc més quatre",
       "deckDifficulty" : 2,
       "distractors" : [
         "deu",
@@ -1357,6 +1447,7 @@
       ],
       "english" : "nine",
       "freqRank" : 120,
+      "gridAnswer" : "NOU",
       "hidden" : false,
       "hint" : "NOH-oo",
       "hook" : "Nine is new: nou means both.",
@@ -1374,6 +1465,7 @@
 
       ],
       "catalan" : "deu",
+      "clueCa" : "Cinc més cinc",
       "deckDifficulty" : 2,
       "distractors" : [
         "nou",
@@ -1385,6 +1477,7 @@
       ],
       "english" : "ten",
       "freqRank" : 496,
+      "gridAnswer" : "DEU",
       "hidden" : false,
       "hint" : "DEH-oo",
       "hook" : "Decimal, decade: deu.",
@@ -1401,6 +1494,7 @@
 
       ],
       "catalan" : "molt",
+      "clueCa" : "No és poc",
       "deckDifficulty" : 2,
       "distractors" : [
         "més",
@@ -1412,6 +1506,7 @@
       ],
       "english" : "a lot",
       "freqRank" : 37,
+      "gridAnswer" : "MOLT",
       "hidden" : false,
       "hint" : "MOL",
       "hook" : "Multitude: a lot.",
@@ -1430,6 +1525,7 @@
         "una miqueta"
       ],
       "catalan" : "una mica",
+      "clueCa" : "Un poc",
       "deckDifficulty" : 2,
       "distractors" : [
         "molt",
@@ -1441,6 +1537,7 @@
       ],
       "english" : "a little",
       "freqRank" : 347,
+      "gridAnswer" : "UNAMICA",
       "hidden" : false,
       "hint" : "OO-nuh MEE-kuh",
       "hook" : "Una mica = a bit. Think micro.",
@@ -1457,6 +1554,7 @@
 
       ],
       "catalan" : "més",
+      "clueCa" : "___ o menys",
       "deckDifficulty" : 3,
       "distractors" : [
         "menys",
@@ -1468,6 +1566,7 @@
       ],
       "english" : "more",
       "freqRank" : 24,
+      "gridAnswer" : "MÉS",
       "hidden" : false,
       "hint" : "MAYSS",
       "hook" : "More mess: més.",
@@ -1485,6 +1584,7 @@
 
       ],
       "catalan" : "menys",
+      "clueCa" : "Cinc ___ tres: dos",
       "deckDifficulty" : 3,
       "distractors" : [
         "més",
@@ -1496,6 +1596,7 @@
       ],
       "english" : "less",
       "freqRank" : 228,
+      "gridAnswer" : "MENYS",
       "hidden" : false,
       "hint" : "MAYnys",
       "hook" : "Minus: menys.",
@@ -1513,6 +1614,7 @@
         "Quant és?"
       ],
       "catalan" : "Quant costa?",
+      "clueCa" : "Quin és el preu?",
       "deckDifficulty" : 2,
       "distractors" : [
         "Què tal?",
@@ -1523,6 +1625,7 @@
 
       ],
       "english" : "How much is it?",
+      "gridAnswer" : "QUANTCOSTA",
       "hidden" : false,
       "hint" : "kwan KOS-tuh",
       "hook" : "Quant = quantity. Costa = cost.",
@@ -1539,6 +1642,7 @@
 
       ],
       "catalan" : "el preu",
+      "clueCa" : "El que costa",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'euro",
@@ -1551,6 +1655,7 @@
       "english" : "price",
       "freqRank" : 804,
       "gender" : "m",
+      "gridAnswer" : "PREU",
       "hidden" : false,
       "hint" : "uhl PRAY-oo",
       "hook" : "Price, preu: same start.",
@@ -1567,6 +1672,7 @@
 
       ],
       "catalan" : "l'euro",
+      "clueCa" : "Costa un ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "el preu",
@@ -1579,12 +1685,14 @@
       "english" : "euro",
       "freqRank" : 3922,
       "gender" : "m",
+      "gridAnswer" : "EURO",
       "hidden" : false,
       "hint" : "LEH-oo-roo",
       "id" : "L03-18",
       "level" : 3,
       "order" : 18,
       "pos" : "noun",
+      "sameAsEnglish" : true,
       "theme" : "numbers",
       "tier" : 1,
       "type" : "word"
@@ -1594,6 +1702,7 @@
 
       ],
       "catalan" : "res",
+      "clueCa" : "Tot o ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "tot",
@@ -1605,6 +1714,7 @@
       ],
       "english" : "nothing",
       "freqRank" : 137,
+      "gridAnswer" : "RES",
       "hidden" : false,
       "hint" : "RESS",
       "hook" : "Same res as in De res.",
@@ -1621,6 +1731,7 @@
 
       ],
       "catalan" : "tot",
+      "clueCa" : "Està ___ bé?",
       "deckDifficulty" : 2,
       "distractors" : [
         "res",
@@ -1632,6 +1743,7 @@
       ],
       "english" : "everything",
       "freqRank" : 33,
+      "gridAnswer" : "TOT",
       "hidden" : false,
       "hint" : "TOT",
       "hook" : "Total: everything.",
@@ -1677,6 +1789,7 @@
 
       ],
       "catalan" : "l'aigua",
+      "clueCa" : "A pa i ___",
       "deckDifficulty" : 1,
       "distractors" : [
         "l'esmorzar",
@@ -1689,6 +1802,7 @@
       "english" : "water",
       "freqRank" : 271,
       "gender" : "f",
+      "gridAnswer" : "AIGUA",
       "hidden" : false,
       "hint" : "LIGH-gwuh",
       "hook" : "Aqua: water.",
@@ -1705,6 +1819,7 @@
 
       ],
       "catalan" : "el cafè",
+      "clueCa" : "Un ___ amb sucre",
       "deckDifficulty" : 2,
       "distractors" : [
         "el formatge",
@@ -1717,6 +1832,7 @@
       "english" : "coffee",
       "freqRank" : 1475,
       "gender" : "m",
+      "gridAnswer" : "CAFÈ",
       "hidden" : false,
       "hint" : "uhl kuh-FEH",
       "hook" : "Café: coffee.",
@@ -1734,6 +1850,7 @@
 
       ],
       "catalan" : "la fruita",
+      "clueCa" : "Un suc de ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "la sal",
@@ -1746,6 +1863,7 @@
       "english" : "fruit",
       "freqRank" : 4720,
       "gender" : "f",
+      "gridAnswer" : "FRUITA",
       "hidden" : false,
       "hint" : "luh FROOY-tuh",
       "hook" : "Fruit with an extra -a.",
@@ -1791,6 +1909,7 @@
 
       ],
       "catalan" : "la xocolata",
+      "clueCa" : "Llet amb ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la sal",
@@ -1803,6 +1922,7 @@
       "english" : "chocolate",
       "freqRank" : 3383,
       "gender" : "f",
+      "gridAnswer" : "XOCOLATA",
       "hidden" : false,
       "hint" : "luh shoo-koo-LAH-tuh",
       "hook" : "Chocolate, with an x that sounds like sh.",
@@ -1819,6 +1939,7 @@
 
       ],
       "catalan" : "la sopa",
+      "clueCa" : "Una ___ amb pa",
       "deckDifficulty" : 3,
       "distractors" : [
         "la sal",
@@ -1831,6 +1952,7 @@
       "english" : "soup",
       "freqRank" : 4264,
       "gender" : "f",
+      "gridAnswer" : "SOPA",
       "hidden" : false,
       "hint" : "luh SOH-puh",
       "hook" : "Soup: sopa.",
@@ -1875,6 +1997,7 @@
 
       ],
       "catalan" : "la cervesa",
+      "clueCa" : "Un vi o una ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "la sal",
@@ -1887,6 +2010,7 @@
       "english" : "beer",
       "freqRank" : 3675,
       "gender" : "f",
+      "gridAnswer" : "CERVESA",
       "hidden" : false,
       "hint" : "luh suhr-BEH-zuh",
       "hook" : "Brewer's yeast is Saccharomyces cerevisiae.",
@@ -1903,6 +2027,7 @@
 
       ],
       "catalan" : "el sopar",
+      "clueCa" : "Esmorzar, dinar i ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "el formatge",
@@ -1915,6 +2040,7 @@
       "english" : "dinner",
       "freqRank" : 1125,
       "gender" : "m",
+      "gridAnswer" : "SOPAR",
       "hidden" : false,
       "hint" : "uhl soo-PAH",
       "hook" : "Supper: el sopar.",
@@ -1932,6 +2058,7 @@
 
       ],
       "catalan" : "l'esmorzar",
+      "clueCa" : "___, dinar i sopar",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'ou",
@@ -1944,6 +2071,7 @@
       "english" : "breakfast",
       "freqRank" : 2591,
       "gender" : "m",
+      "gridAnswer" : "ESMORZAR",
       "hidden" : false,
       "hint" : "luhz-moor-ZAH",
       "hook" : "Morsel and esmorzar both come from 'bite'.",
@@ -1961,6 +2089,7 @@
 
       ],
       "catalan" : "el sucre",
+      "clueCa" : "Cafè amb llet i ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "el pa",
@@ -1973,6 +2102,7 @@
       "english" : "sugar",
       "freqRank" : 2826,
       "gender" : "m",
+      "gridAnswer" : "SUCRE",
       "hidden" : false,
       "hint" : "uhl SOO-kruh",
       "hook" : "Sucrose: sugar.",
@@ -1989,6 +2119,7 @@
 
       ],
       "catalan" : "la sal",
+      "clueCa" : "El sucre i la ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "la llet",
@@ -2001,6 +2132,7 @@
       "english" : "salt",
       "freqRank" : 2825,
       "gender" : "f",
+      "gridAnswer" : "SAL",
       "hidden" : false,
       "hint" : "luh SAL",
       "hook" : "Salt without the t.",
@@ -2017,6 +2149,7 @@
 
       ],
       "catalan" : "el suc",
+      "clueCa" : "Un ___ de fruita",
       "deckDifficulty" : 4,
       "distractors" : [
         "el sopar",
@@ -2029,6 +2162,7 @@
       "english" : "juice",
       "freqRank" : 6597,
       "gender" : "m",
+      "gridAnswer" : "SUC",
       "hidden" : false,
       "hint" : "uhl SOOK",
       "hook" : "You suck juice through a straw.",
@@ -2045,6 +2179,7 @@
 
       ],
       "catalan" : "la llet",
+      "clueCa" : "Cafè amb ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "la xocolata",
@@ -2057,6 +2192,7 @@
       "english" : "milk",
       "freqRank" : 1687,
       "gender" : "f",
+      "gridAnswer" : "LLET",
       "hidden" : false,
       "hint" : "luh LYAYT",
       "hook" : "Lactic, latte: milk words.",
@@ -2101,6 +2237,7 @@
 
       ],
       "catalan" : "el dinar",
+      "clueCa" : "Esmorzar, ___ i sopar",
       "deckDifficulty" : 4,
       "distractors" : [
         "el sopar",
@@ -2113,6 +2250,7 @@
       "english" : "lunch",
       "freqRank" : 1653,
       "gender" : "m",
+      "gridAnswer" : "DINAR",
       "hidden" : false,
       "hint" : "uhl dee-NAH",
       "hook" : "Looks like dinner, but it is lunch.",
@@ -2130,6 +2268,7 @@
 
       ],
       "catalan" : "el formatge",
+      "clueCa" : "Pa, vi i ___",
       "deckDifficulty" : 5,
       "distractors" : [
         "el sopar",
@@ -2142,6 +2281,7 @@
       "english" : "cheese",
       "freqRank" : 2978,
       "gender" : "m",
+      "gridAnswer" : "FORMATGE",
       "hidden" : false,
       "hint" : "uhl foor-MAD-zhuh",
       "hook" : "Fromage in French, with the letters shuffled.",
@@ -2158,6 +2298,7 @@
 
       ],
       "catalan" : "Un cafè amb llet",
+      "clueCa" : "Esmorzar: ___ i pa",
       "deckDifficulty" : 6,
       "distractors" : [
         "El compte, si us plau",
@@ -2168,6 +2309,7 @@
         "Un tallat"
       ],
       "english" : "A white coffee",
+      "gridAnswer" : "UNCAFÈAMBLLET",
       "hidden" : false,
       "hint" : "oon kuh-FEH uhm LYET",
       "hook" : "Amb = with. Coffee with milk.",
@@ -2238,6 +2380,7 @@
 
       ],
       "catalan" : "què",
+      "clueCa" : "___ tal?",
       "deckDifficulty" : 2,
       "distractors" : [
         "qui",
@@ -2249,6 +2392,7 @@
       ],
       "english" : "what",
       "freqRank" : 59,
+      "gridAnswer" : "QUÈ",
       "hidden" : false,
       "hint" : "KEH",
       "id" : "L05-02",
@@ -2265,6 +2409,7 @@
 
       ],
       "catalan" : "com",
+      "clueCa" : "___ et dius?",
       "deckDifficulty" : 2,
       "distractors" : [
         "on",
@@ -2276,6 +2421,7 @@
       ],
       "english" : "how",
       "freqRank" : 23,
+      "gridAnswer" : "COM",
       "hidden" : false,
       "hint" : "KOM",
       "hook" : "How come? Com.",
@@ -2292,6 +2438,7 @@
 
       ],
       "catalan" : "per què",
+      "clueCa" : "___ no hi ha cafè?",
       "deckDifficulty" : 2,
       "distractors" : [
         "quant",
@@ -2303,6 +2450,7 @@
       ],
       "english" : "why",
       "freqRank" : 59,
+      "gridAnswer" : "PERQUÈ",
       "hidden" : false,
       "hint" : "puhr KEH",
       "hook" : "Per què = for what: why.",
@@ -2320,6 +2468,7 @@
 
       ],
       "catalan" : "entre",
+      "clueCa" : "___ el pare i la mare",
       "deckDifficulty" : 2,
       "distractors" : [
         "darrere",
@@ -2331,6 +2480,7 @@
       ],
       "english" : "between",
       "freqRank" : 55,
+      "gridAnswer" : "ENTRE",
       "hidden" : false,
       "hint" : "EN-truh",
       "hook" : "Entre nous: between us.",
@@ -2347,6 +2497,7 @@
         "davant de"
       ],
       "catalan" : "davant",
+      "clueCa" : "No és darrere",
       "deckDifficulty" : 2,
       "distractors" : [
         "al costat de",
@@ -2358,6 +2509,7 @@
       ],
       "english" : "in front of",
       "freqRank" : 182,
+      "gridAnswer" : "DAVANT",
       "hidden" : false,
       "hint" : "duh-BAN",
       "hook" : "Avant-garde: out in front.",
@@ -2376,6 +2528,7 @@
         "a sobre de"
       ],
       "catalan" : "sobre",
+      "clueCa" : "No és sota",
       "deckDifficulty" : 2,
       "distractors" : [
         "al costat de",
@@ -2387,6 +2540,7 @@
       ],
       "english" : "on (on top of)",
       "freqRank" : 52,
+      "gridAnswer" : "SOBRE",
       "hidden" : false,
       "hint" : "SOH-bruh",
       "id" : "L05-15",
@@ -2402,6 +2556,7 @@
         "al costat"
       ],
       "catalan" : "al costat de",
+      "clueCa" : "Aquí, ___ la mare",
       "deckDifficulty" : 2,
       "distractors" : [
         "sota",
@@ -2413,6 +2568,7 @@
       ],
       "english" : "next to",
       "freqRank" : 317,
+      "gridAnswer" : "ALCOSTATDE",
       "hidden" : false,
       "hint" : "uhl koos-TAT duh",
       "hook" : "Costat means side, like the coast of the land.",
@@ -2429,6 +2585,7 @@
 
       ],
       "catalan" : "qui",
+      "clueCa" : "___ és ell?",
       "deckDifficulty" : 3,
       "distractors" : [
         "què",
@@ -2440,6 +2597,7 @@
       ],
       "english" : "who",
       "freqRank" : 91,
+      "gridAnswer" : "QUI",
       "hidden" : false,
       "hint" : "KEE",
       "hook" : "Who has the key? Qui sounds like key.",
@@ -2456,6 +2614,7 @@
 
       ],
       "catalan" : "aquí",
+      "clueCa" : "___ o allà?",
       "deckDifficulty" : 3,
       "distractors" : [
         "allà",
@@ -2467,6 +2626,7 @@
       ],
       "english" : "here",
       "freqRank" : 126,
+      "gridAnswer" : "AQUÍ",
       "hidden" : false,
       "hint" : "uh-KEE",
       "hook" : "Here's a key: aquí.",
@@ -2483,6 +2643,7 @@
 
       ],
       "catalan" : "On és...?",
+      "clueCa" : "___ la mare?",
       "deckDifficulty" : 3,
       "distractors" : [
         "Hi ha...?",
@@ -2493,6 +2654,7 @@
 
       ],
       "english" : "Where is...?",
+      "gridAnswer" : "ONÉS",
       "hidden" : false,
       "hint" : "oh-NAYS",
       "hook" : "On = where. És = is.",
@@ -2509,6 +2671,7 @@
 
       ],
       "catalan" : "quan",
+      "clueCa" : "___ és el dinar?",
       "deckDifficulty" : 3,
       "distractors" : [
         "com",
@@ -2520,6 +2683,7 @@
       ],
       "english" : "when",
       "freqRank" : 53,
+      "gridAnswer" : "QUAN",
       "hidden" : false,
       "hint" : "KWAN",
       "id" : "L05-08",
@@ -2536,6 +2700,7 @@
 
       ],
       "catalan" : "sota",
+      "clueCa" : "Sobre o ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "sobre",
@@ -2547,6 +2712,7 @@
       ],
       "english" : "under",
       "freqRank" : 218,
+      "gridAnswer" : "SOTA",
       "hidden" : false,
       "hint" : "SOH-tuh",
       "id" : "L05-16",
@@ -2562,6 +2728,7 @@
         "darrere de"
       ],
       "catalan" : "darrere",
+      "clueCa" : "Davant o ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "sota",
@@ -2573,6 +2740,7 @@
       ],
       "english" : "behind",
       "freqRank" : 1039,
+      "gridAnswer" : "DARRERE",
       "hidden" : false,
       "hint" : "duh-RREH-ruh",
       "id" : "L05-19",
@@ -2588,6 +2756,7 @@
         "quina"
       ],
       "catalan" : "quin",
+      "clueCa" : "___ és el teu nom?",
       "deckDifficulty" : 4,
       "distractors" : [
         "on",
@@ -2599,6 +2768,7 @@
       ],
       "english" : "which",
       "freqRank" : 322,
+      "gridAnswer" : "QUIN",
       "hidden" : false,
       "hint" : "KEEN",
       "id" : "L05-11",
@@ -2615,6 +2785,7 @@
         "quanta"
       ],
       "catalan" : "quant",
+      "clueCa" : "___ val el cafè?",
       "deckDifficulty" : 4,
       "distractors" : [
         "com",
@@ -2626,6 +2797,7 @@
       ],
       "english" : "how much",
       "freqRank" : 1097,
+      "gridAnswer" : "QUANT",
       "hidden" : false,
       "hint" : "KWAN",
       "hook" : "Quantity: how much.",
@@ -2643,6 +2815,7 @@
 
       ],
       "catalan" : "Hi ha...?",
+      "clueCa" : "___ aigua?",
       "deckDifficulty" : 5,
       "distractors" : [
         "No hi ha...",
@@ -2653,6 +2826,7 @@
 
       ],
       "english" : "Is there...?",
+      "gridAnswer" : "HIHA",
       "hidden" : false,
       "hint" : "YAH",
       "id" : "L05-06",
@@ -2669,6 +2843,7 @@
         "allí"
       ],
       "catalan" : "allà",
+      "clueCa" : "Allí, no aquí",
       "deckDifficulty" : 5,
       "distractors" : [
         "quant",
@@ -2680,6 +2855,7 @@
       ],
       "english" : "there",
       "freqRank" : 625,
+      "gridAnswer" : "ALLÀ",
       "hidden" : false,
       "hint" : "uh-LYAH",
       "id" : "L05-10",
@@ -2696,6 +2872,7 @@
         "On és el bany?"
       ],
       "catalan" : "On és el lavabo?",
+      "clueCa" : "On és el bany?",
       "deckDifficulty" : 5,
       "distractors" : [
         "No hi ha...",
@@ -2706,6 +2883,7 @@
 
       ],
       "english" : "Where's the toilet?",
+      "gridAnswer" : "ONÉSELLAVABO",
       "hidden" : false,
       "hint" : "oh-NAYS uhl luh-BAH-boo",
       "hook" : "Lavabo, like lavatory.",
@@ -2722,6 +2900,7 @@
 
       ],
       "catalan" : "No hi ha...",
+      "clueCa" : "Ho sento, ___ llet",
       "deckDifficulty" : 5,
       "distractors" : [
         "On és...?",
@@ -2732,6 +2911,7 @@
 
       ],
       "english" : "There's no...",
+      "gridAnswer" : "NOHIHA",
       "hidden" : false,
       "hint" : "no YAH",
       "id" : "L05-18",
@@ -2784,6 +2964,7 @@
       ],
       "english" : "Catalan (nationality)",
       "freqRank" : 201,
+      "gridAnswer" : "CATALÀ",
       "hidden" : false,
       "hint" : "kuh-tuh-LAH",
       "id" : "L06-07",
@@ -2811,6 +2992,7 @@
       ],
       "english" : "English (nationality)",
       "freqRank" : 526,
+      "gridAnswer" : "ANGLÈS",
       "hidden" : false,
       "hint" : "uhng-GLESS",
       "hook" : "Angles: the people who gave England its name.",
@@ -2840,6 +3022,7 @@
       ],
       "english" : "American",
       "freqRank" : 1505,
+      "gridAnswer" : "AMERICÀ",
       "hidden" : false,
       "hint" : "uh-muh-ree-KAH",
       "id" : "L06-08",
@@ -2868,6 +3051,7 @@
       "english" : "Catalonia",
       "freqRank" : 106,
       "gender" : "f",
+      "gridAnswer" : "CATALUNYA",
       "hidden" : false,
       "hint" : "kuh-tuh-LOO-nyuh",
       "id" : "L06-12",
@@ -2884,6 +3068,7 @@
 
       ],
       "catalan" : "Soc de...",
+      "clueCa" : "___ Catalunya",
       "deckDifficulty" : 3,
       "distractors" : [
         "D'on ets?",
@@ -2894,6 +3079,7 @@
 
       ],
       "english" : "I'm from...",
+      "gridAnswer" : "SOCDE",
       "hidden" : false,
       "hint" : "SOK duh",
       "hook" : "Soc = I am. De = from.",
@@ -2910,6 +3096,7 @@
 
       ],
       "catalan" : "però",
+      "clueCa" : "Gràcies, ___ no",
       "deckDifficulty" : 4,
       "distractors" : [
         "i",
@@ -2921,6 +3108,7 @@
       ],
       "english" : "but",
       "freqRank" : 32,
+      "gridAnswer" : "PERÒ",
       "hidden" : false,
       "hint" : "puh-ROH",
       "id" : "L06-02",
@@ -2936,6 +3124,7 @@
 
       ],
       "catalan" : "vosaltres",
+      "clueCa" : "Tu i ell",
       "deckDifficulty" : 4,
       "distractors" : [
         "elles",
@@ -2947,6 +3136,7 @@
       ],
       "english" : "you (plural)",
       "freqRank" : 601,
+      "gridAnswer" : "VOSALTRES",
       "hidden" : false,
       "hint" : "boo-ZAL-truhs",
       "hook" : "Like nosaltres, with a v: you others.",
@@ -2975,6 +3165,7 @@
       ],
       "english" : "Irish",
       "freqRank" : 7938,
+      "gridAnswer" : "IRLANDÈS",
       "hidden" : false,
       "hint" : "eer-luhn-DESS",
       "hook" : "Irlanda + -ès: Irish.",
@@ -3003,6 +3194,7 @@
       ],
       "english" : "Scottish",
       "freqRank" : 12103,
+      "gridAnswer" : "ESCOCÈS",
       "hidden" : false,
       "hint" : "uhs-koo-SESS",
       "hook" : "Escòcia + -ès: Scottish.",
@@ -3032,6 +3224,7 @@
       "english" : "England",
       "freqRank" : 2213,
       "gender" : "f",
+      "gridAnswer" : "ANGLATERRA",
       "hidden" : false,
       "hint" : "uhng-gluh-TEH-rruh",
       "hook" : "Land of the Angles: terra means land.",
@@ -3049,6 +3242,7 @@
 
       ],
       "catalan" : "som",
+      "clueCa" : "Nosaltres ___ de Catalunya",
       "deckDifficulty" : 4,
       "distractors" : [
         "soc",
@@ -3060,6 +3254,7 @@
       ],
       "english" : "we are",
       "freqRank" : 190,
+      "gridAnswer" : "SOM",
       "hidden" : false,
       "hint" : "SOM",
       "hook" : "We are some: som.",
@@ -3076,6 +3271,7 @@
 
       ],
       "catalan" : "D'on ets?",
+      "clueCa" : "___? Soc d'Anglaterra",
       "deckDifficulty" : 4,
       "distractors" : [
         "Soc de...",
@@ -3086,6 +3282,7 @@
 
       ],
       "english" : "Where are you from?",
+      "gridAnswer" : "DONETS",
       "hidden" : false,
       "hint" : "DON ETS",
       "hook" : "D'on = from where. Ets = you are.",
@@ -3103,6 +3300,7 @@
 
       ],
       "catalan" : "ells",
+      "clueCa" : "Ell i ella",
       "deckDifficulty" : 5,
       "distractors" : [
         "vosaltres",
@@ -3114,6 +3312,7 @@
       ],
       "english" : "they (men or mixed)",
       "freqRank" : 194,
+      "gridAnswer" : "ELLS",
       "hidden" : false,
       "hint" : "AYLYS",
       "hook" : "Ell plus s: more than one he.",
@@ -3130,6 +3329,7 @@
 
       ],
       "catalan" : "elles",
+      "clueCa" : "___ són germanes",
       "deckDifficulty" : 5,
       "distractors" : [
         "vosaltres",
@@ -3141,6 +3341,7 @@
       ],
       "english" : "they (women)",
       "freqRank" : 993,
+      "gridAnswer" : "ELLES",
       "hidden" : false,
       "hint" : "AY-lyuhs",
       "hook" : "Ella plus s.",
@@ -3157,6 +3358,7 @@
 
       ],
       "catalan" : "són",
+      "clueCa" : "Ells ___ escocesos",
       "deckDifficulty" : 5,
       "distractors" : [
         "ets",
@@ -3168,6 +3370,7 @@
       ],
       "english" : "they are",
       "freqRank" : 46,
+      "gridAnswer" : "SÓN",
       "hidden" : false,
       "hint" : "SON",
       "id" : "L06-19",
@@ -3184,6 +3387,7 @@
 
       ],
       "catalan" : "soc",
+      "clueCa" : "Jo ___ anglès",
       "deckDifficulty" : 6,
       "distractors" : [
         "sou",
@@ -3195,6 +3399,7 @@
       ],
       "english" : "I am",
       "freqRank" : 1809,
+      "gridAnswer" : "SOC",
       "hidden" : false,
       "hint" : "SOK",
       "id" : "L06-13",
@@ -3211,6 +3416,7 @@
 
       ],
       "catalan" : "ets",
+      "clueCa" : "Tu ___ escocès?",
       "deckDifficulty" : 6,
       "distractors" : [
         "soc",
@@ -3222,6 +3428,7 @@
       ],
       "english" : "you are",
       "freqRank" : 529,
+      "gridAnswer" : "ETS",
       "hidden" : false,
       "hint" : "ETS",
       "id" : "L06-15",
@@ -3265,6 +3472,7 @@
 
       ],
       "catalan" : "sou",
+      "clueCa" : "Vosaltres ___ americans",
       "deckDifficulty" : 6,
       "distractors" : [
         "soc",
@@ -3276,6 +3484,7 @@
       ],
       "english" : "you are (plural)",
       "freqRank" : 706,
+      "gridAnswer" : "SOU",
       "hidden" : false,
       "hint" : "SOH-oo",
       "id" : "L06-18",
@@ -3292,6 +3501,7 @@
 
       ],
       "catalan" : "gran",
+      "clueCa" : "No és petit",
       "deckDifficulty" : 2,
       "distractors" : [
         "ràpid",
@@ -3303,6 +3513,7 @@
       ],
       "english" : "big",
       "freqRank" : 70,
+      "gridAnswer" : "GRAN",
       "hidden" : false,
       "hint" : "GRAN",
       "hook" : "Grand: big.",
@@ -3320,6 +3531,7 @@
         "petita"
       ],
       "catalan" : "petit",
+      "clueCa" : "No és gran",
       "deckDifficulty" : 3,
       "distractors" : [
         "curt",
@@ -3331,6 +3543,7 @@
       ],
       "english" : "small",
       "freqRank" : 554,
+      "gridAnswer" : "PETIT",
       "hidden" : false,
       "hint" : "puh-TEET",
       "hook" : "Petite: small.",
@@ -3376,6 +3589,7 @@
 
       ],
       "catalan" : "aquest",
+      "clueCa" : "___ formatge és bo",
       "deckDifficulty" : 3,
       "distractors" : [
         "aquella",
@@ -3387,6 +3601,7 @@
       ],
       "english" : "this (masculine)",
       "freqRank" : 30,
+      "gridAnswer" : "AQUEST",
       "hidden" : false,
       "hint" : "uh-KET",
       "id" : "L07-09",
@@ -3403,6 +3618,7 @@
 
       ],
       "catalan" : "aquesta",
+      "clueCa" : "___ cervesa és bona",
       "deckDifficulty" : 3,
       "distractors" : [
         "aquella",
@@ -3414,6 +3630,7 @@
       ],
       "english" : "this (feminine)",
       "freqRank" : 36,
+      "gridAnswer" : "AQUESTA",
       "hidden" : false,
       "hint" : "uh-KES-tuh",
       "hook" : "Aquest plus -a.",
@@ -3431,6 +3648,7 @@
 
       ],
       "catalan" : "això",
+      "clueCa" : "Què és ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "allò",
@@ -3442,6 +3660,7 @@
       ],
       "english" : "this (thing, idea)",
       "freqRank" : 50,
+      "gridAnswer" : "AIXÒ",
       "hidden" : false,
       "hint" : "uh-SHOH",
       "id" : "L07-11",
@@ -3458,6 +3677,7 @@
         "plena"
       ],
       "catalan" : "ple",
+      "clueCa" : "No és buit",
       "deckDifficulty" : 3,
       "distractors" : [
         "curt",
@@ -3469,6 +3689,7 @@
       ],
       "english" : "full",
       "freqRank" : 731,
+      "gridAnswer" : "PLE",
       "hidden" : false,
       "hint" : "PLAY",
       "hook" : "Plenty: full.",
@@ -3487,6 +3708,7 @@
         "veloç"
       ],
       "catalan" : "ràpid",
+      "clueCa" : "No és lent",
       "deckDifficulty" : 4,
       "distractors" : [
         "dolent",
@@ -3498,6 +3720,7 @@
       ],
       "english" : "fast",
       "freqRank" : 1532,
+      "gridAnswer" : "RÀPID",
       "hidden" : false,
       "hint" : "RAH-peet",
       "hook" : "Rapid: fast. Like this app.",
@@ -3516,6 +3739,7 @@
         "maca"
       ],
       "catalan" : "bonic",
+      "clueCa" : "Maco",
       "deckDifficulty" : 4,
       "distractors" : [
         "gran",
@@ -3527,6 +3751,7 @@
       ],
       "english" : "pretty",
       "freqRank" : 1875,
+      "gridAnswer" : "BONIC",
       "hidden" : false,
       "hint" : "boo-NEEK",
       "hook" : "Bonny: pretty.",
@@ -3544,6 +3769,7 @@
         "llarga"
       ],
       "catalan" : "llarg",
+      "clueCa" : "No és curt",
       "deckDifficulty" : 4,
       "distractors" : [
         "ple",
@@ -3555,6 +3781,7 @@
       ],
       "english" : "long",
       "freqRank" : 460,
+      "gridAnswer" : "LLARG",
       "hidden" : false,
       "hint" : "LYARK",
       "hook" : "Looks like large, but means long.",
@@ -3572,6 +3799,7 @@
         "curta"
       ],
       "catalan" : "curt",
+      "clueCa" : "No és llarg",
       "deckDifficulty" : 4,
       "distractors" : [
         "bo",
@@ -3583,6 +3811,7 @@
       ],
       "english" : "short (in length)",
       "freqRank" : 1789,
+      "gridAnswer" : "CURT",
       "hidden" : false,
       "hint" : "KOORT",
       "hook" : "A curt reply is a short one.",
@@ -3600,6 +3829,7 @@
 
       ],
       "catalan" : "Què és això?",
+      "clueCa" : "___? És xocolata",
       "deckDifficulty" : 4,
       "distractors" : [
         "No hi ha...",
@@ -3610,6 +3840,7 @@
 
       ],
       "english" : "What's this?",
+      "gridAnswer" : "QUÈÉSAIXÒ",
       "hidden" : false,
       "hint" : "KEH AYZ uh-SHOH",
       "hook" : "Què = what. És = is. Això = this.",
@@ -3626,6 +3857,7 @@
 
       ],
       "catalan" : "aquell",
+      "clueCa" : "___ home d'allà",
       "deckDifficulty" : 4,
       "distractors" : [
         "aquesta",
@@ -3637,6 +3869,7 @@
       ],
       "english" : "that (masculine)",
       "freqRank" : 452,
+      "gridAnswer" : "AQUELL",
       "hidden" : false,
       "hint" : "uh-KAYLY",
       "id" : "L07-18",
@@ -3653,6 +3886,7 @@
 
       ],
       "catalan" : "allò",
+      "clueCa" : "Això aquí, ___ allà",
       "deckDifficulty" : 4,
       "distractors" : [
         "això",
@@ -3664,6 +3898,7 @@
       ],
       "english" : "that (thing, idea)",
       "freqRank" : 469,
+      "gridAnswer" : "ALLÒ",
       "hidden" : false,
       "hint" : "uh-LYOH",
       "id" : "L07-20",
@@ -3680,6 +3915,7 @@
         "dolenta"
       ],
       "catalan" : "dolent",
+      "clueCa" : "No és bo",
       "deckDifficulty" : 5,
       "distractors" : [
         "bonic",
@@ -3691,6 +3927,7 @@
       ],
       "english" : "bad",
       "freqRank" : 2969,
+      "gridAnswer" : "DOLENT",
       "hidden" : false,
       "hint" : "doo-LEN",
       "hook" : "Dolent shares a root with dolour, pain.",
@@ -3707,6 +3944,7 @@
         "lenta"
       ],
       "catalan" : "lent",
+      "clueCa" : "No és ràpid",
       "deckDifficulty" : 5,
       "distractors" : [
         "llarg",
@@ -3718,6 +3956,7 @@
       ],
       "english" : "slow",
       "freqRank" : 3504,
+      "gridAnswer" : "LENT",
       "hidden" : false,
       "hint" : "LEN",
       "id" : "L07-14",
@@ -3733,6 +3972,7 @@
         "buida"
       ],
       "catalan" : "buit",
+      "clueCa" : "No és ple",
       "deckDifficulty" : 5,
       "distractors" : [
         "llarg",
@@ -3744,6 +3984,7 @@
       ],
       "english" : "empty",
       "freqRank" : 2738,
+      "gridAnswer" : "BUIT",
       "hidden" : false,
       "hint" : "BOOYT",
       "id" : "L07-16",
@@ -3760,6 +4001,7 @@
 
       ],
       "catalan" : "aquella",
+      "clueCa" : "___ dona d'allà",
       "deckDifficulty" : 5,
       "distractors" : [
         "aquesta",
@@ -3771,6 +4013,7 @@
       ],
       "english" : "that (feminine)",
       "freqRank" : 885,
+      "gridAnswer" : "AQUELLA",
       "hidden" : false,
       "hint" : "uh-KAY-lyuh",
       "hook" : "Aquell plus -a.",
@@ -3787,6 +4030,7 @@
         "lletja"
       ],
       "catalan" : "lleig",
+      "clueCa" : "No és bonic",
       "deckDifficulty" : 6,
       "distractors" : [
         "buit",
@@ -3798,6 +4042,7 @@
       ],
       "english" : "ugly",
       "freqRank" : 7945,
+      "gridAnswer" : "LLEIG",
       "hidden" : false,
       "hint" : "LYAYCH",
       "id" : "L07-17",
@@ -3814,6 +4059,7 @@
         "vella"
       ],
       "catalan" : "vell",
+      "clueCa" : "No és nou",
       "deckDifficulty" : 7,
       "distractors" : [
         "ple",
@@ -3825,6 +4071,7 @@
       ],
       "english" : "old",
       "freqRank" : 1576,
+      "gridAnswer" : "VELL",
       "hidden" : false,
       "hint" : "BAYLY",
       "id" : "L07-13",
@@ -3841,6 +4088,7 @@
 
       ],
       "catalan" : "vint",
+      "clueCa" : "Deu més deu",
       "deckDifficulty" : 3,
       "distractors" : [
         "noranta",
@@ -3852,6 +4100,7 @@
       ],
       "english" : "twenty",
       "freqRank" : 1388,
+      "gridAnswer" : "VINT",
       "hidden" : false,
       "hint" : "BEEN",
       "id" : "L08-01",
@@ -3868,6 +4117,7 @@
 
       ],
       "catalan" : "cent",
+      "clueCa" : "Cinquanta més cinquanta",
       "deckDifficulty" : 3,
       "distractors" : [
         "seixanta",
@@ -3879,6 +4129,7 @@
       ],
       "english" : "a hundred",
       "freqRank" : 1171,
+      "gridAnswer" : "CENT",
       "hidden" : false,
       "hint" : "SEN",
       "hook" : "A century is a hundred years.",
@@ -3896,6 +4147,7 @@
 
       ],
       "catalan" : "trenta",
+      "clueCa" : "Vint més deu",
       "deckDifficulty" : 3,
       "distractors" : [
         "seixanta",
@@ -3907,6 +4159,7 @@
       ],
       "english" : "thirty",
       "freqRank" : 2362,
+      "gridAnswer" : "TRENTA",
       "hidden" : false,
       "hint" : "TREN-tuh",
       "hook" : "Tres, trenta: three, thirty.",
@@ -3923,6 +4176,7 @@
 
       ],
       "catalan" : "cinquanta",
+      "clueCa" : "Vint més trenta",
       "deckDifficulty" : 3,
       "distractors" : [
         "vint",
@@ -3934,6 +4188,7 @@
       ],
       "english" : "fifty",
       "freqRank" : 3091,
+      "gridAnswer" : "CINQUANTA",
       "hidden" : false,
       "hint" : "seeng-KWAN-tuh",
       "hook" : "Cinc, cinquanta: five, fifty.",
@@ -3950,6 +4205,7 @@
 
       ],
       "catalan" : "vuitanta",
+      "clueCa" : "Quaranta més quaranta",
       "deckDifficulty" : 3,
       "distractors" : [
         "quinze",
@@ -3961,6 +4217,7 @@
       ],
       "english" : "eighty",
       "freqRank" : 6185,
+      "gridAnswer" : "VUITANTA",
       "hidden" : false,
       "hint" : "booy-TAN-tuh",
       "hook" : "Vuit, vuitanta: eight, eighty.",
@@ -3977,6 +4234,7 @@
 
       ],
       "catalan" : "noranta",
+      "clueCa" : "Cent menys deu",
       "deckDifficulty" : 3,
       "distractors" : [
         "quinze",
@@ -3988,6 +4246,7 @@
       ],
       "english" : "ninety",
       "freqRank" : 6149,
+      "gridAnswer" : "NORANTA",
       "hidden" : false,
       "hint" : "noo-RAN-tuh",
       "id" : "L08-09",
@@ -4003,6 +4262,7 @@
 
       ],
       "catalan" : "onze",
+      "clueCa" : "Deu més un",
       "deckDifficulty" : 3,
       "distractors" : [
         "quaranta",
@@ -4014,6 +4274,7 @@
       ],
       "english" : "eleven",
       "freqRank" : 2408,
+      "gridAnswer" : "ONZE",
       "hidden" : false,
       "hint" : "ON-zuh",
       "id" : "L08-10",
@@ -4029,6 +4290,7 @@
 
       ],
       "catalan" : "quaranta",
+      "clueCa" : "Vint més vint",
       "deckDifficulty" : 4,
       "distractors" : [
         "vint",
@@ -4040,6 +4302,7 @@
       ],
       "english" : "forty",
       "freqRank" : 3446,
+      "gridAnswer" : "QUARANTA",
       "hidden" : false,
       "hint" : "kwuh-RAN-tuh",
       "hook" : "Quarantine once lasted forty days.",
@@ -4056,6 +4319,7 @@
 
       ],
       "catalan" : "setanta",
+      "clueCa" : "Seixanta més deu",
       "deckDifficulty" : 4,
       "distractors" : [
         "quaranta",
@@ -4067,6 +4331,7 @@
       ],
       "english" : "seventy",
       "freqRank" : 4596,
+      "gridAnswer" : "SETANTA",
       "hidden" : false,
       "hint" : "suh-TAN-tuh",
       "hook" : "Set, setanta: seven, seventy.",
@@ -4083,6 +4348,7 @@
 
       ],
       "catalan" : "quinze",
+      "clueCa" : "Deu més cinc",
       "deckDifficulty" : 4,
       "distractors" : [
         "vuitanta",
@@ -4094,6 +4360,7 @@
       ],
       "english" : "fifteen",
       "freqRank" : 2879,
+      "gridAnswer" : "QUINZE",
       "hidden" : false,
       "hint" : "KEEN-zuh",
       "id" : "L08-11",
@@ -4109,6 +4376,7 @@
 
       ],
       "catalan" : "tenen",
+      "clueCa" : "Ells ___ vint anys",
       "deckDifficulty" : 4,
       "distractors" : [
         "tenim",
@@ -4120,6 +4388,7 @@
       ],
       "english" : "they have",
       "freqRank" : 169,
+      "gridAnswer" : "TENEN",
       "hidden" : false,
       "hint" : "TEH-nuhn",
       "id" : "L08-17",
@@ -4145,6 +4414,7 @@
 
       ],
       "english" : "I have a brother",
+      "gridAnswer" : "TINCUNGERMÀ",
       "hidden" : false,
       "hint" : "TEEN-goon zhuhr-MAH",
       "hook" : "Tinc = I have. Germà = brother.",
@@ -4198,6 +4468,7 @@
 
       ],
       "english" : "I'm twenty",
+      "gridAnswer" : "TINCVINTANYS",
       "hidden" : false,
       "hint" : "TEENG been-TAHnys",
       "hook" : "Literally 'I have twenty years'.",
@@ -4214,6 +4485,7 @@
 
       ],
       "catalan" : "seixanta",
+      "clueCa" : "Trenta més trenta",
       "deckDifficulty" : 5,
       "distractors" : [
         "vint",
@@ -4225,6 +4497,7 @@
       ],
       "english" : "sixty",
       "freqRank" : 5149,
+      "gridAnswer" : "SEIXANTA",
       "hidden" : false,
       "hint" : "suh-SHAN-tuh",
       "hook" : "Sis, seixanta: six, sixty.",
@@ -4241,6 +4514,7 @@
 
       ],
       "catalan" : "tinc",
+      "clueCa" : "Jo ___ cinc euros",
       "deckDifficulty" : 5,
       "distractors" : [
         "teniu",
@@ -4252,6 +4526,7 @@
       ],
       "english" : "I have",
       "freqRank" : 283,
+      "gridAnswer" : "TINC",
       "hidden" : false,
       "hint" : "TEENG",
       "id" : "L08-12",
@@ -4295,6 +4570,7 @@
 
       ],
       "catalan" : "tenim",
+      "clueCa" : "Nosaltres ___ dos fills",
       "deckDifficulty" : 5,
       "distractors" : [
         "té",
@@ -4306,6 +4582,7 @@
       ],
       "english" : "we have",
       "freqRank" : 159,
+      "gridAnswer" : "TENIM",
       "hidden" : false,
       "hint" : "tuh-NEEM",
       "id" : "L08-15",
@@ -4321,6 +4598,7 @@
 
       ],
       "catalan" : "tens",
+      "clueCa" : "Quants anys ___?",
       "deckDifficulty" : 6,
       "distractors" : [
         "tenim",
@@ -4332,6 +4610,7 @@
       ],
       "english" : "you have",
       "freqRank" : 508,
+      "gridAnswer" : "TENS",
       "hidden" : false,
       "hint" : "TENS",
       "id" : "L08-13",
@@ -4348,6 +4627,7 @@
 
       ],
       "catalan" : "teniu",
+      "clueCa" : "Vosaltres ___ fills?",
       "deckDifficulty" : 6,
       "distractors" : [
         "tenen",
@@ -4359,6 +4639,7 @@
       ],
       "english" : "you have (plural)",
       "freqRank" : 640,
+      "gridAnswer" : "TENIU",
       "hidden" : false,
       "hint" : "tuh-NEE-oo",
       "id" : "L08-16",
@@ -4375,6 +4656,7 @@
 
       ],
       "catalan" : "el meu",
+      "clueCa" : "El ___ llibre, no el teu",
       "deckDifficulty" : 2,
       "distractors" : [
         "la seva",
@@ -4386,6 +4668,7 @@
       ],
       "english" : "my (masculine)",
       "freqRank" : 170,
+      "gridAnswer" : "MEU",
       "hidden" : false,
       "hint" : "uhl MEH-oo",
       "id" : "L09-09",
@@ -4402,6 +4685,7 @@
 
       ],
       "catalan" : "el seu",
+      "clueCa" : "Ella i el ___ fill",
       "deckDifficulty" : 2,
       "distractors" : [
         "el nostre",
@@ -4413,6 +4697,7 @@
       ],
       "english" : "his / her (masculine)",
       "freqRank" : 35,
+      "gridAnswer" : "SEU",
       "hidden" : false,
       "hint" : "uhl SEH-oo",
       "id" : "L09-13",
@@ -4429,6 +4714,7 @@
         "el telèfon mòbil"
       ],
       "catalan" : "el mòbil",
+      "clueCa" : "Un telèfon a la bossa",
       "deckDifficulty" : 3,
       "distractors" : [
         "el pis",
@@ -4441,6 +4727,7 @@
       "english" : "mobile phone",
       "freqRank" : 1156,
       "gender" : "m",
+      "gridAnswer" : "MÒBIL",
       "hidden" : false,
       "hint" : "uhl MOH-beel",
       "hook" : "Mobile: el mòbil.",
@@ -4457,6 +4744,7 @@
 
       ],
       "catalan" : "el llibre",
+      "clueCa" : "Un ___ en català",
       "deckDifficulty" : 3,
       "distractors" : [
         "el pis",
@@ -4469,6 +4757,7 @@
       "english" : "book",
       "freqRank" : 345,
       "gender" : "m",
+      "gridAnswer" : "LLIBRE",
       "hidden" : false,
       "hint" : "uhl LYEE-bruh",
       "hook" : "A library is full of llibres.",
@@ -4485,6 +4774,7 @@
 
       ],
       "catalan" : "el nom",
+      "clueCa" : "Quin és el teu ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "el mòbil",
@@ -4497,6 +4787,7 @@
       "english" : "name",
       "freqRank" : 197,
       "gender" : "m",
+      "gridAnswer" : "NOM",
       "hidden" : false,
       "hint" : "uhl NOM",
       "hook" : "Nominate, nominal: name.",
@@ -4513,6 +4804,7 @@
 
       ],
       "catalan" : "la clau",
+      "clueCa" : "La ___ del pis",
       "deckDifficulty" : 3,
       "distractors" : [
         "la bossa",
@@ -4525,6 +4817,7 @@
       "english" : "key",
       "freqRank" : 814,
       "gender" : "f",
+      "gridAnswer" : "CLAU",
       "hidden" : false,
       "hint" : "luh KLOW",
       "hook" : "Clavicle means little key.",
@@ -4541,6 +4834,7 @@
         "l'apartament"
       ],
       "catalan" : "el pis",
+      "clueCa" : "Un apartament",
       "deckDifficulty" : 3,
       "distractors" : [
         "el llibre",
@@ -4553,6 +4847,7 @@
       "english" : "flat",
       "freqRank" : 1356,
       "gender" : "m",
+      "gridAnswer" : "PIS",
       "hidden" : false,
       "hint" : "uhl PEES",
       "id" : "L09-06",
@@ -4569,6 +4864,7 @@
 
       ],
       "catalan" : "la meva",
+      "clueCa" : "Jo tinc la ___ bossa",
       "deckDifficulty" : 3,
       "distractors" : [
         "la vostra",
@@ -4580,6 +4876,7 @@
       ],
       "english" : "my (feminine)",
       "freqRank" : 247,
+      "gridAnswer" : "MEVA",
       "hidden" : false,
       "hint" : "luh MEH-buh",
       "id" : "L09-10",
@@ -4596,6 +4893,7 @@
 
       ],
       "catalan" : "la teva",
+      "clueCa" : "Tu tens la ___ clau",
       "deckDifficulty" : 3,
       "distractors" : [
         "la nostra",
@@ -4607,6 +4905,7 @@
       ],
       "english" : "your (feminine)",
       "freqRank" : 418,
+      "gridAnswer" : "TEVA",
       "hidden" : false,
       "hint" : "luh TEH-buh",
       "id" : "L09-12",
@@ -4623,6 +4922,7 @@
 
       ],
       "catalan" : "la seva",
+      "clueCa" : "Ella té la ___ cartera",
       "deckDifficulty" : 3,
       "distractors" : [
         "la nostra",
@@ -4634,6 +4934,7 @@
       ],
       "english" : "his / her (feminine)",
       "freqRank" : 42,
+      "gridAnswer" : "SEVA",
       "hidden" : false,
       "hint" : "luh SEH-buh",
       "id" : "L09-14",
@@ -4650,6 +4951,7 @@
 
       ],
       "catalan" : "la nostra",
+      "clueCa" : "Nosaltres tenim la ___ clau",
       "deckDifficulty" : 3,
       "distractors" : [
         "el seu",
@@ -4661,6 +4963,7 @@
       ],
       "english" : "our (feminine)",
       "freqRank" : 125,
+      "gridAnswer" : "NOSTRA",
       "hidden" : false,
       "hint" : "luh NOS-truh",
       "hook" : "Nostre plus -a.",
@@ -4677,6 +4980,7 @@
         "És meva"
       ],
       "catalan" : "És meu",
+      "clueCa" : "Aquest mòbil ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Aquest és el meu germà",
@@ -4687,6 +4991,7 @@
 
       ],
       "english" : "It's mine",
+      "gridAnswer" : "ÉSMEU",
       "hidden" : false,
       "hint" : "AYS MEH-oo",
       "id" : "L09-19",
@@ -4703,6 +5008,7 @@
 
       ],
       "catalan" : "l'adreça",
+      "clueCa" : "Quina és la teva ___?",
       "deckDifficulty" : 4,
       "distractors" : [
         "el llibre",
@@ -4715,6 +5021,7 @@
       "english" : "address",
       "freqRank" : 3013,
       "gender" : "f",
+      "gridAnswer" : "ADREÇA",
       "hidden" : false,
       "hint" : "luh-DREH-suh",
       "hook" : "Adreça and address share a root.",
@@ -4731,6 +5038,7 @@
 
       ],
       "catalan" : "la bossa",
+      "clueCa" : "La clau és a la ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "la clau",
@@ -4743,6 +5051,7 @@
       "english" : "bag",
       "freqRank" : 4699,
       "gender" : "f",
+      "gridAnswer" : "BOSSA",
       "hidden" : false,
       "hint" : "luh BOH-suh",
       "id" : "L09-07",
@@ -4759,6 +5068,7 @@
 
       ],
       "catalan" : "la cartera",
+      "clueCa" : "Els euros són a la ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "la clau",
@@ -4771,6 +5081,7 @@
       "english" : "wallet",
       "freqRank" : 7273,
       "gender" : "f",
+      "gridAnswer" : "CARTERA",
       "hidden" : false,
       "hint" : "luh kuhr-TAY-ruh",
       "hook" : "Where you keep your cards: la cartera.",
@@ -4788,6 +5099,7 @@
 
       ],
       "catalan" : "el teu",
+      "clueCa" : "Tu tens el ___ llibre",
       "deckDifficulty" : 4,
       "distractors" : [
         "el nostre",
@@ -4799,6 +5111,7 @@
       ],
       "english" : "your (masculine)",
       "freqRank" : 330,
+      "gridAnswer" : "TEU",
       "hidden" : false,
       "hint" : "uhl TEH-oo",
       "id" : "L09-11",
@@ -4815,6 +5128,7 @@
 
       ],
       "catalan" : "el nostre",
+      "clueCa" : "Nosaltres tenim el ___ apartament",
       "deckDifficulty" : 4,
       "distractors" : [
         "la vostra",
@@ -4826,6 +5140,7 @@
       ],
       "english" : "our (masculine)",
       "freqRank" : 131,
+      "gridAnswer" : "NOSTRE",
       "hidden" : false,
       "hint" : "uhl NOS-truh",
       "hook" : "Mare nostrum: our sea.",
@@ -4842,6 +5157,7 @@
 
       ],
       "catalan" : "la vostra",
+      "clueCa" : "Vosaltres teniu la ___ bossa",
       "deckDifficulty" : 4,
       "distractors" : [
         "el nostre",
@@ -4853,6 +5169,7 @@
       ],
       "english" : "your, plural (feminine)",
       "freqRank" : 903,
+      "gridAnswer" : "VOSTRA",
       "hidden" : false,
       "hint" : "luh BOS-truh",
       "id" : "L09-18",
@@ -4869,6 +5186,7 @@
 
       ],
       "catalan" : "el vostre",
+      "clueCa" : "Vosaltres teniu el ___ mòbil",
       "deckDifficulty" : 5,
       "distractors" : [
         "el seu",
@@ -4880,6 +5198,7 @@
       ],
       "english" : "your, plural (masculine)",
       "freqRank" : 904,
+      "gridAnswer" : "VOSTRE",
       "hidden" : false,
       "hint" : "uhl BOS-truh",
       "hook" : "Like nostre, with a v.",
@@ -4923,6 +5242,7 @@
 
       ],
       "catalan" : "la informació",
+      "clueCa" : "Tens ___ sobre el preu?",
       "deckDifficulty" : 1,
       "distractors" : [
         "la llengua",
@@ -4935,6 +5255,7 @@
       "english" : "information",
       "freqRank" : 205,
       "gender" : "f",
+      "gridAnswer" : "INFORMACIÓ",
       "hidden" : false,
       "hint" : "luh een-foor-muh-see-OH",
       "hook" : "Information: -ció is -tion.",
@@ -4978,6 +5299,7 @@
         "Un moment, si us plau"
       ],
       "catalan" : "Un moment",
+      "clueCa" : "Perdoni, ___, si us plau",
       "deckDifficulty" : 2,
       "distractors" : [
         "Parles anglès?",
@@ -4988,6 +5310,7 @@
 
       ],
       "english" : "One moment",
+      "gridAnswer" : "UNMOMENT",
       "hidden" : false,
       "hint" : "oon moo-MAYN",
       "hook" : "Moment: the same word.",
@@ -5004,6 +5327,7 @@
 
       ],
       "catalan" : "potser",
+      "clueCa" : "Entre el sí i el no",
       "deckDifficulty" : 2,
       "distractors" : [
         "així",
@@ -5015,6 +5339,7 @@
       ],
       "english" : "maybe",
       "freqRank" : 261,
+      "gridAnswer" : "POTSER",
       "hidden" : false,
       "hint" : "poot-SAY",
       "id" : "L10-15",
@@ -5030,6 +5355,7 @@
         "és clar"
       ],
       "catalan" : "clar",
+      "clueCa" : "És ___ que sí!",
       "deckDifficulty" : 3,
       "distractors" : [
         "exacte",
@@ -5041,6 +5367,7 @@
       ],
       "english" : "of course",
       "freqRank" : 245,
+      "gridAnswer" : "CLAR",
       "hidden" : false,
       "hint" : "KLA",
       "hook" : "It's clear: of course.",
@@ -5058,6 +5385,7 @@
 
       ],
       "catalan" : "la pregunta",
+      "clueCa" : "Vol una resposta",
       "deckDifficulty" : 3,
       "distractors" : [
         "la paraula",
@@ -5070,6 +5398,7 @@
       "english" : "question",
       "freqRank" : 703,
       "gender" : "f",
+      "gridAnswer" : "PREGUNTA",
       "hidden" : false,
       "hint" : "luh pruh-GOON-tuh",
       "id" : "L10-08",
@@ -5085,6 +5414,7 @@
 
       ],
       "catalan" : "la resposta",
+      "clueCa" : "El que dius a una pregunta",
       "deckDifficulty" : 3,
       "distractors" : [
         "la informació",
@@ -5097,6 +5427,7 @@
       "english" : "answer",
       "freqRank" : 588,
       "gender" : "f",
+      "gridAnswer" : "RESPOSTA",
       "hidden" : false,
       "hint" : "luh ruhs-POS-tuh",
       "hook" : "Response: la resposta.",
@@ -5113,6 +5444,7 @@
 
       ],
       "catalan" : "Parles anglès?",
+      "clueCa" : "___? Sí, soc americà",
       "deckDifficulty" : 3,
       "distractors" : [
         "Un moment",
@@ -5123,6 +5455,7 @@
 
       ],
       "english" : "Do you speak English?",
+      "gridAnswer" : "PARLESANGLÈS",
       "hidden" : false,
       "hint" : "PAR-luhs uhng-GLESS",
       "hook" : "Parles = parley. Anglès = English.",
@@ -5140,6 +5473,7 @@
 
       ],
       "catalan" : "la paraula",
+      "clueCa" : "Aigua és una ___ catalana",
       "deckDifficulty" : 3,
       "distractors" : [
         "la resposta",
@@ -5152,6 +5486,7 @@
       "english" : "word",
       "freqRank" : 789,
       "gender" : "f",
+      "gridAnswer" : "PARAULA",
       "hidden" : false,
       "hint" : "luh puh-ROW-luh",
       "hook" : "Parole: your word of honour.",
@@ -5168,6 +5503,7 @@
         "l'idioma"
       ],
       "catalan" : "la llengua",
+      "clueCa" : "Català, anglès o castellà",
       "deckDifficulty" : 3,
       "distractors" : [
         "la informació",
@@ -5180,6 +5516,7 @@
       "english" : "language",
       "freqRank" : 285,
       "gender" : "f",
+      "gridAnswer" : "LLENGUA",
       "hidden" : false,
       "hint" : "luh LYENG-gwuh",
       "hook" : "Llengua also means tongue: your mother tongue.",
@@ -5196,6 +5533,7 @@
 
       ],
       "catalan" : "Què vol dir...?",
+      "clueCa" : "___ aquesta paraula?",
       "deckDifficulty" : 3,
       "distractors" : [
         "No ho entenc",
@@ -5206,6 +5544,7 @@
 
       ],
       "english" : "What does... mean?",
+      "gridAnswer" : "QUÈVOLDIR",
       "hidden" : false,
       "hint" : "KEH BOL DEE",
       "hook" : "Literally 'what does it want to say?'",
@@ -5222,6 +5561,7 @@
         "exactament"
       ],
       "catalan" : "exacte",
+      "clueCa" : "Sí, és així, tal com dius",
       "deckDifficulty" : 4,
       "distractors" : [
         "clar",
@@ -5233,6 +5573,7 @@
       ],
       "english" : "exactly",
       "freqRank" : 3556,
+      "gridAnswer" : "EXACTE",
       "hidden" : false,
       "hint" : "uhg-ZAK-tuh",
       "hook" : "Exact: exacte.",
@@ -5250,6 +5591,7 @@
         "el vàter"
       ],
       "catalan" : "el lavabo",
+      "clueCa" : "Perdoni, on és el ___?",
       "deckDifficulty" : 4,
       "distractors" : [
         "el castellà",
@@ -5262,6 +5604,7 @@
       "english" : "toilet",
       "freqRank" : 11769,
       "gender" : "m",
+      "gridAnswer" : "LAVABO",
       "hidden" : false,
       "hint" : "uhl luh-BAH-boo",
       "hook" : "Lavabo, like lavatory.",
@@ -5279,6 +5622,7 @@
         "tancada"
       ],
       "catalan" : "tancat",
+      "clueCa" : "El lavabo està ___ amb clau",
       "deckDifficulty" : 4,
       "distractors" : [
         "bo",
@@ -5290,6 +5634,7 @@
       ],
       "english" : "closed",
       "freqRank" : 1970,
+      "gridAnswer" : "TANCAT",
       "hidden" : false,
       "hint" : "tuhn-KAT",
       "id" : "L10-07",
@@ -5307,6 +5652,7 @@
         "No entenc"
       ],
       "catalan" : "No ho entenc",
+      "clueCa" : "Perdó, ___: parles molt ràpid",
       "deckDifficulty" : 4,
       "distractors" : [
         "Què vol dir...?",
@@ -5317,6 +5663,7 @@
 
       ],
       "english" : "I don't understand",
+      "gridAnswer" : "NOHOENTENC",
       "hidden" : false,
       "hint" : "no oo uhn-TENG",
       "id" : "L10-10",
@@ -5332,6 +5679,7 @@
         "l'espanyol"
       ],
       "catalan" : "el castellà",
+      "clueCa" : "La llengua espanyola",
       "deckDifficulty" : 4,
       "distractors" : [
         "el lavabo",
@@ -5344,6 +5692,7 @@
       "english" : "Spanish (language)",
       "freqRank" : 831,
       "gender" : "m",
+      "gridAnswer" : "CASTELLÀ",
       "hidden" : false,
       "hint" : "uhl kuhs-tuh-LYAH",
       "hook" : "Castellà, from Castile.",
@@ -5361,6 +5710,7 @@
 
       ],
       "catalan" : "així",
+      "clueCa" : "Es diu ___ en català?",
       "deckDifficulty" : 4,
       "distractors" : [
         "exacte",
@@ -5372,6 +5722,7 @@
       ],
       "english" : "like this",
       "freqRank" : 87,
+      "gridAnswer" : "AIXÍ",
       "hidden" : false,
       "hint" : "uh-SHEE",
       "id" : "L10-17",
@@ -5388,6 +5739,7 @@
         "de veritat?"
       ],
       "catalan" : "de debò?",
+      "clueCa" : "Tens cent anys? ___?",
       "deckDifficulty" : 4,
       "distractors" : [
         "bé",
@@ -5399,6 +5751,7 @@
       ],
       "english" : "really?",
       "freqRank" : 2442,
+      "gridAnswer" : "DEDEBÒ",
       "hidden" : false,
       "hint" : "duh duh-BOH",
       "id" : "L10-18",
@@ -5415,6 +5768,7 @@
 
       ],
       "catalan" : "Més a poc a poc",
+      "clueCa" : "Menys ràpid, si us plau",
       "deckDifficulty" : 5,
       "distractors" : [
         "Com es diu en català?",
@@ -5425,6 +5779,7 @@
 
       ],
       "english" : "More slowly",
+      "gridAnswer" : "MÉSAPOCAPOC",
       "hidden" : false,
       "hint" : "MAY-zuh POK uh POK",
       "hook" : "A poc a poc = little by little.",
@@ -5463,7 +5818,7 @@
       "type" : "phrase"
     }
   ],
-  "deckVersion" : 3,
+  "deckVersion" : 5,
   "format" : 1,
   "stage" : 1
 }

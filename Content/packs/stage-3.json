@@ -5,6 +5,7 @@
 
       ],
       "catalan" : "la música",
+      "clueCa" : "La toquem i l'escoltem",
       "deckDifficulty" : 1,
       "distractors" : [
         "la pel·lícula",
@@ -17,6 +18,7 @@
       "english" : "music",
       "freqRank" : 348,
       "gender" : "f",
+      "gridAnswer" : "MÚSICA",
       "hidden" : false,
       "hint" : "luh MOO-zee-kuh",
       "id" : "L21-01",
@@ -32,6 +34,7 @@
 
       ],
       "catalan" : "l'esport",
+      "clueCa" : "Nedar és un ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'afició",
@@ -44,6 +47,7 @@
       "english" : "sport",
       "freqRank" : 1329,
       "gender" : "m",
+      "gridAnswer" : "ESPORT",
       "hidden" : false,
       "hint" : "luhs-PORT",
       "id" : "L21-02",
@@ -59,6 +63,7 @@
 
       ],
       "catalan" : "la cançó",
+      "clueCa" : "La cantem i la ballem",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cantonada",
@@ -71,6 +76,7 @@
       "english" : "song",
       "freqRank" : 813,
       "gender" : "f",
+      "gridAnswer" : "CANÇÓ",
       "hidden" : false,
       "hint" : "luh kuhn-SOH",
       "hook" : "A chanson is a song, and so is a cançó.",
@@ -87,6 +93,7 @@
 
       ],
       "catalan" : "tocar",
+      "clueCa" : "Vull ___ una cançó",
       "deckDifficulty" : 3,
       "distractors" : [
         "dibuixar",
@@ -98,6 +105,7 @@
       ],
       "english" : "to play (an instrument)",
       "freqRank" : 1306,
+      "gridAnswer" : "TOCAR",
       "hidden" : false,
       "hint" : "too-KAH",
       "hook" : "Touch the keys: tocar.",
@@ -115,6 +123,7 @@
         "el lleure"
       ],
       "catalan" : "el temps lliure",
+      "clueCa" : "Les hores que no treballo",
       "deckDifficulty" : 3,
       "distractors" : [
         "el joc",
@@ -127,6 +136,7 @@
       "english" : "free time",
       "freqRank" : 430,
       "gender" : "m",
+      "gridAnswer" : "TEMPSLLIURE",
       "hidden" : false,
       "hint" : "uhl TEMS LYEE-oo-ruh",
       "hook" : "Lliure = free, as in liberty.",
@@ -143,6 +153,7 @@
 
       ],
       "catalan" : "la pel·lícula",
+      "clueCa" : "La mirem al cinema",
       "deckDifficulty" : 4,
       "distractors" : [
         "la música",
@@ -155,6 +166,7 @@
       "english" : "film",
       "freqRank" : 610,
       "gender" : "f",
+      "gridAnswer" : "PELLÍCULA",
       "hidden" : false,
       "hint" : "luh puh-LEE-koo-luh",
       "hook" : "Pellicle: a thin film.",
@@ -172,6 +184,7 @@
 
       ],
       "catalan" : "jugar",
+      "clueCa" : "Anem a ___ al parc!",
       "deckDifficulty" : 4,
       "distractors" : [
         "dibuixar",
@@ -183,6 +196,7 @@
       ],
       "english" : "to play (a game or sport)",
       "freqRank" : 857,
+      "gridAnswer" : "JUGAR",
       "hidden" : false,
       "hint" : "zhoo-GAH",
       "hook" : "Juggle: play with balls.",
@@ -200,6 +214,7 @@
 
       ],
       "catalan" : "M'encanta",
+      "clueCa" : "La xocolata? ___!",
       "deckDifficulty" : 4,
       "distractors" : [
         "T'agrada?",
@@ -210,6 +225,7 @@
         "M'agrada"
       ],
       "english" : "I love it",
+      "gridAnswer" : "MENCANTA",
       "hidden" : false,
       "hint" : "muhn-KAN-tuh",
       "hook" : "It enchants me.",
@@ -229,6 +245,7 @@
         "favorita"
       ],
       "catalan" : "preferit",
+      "clueCa" : "El que m'agrada més",
       "deckDifficulty" : 4,
       "distractors" : [
         "avorrit",
@@ -240,6 +257,7 @@
       ],
       "english" : "favourite",
       "freqRank" : 4927,
+      "gridAnswer" : "PREFERIT",
       "hidden" : false,
       "hint" : "pruh-fuh-REET",
       "hook" : "Preferred: your favourite.",
@@ -257,6 +275,7 @@
         "divertida"
       ],
       "catalan" : "divertit",
+      "clueCa" : "Gens avorrit",
       "deckDifficulty" : 4,
       "distractors" : [
         "preferit",
@@ -268,6 +287,7 @@
       ],
       "english" : "fun",
       "freqRank" : 2968,
+      "gridAnswer" : "DIVERTIT",
       "hidden" : false,
       "hint" : "dee-buhr-TEET",
       "hook" : "Diverting: entertaining.",
@@ -285,6 +305,7 @@
         "el passatemps"
       ],
       "catalan" : "l'afició",
+      "clueCa" : "Llegir és la meva ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'esport",
@@ -297,6 +318,7 @@
       "english" : "hobby",
       "freqRank" : 5969,
       "gender" : "f",
+      "gridAnswer" : "AFICIÓ",
       "hidden" : false,
       "hint" : "luh-fee-see-OH",
       "hook" : "Aficionado: a fan of a hobby.",
@@ -313,6 +335,7 @@
         "avorrida"
       ],
       "catalan" : "avorrit",
+      "clueCa" : "No és divertit, és ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "preferit",
@@ -324,6 +347,7 @@
       ],
       "english" : "boring",
       "freqRank" : 10342,
+      "gridAnswer" : "AVORRIT",
       "hidden" : false,
       "hint" : "uh-boo-RREET",
       "hook" : "Abhorred: so boring.",
@@ -341,6 +365,7 @@
         "la peresa"
       ],
       "catalan" : "la mandra",
+      "clueCa" : "Treballar? Quina ___!",
       "deckDifficulty" : 4,
       "distractors" : [
         "la música",
@@ -353,6 +378,7 @@
       "english" : "laziness (can't be bothered)",
       "freqRank" : 15498,
       "gender" : "f",
+      "gridAnswer" : "MANDRA",
       "hidden" : false,
       "hint" : "luh MAN-druh",
       "id" : "L21-20",
@@ -369,6 +395,7 @@
 
       ],
       "catalan" : "el joc",
+      "clueCa" : "Hi juguen els nens",
       "deckDifficulty" : 5,
       "distractors" : [
         "el temps lliure",
@@ -381,6 +408,7 @@
       "english" : "game",
       "freqRank" : 565,
       "gender" : "m",
+      "gridAnswer" : "JOC",
       "hidden" : false,
       "hint" : "uhl ZHOK",
       "hook" : "Jocular: playful.",
@@ -397,6 +425,7 @@
 
       ],
       "catalan" : "M'agrada",
+      "clueCa" : "El cafè? Sí, ___ molt",
       "deckDifficulty" : 5,
       "distractors" : [
         "No m'agrada",
@@ -407,6 +436,7 @@
         "M'encanta"
       ],
       "english" : "I like it",
+      "gridAnswer" : "MAGRADA",
       "hidden" : false,
       "hint" : "muh-GRAH-duh",
       "hook" : "It is agreeable to me.",
@@ -424,6 +454,7 @@
 
       ],
       "catalan" : "llegir",
+      "clueCa" : "Vull ___ aquest llibre",
       "deckDifficulty" : 5,
       "distractors" : [
         "jugar",
@@ -435,6 +466,7 @@
       ],
       "english" : "to read",
       "freqRank" : 517,
+      "gridAnswer" : "LLEGIR",
       "hidden" : false,
       "hint" : "lyuh-ZHEE",
       "hook" : "Legible: easy to read.",
@@ -451,6 +483,7 @@
 
       ],
       "catalan" : "No m'agrada",
+      "clueCa" : "Que avorrit! ___ gens",
       "deckDifficulty" : 5,
       "distractors" : [
         "M'agrada",
@@ -461,6 +494,7 @@
 
       ],
       "english" : "I don't like it",
+      "gridAnswer" : "NOMAGRADA",
       "hidden" : false,
       "hint" : "noo muh-GRAH-duh",
       "id" : "L21-13",
@@ -476,6 +510,7 @@
 
       ],
       "catalan" : "T'agrada?",
+      "clueCa" : "___ el cafè?",
       "deckDifficulty" : 5,
       "distractors" : [
         "M'agrada",
@@ -486,6 +521,7 @@
 
       ],
       "english" : "Do you like it?",
+      "gridAnswer" : "TAGRADA",
       "hidden" : false,
       "hint" : "tuh-GRAH-duh",
       "id" : "L21-14",
@@ -502,6 +538,7 @@
 
       ],
       "catalan" : "dibuixar",
+      "clueCa" : "Vull ___ una casa",
       "deckDifficulty" : 5,
       "distractors" : [
         "jugar",
@@ -513,6 +550,7 @@
       ],
       "english" : "to draw",
       "freqRank" : 7062,
+      "gridAnswer" : "DIBUIXAR",
       "hidden" : false,
       "hint" : "dee-boo-SHAH",
       "id" : "L21-16",
@@ -528,6 +566,7 @@
 
       ],
       "catalan" : "gens",
+      "clueCa" : "No és ___ divertit",
       "deckDifficulty" : 6,
       "distractors" : [
         "menys",
@@ -539,6 +578,7 @@
       ],
       "english" : "not at all",
       "freqRank" : 1291,
+      "gridAnswer" : "GENS",
       "hidden" : false,
       "hint" : "ZHENS",
       "id" : "L21-18",
@@ -555,6 +595,7 @@
 
       ],
       "catalan" : "els diners",
+      "clueCa" : "Amb ells pots comprar",
       "deckDifficulty" : 1,
       "distractors" : [
         "els mitjons",
@@ -567,6 +608,7 @@
       "english" : "money",
       "freqRank" : 422,
       "gender" : "m",
+      "gridAnswer" : "DINERS",
       "hidden" : false,
       "hint" : "uhlz dee-NAYS",
       "id" : "L22-05",
@@ -583,6 +625,7 @@
 
       ],
       "catalan" : "el canvi",
+      "clueCa" : "Quedi's el ___, gràcies",
       "deckDifficulty" : 1,
       "distractors" : [
         "el caixer",
@@ -595,6 +638,7 @@
       "english" : "change (money back)",
       "freqRank" : 316,
       "gender" : "m",
+      "gridAnswer" : "CANVI",
       "hidden" : false,
       "hint" : "uhl KAM-bee",
       "hook" : "Change and canvi both come from Latin cambiare.",
@@ -612,6 +656,7 @@
 
       ],
       "catalan" : "el supermercat",
+      "clueCa" : "Hi comprem llet, pa i fruita",
       "deckDifficulty" : 2,
       "distractors" : [
         "el caixer",
@@ -624,6 +669,7 @@
       "english" : "supermarket",
       "freqRank" : 9121,
       "gender" : "m",
+      "gridAnswer" : "SUPERMERCAT",
       "hidden" : false,
       "hint" : "uhl soo-puhr-muhr-KAT",
       "hook" : "Super market, almost letter for letter.",
@@ -640,6 +686,7 @@
         "la promoció"
       ],
       "catalan" : "l'oferta",
+      "clueCa" : "Dos per un: quina ___!",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'esport",
@@ -652,6 +699,7 @@
       "english" : "special offer",
       "freqRank" : 1453,
       "gender" : "f",
+      "gridAnswer" : "OFERTA",
       "hidden" : false,
       "hint" : "loo-FEHR-tuh",
       "hook" : "An offer: l'oferta.",
@@ -668,6 +716,7 @@
 
       ],
       "catalan" : "la botiga",
+      "clueCa" : "La llibreria és una ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la talla",
@@ -680,6 +729,7 @@
       "english" : "shop",
       "freqRank" : 1583,
       "gender" : "f",
+      "gridAnswer" : "BOTIGA",
       "hidden" : false,
       "hint" : "luh boo-TEE-guh",
       "hook" : "A boutique is a small shop.",
@@ -696,6 +746,7 @@
 
       ],
       "catalan" : "la moneda",
+      "clueCa" : "Tinc una ___ d'un euro",
       "deckDifficulty" : 3,
       "distractors" : [
         "la llibreria",
@@ -708,6 +759,7 @@
       "english" : "coin",
       "freqRank" : 3436,
       "gender" : "f",
+      "gridAnswer" : "MONEDA",
       "hidden" : false,
       "hint" : "luh moo-NEH-duh",
       "hook" : "Money and moneda share a Latin root.",
@@ -724,6 +776,7 @@
 
       ],
       "catalan" : "comprar",
+      "clueCa" : "Vull ___ pa a la fleca",
       "deckDifficulty" : 3,
       "distractors" : [
         "començar",
@@ -735,6 +788,7 @@
       ],
       "english" : "to buy",
       "freqRank" : 964,
+      "gridAnswer" : "COMPRAR",
       "hidden" : false,
       "hint" : "koom-PRAH",
       "id" : "L22-08",
@@ -750,6 +804,7 @@
 
       ],
       "catalan" : "la caixa",
+      "clueCa" : "Hi pagues al supermercat",
       "deckDifficulty" : 3,
       "distractors" : [
         "la targeta",
@@ -762,6 +817,7 @@
       "english" : "checkout",
       "freqRank" : 1223,
       "gender" : "f",
+      "gridAnswer" : "CAIXA",
       "hidden" : false,
       "hint" : "luh KAH-shuh",
       "hook" : "Pay your cash at la caixa.",
@@ -779,6 +835,7 @@
         "el rebut"
       ],
       "catalan" : "el tiquet",
+      "clueCa" : "Té el canvi i el ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "el supermercat",
@@ -791,6 +848,7 @@
       "english" : "receipt",
       "freqRank" : 15576,
       "gender" : "m",
+      "gridAnswer" : "TIQUET",
       "hidden" : false,
       "hint" : "uhl tee-KET",
       "hook" : "Looks like ticket: shop receipts are tiquets here.",
@@ -808,6 +866,7 @@
         "el forn de pa"
       ],
       "catalan" : "la fleca",
+      "clueCa" : "Botiga de pa",
       "deckDifficulty" : 3,
       "distractors" : [
         "la caixa",
@@ -820,6 +879,7 @@
       "english" : "bakery",
       "freqRank" : 22112,
       "gender" : "f",
+      "gridAnswer" : "FLECA",
       "hidden" : false,
       "hint" : "luh FLEH-kuh",
       "id" : "L22-16",
@@ -836,6 +896,7 @@
         "Només estic mirant"
       ],
       "catalan" : "Només miro",
+      "clueCa" : "La puc ajudar? ___, gràcies",
       "deckDifficulty" : 3,
       "distractors" : [
         "En efectiu",
@@ -846,6 +907,7 @@
 
       ],
       "english" : "I'm just looking",
+      "gridAnswer" : "NOMÉSMIRO",
       "hidden" : false,
       "hint" : "noo-MAYZ MEE-roo",
       "hook" : "Miro, as in mirror: I look.",
@@ -863,6 +925,7 @@
         "En metàl·lic"
       ],
       "catalan" : "En efectiu",
+      "clueCa" : "Amb targeta o ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "Només miro",
@@ -873,6 +936,7 @@
 
       ],
       "english" : "In cash",
+      "gridAnswer" : "ENEFECTIU",
       "hidden" : false,
       "hint" : "uhn uh-fuhk-TEE-oo",
       "hook" : "Effective money: cash in hand.",
@@ -889,6 +953,7 @@
         "la targeta bancària"
       ],
       "catalan" : "la targeta",
+      "clueCa" : "Paguem amb ella, no en efectiu",
       "deckDifficulty" : 4,
       "distractors" : [
         "la talla",
@@ -901,6 +966,7 @@
       "english" : "bank card",
       "freqRank" : 3239,
       "gender" : "f",
+      "gridAnswer" : "TARGETA",
       "hidden" : false,
       "hint" : "luh tuhr-ZHEH-tuh",
       "hook" : "Like target: both come from an old word for shield.",
@@ -918,6 +984,7 @@
         "el caixer automàtic"
       ],
       "catalan" : "el caixer",
+      "clueCa" : "El ___ automàtic",
       "deckDifficulty" : 4,
       "distractors" : [
         "el canvi",
@@ -930,6 +997,7 @@
       "english" : "cash machine",
       "freqRank" : 15623,
       "gender" : "m",
+      "gridAnswer" : "CAIXER",
       "hidden" : false,
       "hint" : "uhl kuh-SHAY",
       "hook" : "Caixa means cash box. El caixer gives you cash.",
@@ -947,6 +1015,7 @@
 
       ],
       "catalan" : "les rebaixes",
+      "clueCa" : "Quan tot és més barat",
       "deckDifficulty" : 4,
       "distractors" : [
         "les sabates",
@@ -959,6 +1028,7 @@
       "english" : "the sales",
       "freqRank" : 15547,
       "gender" : "f",
+      "gridAnswer" : "REBAIXES",
       "hidden" : false,
       "hint" : "luhz ruh-BAH-shuhs",
       "hook" : "Re-baix: prices brought down low.",
@@ -976,6 +1046,7 @@
 
       ],
       "catalan" : "car",
+      "clueCa" : "Cent euros? Que ___!",
       "deckDifficulty" : 5,
       "distractors" : [
         "marró",
@@ -987,6 +1058,7 @@
       ],
       "english" : "expensive",
       "freqRank" : 2522,
+      "gridAnswer" : "CAR",
       "hidden" : false,
       "hint" : "KAR",
       "hook" : "Cars are expensive, and car means expensive.",
@@ -1004,6 +1076,7 @@
 
       ],
       "catalan" : "barat",
+      "clueCa" : "Gens car",
       "deckDifficulty" : 5,
       "distractors" : [
         "morat",
@@ -1015,6 +1088,7 @@
       ],
       "english" : "cheap",
       "freqRank" : 6933,
+      "gridAnswer" : "BARAT",
       "hidden" : false,
       "hint" : "buh-RAT",
       "hook" : "A bargain is barat.",
@@ -1032,6 +1106,7 @@
 
       ],
       "catalan" : "la talla",
+      "clueCa" : "Quina ___ fas?",
       "deckDifficulty" : 5,
       "distractors" : [
         "la targeta",
@@ -1044,6 +1119,7 @@
       "english" : "size (clothes)",
       "freqRank" : 4118,
       "gender" : "f",
+      "gridAnswer" : "TALLA",
       "hidden" : false,
       "hint" : "luh TAH-lyuh",
       "hook" : "Tall or small: what's your talla?",
@@ -1060,6 +1136,7 @@
 
       ],
       "catalan" : "la llibreria",
+      "clueCa" : "Com la biblioteca, però hi compres",
       "deckDifficulty" : 6,
       "distractors" : [
         "la talla",
@@ -1072,6 +1149,7 @@
       "english" : "bookshop",
       "freqRank" : 4312,
       "gender" : "f",
+      "gridAnswer" : "LLIBRERIA",
       "hidden" : false,
       "hint" : "luh lyee-bruh-REE-uh",
       "hook" : "Not a library: it sells books.",
@@ -1115,6 +1193,7 @@
 
       ],
       "catalan" : "el dit",
+      "clueCa" : "La mà en té cinc",
       "deckDifficulty" : 1,
       "distractors" : [
         "el refredat",
@@ -1127,6 +1206,7 @@
       "english" : "finger",
       "freqRank" : 406,
       "gender" : "m",
+      "gridAnswer" : "DIT",
       "hidden" : false,
       "hint" : "uhl DEET",
       "hook" : "Digit: a finger.",
@@ -1144,6 +1224,7 @@
 
       ],
       "catalan" : "el cap",
+      "clueCa" : "El tenim damunt del coll",
       "deckDifficulty" : 2,
       "distractors" : [
         "el cabell",
@@ -1156,6 +1237,7 @@
       "english" : "head",
       "freqRank" : 48,
       "gender" : "m",
+      "gridAnswer" : "CAP",
       "hidden" : false,
       "hint" : "uhl KAP",
       "hook" : "A cap goes on your head.",
@@ -1172,6 +1254,7 @@
 
       ],
       "catalan" : "el cor",
+      "clueCa" : "Gràcies de tot ___",
       "deckDifficulty" : 2,
       "distractors" : [
         "el coll",
@@ -1184,6 +1267,7 @@
       "english" : "heart",
       "freqRank" : 711,
       "gender" : "m",
+      "gridAnswer" : "COR",
       "hidden" : false,
       "hint" : "uhl KOR",
       "hook" : "Core: the heart of something.",
@@ -1229,6 +1313,7 @@
 
       ],
       "catalan" : "el peu",
+      "clueCa" : "Hi van les sabates",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cap",
@@ -1241,6 +1326,7 @@
       "english" : "foot",
       "freqRank" : 1189,
       "gender" : "m",
+      "gridAnswer" : "PEU",
       "hidden" : false,
       "hint" : "uhl PEH-oo",
       "hook" : "Pedal, pedestrian: peu is foot.",
@@ -1257,6 +1343,7 @@
 
       ],
       "catalan" : "la boca",
+      "clueCa" : "Hi tenim les dents",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cara",
@@ -1269,6 +1356,7 @@
       "english" : "mouth",
       "freqRank" : 1582,
       "gender" : "f",
+      "gridAnswer" : "BOCA",
       "hidden" : false,
       "hint" : "luh BOH-kuh",
       "id" : "L23-04",
@@ -1284,6 +1372,7 @@
 
       ],
       "catalan" : "el nas",
+      "clueCa" : "Entre els ulls i la boca",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cap",
@@ -1296,6 +1385,7 @@
       "english" : "nose",
       "freqRank" : 3939,
       "gender" : "m",
+      "gridAnswer" : "NAS",
       "hidden" : false,
       "hint" : "uhl NAS",
       "hook" : "Nasal: to do with the nose.",
@@ -1312,6 +1402,7 @@
 
       ],
       "catalan" : "la cara",
+      "clueCa" : "Hi tenim nas, ulls i boca",
       "deckDifficulty" : 3,
       "distractors" : [
         "la boca",
@@ -1324,6 +1415,7 @@
       "english" : "face",
       "freqRank" : 439,
       "gender" : "f",
+      "gridAnswer" : "CARA",
       "hidden" : false,
       "hint" : "luh KAH-ruh",
       "id" : "L23-08",
@@ -1339,6 +1431,7 @@
 
       ],
       "catalan" : "el braç",
+      "clueCa" : "Va del coll a la mà",
       "deckDifficulty" : 3,
       "distractors" : [
         "el refredat",
@@ -1351,6 +1444,7 @@
       "english" : "arm",
       "freqRank" : 3480,
       "gender" : "m",
+      "gridAnswer" : "BRAÇ",
       "hidden" : false,
       "hint" : "uhl BRAS",
       "hook" : "A bracelet goes on your arm.",
@@ -1367,6 +1461,7 @@
 
       ],
       "catalan" : "el coll",
+      "clueCa" : "Hi va la bufanda",
       "deckDifficulty" : 3,
       "distractors" : [
         "el cor",
@@ -1379,6 +1474,7 @@
       "english" : "neck",
       "freqRank" : 1224,
       "gender" : "m",
+      "gridAnswer" : "COLL",
       "hidden" : false,
       "hint" : "uhl KOLY",
       "hook" : "A collar goes round your neck.",
@@ -1395,6 +1491,7 @@
 
       ],
       "catalan" : "l'esquena",
+      "clueCa" : "Com la panxa, però darrere",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'orella",
@@ -1407,6 +1504,7 @@
       "english" : "back",
       "freqRank" : 2971,
       "gender" : "f",
+      "gridAnswer" : "ESQUENA",
       "hidden" : false,
       "hint" : "luhs-KEH-nuh",
       "id" : "L23-14",
@@ -1422,6 +1520,7 @@
 
       ],
       "catalan" : "la febre",
+      "clueCa" : "Té trenta-nou de ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la dent",
@@ -1434,6 +1533,7 @@
       "english" : "fever",
       "freqRank" : 5904,
       "gender" : "f",
+      "gridAnswer" : "FEBRE",
       "hidden" : false,
       "hint" : "luh FAY-bruh",
       "hook" : "Fever, febrile: febre.",
@@ -1450,6 +1550,7 @@
         "el constipat"
       ],
       "catalan" : "el refredat",
+      "clueCa" : "Tinc un ___: mal de coll",
       "deckDifficulty" : 3,
       "distractors" : [
         "el braç",
@@ -1462,6 +1563,7 @@
       "english" : "cold (illness)",
       "freqRank" : 17513,
       "gender" : "m",
+      "gridAnswer" : "REFREDAT",
       "hidden" : false,
       "hint" : "uhl ruh-fruh-DAT",
       "hook" : "Fred means cold. El refredat is the one you catch.",
@@ -1478,6 +1580,7 @@
 
       ],
       "catalan" : "Tinc febre",
+      "clueCa" : "No vaig a l'escola: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Em fa mal",
@@ -1488,6 +1591,7 @@
         "la febre"
       ],
       "english" : "I have a fever",
+      "gridAnswer" : "TINCFEBRE",
       "hidden" : false,
       "hint" : "teeng FAY-bruh",
       "hook" : "Literally 'I have fever'.",
@@ -1505,6 +1609,7 @@
         "els cabells"
       ],
       "catalan" : "el cabell",
+      "clueCa" : "El pentino cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "el coll",
@@ -1517,6 +1622,7 @@
       "english" : "hair",
       "freqRank" : 3024,
       "gender" : "m",
+      "gridAnswer" : "CABELL",
       "hidden" : false,
       "hint" : "uhl kuh-BAYLY",
       "id" : "L23-13",
@@ -1533,6 +1639,7 @@
         "el ventre"
       ],
       "catalan" : "la panxa",
+      "clueCa" : "Està plena si sopo molt",
       "deckDifficulty" : 4,
       "distractors" : [
         "la cara",
@@ -1545,6 +1652,7 @@
       "english" : "belly",
       "freqRank" : 7966,
       "gender" : "f",
+      "gridAnswer" : "PANXA",
       "hidden" : false,
       "hint" : "luh PAN-shuh",
       "hook" : "Paunch: a big belly.",
@@ -1561,6 +1669,7 @@
         "Fa mal"
       ],
       "catalan" : "Em fa mal",
+      "clueCa" : "___ el cap",
       "deckDifficulty" : 4,
       "distractors" : [
         "Tinc febre",
@@ -1571,6 +1680,7 @@
 
       ],
       "english" : "It hurts",
+      "gridAnswer" : "EMFAMAL",
       "hidden" : false,
       "hint" : "uhm fuh MAL",
       "hook" : "Mal, as in malady.",
@@ -1588,6 +1698,7 @@
 
       ],
       "catalan" : "l'ull",
+      "clueCa" : "La cara en té dos",
       "deckDifficulty" : 5,
       "distractors" : [
         "l'orella",
@@ -1600,6 +1711,7 @@
       "english" : "eye",
       "freqRank" : 2206,
       "gender" : "m",
+      "gridAnswer" : "ULL",
       "hidden" : false,
       "hint" : "LOOLY",
       "id" : "L23-06",
@@ -1616,6 +1728,7 @@
 
       ],
       "catalan" : "l'orella",
+      "clueCa" : "Amb ella escoltem",
       "deckDifficulty" : 5,
       "distractors" : [
         "l'ull",
@@ -1628,6 +1741,7 @@
       "english" : "ear",
       "freqRank" : 6353,
       "gender" : "f",
+      "gridAnswer" : "ORELLA",
       "hidden" : false,
       "hint" : "loo-RAY-lyuh",
       "hook" : "Aural means to do with the ear.",
@@ -1644,6 +1758,7 @@
 
       ],
       "catalan" : "la dent",
+      "clueCa" : "La boca en té moltes",
       "deckDifficulty" : 5,
       "distractors" : [
         "la panxa",
@@ -1656,6 +1771,7 @@
       "english" : "tooth",
       "freqRank" : 13588,
       "gender" : "f",
+      "gridAnswer" : "DENT",
       "hidden" : false,
       "hint" : "luh DAYN",
       "hook" : "Dentist: the tooth doctor.",
@@ -1672,6 +1788,7 @@
 
       ],
       "catalan" : "la porta",
+      "clueCa" : "Qui hi ha a la ___?",
       "deckDifficulty" : 2,
       "distractors" : [
         "la nevera",
@@ -1684,6 +1801,7 @@
       "english" : "door",
       "freqRank" : 349,
       "gender" : "f",
+      "gridAnswer" : "PORTA",
       "hidden" : false,
       "hint" : "luh POR-tuh",
       "hook" : "A portal is a grand door.",
@@ -1700,6 +1818,7 @@
 
       ],
       "catalan" : "el balcó",
+      "clueCa" : "Hi seiem per mirar el carrer",
       "deckDifficulty" : 2,
       "distractors" : [
         "el bany",
@@ -1712,6 +1831,7 @@
       "english" : "balcony",
       "freqRank" : 4530,
       "gender" : "m",
+      "gridAnswer" : "BALCÓ",
       "hidden" : false,
       "hint" : "uhl buhl-KOH",
       "id" : "L24-16",
@@ -1727,6 +1847,7 @@
 
       ],
       "catalan" : "la casa",
+      "clueCa" : "Hi tenim cuina, llit i sofà",
       "deckDifficulty" : 3,
       "distractors" : [
         "la cadira",
@@ -1739,6 +1860,7 @@
       "english" : "house",
       "freqRank" : 134,
       "gender" : "f",
+      "gridAnswer" : "CASA",
       "hidden" : false,
       "hint" : "luh KAH-zuh",
       "hook" : "A casino was once a little house.",
@@ -1755,6 +1877,7 @@
 
       ],
       "catalan" : "la cuina",
+      "clueCa" : "Hi tenim la nevera",
       "deckDifficulty" : 3,
       "distractors" : [
         "la finestra",
@@ -1767,6 +1890,7 @@
       "english" : "kitchen",
       "freqRank" : 1510,
       "gender" : "f",
+      "gridAnswer" : "CUINA",
       "hidden" : false,
       "hint" : "luh KOOY-nuh",
       "hook" : "Cuisine is made in la cuina.",
@@ -1783,6 +1907,7 @@
 
       ],
       "catalan" : "la finestra",
+      "clueCa" : "Miro per la ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la nevera",
@@ -1795,6 +1920,7 @@
       "english" : "window",
       "freqRank" : 2333,
       "gender" : "f",
+      "gridAnswer" : "FINESTRA",
       "hidden" : false,
       "hint" : "luh fee-NES-truh",
       "hook" : "Fenestration means the windows of a building.",
@@ -1811,6 +1937,7 @@
         "el dormitori"
       ],
       "catalan" : "l'habitació",
+      "clueCa" : "Hi tinc el llit i l'armari",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'ascensor",
@@ -1823,6 +1950,7 @@
       "english" : "bedroom",
       "freqRank" : 2537,
       "gender" : "f",
+      "gridAnswer" : "HABITACIÓ",
       "hidden" : false,
       "hint" : "luh-bee-tuh-see-OH",
       "hook" : "Habitation: where you live and sleep.",
@@ -1840,6 +1968,7 @@
 
       ],
       "catalan" : "el menjador",
+      "clueCa" : "Hi dinem i hi sopem",
       "deckDifficulty" : 3,
       "distractors" : [
         "el mirall",
@@ -1852,6 +1981,7 @@
       "english" : "dining room",
       "freqRank" : 4315,
       "gender" : "m",
+      "gridAnswer" : "MENJADOR",
       "hidden" : false,
       "hint" : "uhl muhn-zhuh-DOH",
       "hook" : "Menjar means to eat: the eating room.",
@@ -1869,6 +1999,7 @@
 
       ],
       "catalan" : "la taula",
+      "clueCa" : "Quatre cadires i una ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "la casa",
@@ -1881,6 +2012,7 @@
       "english" : "table",
       "freqRank" : 828,
       "gender" : "f",
+      "gridAnswer" : "TAULA",
       "hidden" : false,
       "hint" : "luh TOW-luh",
       "hook" : "Table and taula share a root.",
@@ -1897,6 +2029,7 @@
 
       ],
       "catalan" : "la cadira",
+      "clueCa" : "Per seure a taula",
       "deckDifficulty" : 3,
       "distractors" : [
         "la casa",
@@ -1909,6 +2042,7 @@
       "english" : "chair",
       "freqRank" : 3195,
       "gender" : "f",
+      "gridAnswer" : "CADIRA",
       "hidden" : false,
       "hint" : "luh kuh-DEE-ruh",
       "hook" : "A cathedral holds the bishop's chair.",
@@ -1925,6 +2059,7 @@
 
       ],
       "catalan" : "el sofà",
+      "clueCa" : "Hi seuen tres o quatre",
       "deckDifficulty" : 3,
       "distractors" : [
         "el balcó",
@@ -1937,12 +2072,14 @@
       "english" : "sofa",
       "freqRank" : 6284,
       "gender" : "m",
+      "gridAnswer" : "SOFÀ",
       "hidden" : false,
       "hint" : "uhl soo-FA",
       "id" : "L24-11",
       "level" : 24,
       "order" : 10,
       "pos" : "noun",
+      "sameAsEnglish" : true,
       "theme" : "home",
       "tier" : 1,
       "type" : "word"
@@ -1952,6 +2089,7 @@
         "el frigorífic"
       ],
       "catalan" : "la nevera",
+      "clueCa" : "Hi tenim la llet",
       "deckDifficulty" : 3,
       "distractors" : [
         "la finestra",
@@ -1964,6 +2102,7 @@
       "english" : "fridge",
       "freqRank" : 8257,
       "gender" : "f",
+      "gridAnswer" : "NEVERA",
       "hidden" : false,
       "hint" : "luh nuh-BAY-ruh",
       "hook" : "Neu means snow: the snow box.",
@@ -1980,6 +2119,7 @@
 
       ],
       "catalan" : "l'armari",
+      "clueCa" : "Hi tinc els vestits",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'habitació",
@@ -1992,6 +2132,7 @@
       "english" : "wardrobe",
       "freqRank" : 7754,
       "gender" : "m",
+      "gridAnswer" : "ARMARI",
       "hidden" : false,
       "hint" : "luhr-MAH-ree",
       "hook" : "An armoire is a wardrobe.",
@@ -2009,6 +2150,7 @@
 
       ],
       "catalan" : "la llum",
+      "clueCa" : "La ___ del dia",
       "deckDifficulty" : 3,
       "distractors" : [
         "la taula",
@@ -2021,6 +2163,7 @@
       "english" : "light",
       "freqRank" : 635,
       "gender" : "f",
+      "gridAnswer" : "LLUM",
       "hidden" : false,
       "hint" : "luh LYOOM",
       "hook" : "Luminous: full of light.",
@@ -2038,6 +2181,7 @@
         "les escales"
       ],
       "catalan" : "l'escala",
+      "clueCa" : "La pugem a peu",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'armari",
@@ -2050,6 +2194,7 @@
       "english" : "stairs",
       "freqRank" : 1482,
       "gender" : "f",
+      "gridAnswer" : "ESCALA",
       "hidden" : false,
       "hint" : "luhs-KAH-luh",
       "hook" : "An escalator is moving stairs.",
@@ -2067,6 +2212,7 @@
 
       ],
       "catalan" : "l'ascensor",
+      "clueCa" : "Puja i baixa els pisos",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'habitació",
@@ -2079,6 +2225,7 @@
       "english" : "lift",
       "freqRank" : 7382,
       "gender" : "m",
+      "gridAnswer" : "ASCENSOR",
       "hidden" : false,
       "hint" : "luh-suhn-SOH",
       "hook" : "It makes you ascend.",
@@ -2095,6 +2242,7 @@
 
       ],
       "catalan" : "la paret",
+      "clueCa" : "Una habitació en té quatre",
       "deckDifficulty" : 4,
       "distractors" : [
         "la porta",
@@ -2107,6 +2255,7 @@
       "english" : "wall",
       "freqRank" : 2871,
       "gender" : "f",
+      "gridAnswer" : "PARET",
       "hidden" : false,
       "hint" : "luh puh-RET",
       "id" : "L24-13",
@@ -2122,6 +2271,7 @@
 
       ],
       "catalan" : "el mirall",
+      "clueCa" : "M'hi miro cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "el llit",
@@ -2134,6 +2284,7 @@
       "english" : "mirror",
       "freqRank" : 4916,
       "gender" : "m",
+      "gridAnswer" : "MIRALL",
       "hidden" : false,
       "hint" : "uhl mee-RALY",
       "hook" : "Mirror, mirall.",
@@ -2150,6 +2301,7 @@
 
       ],
       "catalan" : "A casa",
+      "clueCa" : "Soc ___, al sofà",
       "deckDifficulty" : 4,
       "distractors" : [
         "Vaig a casa",
@@ -2160,6 +2312,7 @@
         "la casa"
       ],
       "english" : "At home",
+      "gridAnswer" : "ACASA",
       "hidden" : false,
       "hint" : "uh KAH-zuh",
       "id" : "L24-20",
@@ -2176,6 +2329,7 @@
 
       ],
       "catalan" : "el llit",
+      "clueCa" : "Hi dormo cada nit",
       "deckDifficulty" : 5,
       "distractors" : [
         "el mirall",
@@ -2188,6 +2342,7 @@
       "english" : "bed",
       "freqRank" : 1842,
       "gender" : "m",
+      "gridAnswer" : "LLIT",
       "hidden" : false,
       "hint" : "uhl LYEET",
       "id" : "L24-03",
@@ -2203,6 +2358,7 @@
         "la cambra de bany"
       ],
       "catalan" : "el bany",
+      "clueCa" : "Hi tenim la dutxa",
       "deckDifficulty" : 5,
       "distractors" : [
         "el balcó",
@@ -2215,6 +2371,7 @@
       "english" : "bathroom",
       "freqRank" : 3021,
       "gender" : "m",
+      "gridAnswer" : "BANY",
       "hidden" : false,
       "hint" : "uhl BAHny",
       "hook" : "Bathe in el bany.",
@@ -2232,6 +2389,7 @@
 
       ],
       "catalan" : "nerviós",
+      "clueCa" : "Gens tranquil",
       "deckDifficulty" : 3,
       "distractors" : [
         "trist",
@@ -2243,6 +2401,7 @@
       ],
       "english" : "nervous",
       "freqRank" : 6148,
+      "gridAnswer" : "NERVIÓS",
       "hidden" : false,
       "hint" : "nuhr-bee-OHS",
       "id" : "L25-06",
@@ -2259,6 +2418,7 @@
 
       ],
       "catalan" : "obert",
+      "clueCa" : "El bar està ___ fins tard",
       "deckDifficulty" : 3,
       "distractors" : [
         "despert",
@@ -2270,6 +2430,7 @@
       ],
       "english" : "open",
       "freqRank" : 973,
+      "gridAnswer" : "OBERT",
       "hidden" : false,
       "hint" : "oo-BEHRT",
       "id" : "L25-11",
@@ -2287,6 +2448,7 @@
         "alegre"
       ],
       "catalan" : "content",
+      "clueCa" : "Feliç o alegre",
       "deckDifficulty" : 4,
       "distractors" : [
         "obert",
@@ -2298,6 +2460,7 @@
       ],
       "english" : "happy",
       "freqRank" : 2128,
+      "gridAnswer" : "CONTENT",
       "hidden" : false,
       "hint" : "koon-TEN",
       "hook" : "Content: happy with things.",
@@ -2315,6 +2478,7 @@
 
       ],
       "catalan" : "trist",
+      "clueCa" : "No està content: està ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "nerviós",
@@ -2326,6 +2490,7 @@
       ],
       "english" : "sad",
       "freqRank" : 1811,
+      "gridAnswer" : "TRIST",
       "hidden" : false,
       "hint" : "TREEST",
       "hook" : "Tristful: an old word for sad.",
@@ -2343,6 +2508,7 @@
 
       ],
       "catalan" : "malalt",
+      "clueCa" : "Té febre: està ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "cansat",
@@ -2354,6 +2520,7 @@
       ],
       "english" : "ill",
       "freqRank" : 4576,
+      "gridAnswer" : "MALALT",
       "hidden" : false,
       "hint" : "muh-LAL",
       "id" : "L25-04",
@@ -2370,6 +2537,7 @@
 
       ],
       "catalan" : "ocupat",
+      "clueCa" : "Ara no puc, estic ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "preparat",
@@ -2381,6 +2549,7 @@
       ],
       "english" : "busy",
       "freqRank" : 3357,
+      "gridAnswer" : "OCUPAT",
       "hidden" : false,
       "hint" : "oo-koo-PAT",
       "hook" : "Occupied: busy.",
@@ -2398,6 +2567,7 @@
 
       ],
       "catalan" : "tranquil",
+      "clueCa" : "Estic ___, no tinc pressa",
       "deckDifficulty" : 4,
       "distractors" : [
         "trist",
@@ -2409,6 +2579,7 @@
       ],
       "english" : "calm",
       "freqRank" : 2670,
+      "gridAnswer" : "TRANQUIL",
       "hidden" : false,
       "hint" : "truhng-KEEL",
       "hook" : "Tranquil: calm.",
@@ -2427,6 +2598,7 @@
         "a punt"
       ],
       "catalan" : "preparat",
+      "clueCa" : "Estàs ___ per anar?",
       "deckDifficulty" : 4,
       "distractors" : [
         "despert",
@@ -2438,6 +2610,7 @@
       ],
       "english" : "ready",
       "freqRank" : 1897,
+      "gridAnswer" : "PREPARAT",
       "hidden" : false,
       "hint" : "pruh-puh-RAT",
       "hook" : "Prepared: ready.",
@@ -2455,6 +2628,7 @@
 
       ],
       "catalan" : "net",
+      "clueCa" : "Gens brut",
       "deckDifficulty" : 4,
       "distractors" : [
         "cansat",
@@ -2466,6 +2640,7 @@
       ],
       "english" : "clean",
       "freqRank" : 2760,
+      "gridAnswer" : "NET",
       "hidden" : false,
       "hint" : "NET",
       "hook" : "Neat and clean: net.",
@@ -2483,6 +2658,7 @@
 
       ],
       "catalan" : "Estic bé",
+      "clueCa" : "Com va tot? ___, gràcies",
       "deckDifficulty" : 4,
       "distractors" : [
         "On estàs?",
@@ -2493,6 +2669,7 @@
         "Molt bé"
       ],
       "english" : "I'm fine",
+      "gridAnswer" : "ESTICBÉ",
       "hidden" : false,
       "hint" : "uhs-TEEG BAY",
       "hook" : "Bé, as in benefit: well.",
@@ -2509,6 +2686,7 @@
         "On ets?"
       ],
       "catalan" : "On estàs?",
+      "clueCa" : "___? Soc a casa",
       "deckDifficulty" : 4,
       "distractors" : [
         "Estic bé",
@@ -2519,6 +2697,7 @@
 
       ],
       "english" : "Where are you?",
+      "gridAnswer" : "ONESTÀS",
       "hidden" : false,
       "hint" : "on uhs-TAS",
       "id" : "L25-20",
@@ -2534,6 +2713,7 @@
 
       ],
       "catalan" : "cansat",
+      "clueCa" : "Vull dormir, estic molt ___",
       "deckDifficulty" : 5,
       "distractors" : [
         "ocupat",
@@ -2545,6 +2725,7 @@
       ],
       "english" : "tired",
       "freqRank" : 4770,
+      "gridAnswer" : "CANSAT",
       "hidden" : false,
       "hint" : "kuhn-SAT",
       "id" : "L25-02",
@@ -2561,6 +2742,7 @@
 
       ],
       "catalan" : "brut",
+      "clueCa" : "Que ___! Vés a la dutxa",
       "deckDifficulty" : 5,
       "distractors" : [
         "obert",
@@ -2572,6 +2754,7 @@
       ],
       "english" : "dirty",
       "freqRank" : 3817,
+      "gridAnswer" : "BRUT",
       "hidden" : false,
       "hint" : "BROOT",
       "id" : "L25-08",
@@ -2588,6 +2771,7 @@
 
       ],
       "catalan" : "despert",
+      "clueCa" : "No dormo: estic ___",
       "deckDifficulty" : 5,
       "distractors" : [
         "obert",
@@ -2599,6 +2783,7 @@
       ],
       "english" : "awake",
       "freqRank" : 17870,
+      "gridAnswer" : "DESPERT",
       "hidden" : false,
       "hint" : "duhs-PEHRT",
       "id" : "L25-10",
@@ -2615,6 +2800,7 @@
 
       ],
       "catalan" : "estic",
+      "clueCa" : "Jo ___ cansat",
       "deckDifficulty" : 5,
       "distractors" : [
         "tinc",
@@ -2626,6 +2812,7 @@
       ],
       "english" : "I am (how or where)",
       "freqRank" : 259,
+      "gridAnswer" : "ESTIC",
       "hidden" : false,
       "hint" : "uhs-TEEK",
       "hook" : "Estic: I'm in a state.",
@@ -2643,6 +2830,7 @@
 
       ],
       "catalan" : "estem",
+      "clueCa" : "Nosaltres ___ contents",
       "deckDifficulty" : 5,
       "distractors" : [
         "esteu",
@@ -2654,6 +2842,7 @@
       ],
       "english" : "we are (how or where)",
       "freqRank" : 224,
+      "gridAnswer" : "ESTEM",
       "hidden" : false,
       "hint" : "uhs-TEM",
       "id" : "L25-16",
@@ -2669,6 +2858,7 @@
 
       ],
       "catalan" : "estan",
+      "clueCa" : "Ells ___ cansats",
       "deckDifficulty" : 5,
       "distractors" : [
         "estàs",
@@ -2680,6 +2870,7 @@
       ],
       "english" : "they are (how or where)",
       "freqRank" : 140,
+      "gridAnswer" : "ESTAN",
       "hidden" : false,
       "hint" : "uhs-TAN",
       "id" : "L25-18",
@@ -2695,6 +2886,7 @@
 
       ],
       "catalan" : "està",
+      "clueCa" : "Ella ___ malalta",
       "deckDifficulty" : 6,
       "distractors" : [
         "estan",
@@ -2706,6 +2898,7 @@
       ],
       "english" : "he is (how or where)",
       "freqRank" : 66,
+      "gridAnswer" : "ESTÀ",
       "hidden" : false,
       "hint" : "uhs-TA",
       "id" : "L25-15",
@@ -2722,6 +2915,7 @@
 
       ],
       "catalan" : "estàs",
+      "clueCa" : "Tu ___ ocupat?",
       "deckDifficulty" : 7,
       "distractors" : [
         "està",
@@ -2733,6 +2927,7 @@
       ],
       "english" : "you are (how or where)",
       "freqRank" : 995,
+      "gridAnswer" : "ESTÀS",
       "hidden" : false,
       "hint" : "uhs-TAS",
       "id" : "L25-14",
@@ -2749,6 +2944,7 @@
 
       ],
       "catalan" : "esteu",
+      "clueCa" : "Vosaltres ___ preparats?",
       "deckDifficulty" : 7,
       "distractors" : [
         "estem",
@@ -2760,6 +2956,7 @@
       ],
       "english" : "you are (plural, how or where)",
       "freqRank" : 1285,
+      "gridAnswer" : "ESTEU",
       "hidden" : false,
       "hint" : "uhs-TEH-oo",
       "id" : "L25-17",
@@ -2776,6 +2973,7 @@
 
       ],
       "catalan" : "el favor",
+      "clueCa" : "Em fas un ___?",
       "deckDifficulty" : 1,
       "distractors" : [
         "el pastís",
@@ -2788,6 +2986,7 @@
       "english" : "favour",
       "freqRank" : 361,
       "gender" : "m",
+      "gridAnswer" : "FAVOR",
       "hidden" : false,
       "hint" : "uhl fuh-BOH",
       "hook" : "Favour, favor: the same word.",
@@ -2805,6 +3004,7 @@
         "la fotografia"
       ],
       "catalan" : "la foto",
+      "clueCa" : "La fem amb el mòbil",
       "deckDifficulty" : 2,
       "distractors" : [
         "la festa",
@@ -2817,6 +3017,7 @@
       "english" : "photo",
       "freqRank" : 374,
       "gender" : "f",
+      "gridAnswer" : "FOTO",
       "hidden" : false,
       "hint" : "luh FOH-too",
       "id" : "L26-02",
@@ -2833,6 +3034,7 @@
         "Què estàs fent?"
       ],
       "catalan" : "Què fas?",
+      "clueCa" : "___? Dibuixo una casa",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa calor",
@@ -2843,6 +3045,7 @@
         "Què fem?"
       ],
       "english" : "What are you doing?",
+      "gridAnswer" : "QUÈFAS",
       "hidden" : false,
       "hint" : "keh FAS",
       "id" : "L26-18",
@@ -2859,6 +3062,7 @@
 
       ],
       "catalan" : "Què fem?",
+      "clueCa" : "És dissabte! ___?",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa calor",
@@ -2869,6 +3073,7 @@
         "Què fas?"
       ],
       "english" : "What shall we do?",
+      "gridAnswer" : "QUÈFEM",
       "hidden" : false,
       "hint" : "keh FEM",
       "id" : "L26-19",
@@ -2884,6 +3089,7 @@
 
       ],
       "catalan" : "Fa calor",
+      "clueCa" : "Obre la finestra, que ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Què fas?",
@@ -2894,6 +3100,7 @@
 
       ],
       "english" : "It's hot (weather)",
+      "gridAnswer" : "FACALOR",
       "hidden" : false,
       "hint" : "fuh kuh-LOH",
       "hook" : "Calorie: a unit of heat.",
@@ -2911,6 +3118,7 @@
 
       ],
       "catalan" : "l'exercici",
+      "clueCa" : "Faig ___ cada matí",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'afició",
@@ -2923,6 +3131,7 @@
       "english" : "exercise",
       "freqRank" : 3106,
       "gender" : "m",
+      "gridAnswer" : "EXERCICI",
       "hidden" : false,
       "hint" : "luhg-zuhr-SEE-see",
       "hook" : "Exercise, with a Catalan accent.",
@@ -2940,6 +3149,7 @@
 
       ],
       "catalan" : "la festa",
+      "clueCa" : "Hi ha música i pastís",
       "deckDifficulty" : 4,
       "distractors" : [
         "la foto",
@@ -2952,6 +3162,7 @@
       "english" : "party",
       "freqRank" : 472,
       "gender" : "f",
+      "gridAnswer" : "FESTA",
       "hidden" : false,
       "hint" : "luh FES-tuh",
       "hook" : "Festival, festive: la festa.",
@@ -2969,6 +3180,7 @@
 
       ],
       "catalan" : "el pastís",
+      "clueCa" : "Un ___ de xocolata",
       "deckDifficulty" : 4,
       "distractors" : [
         "el favor",
@@ -2981,6 +3193,7 @@
       "english" : "cake",
       "freqRank" : 3945,
       "gender" : "m",
+      "gridAnswer" : "PASTÍS",
       "hidden" : false,
       "hint" : "uhl puhs-TEES",
       "hook" : "Pastry: el pastís.",
@@ -2997,6 +3210,7 @@
 
       ],
       "catalan" : "fem",
+      "clueCa" : "Nosaltres ___ una festa",
       "deckDifficulty" : 4,
       "distractors" : [
         "estem",
@@ -3008,6 +3222,7 @@
       ],
       "english" : "we do / we make",
       "freqRank" : 457,
+      "gridAnswer" : "FEM",
       "hidden" : false,
       "hint" : "FEM",
       "id" : "L26-15",
@@ -3023,6 +3238,7 @@
 
       ],
       "catalan" : "la compra",
+      "clueCa" : "Fem la ___ al supermercat",
       "deckDifficulty" : 5,
       "distractors" : [
         "la cua",
@@ -3035,6 +3251,7 @@
       "english" : "shopping (for food)",
       "freqRank" : 2484,
       "gender" : "f",
+      "gridAnswer" : "COMPRA",
       "hidden" : false,
       "hint" : "luh KOM-pruh",
       "id" : "L26-06",
@@ -3051,6 +3268,7 @@
 
       ],
       "catalan" : "els deures",
+      "clueCa" : "Els nens els fan a casa",
       "deckDifficulty" : 5,
       "distractors" : [
         "els diners",
@@ -3063,6 +3281,7 @@
       "english" : "homework",
       "freqRank" : 4145,
       "gender" : "m",
+      "gridAnswer" : "DEURES",
       "hidden" : false,
       "hint" : "uhlz DEH-oo-ruhs",
       "hook" : "Duties: what you owe your teacher.",
@@ -3080,6 +3299,7 @@
         "el passeig"
       ],
       "catalan" : "la passejada",
+      "clueCa" : "Fem una ___ al parc?",
       "deckDifficulty" : 5,
       "distractors" : [
         "la migdiada",
@@ -3092,6 +3312,7 @@
       "english" : "walk (a stroll)",
       "freqRank" : 9821,
       "gender" : "f",
+      "gridAnswer" : "PASSEJADA",
       "hidden" : false,
       "hint" : "luh puh-suh-ZHAH-duh",
       "hook" : "You pass by on la passejada.",
@@ -3109,6 +3330,7 @@
 
       ],
       "catalan" : "la cua",
+      "clueCa" : "Hi ha ___ a la caixa",
       "deckDifficulty" : 5,
       "distractors" : [
         "la compra",
@@ -3121,6 +3343,7 @@
       "english" : "queue",
       "freqRank" : 2217,
       "gender" : "f",
+      "gridAnswer" : "CUA",
       "hidden" : false,
       "hint" : "luh KOO-uh",
       "hook" : "Queue and cua both come from the Latin for tail.",
@@ -3138,6 +3361,7 @@
 
       ],
       "catalan" : "el soroll",
+      "clueCa" : "No feu ___, si us plau",
       "deckDifficulty" : 5,
       "distractors" : [
         "el favor",
@@ -3150,6 +3374,7 @@
       "english" : "noise",
       "freqRank" : 2564,
       "gender" : "m",
+      "gridAnswer" : "SOROLL",
       "hidden" : false,
       "hint" : "uhl soo-ROLY",
       "id" : "L26-10",
@@ -3166,6 +3391,7 @@
 
       ],
       "catalan" : "la migdiada",
+      "clueCa" : "Dormir una mica a la tarda",
       "deckDifficulty" : 5,
       "distractors" : [
         "la passejada",
@@ -3178,6 +3404,7 @@
       "english" : "nap",
       "freqRank" : 15505,
       "gender" : "f",
+      "gridAnswer" : "MIGDIADA",
       "hidden" : false,
       "hint" : "luh meech-dee-AH-duh",
       "hook" : "Mig dia: midday, nap time.",
@@ -3222,6 +3449,7 @@
 
       ],
       "catalan" : "feu",
+      "clueCa" : "Vosaltres ___ el dinar",
       "deckDifficulty" : 5,
       "distractors" : [
         "fem",
@@ -3233,6 +3461,7 @@
       ],
       "english" : "you do / you make (plural)",
       "freqRank" : 855,
+      "gridAnswer" : "FEU",
       "hidden" : false,
       "hint" : "FEH-oo",
       "id" : "L26-16",
@@ -3249,6 +3478,7 @@
 
       ],
       "catalan" : "fan",
+      "clueCa" : "Ells ___ la compra",
       "deckDifficulty" : 5,
       "distractors" : [
         "fa",
@@ -3260,6 +3490,7 @@
       ],
       "english" : "they do / they make",
       "freqRank" : 250,
+      "gridAnswer" : "FAN",
       "hidden" : false,
       "hint" : "FAN",
       "id" : "L26-17",
@@ -3275,6 +3506,7 @@
 
       ],
       "catalan" : "faig",
+      "clueCa" : "Jo ___ exercici",
       "deckDifficulty" : 7,
       "distractors" : [
         "vaig",
@@ -3286,6 +3518,7 @@
       ],
       "english" : "I do / I make",
       "freqRank" : 1287,
+      "gridAnswer" : "FAIG",
       "hidden" : false,
       "hint" : "FATCH",
       "id" : "L26-12",
@@ -3302,6 +3535,7 @@
 
       ],
       "catalan" : "fas",
+      "clueCa" : "Tu ___ el sopar avui?",
       "deckDifficulty" : 7,
       "distractors" : [
         "fa",
@@ -3313,6 +3547,7 @@
       ],
       "english" : "you do / you make",
       "freqRank" : 1517,
+      "gridAnswer" : "FAS",
       "hidden" : false,
       "hint" : "FAS",
       "id" : "L26-13",
@@ -3329,6 +3564,7 @@
 
       ],
       "catalan" : "el sol",
+      "clueCa" : "Groc, al cel de dia",
       "deckDifficulty" : 1,
       "distractors" : [
         "el núvol",
@@ -3341,6 +3577,7 @@
       "english" : "sun",
       "freqRank" : 324,
       "gender" : "m",
+      "gridAnswer" : "SOL",
       "hidden" : false,
       "hint" : "uhl SOL",
       "hook" : "Solar: of the sun.",
@@ -3357,6 +3594,7 @@
 
       ],
       "catalan" : "el cel",
+      "clueCa" : "On són els núvols",
       "deckDifficulty" : 2,
       "distractors" : [
         "el sol",
@@ -3369,6 +3607,7 @@
       "english" : "sky",
       "freqRank" : 1170,
       "gender" : "m",
+      "gridAnswer" : "CEL",
       "hidden" : false,
       "hint" : "uhl SEL",
       "hook" : "Celestial: of the sky.",
@@ -3386,6 +3625,7 @@
 
       ],
       "catalan" : "l'estiu",
+      "clueCa" : "Temps de platja i calor",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'hivern",
@@ -3398,6 +3638,7 @@
       "english" : "summer",
       "freqRank" : 471,
       "gender" : "m",
+      "gridAnswer" : "ESTIU",
       "hidden" : false,
       "hint" : "luhs-TEE-oo",
       "id" : "L27-06",
@@ -3413,6 +3654,7 @@
 
       ],
       "catalan" : "l'hivern",
+      "clueCa" : "Bufanda, abric i neu",
       "deckDifficulty" : 2,
       "distractors" : [
         "l'estiu",
@@ -3425,6 +3667,7 @@
       "english" : "winter",
       "freqRank" : 1425,
       "gender" : "m",
+      "gridAnswer" : "HIVERN",
       "hidden" : false,
       "hint" : "lee-BEHRN",
       "hook" : "Hibernate in l'hivern.",
@@ -3442,6 +3685,7 @@
 
       ],
       "catalan" : "la temperatura",
+      "clueCa" : "La ___ és de vint graus",
       "deckDifficulty" : 2,
       "distractors" : [
         "la tempesta",
@@ -3454,6 +3698,7 @@
       "english" : "temperature (weather)",
       "freqRank" : 1775,
       "gender" : "f",
+      "gridAnswer" : "TEMPERATURA",
       "hidden" : false,
       "hint" : "luh tuhm-puh-ruh-TOO-ruh",
       "hook" : "Temperature, nearly letter for letter.",
@@ -3470,6 +3715,7 @@
 
       ],
       "catalan" : "la tempesta",
+      "clueCa" : "Molta pluja i molt soroll",
       "deckDifficulty" : 3,
       "distractors" : [
         "la temperatura",
@@ -3482,6 +3728,7 @@
       "english" : "storm",
       "freqRank" : 3729,
       "gender" : "f",
+      "gridAnswer" : "TEMPESTA",
       "hidden" : false,
       "hint" : "luh tuhm-PES-tuh",
       "hook" : "A tempest is a storm.",
@@ -3498,6 +3745,7 @@
 
       ],
       "catalan" : "la boira",
+      "clueCa" : "Hi ha ___: no hi veiem",
       "deckDifficulty" : 3,
       "distractors" : [
         "la primavera",
@@ -3510,6 +3758,7 @@
       "english" : "fog",
       "freqRank" : 6502,
       "gender" : "f",
+      "gridAnswer" : "BOIRA",
       "hidden" : false,
       "hint" : "luh BOY-ruh",
       "id" : "L27-12",
@@ -3525,6 +3774,7 @@
 
       ],
       "catalan" : "humit",
+      "clueCa" : "Amb pluja, tot està ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "ennuvolat",
@@ -3536,6 +3786,7 @@
       ],
       "english" : "humid",
       "freqRank" : 8366,
+      "gridAnswer" : "HUMIT",
       "hidden" : false,
       "hint" : "oo-MEET",
       "hook" : "Humid, humit.",
@@ -3553,6 +3804,7 @@
 
       ],
       "catalan" : "Fa fred",
+      "clueCa" : "Abric i bufanda: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa bon temps",
@@ -3563,6 +3815,7 @@
         "Fa calor"
       ],
       "english" : "It's cold (weather)",
+      "gridAnswer" : "FAFRED",
       "hidden" : false,
       "hint" : "fuh FRET",
       "hook" : "Frigid and fred share a root.",
@@ -3580,6 +3833,7 @@
 
       ],
       "catalan" : "Fa sol",
+      "clueCa" : "No hi ha núvols: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa fred",
@@ -3590,6 +3844,7 @@
         "el sol"
       ],
       "english" : "It's sunny",
+      "gridAnswer" : "FASOL",
       "hidden" : false,
       "hint" : "fuh SOL",
       "id" : "L27-19",
@@ -3605,6 +3860,7 @@
 
       ],
       "catalan" : "Fa bon temps",
+      "clueCa" : "Sol i vint graus: ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Fa sol",
@@ -3615,6 +3871,7 @@
 
       ],
       "english" : "The weather's nice",
+      "gridAnswer" : "FABONTEMPS",
       "hidden" : false,
       "hint" : "fuh bon TEMS",
       "hook" : "Temps also means time, as in temporary.",
@@ -3632,6 +3889,7 @@
 
       ],
       "catalan" : "la pluja",
+      "clueCa" : "Aigua del cel",
       "deckDifficulty" : 4,
       "distractors" : [
         "la tempesta",
@@ -3644,6 +3902,7 @@
       "english" : "rain",
       "freqRank" : 1769,
       "gender" : "f",
+      "gridAnswer" : "PLUJA",
       "hidden" : false,
       "hint" : "luh PLOO-zhuh",
       "hook" : "Pluvial: to do with rain.",
@@ -3660,6 +3919,7 @@
 
       ],
       "catalan" : "la neu",
+      "clueCa" : "Blanca i freda, a l'hivern",
       "deckDifficulty" : 4,
       "distractors" : [
         "la pluja",
@@ -3672,6 +3932,7 @@
       "english" : "snow",
       "freqRank" : 2142,
       "gender" : "f",
+      "gridAnswer" : "NEU",
       "hidden" : false,
       "hint" : "luh NEH-oo",
       "id" : "L27-04",
@@ -3687,6 +3948,7 @@
 
       ],
       "catalan" : "la primavera",
+      "clueCa" : "Entre l'hivern i l'estiu",
       "deckDifficulty" : 4,
       "distractors" : [
         "la boira",
@@ -3699,6 +3961,7 @@
       "english" : "spring (season)",
       "freqRank" : 1530,
       "gender" : "f",
+      "gridAnswer" : "PRIMAVERA",
       "hidden" : false,
       "hint" : "luh pree-muh-BEH-ruh",
       "hook" : "Prime: the first season of the year's growth.",
@@ -3715,6 +3978,7 @@
 
       ],
       "catalan" : "la tardor",
+      "clueCa" : "Entre l'estiu i l'hivern",
       "deckDifficulty" : 4,
       "distractors" : [
         "la temperatura",
@@ -3727,6 +3991,7 @@
       "english" : "autumn",
       "freqRank" : 2359,
       "gender" : "f",
+      "gridAnswer" : "TARDOR",
       "hidden" : false,
       "hint" : "luh tuhr-DOH",
       "hook" : "Tardy: the late season.",
@@ -3743,6 +4008,7 @@
 
       ],
       "catalan" : "el núvol",
+      "clueCa" : "Al cel, blanc o negre",
       "deckDifficulty" : 4,
       "distractors" : [
         "el sol",
@@ -3755,6 +4021,7 @@
       "english" : "cloud",
       "freqRank" : 5129,
       "gender" : "m",
+      "gridAnswer" : "NÚVOL",
       "hidden" : false,
       "hint" : "uhl NOO-bool",
       "id" : "L27-10",
@@ -3770,6 +4037,7 @@
         "el paraigües"
       ],
       "catalan" : "el paraigua",
+      "clueCa" : "Per a la pluja",
       "deckDifficulty" : 4,
       "distractors" : [
         "el grau",
@@ -3782,6 +4050,7 @@
       "english" : "umbrella",
       "freqRank" : 19333,
       "gender" : "m",
+      "gridAnswer" : "PARAIGUA",
       "hidden" : false,
       "hint" : "uhl puh-RYE-gwuh",
       "hook" : "Para aigua: against the water.",
@@ -3798,6 +4067,7 @@
 
       ],
       "catalan" : "el grau",
+      "clueCa" : "Fa un ___ sota zero",
       "deckDifficulty" : 4,
       "distractors" : [
         "el paraigua",
@@ -3810,6 +4080,7 @@
       "english" : "degree (temperature)",
       "freqRank" : 1520,
       "gender" : "m",
+      "gridAnswer" : "GRAU",
       "hidden" : false,
       "hint" : "uhl GROW",
       "hook" : "Graded in degrees: el grau.",
@@ -3827,6 +4098,7 @@
 
       ],
       "catalan" : "ennuvolat",
+      "clueCa" : "El cel, quan no fa sol",
       "deckDifficulty" : 4,
       "distractors" : [
         "humit",
@@ -3838,6 +4110,7 @@
       ],
       "english" : "cloudy",
       "freqRank" : 24857,
+      "gridAnswer" : "ENNUVOLAT",
       "hidden" : false,
       "hint" : "uhn-noo-boo-LAT",
       "hook" : "Núvol is inside: clouded over.",
@@ -3854,6 +4127,7 @@
 
       ],
       "catalan" : "el vent",
+      "clueCa" : "El ___ del nord",
       "deckDifficulty" : 5,
       "distractors" : [
         "el cel",
@@ -3866,6 +4140,7 @@
       "english" : "wind",
       "freqRank" : 1537,
       "gender" : "m",
+      "gridAnswer" : "VENT",
       "hidden" : false,
       "hint" : "uhl BAYN",
       "hook" : "A vent lets the wind through.",
@@ -3882,6 +4157,7 @@
         "Passi"
       ],
       "catalan" : "Endavant",
+      "clueCa" : "La porta és oberta: ___!",
       "deckDifficulty" : 3,
       "distractors" : [
         "Escolti",
@@ -3893,6 +4169,7 @@
       ],
       "english" : "Come in / Go ahead",
       "freqRank" : 681,
+      "gridAnswer" : "ENDAVANT",
       "hidden" : false,
       "hint" : "uhn-duh-BAN",
       "hook" : "Davant means in front: go on in front.",
@@ -3909,6 +4186,7 @@
 
       ],
       "catalan" : "la paciència",
+      "clueCa" : "Una mica de ___, senyor",
       "deckDifficulty" : 3,
       "distractors" : [
         "la senyora",
@@ -3921,6 +4199,7 @@
       "english" : "patience",
       "freqRank" : 3166,
       "gender" : "f",
+      "gridAnswer" : "PACIÈNCIA",
       "hidden" : false,
       "hint" : "luh puh-see-EN-see-uh",
       "hook" : "Patience, paciència.",
@@ -3937,6 +4216,7 @@
 
       ],
       "catalan" : "el permís",
+      "clueCa" : "Amb ___, puc seure?",
       "deckDifficulty" : 3,
       "distractors" : [
         "el senyor",
@@ -3949,6 +4229,7 @@
       "english" : "permission",
       "freqRank" : 1604,
       "gender" : "m",
+      "gridAnswer" : "PERMÍS",
       "hidden" : false,
       "hint" : "uhl puhr-MEES",
       "hook" : "Permission, permís.",
@@ -3966,6 +4247,7 @@
         "Passi vostè"
       ],
       "catalan" : "Vostè primer",
+      "clueCa" : "No, no, senyor, ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "Com es diu?",
@@ -3976,6 +4258,7 @@
 
       ],
       "english" : "After you",
+      "gridAnswer" : "VOSTÈPRIMER",
       "hidden" : false,
       "hint" : "boos-TEH pree-MAY",
       "hook" : "Primer, as in prime: first.",
@@ -3992,6 +4275,7 @@
 
       ],
       "catalan" : "vostè",
+      "clueCa" : "Senyora, ___ és catalana?",
       "deckDifficulty" : 4,
       "distractors" : [
         "nosaltres",
@@ -4003,6 +4287,7 @@
       ],
       "english" : "you (formal)",
       "freqRank" : 1471,
+      "gridAnswer" : "VOSTÈ",
       "hidden" : false,
       "hint" : "boos-TEH",
       "id" : "L28-01",
@@ -4019,6 +4304,7 @@
 
       ],
       "catalan" : "amable",
+      "clueCa" : "Gràcies, és molt ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "estimat",
@@ -4030,6 +4316,7 @@
       ],
       "english" : "kind",
       "freqRank" : 6832,
+      "gridAnswer" : "AMABLE",
       "hidden" : false,
       "hint" : "uh-MAH-bluh",
       "hook" : "Amiable: friendly and kind.",
@@ -4047,6 +4334,7 @@
 
       ],
       "catalan" : "educat",
+      "clueCa" : "Diu sempre si us plau",
       "deckDifficulty" : 4,
       "distractors" : [
         "estimat",
@@ -4058,6 +4346,7 @@
       ],
       "english" : "polite",
       "freqRank" : 10075,
+      "gridAnswer" : "EDUCAT",
       "hidden" : false,
       "hint" : "uh-doo-KAT",
       "id" : "L28-06",
@@ -4076,6 +4365,7 @@
         "Disculpin"
       ],
       "catalan" : "Disculpeu",
+      "clueCa" : "___, nois: on és l'estació?",
       "deckDifficulty" : 4,
       "distractors" : [
         "Endavant",
@@ -4087,6 +4377,7 @@
       ],
       "english" : "Excuse me (to a group)",
       "freqRank" : 11212,
+      "gridAnswer" : "DISCULPEU",
       "hidden" : false,
       "hint" : "dees-kool-PEH-oo",
       "id" : "L28-10",
@@ -4103,6 +4394,7 @@
 
       ],
       "catalan" : "Com es diu?",
+      "clueCa" : "Quin és el seu nom?",
       "deckDifficulty" : 4,
       "distractors" : [
         "Com està?",
@@ -4113,6 +4405,7 @@
         "Com et dius?"
       ],
       "english" : "What's your name? (formal)",
+      "gridAnswer" : "COMESDIU",
       "hidden" : false,
       "hint" : "kom uhz DEE-oo",
       "id" : "L28-19",
@@ -4129,6 +4422,7 @@
 
       ],
       "catalan" : "Com està?",
+      "clueCa" : "___, senyora? Molt bé",
       "deckDifficulty" : 4,
       "distractors" : [
         "Com es diu?",
@@ -4139,6 +4433,7 @@
         "Com estàs?"
       ],
       "english" : "How are you? (formal)",
+      "gridAnswer" : "COMESTÀ",
       "hidden" : false,
       "hint" : "kom uhs-TA",
       "id" : "L28-20",
@@ -4155,6 +4450,7 @@
 
       ],
       "catalan" : "el senyor",
+      "clueCa" : "Què vol, ___?",
       "deckDifficulty" : 5,
       "distractors" : [
         "el permís",
@@ -4167,6 +4463,7 @@
       "english" : "sir / Mr",
       "freqRank" : 758,
       "gender" : "m",
+      "gridAnswer" : "SENYOR",
       "hidden" : false,
       "hint" : "uhl suh-NYOH",
       "hook" : "Senior: an older gentleman.",
@@ -4184,6 +4481,7 @@
         "Perdoni"
       ],
       "catalan" : "Escolti",
+      "clueCa" : "___, cambrer! Un cafè",
       "deckDifficulty" : 5,
       "distractors" : [
         "Endavant",
@@ -4195,6 +4493,7 @@
       ],
       "english" : "Excuse me (to get attention)",
       "freqRank" : 8211,
+      "gridAnswer" : "ESCOLTI",
       "hidden" : false,
       "hint" : "uhs-KOL-tee",
       "hook" : "Literally 'listen': like a scout listening.",
@@ -4212,6 +4511,7 @@
 
       ],
       "catalan" : "Atentament",
+      "clueCa" : "Un adéu molt educat",
       "deckDifficulty" : 5,
       "distractors" : [
         "Endavant",
@@ -4223,6 +4523,7 @@
       ],
       "english" : "Yours sincerely",
       "freqRank" : 15396,
+      "gridAnswer" : "ATENTAMENT",
       "hidden" : false,
       "hint" : "uh-tuhn-tuh-MAYN",
       "hook" : "Attentively yours.",
@@ -4242,6 +4543,7 @@
         "benvolgut"
       ],
       "catalan" : "estimat",
+      "clueCa" : "___ pare, com estàs?",
       "deckDifficulty" : 5,
       "distractors" : [
         "educat",
@@ -4253,6 +4555,7 @@
       ],
       "english" : "Dear (in a letter)",
       "freqRank" : 2973,
+      "gridAnswer" : "ESTIMAT",
       "hidden" : false,
       "hint" : "uhs-tee-MAT",
       "hook" : "Esteemed: dear.",
@@ -4270,6 +4573,7 @@
 
       ],
       "catalan" : "podria",
+      "clueCa" : "___ seure aquí?",
       "deckDifficulty" : 5,
       "distractors" : [
         "voldria",
@@ -4281,6 +4585,7 @@
       ],
       "english" : "I could",
       "freqRank" : 358,
+      "gridAnswer" : "PODRIA",
       "hidden" : false,
       "hint" : "poo-DREE-uh",
       "id" : "L28-15",
@@ -4297,6 +4602,7 @@
         "Voldria..."
       ],
       "catalan" : "M'agradaria...",
+      "clueCa" : "___ anar al cinema",
       "deckDifficulty" : 5,
       "distractors" : [
         "Com està?",
@@ -4307,6 +4613,7 @@
         "voldria"
       ],
       "english" : "I would like to...",
+      "gridAnswer" : "MAGRADARIA",
       "hidden" : false,
       "hint" : "muh-gruh-duh-REE-uh",
       "hook" : "Literally 'it would please me'.",
@@ -4324,6 +4631,7 @@
 
       ],
       "catalan" : "vostès",
+      "clueCa" : "Senyors, ___ són de Catalunya?",
       "deckDifficulty" : 6,
       "distractors" : [
         "nosaltres",
@@ -4335,6 +4643,7 @@
       ],
       "english" : "you (formal, plural)",
       "freqRank" : 6384,
+      "gridAnswer" : "VOSTÈS",
       "hidden" : false,
       "hint" : "boos-TEHS",
       "id" : "L28-02",
@@ -4351,6 +4660,7 @@
 
       ],
       "catalan" : "la senyora",
+      "clueCa" : "La ___ vol un cafè",
       "deckDifficulty" : 6,
       "distractors" : [
         "la paciència",
@@ -4363,6 +4673,7 @@
       "english" : "madam / Mrs",
       "freqRank" : 1967,
       "gender" : "f",
+      "gridAnswer" : "SENYORA",
       "hidden" : false,
       "hint" : "luh suh-NYOH-ruh",
       "id" : "L28-04",
@@ -4379,6 +4690,7 @@
 
       ],
       "catalan" : "Amb molt de gust",
+      "clueCa" : "Vol un cafè? Sí, ___",
       "deckDifficulty" : 6,
       "distractors" : [
         "Com està?",
@@ -4389,6 +4701,7 @@
         "Molt de gust"
       ],
       "english" : "With pleasure",
+      "gridAnswer" : "AMBMOLTDEGUST",
       "hidden" : false,
       "hint" : "am mol duh GOOST",
       "hook" : "With great gusto.",
@@ -4405,6 +4718,7 @@
 
       ],
       "catalan" : "voldria",
+      "clueCa" : "___ un cafè, si us plau",
       "deckDifficulty" : 7,
       "distractors" : [
         "podria",
@@ -4416,6 +4730,7 @@
       ],
       "english" : "I would like",
       "freqRank" : 2626,
+      "gridAnswer" : "VOLDRIA",
       "hidden" : false,
       "hint" : "bool-DREE-uh",
       "id" : "L28-14",
@@ -4432,6 +4747,7 @@
 
       ],
       "catalan" : "l'aeroport",
+      "clueCa" : "Hi agafem l'avió",
       "deckDifficulty" : 1,
       "distractors" : [
         "l'avió",
@@ -4444,6 +4760,7 @@
       "english" : "airport",
       "freqRank" : 1413,
       "gender" : "m",
+      "gridAnswer" : "AEROPORT",
       "hidden" : false,
       "hint" : "luh-uh-roo-PORT",
       "id" : "L29-09",
@@ -4459,6 +4776,7 @@
         "la bici"
       ],
       "catalan" : "la bicicleta",
+      "clueCa" : "Com la moto, però més lenta",
       "deckDifficulty" : 2,
       "distractors" : [
         "la maleta",
@@ -4471,6 +4789,7 @@
       "english" : "bicycle",
       "freqRank" : 3742,
       "gender" : "f",
+      "gridAnswer" : "BICICLETA",
       "hidden" : false,
       "hint" : "luh bee-see-KLEH-tuh",
       "id" : "L29-06",
@@ -4486,6 +4805,7 @@
 
       ],
       "catalan" : "la sortida",
+      "clueCa" : "La porta per on marxem",
       "deckDifficulty" : 2,
       "distractors" : [
         "la parada",
@@ -4498,6 +4818,7 @@
       "english" : "exit",
       "freqRank" : 1101,
       "gender" : "f",
+      "gridAnswer" : "SORTIDA",
       "hidden" : false,
       "hint" : "luh soor-TEE-duh",
       "id" : "L29-15",
@@ -4514,6 +4835,7 @@
 
       ],
       "catalan" : "el metro",
+      "clueCa" : "Tren que va sota la ciutat",
       "deckDifficulty" : 3,
       "distractors" : [
         "el tren",
@@ -4526,6 +4848,7 @@
       "english" : "underground",
       "freqRank" : 2713,
       "gender" : "m",
+      "gridAnswer" : "METRO",
       "hidden" : false,
       "hint" : "uhl MEH-troo",
       "id" : "L29-03",
@@ -4541,6 +4864,7 @@
         "el bus"
       ],
       "catalan" : "l'autobús",
+      "clueCa" : "L'esperem a la parada",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'avió",
@@ -4553,6 +4877,7 @@
       "english" : "bus",
       "freqRank" : 2370,
       "gender" : "m",
+      "gridAnswer" : "AUTOBÚS",
       "hidden" : false,
       "hint" : "low-too-BOOS",
       "id" : "L29-04",
@@ -4568,6 +4893,7 @@
 
       ],
       "catalan" : "el seient",
+      "clueCa" : "Cadira del tren o de l'avió",
       "deckDifficulty" : 3,
       "distractors" : [
         "el metro",
@@ -4580,6 +4906,7 @@
       "english" : "seat",
       "freqRank" : 7725,
       "gender" : "m",
+      "gridAnswer" : "SEIENT",
       "hidden" : false,
       "hint" : "uhl suh-YAYN",
       "hook" : "Seat, seient.",
@@ -4596,6 +4923,7 @@
 
       ],
       "catalan" : "la maleta",
+      "clueCa" : "La bossa gran per viatjar",
       "deckDifficulty" : 3,
       "distractors" : [
         "la bicicleta",
@@ -4608,6 +4936,7 @@
       "english" : "suitcase",
       "freqRank" : 8656,
       "gender" : "f",
+      "gridAnswer" : "MALETA",
       "hidden" : false,
       "hint" : "luh muh-LAY-tuh",
       "id" : "L29-14",
@@ -4623,6 +4952,7 @@
 
       ],
       "catalan" : "l'andana",
+      "clueCa" : "Hi esperem el tren a l'estació",
       "deckDifficulty" : 3,
       "distractors" : [
         "l'autobús",
@@ -4635,6 +4965,7 @@
       "english" : "platform",
       "freqRank" : 15608,
       "gender" : "f",
+      "gridAnswer" : "ANDANA",
       "hidden" : false,
       "hint" : "luhn-DAH-nuh",
       "id" : "L29-16",
@@ -4677,6 +5008,7 @@
 
       ],
       "catalan" : "el tren",
+      "clueCa" : "L'agafem a l'andana",
       "deckDifficulty" : 4,
       "distractors" : [
         "el metro",
@@ -4689,6 +5021,7 @@
       "english" : "train",
       "freqRank" : 1308,
       "gender" : "m",
+      "gridAnswer" : "TREN",
       "hidden" : false,
       "hint" : "uhl TREN",
       "id" : "L29-01",
@@ -4704,6 +5037,7 @@
 
       ],
       "catalan" : "el taxi",
+      "clueCa" : "Cotxe que agafem i paguem",
       "deckDifficulty" : 4,
       "distractors" : [
         "el cotxe",
@@ -4716,12 +5050,14 @@
       "english" : "taxi",
       "freqRank" : 3240,
       "gender" : "m",
+      "gridAnswer" : "TAXI",
       "hidden" : false,
       "hint" : "uhl TAK-see",
       "id" : "L29-02",
       "level" : 29,
       "order" : 11,
       "pos" : "noun",
+      "sameAsEnglish" : true,
       "theme" : "transport",
       "tier" : 1,
       "type" : "word"
@@ -4731,6 +5067,7 @@
 
       ],
       "catalan" : "l'avió",
+      "clueCa" : "L'agafem a l'aeroport",
       "deckDifficulty" : 4,
       "distractors" : [
         "l'aeroport",
@@ -4743,6 +5080,7 @@
       "english" : "plane",
       "freqRank" : 1715,
       "gender" : "m",
+      "gridAnswer" : "AVIÓ",
       "hidden" : false,
       "hint" : "luh-bee-OH",
       "hook" : "Aviation: flying planes.",
@@ -4759,6 +5097,7 @@
 
       ],
       "catalan" : "la moto",
+      "clueCa" : "La bici que fa soroll",
       "deckDifficulty" : 4,
       "distractors" : [
         "la maleta",
@@ -4771,6 +5110,7 @@
       "english" : "motorbike",
       "freqRank" : 3782,
       "gender" : "f",
+      "gridAnswer" : "MOTO",
       "hidden" : false,
       "hint" : "luh MOH-too",
       "id" : "L29-07",
@@ -4787,6 +5127,7 @@
 
       ],
       "catalan" : "el cotxe",
+      "clueCa" : "Un taxi és un ___",
       "deckDifficulty" : 4,
       "distractors" : [
         "el taxi",
@@ -4799,6 +5140,7 @@
       "english" : "car",
       "freqRank" : 742,
       "gender" : "m",
+      "gridAnswer" : "COTXE",
       "hidden" : false,
       "hint" : "uhl KOT-chuh",
       "hook" : "A coach was once a carriage.",
@@ -4815,6 +5157,7 @@
 
       ],
       "catalan" : "el bitllet",
+      "clueCa" : "El comprem per pujar al tren",
       "deckDifficulty" : 4,
       "distractors" : [
         "el vaixell",
@@ -4827,6 +5170,7 @@
       "english" : "ticket",
       "freqRank" : 6498,
       "gender" : "m",
+      "gridAnswer" : "BITLLET",
       "hidden" : false,
       "hint" : "uhl bee-LYET",
       "hook" : "Like billet: a ticket or note.",
@@ -4844,6 +5188,7 @@
 
       ],
       "catalan" : "la parada",
+      "clueCa" : "Hi esperem l'autobús",
       "deckDifficulty" : 4,
       "distractors" : [
         "la sortida",
@@ -4856,6 +5201,7 @@
       "english" : "stop (bus stop)",
       "freqRank" : 2988,
       "gender" : "f",
+      "gridAnswer" : "PARADA",
       "hidden" : false,
       "hint" : "luh puh-RAH-duh",
       "hook" : "Not a parade: where the bus pauses.",
@@ -4872,6 +5218,7 @@
 
       ],
       "catalan" : "A peu",
+      "clueCa" : "Caminant, no en cotxe",
       "deckDifficulty" : 4,
       "distractors" : [
         "A quina hora surt?",
@@ -4882,6 +5229,7 @@
 
       ],
       "english" : "On foot",
+      "gridAnswer" : "APEU",
       "hidden" : false,
       "hint" : "uh PEH-oo",
       "hook" : "Peu, as in pedestrian.",
@@ -4898,6 +5246,7 @@
 
       ],
       "catalan" : "el vaixell",
+      "clueCa" : "Com l'avió, però per l'aigua",
       "deckDifficulty" : 5,
       "distractors" : [
         "el taxi",
@@ -4910,6 +5259,7 @@
       "english" : "ship",
       "freqRank" : 1812,
       "gender" : "m",
+      "gridAnswer" : "VAIXELL",
       "hidden" : false,
       "hint" : "uhl buh-SHAYLY",
       "hook" : "Vessel and vaixell share a root.",
@@ -4977,6 +5327,7 @@
 
       ],
       "catalan" : "arribar",
+      "clueCa" : "Vull ___ aviat a casa",
       "deckDifficulty" : 2,
       "distractors" : [
         "dir",
@@ -4988,6 +5339,7 @@
       ],
       "english" : "to arrive",
       "freqRank" : 222,
+      "gridAnswer" : "ARRIBAR",
       "hidden" : false,
       "hint" : "uh-ree-BAH",
       "hook" : "Arrive, arribar.",
@@ -5004,6 +5356,7 @@
 
       ],
       "catalan" : "fer",
+      "clueCa" : "Tinc molta feina per ___",
       "deckDifficulty" : 3,
       "distractors" : [
         "beure",
@@ -5015,6 +5368,7 @@
       ],
       "english" : "to do / to make",
       "freqRank" : 34,
+      "gridAnswer" : "FER",
       "hidden" : false,
       "hint" : "FAY",
       "id" : "L30-04",
@@ -5030,6 +5384,7 @@
 
       ],
       "catalan" : "dir",
+      "clueCa" : "Què vol ___ això?",
       "deckDifficulty" : 3,
       "distractors" : [
         "sortir",
@@ -5041,6 +5396,7 @@
       ],
       "english" : "to say",
       "freqRank" : 88,
+      "gridAnswer" : "DIR",
       "hidden" : false,
       "hint" : "DEE",
       "hook" : "Diction: the way you say things.",
@@ -5057,6 +5413,7 @@
 
       ],
       "catalan" : "aprendre",
+      "clueCa" : "Vull ___ català",
       "deckDifficulty" : 3,
       "distractors" : [
         "viure",
@@ -5068,6 +5425,7 @@
       ],
       "english" : "to learn",
       "freqRank" : 884,
+      "gridAnswer" : "APRENDRE",
       "hidden" : false,
       "hint" : "uh-PREN-druh",
       "hook" : "Apprentices learn: aprendre.",
@@ -5084,6 +5442,7 @@
 
       ],
       "catalan" : "escriure",
+      "clueCa" : "Llegir i ___ en català",
       "deckDifficulty" : 3,
       "distractors" : [
         "veure",
@@ -5095,6 +5454,7 @@
       ],
       "english" : "to write",
       "freqRank" : 643,
+      "gridAnswer" : "ESCRIURE",
       "hidden" : false,
       "hint" : "uhs-KREE-oo-ruh",
       "hook" : "A scribe writes.",
@@ -5111,6 +5471,7 @@
 
       ],
       "catalan" : "viure",
+      "clueCa" : "Vull ___ cent anys",
       "deckDifficulty" : 3,
       "distractors" : [
         "veure",
@@ -5122,6 +5483,7 @@
       ],
       "english" : "to live",
       "freqRank" : 379,
+      "gridAnswer" : "VIURE",
       "hidden" : false,
       "hint" : "BEE-oo-ruh",
       "hook" : "Vivid life: viure.",
@@ -5138,6 +5500,7 @@
 
       ],
       "catalan" : "menjar",
+      "clueCa" : "Esmorzar, dinar o sopar",
       "deckDifficulty" : 4,
       "distractors" : [
         "fer",
@@ -5149,6 +5512,7 @@
       ],
       "english" : "to eat",
       "freqRank" : 650,
+      "gridAnswer" : "MENJAR",
       "hidden" : false,
       "hint" : "muhn-ZHAH",
       "id" : "L30-01",
@@ -5164,6 +5528,7 @@
 
       ],
       "catalan" : "veure",
+      "clueCa" : "Ho fem amb els ulls",
       "deckDifficulty" : 4,
       "distractors" : [
         "beure",
@@ -5175,6 +5540,7 @@
       ],
       "english" : "to see",
       "freqRank" : 94,
+      "gridAnswer" : "VEURE",
       "hidden" : false,
       "hint" : "BEH-oo-ruh",
       "id" : "L30-03",
@@ -5191,6 +5557,7 @@
 
       ],
       "catalan" : "sortir",
+      "clueCa" : "Vols ___ aquesta nit?",
       "deckDifficulty" : 4,
       "distractors" : [
         "escriure",
@@ -5202,6 +5569,7 @@
       ],
       "english" : "to go out",
       "freqRank" : 506,
+      "gridAnswer" : "SORTIR",
       "hidden" : false,
       "hint" : "soor-TEE",
       "id" : "L30-06",
@@ -5218,6 +5586,7 @@
 
       ],
       "catalan" : "beure",
+      "clueCa" : "Vull ___ aigua",
       "deckDifficulty" : 5,
       "distractors" : [
         "veure",
@@ -5229,6 +5598,7 @@
       ],
       "english" : "to drink",
       "freqRank" : 3741,
+      "gridAnswer" : "BEURE",
       "hidden" : false,
       "hint" : "BEH-oo-ruh",
       "hook" : "Beverage: something to drink.",
@@ -5246,6 +5616,7 @@
 
       ],
       "catalan" : "veus",
+      "clueCa" : "Què ___ per la finestra?",
       "deckDifficulty" : 5,
       "distractors" : [
         "menges",
@@ -5257,6 +5628,7 @@
       ],
       "english" : "you see",
       "freqRank" : 902,
+      "gridAnswer" : "VEUS",
       "hidden" : false,
       "hint" : "BEH-oos",
       "id" : "L30-15",
@@ -5272,6 +5644,7 @@
 
       ],
       "catalan" : "escric",
+      "clueCa" : "Jo ___ amb la mà esquerra",
       "deckDifficulty" : 6,
       "distractors" : [
         "veig",
@@ -5283,6 +5656,7 @@
       ],
       "english" : "I write",
       "freqRank" : 5574,
+      "gridAnswer" : "ESCRIC",
       "hidden" : false,
       "hint" : "uhs-KREEK",
       "id" : "L30-17",
@@ -5299,6 +5673,7 @@
 
       ],
       "catalan" : "obro",
+      "clueCa" : "Fa calor: ___ la finestra",
       "deckDifficulty" : 6,
       "distractors" : [
         "bec",
@@ -5310,6 +5685,7 @@
       ],
       "english" : "I open",
       "freqRank" : 14485,
+      "gridAnswer" : "OBRO",
       "hidden" : false,
       "hint" : "OH-broo",
       "id" : "L30-19",
@@ -5326,6 +5702,7 @@
 
       ],
       "catalan" : "menjo",
+      "clueCa" : "Jo ___ fruita cada dia",
       "deckDifficulty" : 7,
       "distractors" : [
         "tanco",
@@ -5337,6 +5714,7 @@
       ],
       "english" : "I eat",
       "freqRank" : 16543,
+      "gridAnswer" : "MENJO",
       "hidden" : false,
       "hint" : "MEN-zhoo",
       "id" : "L30-11",
@@ -5352,6 +5730,7 @@
 
       ],
       "catalan" : "menges",
+      "clueCa" : "Què ___ per esmorzar?",
       "deckDifficulty" : 7,
       "distractors" : [
         "veus",
@@ -5363,6 +5742,7 @@
       ],
       "english" : "you eat",
       "freqRank" : 11963,
+      "gridAnswer" : "MENGES",
       "hidden" : false,
       "hint" : "MEN-zhuhs",
       "id" : "L30-12",
@@ -5379,6 +5759,7 @@
 
       ],
       "catalan" : "bec",
+      "clueCa" : "Jo ___ aigua quan tinc set",
       "deckDifficulty" : 7,
       "distractors" : [
         "escric",
@@ -5390,6 +5771,7 @@
       ],
       "english" : "I drink",
       "freqRank" : 6096,
+      "gridAnswer" : "BEC",
       "hidden" : false,
       "hint" : "BEK",
       "id" : "L30-13",
@@ -5406,6 +5788,7 @@
 
       ],
       "catalan" : "veig",
+      "clueCa" : "No hi ___ bé",
       "deckDifficulty" : 7,
       "distractors" : [
         "llegeixo",
@@ -5417,6 +5800,7 @@
       ],
       "english" : "I see",
       "freqRank" : 810,
+      "gridAnswer" : "VEIG",
       "hidden" : false,
       "hint" : "BECH",
       "id" : "L30-14",
@@ -5433,6 +5817,7 @@
 
       ],
       "catalan" : "dorm",
+      "clueCa" : "Ella ___ al llit",
       "deckDifficulty" : 7,
       "distractors" : [
         "obro",
@@ -5444,6 +5829,7 @@
       ],
       "english" : "she sleeps",
       "freqRank" : 5569,
+      "gridAnswer" : "DORM",
       "hidden" : false,
       "hint" : "DORM",
       "hook" : "A dorm is where she sleeps.",
@@ -5461,6 +5847,7 @@
 
       ],
       "catalan" : "tanco",
+      "clueCa" : "Fa fred: ___ la finestra",
       "deckDifficulty" : 7,
       "distractors" : [
         "menjo",
@@ -5472,6 +5859,7 @@
       ],
       "english" : "I close",
       "freqRank" : 15571,
+      "gridAnswer" : "TANCO",
       "hidden" : false,
       "hint" : "TANG-koo",
       "id" : "L30-20",
@@ -5488,6 +5876,7 @@
 
       ],
       "catalan" : "llegeixo",
+      "clueCa" : "Jo ___ un llibre",
       "deckDifficulty" : 8,
       "distractors" : [
         "veig",
@@ -5499,6 +5888,7 @@
       ],
       "english" : "I read (present)",
       "freqRank" : 7316,
+      "gridAnswer" : "LLEGEIXO",
       "hidden" : false,
       "hint" : "lyuh-ZHEH-shoo",
       "id" : "L30-16",
@@ -5510,7 +5900,7 @@
       "type" : "verb_form"
     }
   ],
-  "deckVersion" : 3,
+  "deckVersion" : 5,
   "format" : 1,
   "stage" : 3
 }

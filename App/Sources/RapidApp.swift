@@ -55,6 +55,13 @@ struct RootView: View {
                 SummitView(descarregat: descarregat)
             case .home:
                 HomeView()
+            case .crossword(let model):
+                CrosswordView(model: model)
+                    .id(ObjectIdentifier(model))
+            case .crosswordDone(let result):
+                CrosswordSummaryView(result: result)
+            case .diari:
+                DiariView()
             }
             }
         }

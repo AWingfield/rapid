@@ -279,9 +279,129 @@ final class RapidUITests: XCTestCase {
         shot("12-tower-start")
     }
 
+    /// Mots: the kiosk, a Mini crossword typed into and finished with hints, the summary, then a bigger grid.
+    func testCrossword() {
+        launch("home")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        shot("13-home-torre")
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.size.mini").waitForExistence(timeout: 5), "The kiosk is open from level 3")
+        usleep(500_000)
+        shot("13-kiosk")
+        audit("kiosk")
+        el("kiosk.size.mini").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10), "A Mini puzzle opens")
+        usleep(400_000)
+        shot("13-xw-mini")
+        audit("crossword")
+        // Type a few letters, check them, then take a letter.
+        for k in ["A", "E", "S"] { el("xw.key.\(k)").tap() }
+        shot("13-xw-typed")
+        el("xw.check").tap()
+        usleep(300_000)
+        shot("13-xw-checked")
+        el("xw.letter").tap()
+        // Finish it with Show word.
+        for _ in 0..<20 where !el("xwdone.title").exists {
+            if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
+            usleep(500_000)
+            if !el("xwdone.title").exists { _ = el("xwdone.title").waitForExistence(timeout: 1) }
+        }
+        XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing shows the summary")
+        usleep(800_000)
+        shot("13-xw-done")
+        el("xwdone.done").tap()
+        XCTAssertTrue(el("kiosk.size.mitja").waitForExistence(timeout: 5), "Done goes back to the kiosk")
+        el("kiosk.size.mitja").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10))
+        el("xw.key.E").tap()
+        usleep(400_000)
+        shot("13-xw-mitja")
+        el("xw.close").tap()
+        XCTAssertTrue(el("kiosk.carryOn").waitForExistence(timeout: 5), "Closing keeps the puzzle for later")
+        shot("13-kiosk-carry-on")
+        // A sideways swipe goes back to the tower.
+        app.swipeRight()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
+    /// Expert: all clues in Catalan, the accent key, and the English as a paid hint.
+    func testCrosswordExpert() {
+        launch("expert")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.expert").waitForExistence(timeout: 5))
+        let toggle = app.switches["kiosk.expert"].firstMatch
+        if toggle.exists { toggle.switches.firstMatch.exists ? toggle.switches.firstMatch.tap() : toggle.tap() } else { el("kiosk.expert").tap() }
+        usleep(400_000)
+        shot("14-kiosk-expert")
+        el("kiosk.size.petit").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 10))
+        XCTAssertTrue(el("xw.expert").exists, "The puzzle is Expert")
+        XCTAssertTrue(el("xw.key.accent").exists, "Expert has an accent key")
+        el("xw.key.E").tap()
+        el("xw.key.accent").tap()
+        usleep(300_000)
+        shot("14-xw-expert")
+        audit("crossword-expert")
+        if el("xw.english.hint").isEnabled {
+            el("xw.english.hint").tap()
+            XCTAssertTrue(el("xw.english").waitForExistence(timeout: 3), "The English shows under the Catalan clue")
+        }
+        shot("14-xw-english")
+        el("xw.close").tap()
+        XCTAssertTrue(el("kiosk.carryOn").waitForExistence(timeout: 5))
+    }
+
+    /// El diari: the rack, today's shared puzzle, a day in progress, the band switch and a finished day.
+    func testDiari() {
+        launch("diari")
+        XCTAssertTrue(el("home.side.mots").waitForExistence(timeout: 15))
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.diari").waitForExistence(timeout: 5), "El diari is on the kiosk")
+        usleep(400_000)
+        shot("15-kiosk-diari")
+        el("kiosk.diari").tap()
+        XCTAssertTrue(el("diari.today").waitForExistence(timeout: 5), "The rack opens on today")
+        usleep(400_000)
+        shot("15-diari-rack")
+        audit("diari")
+        // An earlier day, typed into and closed: it keeps its place on the rack.
+        el("diari.day.2026-12-03").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15), "An earlier day opens")
+        usleep(400_000)
+        shot("15-diari-xw")
+        for k in ["A", "E", "S"] { el("xw.key.\(k)").tap() }
+        el("xw.close").tap()
+        XCTAssertTrue(el("diari.today").waitForExistence(timeout: 5), "Closing a day goes back to the rack")
+        // Words from levels 1 to 25, then today's puzzle finished with Show word.
+        XCTAssertTrue(el("diari.band").exists, "Two bands are open at level 30")
+        app.buttons["Levels 1–25"].firstMatch.tap()
+        usleep(400_000)
+        shot("15-diari-band")
+        el("diari.today").tap()
+        XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15))
+        // Wait past the summary's 0.9 s delay after each tap, so the last tap never races the screen change.
+        // One query for "there and enabled", so a vanished button reads as false instead of failing.
+        let showWord = app.buttons.matching(NSPredicate(format: "identifier == 'xw.word' AND enabled == true")).firstMatch
+        for _ in 0..<40 where !el("xwdone.title").exists {
+            if showWord.exists { showWord.tap() }
+            usleep(1_500_000)
+        }
+        XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing a day shows the summary")
+        usleep(800_000)
+        shot("15-diari-done")
+        el("xwdone.done").tap()
+        XCTAssertTrue(el("diari.close").waitForExistence(timeout: 5), "Done goes back to the rack")
+        usleep(400_000)
+        shot("15-diari-solved")
+        el("diari.close").tap()
+        XCTAssertTrue(el("kiosk.diari").waitForExistence(timeout: 5))
+    }
+
     /// Every share picture, rendered on the phone.
     func testSharePictures() {
-        for i in 0..<4 {
+        for i in 0..<6 {
             launch(nil, extra: ["-shareGallery", "\(i)"])
             XCTAssertTrue(el("share.gallery").waitForExistence(timeout: 15))
             sleep(1)
