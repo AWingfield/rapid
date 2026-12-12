@@ -14,6 +14,8 @@ public struct Lifetime: Codable, Sendable, Equatable {
     public var newWordsDay: String?
     public var newWordsThatDay = 0
     public var dailyBonusDay: String?
+    /// Festivals and seasons played, as "festival|year". Optional so saves from before it still load.
+    public var festivals: [String]?
     public init() {}
 }
 
@@ -95,11 +97,17 @@ public enum Ledger {
         l.rescued += s.revived + 5 * s.rebuiltBlocks
         if s.perfect { l.perfectRuns += 1 }
         l.lastPlayedAt = c.now
+        var seen = l.festivals ?? []
+        for f in Festival.on(c.now, cal) {
+            if let y = f.year(on: c.now, cal), !seen.contains("\(f.rawValue)|\(y)") { seen.append("\(f.rawValue)|\(y)") }
+        }
+        if !seen.isEmpty { l.festivals = seen }
 
         var counts: [Track: Int] = [
             .sessions: l.sessions, .daysPlayed: l.days.count, .topStrength: c.topStrengthCount,
             .perfectRuns: l.perfectRuns, .fastAnswers: l.fast, .levelsCleared: c.levelsClearedCount,
             .correctAnswers: l.correct, .rescued: l.rescued, .secret: l.secrets.count,
+            .festivals: seen.count,
         ]
         if s.crosswordFinished { counts[.crosswords] = (milestones[.crosswords]?.count ?? 0) + 1 }
         if s.dailyFinished { counts[.dailies] = (milestones[.dailies]?.count ?? 0) + 1 }
@@ -112,7 +120,7 @@ public enum Ledger {
 
         // Unlocks.
         var newlyOwned = owned
-        for cos in Catalogue.unlocked(by: r.punches) where !newlyOwned.contains(cos.id) {
+        for cos in Catalogue.unlocked(by: r.punches) + Catalogue.unlocked(on: c.now, cal) where !newlyOwned.contains(cos.id) {
             r.unlocked.append(cos); newlyOwned.insert(cos.id)
         }
         if c.carregat, let t = Catalogue.byId["trophy.carregat"], !newlyOwned.contains(t.id) { r.unlocked.append(t); newlyOwned.insert(t.id) }

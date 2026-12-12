@@ -402,6 +402,26 @@ struct TimerFill: View {
                 .overlay(HStack(spacing: 10) { ForEach(0..<40, id: \.self) { _ in Rectangle().fill(.white.opacity(0.18)).frame(width: 1) } })
         case "timer.gold":
             if low { Paper.wrong } else { GoldFoil(cornerRadius: 0) }
+        case "timer.castanyes":
+            // Roast chestnuts in a paper cone strip.
+            Canvas { ctx, size in
+                ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(low ? Paper.wrong : Color(red: 0.86, green: 0.74, blue: 0.56)))
+                var x = 2.0
+                while x < size.width {
+                    let r = CGRect(x: x, y: size.height * 0.15, width: size.height * 0.9, height: size.height * 0.7)
+                    ctx.fill(Path(ellipseIn: r), with: .color(Color(red: 0.42, green: 0.24, blue: 0.14)))
+                    x += size.height * 1.3
+                }
+            }
+        case "timer.llamp":
+            // A zigzag bolt down the bar.
+            Canvas { ctx, size in
+                ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(low ? Paper.wrong : Color(red: 0.98, green: 0.80, blue: 0.20)))
+                var p = Path(); p.move(to: CGPoint(x: 0, y: size.height / 2))
+                var x = 0.0, up = true
+                while x < size.width { x += 7; p.addLine(to: CGPoint(x: x, y: up ? 1 : size.height - 1)); up.toggle() }
+                ctx.stroke(p, with: .color(.white.opacity(0.85)), lineWidth: 1.5)
+            }
         default:
             base
         }

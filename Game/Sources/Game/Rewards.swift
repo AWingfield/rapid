@@ -96,8 +96,8 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         }
     }
 
-    /// Festivals come in a later version; the card shows but can't be punched yet.
-    public var inV1: Bool { self != .festivals }
+    /// Every card can be punched now that festivals and seasons pay out.
+    public var inV1: Bool { true }
 }
 
 public enum Stamp: String, Codable, Sendable { case ink, colour, gold }
@@ -163,7 +163,67 @@ public enum Rarity: String, Codable, Sendable, Comparable {
     }
 }
 
-public enum Slot: String, Codable, Sendable, CaseIterable { case shirt, finish, timer, banner }
+public enum Slot: String, Codable, Sendable, CaseIterable {
+    case shirt, finish, timer, banner
+    /// The whole scene behind the tower: sky, square and what's beyond the roofs.
+    case placa
+    /// The app's icon on the home screen.
+    case icon
+}
+
+/// A festival or season. Play one round while it's on to earn its cosmetic and punch the festivals card.
+/// Each one counts once a year. Nothing political.
+public enum Festival: String, CaseIterable, Codable, Sendable {
+    case nadal, santJordi, santJoan, gracia, merce, castanyada, spring, summer, autumn, winter
+
+    public var name: String {
+        switch self {
+        case .nadal: "Nadal"
+        case .santJordi: "Sant Jordi"
+        case .santJoan: "Sant Joan"
+        case .gracia: "Festa de Gràcia"
+        case .merce: "La Mercè"
+        case .castanyada: "Castanyada"
+        case .spring: "Spring"
+        case .summer: "Summer"
+        case .autumn: "Autumn"
+        case .winter: "Winter"
+        }
+    }
+
+    /// First and last day, as (month, day). A window can run over New Year.
+    public var window: (from: (Int, Int), to: (Int, Int)) {
+        switch self {
+        case .nadal: ((12, 15), (1, 6))
+        case .santJordi: ((4, 20), (4, 26))
+        case .santJoan: ((6, 20), (6, 26))
+        case .gracia: ((8, 14), (8, 22))
+        case .merce: ((9, 20), (9, 26))
+        case .castanyada: ((10, 28), (11, 3))
+        case .spring: ((3, 1), (5, 31))
+        case .summer: ((6, 1), (8, 31))
+        case .autumn: ((9, 1), (11, 30))
+        case .winter: ((12, 1), (2, 29))
+        }
+    }
+
+    /// The year this festival's window started in, if it's on at this date.
+    public func year(on date: Date, _ cal: Calendar) -> Int? {
+        let c = cal.dateComponents([.year, .month, .day], from: date)
+        guard let y = c.year, let m = c.month, let d = c.day else { return nil }
+        let now = m * 100 + d
+        let a = window.from.0 * 100 + window.from.1, b = window.to.0 * 100 + window.to.1
+        if a <= b { return (a...b).contains(now) ? y : nil }
+        if now >= a { return y }
+        if now <= b { return y - 1 }
+        return nil
+    }
+
+    /// Festivals and seasons on at this date.
+    public static func on(_ date: Date, _ cal: Calendar) -> [Festival] {
+        allCases.filter { $0.year(on: date, cal) != nil }
+    }
+}
 
 /// How a cosmetic is earned.
 public enum UnlockRule: Sendable, Equatable {
@@ -175,6 +235,8 @@ public enum UnlockRule: Sendable, Equatable {
     case hole(Track, Int)
     case carregat
     case descarregat
+    /// Playing a round while a festival or season is on.
+    case festival(Festival)
 }
 
 public struct Cosmetic: Sendable, Identifiable, Equatable {
@@ -227,6 +289,38 @@ public enum Catalogue {
         .init(id: "finish.aquarella", name: "Aquarel·la", slot: .finish, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
         .init(id: "finish.marbrejat", name: "Marbled paper", slot: .finish, rarity: .common, rule: .coins(2_500), inDailyRotation: false),
         .init(id: "finish.paor", name: "Gold leaf", slot: .finish, rarity: .common, rule: .coins(8_000), inDailyRotation: false),
+        // The plaça behind the tower. The big ones: each repaints the whole scene.
+        .init(id: "placa.tarda", name: "Tarda", slot: .placa, rarity: .common, rule: .starter, inDailyRotation: false),
+        .init(id: "placa.nit", name: "Nit", slot: .placa, rarity: .common, rule: .coins(3_000), inDailyRotation: false),
+        .init(id: "placa.alba", name: "Alba", slot: .placa, rarity: .common, rule: .coins(5_000), inDailyRotation: false),
+        .init(id: "placa.mar", name: "Mar", slot: .placa, rarity: .rare, rule: .hole(.levelsCleared, 8), inDailyRotation: false),
+        .init(id: "placa.muntanya", name: "Muntanya", slot: .placa, rarity: .rare, rule: .hole(.dailies, 5), inDailyRotation: false),
+        .init(id: "placa.hivern", name: "Hivern", slot: .placa, rarity: .rare, rule: .festival(.winter), inDailyRotation: false),
+        .init(id: "placa.revetlla", name: "Revetlla", slot: .placa, rarity: .rare, rule: .festival(.santJoan), inDailyRotation: false),
+        .init(id: "placa.gegants", name: "Gegants", slot: .placa, rarity: .rare, rule: .festival(.merce), inDailyRotation: false),
+        // Festivals and seasons.
+        .init(id: "banner.estels", name: "Paper stars", slot: .banner, rarity: .rare, rule: .festival(.nadal), inDailyRotation: false),
+        .init(id: "banner.roses", name: "Roses", slot: .banner, rarity: .rare, rule: .festival(.santJordi), inDailyRotation: false),
+        .init(id: "banner.gracia", name: "Gràcia", slot: .banner, rarity: .rare, rule: .festival(.gracia), inDailyRotation: false),
+        .init(id: "timer.castanyes", name: "Castanyes", slot: .timer, rarity: .rare, rule: .festival(.castanyada), inDailyRotation: false),
+        .init(id: "finish.flors", name: "Blossom", slot: .finish, rarity: .rare, rule: .festival(.spring), inDailyRotation: false),
+        .init(id: "shirt.estiu", name: "Estiu", slot: .shirt, rarity: .rare, rule: .festival(.summer), inDailyRotation: false),
+        .init(id: "finish.fulles", name: "Fallen leaves", slot: .finish, rarity: .rare, rule: .festival(.autumn), inDailyRotation: false),
+        // More milestones.
+        .init(id: "timer.llamp", name: "Llamp", slot: .timer, rarity: .rare, rule: .hole(.fastAnswers, 5), inDailyRotation: false),
+        .init(id: "finish.mots", name: "Mots", slot: .finish, rarity: .rare, rule: .hole(.crosswords, 5), inDailyRotation: false),
+        .init(id: "finish.apedacat", name: "Patched paper", slot: .finish, rarity: .rare, rule: .hole(.rescued, 5), inDailyRotation: false),
+        // More to save up for.
+        .init(id: "shirt.blanc", name: "Blanc", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "shirt.cel", name: "Cel", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "banner.llums", name: "String lights", slot: .banner, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
+        // App icons.
+        .init(id: "icon.dusk", name: "Dusk", slot: .icon, rarity: .common, rule: .starter, inDailyRotation: false),
+        .init(id: "icon.night", name: "Night", slot: .icon, rarity: .common, rule: .coins(1_500), inDailyRotation: false),
+        .init(id: "icon.poster", name: "Poster", slot: .icon, rarity: .common, rule: .coins(4_000), inDailyRotation: false),
+        .init(id: "icon.stack", name: "À", slot: .icon, rarity: .rare, rule: .hole(.topStrength, 4), inDailyRotation: false),
+        .init(id: "icon.card", name: "Castell card", slot: .icon, rarity: .rare, rule: .hole(.levelsCleared, 4), inDailyRotation: false),
+        .init(id: "icon.speed", name: "Speed", slot: .icon, rarity: .rare, rule: .hole(.fastAnswers, 6), inDailyRotation: false),
         // The one nobody is meant to get.
         .init(id: "shirt.orpur", name: "Or Pur", slot: .shirt, rarity: .mythic, rule: .coins(250_000), inDailyRotation: false),
     ]
@@ -243,6 +337,15 @@ public enum Catalogue {
     public static func unlocked(by punches: [Punch]) -> [Cosmetic] {
         all.filter { c in
             if case .hole(let t, let h) = c.rule { return punches.contains { $0.track == t && $0.hole == h } }
+            return false
+        }
+    }
+
+    /// Festival and season unlocks earned by playing at this date.
+    public static func unlocked(on date: Date, _ cal: Calendar) -> [Cosmetic] {
+        let on = Set(Festival.on(date, cal))
+        return all.filter { c in
+            if case .festival(let f) = c.rule { return on.contains(f) }
             return false
         }
     }

@@ -24,13 +24,32 @@ struct Climb: Equatable {
     }
 
     /// The sky's top and bottom colours for a stage.
-    static func sky(_ s: TowerStage) -> (top: RGB, bottom: RGB) {
+    static func sky(_ s: TowerStage, scene: String = "placa.tarda") -> (top: RGB, bottom: RGB) {
+        // The equipped plaça scene colours the sky at the bottom of the climb, fading out by the manilles.
+        if let own = sceneSky(scene), s == .pinya || s == .folre {
+            let base = sky(s)
+            let k = s == .pinya ? 1.0 : 0.5
+            return (base.top.mix(own.top, k), base.bottom.mix(own.bottom, k))
+        }
         switch s {
         case .pinya: (RGB(0.42, 0.30, 0.40), RGB(0.93, 0.62, 0.36))
         case .folre: (RGB(0.36, 0.26, 0.40), RGB(0.90, 0.50, 0.34))
         case .manilles: (RGB(0.28, 0.20, 0.36), RGB(0.80, 0.38, 0.34))
         case .tronc: (RGB(0.16, 0.14, 0.30), RGB(0.42, 0.26, 0.42))
         case .pomDeDalt: (RGB(0.05, 0.05, 0.14), RGB(0.13, 0.11, 0.28))
+        }
+    }
+}
+
+extension Climb {
+    static func sceneSky(_ scene: String) -> (top: RGB, bottom: RGB)? {
+        switch scene {
+        case "placa.nit": (RGB(0.06, 0.07, 0.18), RGB(0.22, 0.20, 0.38))
+        case "placa.revetlla": (RGB(0.08, 0.06, 0.20), RGB(0.34, 0.20, 0.36))
+        case "placa.alba": (RGB(0.52, 0.54, 0.76), RGB(0.99, 0.74, 0.66))
+        case "placa.hivern": (RGB(0.60, 0.68, 0.80), RGB(0.90, 0.91, 0.94))
+        case "placa.mar": (RGB(0.36, 0.56, 0.70), RGB(0.90, 0.80, 0.66))
+        default: nil
         }
     }
 }
@@ -54,6 +73,8 @@ struct ClimbBackdrop: View {
     let climb: Climb
     let maxLevel: Int
     let currentLevel: Int
+    /// The equipped plaça scene.
+    var scene = "placa.tarda"
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -95,7 +116,7 @@ struct ClimbBackdrop: View {
         let b = Climb.band(s, max: maxLevel)
         let t = min(1, max(0, (p - b.lowerBound) / max(0.001, b.upperBound - b.lowerBound)))
         let next = TowerStage(rawValue: s.rawValue + 1) ?? s
-        let a = Climb.sky(s), n = Climb.sky(next)
+        let a = Climb.sky(s, scene: scene), n = Climb.sky(next, scene: scene)
         // Blend towards the next stage over the top half of this one.
         let k = max(0, t - 0.5) * 2
         return LinearGradient(colors: [a.top.mix(n.top, k).color, a.bottom.mix(n.bottom, k).color],

@@ -1,5 +1,31 @@
 import SwiftUI
+import UIKit
 import Game
+
+/// Alternate home screen icons. Dusk (2A) is the main one; the rest are earned.
+enum AppIcon {
+    static func name(_ id: String) -> String? {
+        switch id {
+        case "icon.night": "AppIcon-Night"
+        case "icon.poster": "AppIcon-Poster"
+        case "icon.stack": "AppIcon-Stack"
+        case "icon.card": "AppIcon-Card"
+        case "icon.speed": "AppIcon-Speed"
+        default: nil
+        }
+    }
+
+    /// The small picture shown in Trophies.
+    static func preview(_ id: String) -> String {
+        "IconPreview-" + (name(id)?.replacingOccurrences(of: "AppIcon-", with: "") ?? "Dusk")
+    }
+
+    @MainActor static func set(_ id: String) {
+        let app = UIApplication.shared
+        guard app.supportsAlternateIcons, app.alternateIconName != name(id) else { return }
+        app.setAlternateIconName(name(id)) { _ in }
+    }
+}
 
 /// A placeholder swatch for a cosmetic until the final cut-paper art lands.
 struct CosmeticSwatch: View {
@@ -42,6 +68,19 @@ struct CosmeticSwatch: View {
         case "finish.diari": Color(red: 0.86, green: 0.85, blue: 0.80)
         case "finish.aquarella": Color(red: 0.55, green: 0.70, blue: 0.85)
         case "finish.marbrejat": Color(red: 0.42, green: 0.36, blue: 0.58)
+        case "shirt.estiu": Color(red: 0.94, green: 0.62, blue: 0.40)
+        case "shirt.blanc": Color(red: 0.93, green: 0.92, blue: 0.88)
+        case "shirt.cel": Color(red: 0.52, green: 0.72, blue: 0.88)
+        case "banner.estels": Color(red: 0.16, green: 0.20, blue: 0.36)
+        case "banner.roses": Color(red: 0.78, green: 0.16, blue: 0.22)
+        case "banner.gracia": Color(red: 0.52, green: 0.38, blue: 0.66)
+        case "banner.llums": Color(red: 0.24, green: 0.22, blue: 0.30)
+        case "timer.castanyes": Color(red: 0.48, green: 0.28, blue: 0.16)
+        case "timer.llamp": Color(red: 0.96, green: 0.76, blue: 0.16)
+        case "finish.flors": Color(red: 0.96, green: 0.70, blue: 0.78)
+        case "finish.fulles": Color(red: 0.86, green: 0.50, blue: 0.22)
+        case "finish.mots": Color(red: 0.90, green: 0.89, blue: 0.84)
+        case "finish.apedacat": Color(red: 0.70, green: 0.62, blue: 0.52)
         default: Paper.card
         }
     }
@@ -55,14 +94,33 @@ struct CosmeticSwatch: View {
             switch cosmetic.id {
             case "trophy.carregat": "trophy.fill"
             case "banner.none": "circle.slash"
+            case "banner.estels": "star.fill"
+            case "banner.roses": "camera.macro"
+            case "banner.llums": "lightbulb.fill"
             default: "rectangle.3.group.fill"
             }
+        case .placa: "building.2.fill"
+        case .icon: "app.fill"
         }
     }
 
     var body: some View {
         GeometryReader { geo in
             ZStack {
+                if cosmetic.slot == .icon {
+                    // The icon itself.
+                    Image(AppIcon.preview(cosmetic.id)).resizable().scaledToFill()
+                        .clipShape(RoundedRectangle(cornerRadius: geo.size.width * 0.22, style: .continuous))
+                    RoundedRectangle(cornerRadius: geo.size.width * 0.22, style: .continuous).stroke(.white, lineWidth: 3)
+                } else if cosmetic.slot == .placa {
+                    // A little window onto the scene.
+                    Plaça(banner: "banner.none", scene: cosmetic.id)
+                        .frame(width: geo.size.width * 3, height: geo.size.height * 2.2)
+                        .scaleEffect(1 / 2.2, anchor: .center)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .clipShape(RoundedRectangle(cornerRadius: geo.size.width * 0.18))
+                    RoundedRectangle(cornerRadius: geo.size.width * 0.18).stroke(.white, lineWidth: 3)
+                } else {
                 RoundedRectangle(cornerRadius: geo.size.width * 0.18).fill(colour)
                 if cosmetic.id == "shirt.orpur" || cosmetic.id == "finish.paor" || cosmetic.id == "timer.gold" {
                     // Gold foil with a slow shine.
@@ -77,7 +135,8 @@ struct CosmeticSwatch: View {
                 RoundedRectangle(cornerRadius: geo.size.width * 0.18).stroke(cosmetic.rarity == .mythic ? Paper.gold : .white,
                                                                                lineWidth: cosmetic.rarity == .mythic ? 4 : 3)
                 Image(systemName: symbol).font(.system(size: geo.size.width * 0.38))
-                    .foregroundStyle(colour == Paper.card || colour == Paper.gold ? Paper.ink : .white)
+                    .foregroundStyle(colour == Paper.card || colour == Paper.gold || cosmetic.id == "shirt.blanc" || cosmetic.id == "finish.mots" ? Paper.ink : .white)
+                }
             }
         }
         .compositingGroup()
@@ -262,7 +321,7 @@ struct TrophyRoomView: View {
                     }
 
                     Text("Your colla").font(.title3.weight(.bold))
-                    ForEach(Slot.allCases, id: \.self) { slot in
+                    ForEach([Slot.icon, .placa, .shirt, .finish, .banner, .timer], id: \.self) { slot in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(slot.title).font(.headline)
                             ScrollView(.horizontal, showsIndicators: false) {
@@ -338,6 +397,7 @@ private struct CosmeticTile: View {
         case .hole(let t, let h): return LocalizedStringKey("\(t.name) \(t.holes[h - 1])")
         case .carregat: return "Clear level 57"
         case .descarregat: return "Every word fresh"
+        case .festival(let f): return LocalizedStringKey(f.name)
         case .starter: return "Owned"
         }
     }
@@ -345,7 +405,10 @@ private struct CosmeticTile: View {
 
 extension Slot {
     var title: LocalizedStringKey {
-        switch self { case .shirt: "Shirts"; case .finish: "Paper"; case .timer: "Timer bar"; case .banner: "Banners" }
+        switch self {
+        case .shirt: "Shirts"; case .finish: "Paper"; case .timer: "Timer bar"; case .banner: "Banners"
+        case .placa: "Plaça"; case .icon: "App icon"
+        }
     }
 }
 
@@ -412,7 +475,7 @@ struct PurchaseView: View {
                 Text(verbatim: cosmetic.name).font(.title2.weight(.bold))
                 Spacer()
                 if bought {
-                    PaperButton(title: "Wear it") { app.equip(cosmetic.id); dismiss() }
+                    PaperButton(title: cosmetic.slot == .shirt ? "Wear it" : "Use it") { app.equip(cosmetic.id); dismiss() }
                         .accessibilityIdentifier("purchase.wear")
                     PaperButton(title: "Done", prominent: false) { dismiss() }
                 } else if canAfford {
