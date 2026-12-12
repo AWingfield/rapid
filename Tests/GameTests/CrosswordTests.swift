@@ -259,7 +259,7 @@ enum XW {
         _ = p.showWord(word: 0, coins: &coins, now: Self.now)
         _ = p.showWord(word: 1, coins: &coins, now: Self.now)
         #expect(p.isFinished)
-        #expect(p.pace == .llampec)
+        #expect(p.pace == .steady)
         #expect(p.speedCoins == 0)
     }
 

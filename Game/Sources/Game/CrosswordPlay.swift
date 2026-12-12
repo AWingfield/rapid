@@ -269,7 +269,10 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     public var targetSeconds: Int { CrosswordPace.target(words: words, expert: expert) }
 
     /// How fast it went. Only meaningful once it's finished.
-    public var pace: CrosswordPace { timed ? CrosswordPace.pace(seconds: seconds, target: targetSeconds) : .steady }
+    /// A puzzle filled in only with Show word has no pace to speak of.
+    public var pace: CrosswordPace {
+        timed && wordsEarned > 0 ? CrosswordPace.pace(seconds: seconds, target: targetSeconds) : .steady
+    }
 
     /// The speed bonus: coins per word solved (not shown), by pace.
     public var speedCoins: Int { wordsEarned * pace.coinsPerWord }

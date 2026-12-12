@@ -243,9 +243,8 @@ private struct ContinueTicket: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // Perforation, like a ticket stub.
-                Rectangle().fill(.clear).frame(width: 1)
+                Rectangle().fill(.clear).frame(width: 1, height: 40)
                     .overlay(Rectangle().stroke(Paper.ink.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
-                    .padding(.vertical, 6)
                 Image(systemName: "play.fill")
                     .font(.title3.weight(.heavy))
                     .foregroundStyle(Paper.coral)
@@ -254,6 +253,7 @@ private struct ContinueTicket: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 62)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(Paper.ink)
             .background(RoundedRectangle(cornerRadius: 14).fill(Paper.gold))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: 3))
