@@ -31,7 +31,7 @@ struct Climb: Equatable {
             let k = s == .pinya ? 1.0 : 0.5
             return (base.top.mix(own.top, k), base.bottom.mix(own.bottom, k))
         }
-        switch s {
+        return switch s {
         case .pinya: (RGB(0.42, 0.30, 0.40), RGB(0.93, 0.62, 0.36))
         case .folre: (RGB(0.36, 0.26, 0.40), RGB(0.90, 0.50, 0.34))
         case .manilles: (RGB(0.28, 0.20, 0.36), RGB(0.80, 0.38, 0.34))
