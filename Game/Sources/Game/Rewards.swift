@@ -10,6 +10,8 @@ public struct Combo: Sendable, Equatable {
     public static let maxMultiplier = 5
     public static let pointsPerRight = 10
     public static let luckyFactor = 3
+    /// Points per coin. See docs/economy.md before changing: every price is set against it.
+    public static let pointsPerCoin = 20
 
     public private(set) var multiplier = 1
     public private(set) var points = 0
@@ -37,7 +39,7 @@ public struct Combo: Sendable, Equatable {
     }
 
     /// Points convert to coins at the summary.
-    public var coins: Int { points / 10 }
+    public var coins: Int { points / Self.pointsPerCoin }
 }
 
 /// About 1 card in 30 is golden. Positions are fixed at round start from the round's seed.
@@ -253,20 +255,20 @@ public struct Cosmetic: Sendable, Identifiable, Equatable {
 public enum Catalogue {
     public static let all: [Cosmetic] = [
         .init(id: "shirt.coral", name: "Coral", slot: .shirt, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "shirt.blau", name: "Blau", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.verd", name: "Verd", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.granat", name: "Granat", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.groc", name: "Groc", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.lila", name: "Lila", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.taronja", name: "Taronja", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
+        .init(id: "shirt.blau", name: "Blau", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.verd", name: "Verd", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.granat", name: "Granat", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.groc", name: "Groc", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.lila", name: "Lila", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.taronja", name: "Taronja", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
         .init(id: "timer.paper", name: "Paper strip", slot: .timer, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "timer.rope", name: "Rope", slot: .timer, rarity: .common, rule: .coins(80), inDailyRotation: true),
-        .init(id: "timer.ribbon", name: "Ribbon", slot: .timer, rarity: .common, rule: .coins(80), inDailyRotation: true),
+        .init(id: "timer.rope", name: "Rope", slot: .timer, rarity: .common, rule: .coins(300), inDailyRotation: true),
+        .init(id: "timer.ribbon", name: "Ribbon", slot: .timer, rarity: .common, rule: .coins(300), inDailyRotation: true),
         .init(id: "banner.none", name: "No banner", slot: .banner, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "banner.bunting", name: "Bunting", slot: .banner, rarity: .common, rule: .coins(150), inDailyRotation: true),
-        .init(id: "banner.flags", name: "Paper pennants", slot: .banner, rarity: .common, rule: .coins(150), inDailyRotation: true),
+        .init(id: "banner.bunting", name: "Bunting", slot: .banner, rarity: .common, rule: .coins(500), inDailyRotation: true),
+        .init(id: "banner.flags", name: "Paper pennants", slot: .banner, rarity: .common, rule: .coins(500), inDailyRotation: true),
         .init(id: "finish.plain", name: "Plain paper", slot: .finish, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "finish.kraft", name: "Kraft", slot: .finish, rarity: .common, rule: .coins(200), inDailyRotation: true),
+        .init(id: "finish.kraft", name: "Kraft", slot: .finish, rarity: .common, rule: .coins(600), inDailyRotation: true),
         .init(id: "finish.risograf", name: "Risograf", slot: .finish, rarity: .rare, rule: .hole(.daysPlayed, 5), inDailyRotation: false),
         .init(id: "finish.origami", name: "Origami", slot: .finish, rarity: .rare, rule: .hole(.sessions, 6), inDailyRotation: false),
         .init(id: "finish.linograbat", name: "Linograbat", slot: .finish, rarity: .rare, rule: .hole(.perfectRuns, 4), inDailyRotation: false),
@@ -276,23 +278,23 @@ public enum Catalogue {
         .init(id: "trophy.carregat", name: "Carregat", slot: .banner, rarity: .legendary, rule: .carregat, inDailyRotation: false),
         .init(id: "finish.trencadis", name: "Trencadís", slot: .finish, rarity: .legendary, rule: .descarregat, inDailyRotation: false),
         // More to save up for. Cheap ones join the daily rotation; dearer ones are coins only.
-        .init(id: "shirt.negre", name: "Negre", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.rosa", name: "Rosa", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.turquesa", name: "Turquesa", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.ratlles", name: "Ratlles", slot: .shirt, rarity: .common, rule: .coins(900), inDailyRotation: false),
-        .init(id: "shirt.quadres", name: "Quadres", slot: .shirt, rarity: .common, rule: .coins(1_500), inDailyRotation: false),
-        .init(id: "timer.faixa", name: "Faixa", slot: .timer, rarity: .common, rule: .coins(300), inDailyRotation: false),
-        .init(id: "timer.gold", name: "Gold thread", slot: .timer, rarity: .common, rule: .coins(2_000), inDailyRotation: false),
-        .init(id: "banner.garlands", name: "Paper garlands", slot: .banner, rarity: .common, rule: .coins(400), inDailyRotation: false),
-        .init(id: "banner.fanalets", name: "Fanalets", slot: .banner, rarity: .common, rule: .coins(900), inDailyRotation: false),
-        .init(id: "finish.diari", name: "Newsprint", slot: .finish, rarity: .common, rule: .coins(600), inDailyRotation: false),
-        .init(id: "finish.aquarella", name: "Aquarel·la", slot: .finish, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
-        .init(id: "finish.marbrejat", name: "Marbled paper", slot: .finish, rarity: .common, rule: .coins(2_500), inDailyRotation: false),
-        .init(id: "finish.paor", name: "Gold leaf", slot: .finish, rarity: .common, rule: .coins(8_000), inDailyRotation: false),
+        .init(id: "shirt.negre", name: "Negre", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.rosa", name: "Rosa", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.turquesa", name: "Turquesa", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.ratlles", name: "Ratlles", slot: .shirt, rarity: .common, rule: .coins(2_000), inDailyRotation: false),
+        .init(id: "shirt.quadres", name: "Quadres", slot: .shirt, rarity: .common, rule: .coins(3_500), inDailyRotation: false),
+        .init(id: "timer.faixa", name: "Faixa", slot: .timer, rarity: .common, rule: .coins(1_000), inDailyRotation: false),
+        .init(id: "timer.gold", name: "Gold thread", slot: .timer, rarity: .common, rule: .coins(6_000), inDailyRotation: false),
+        .init(id: "banner.garlands", name: "Paper garlands", slot: .banner, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
+        .init(id: "banner.fanalets", name: "Fanalets", slot: .banner, rarity: .common, rule: .coins(2_000), inDailyRotation: false),
+        .init(id: "finish.diari", name: "Newsprint", slot: .finish, rarity: .common, rule: .coins(1_500), inDailyRotation: false),
+        .init(id: "finish.aquarella", name: "Aquarel·la", slot: .finish, rarity: .common, rule: .coins(3_000), inDailyRotation: false),
+        .init(id: "finish.marbrejat", name: "Marbled paper", slot: .finish, rarity: .common, rule: .coins(6_000), inDailyRotation: false),
+        .init(id: "finish.paor", name: "Gold leaf", slot: .finish, rarity: .common, rule: .coins(25_000), inDailyRotation: false),
         // The plaça behind the tower. The big ones: each repaints the whole scene.
         .init(id: "placa.tarda", name: "Tarda", slot: .placa, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "placa.nit", name: "Nit", slot: .placa, rarity: .common, rule: .coins(3_000), inDailyRotation: false),
-        .init(id: "placa.alba", name: "Alba", slot: .placa, rarity: .common, rule: .coins(5_000), inDailyRotation: false),
+        .init(id: "placa.nit", name: "Nit", slot: .placa, rarity: .common, rule: .coins(6_000), inDailyRotation: false),
+        .init(id: "placa.alba", name: "Alba", slot: .placa, rarity: .common, rule: .coins(10_000), inDailyRotation: false),
         .init(id: "placa.mar", name: "Mar", slot: .placa, rarity: .rare, rule: .hole(.levelsCleared, 8), inDailyRotation: false),
         .init(id: "placa.muntanya", name: "Muntanya", slot: .placa, rarity: .rare, rule: .hole(.dailies, 5), inDailyRotation: false),
         .init(id: "placa.hivern", name: "Hivern", slot: .placa, rarity: .rare, rule: .festival(.winter), inDailyRotation: false),
@@ -311,15 +313,15 @@ public enum Catalogue {
         .init(id: "finish.mots", name: "Mots", slot: .finish, rarity: .rare, rule: .hole(.crosswords, 5), inDailyRotation: false),
         .init(id: "finish.apedacat", name: "Patched paper", slot: .finish, rarity: .rare, rule: .hole(.rescued, 5), inDailyRotation: false),
         // More to save up for.
-        .init(id: "shirt.blanc", name: "Blanc", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "shirt.cel", name: "Cel", slot: .shirt, rarity: .common, rule: .coins(120), inDailyRotation: true),
-        .init(id: "banner.llums", name: "String lights", slot: .banner, rarity: .common, rule: .coins(1_200), inDailyRotation: false),
+        .init(id: "shirt.blanc", name: "Blanc", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "shirt.cel", name: "Cel", slot: .shirt, rarity: .common, rule: .coins(400), inDailyRotation: true),
+        .init(id: "banner.llums", name: "String lights", slot: .banner, rarity: .common, rule: .coins(3_000), inDailyRotation: false),
         // App icons.
         .init(id: "icon.dusk", name: "Dusk", slot: .icon, rarity: .common, rule: .starter, inDailyRotation: false),
-        .init(id: "icon.night", name: "Night", slot: .icon, rarity: .common, rule: .coins(1_500), inDailyRotation: false),
-        .init(id: "icon.poster", name: "Poster", slot: .icon, rarity: .common, rule: .coins(4_000), inDailyRotation: false),
-        .init(id: "icon.stack", name: "À", slot: .icon, rarity: .rare, rule: .hole(.topStrength, 4), inDailyRotation: false),
-        .init(id: "icon.card", name: "Castell card", slot: .icon, rarity: .rare, rule: .hole(.levelsCleared, 4), inDailyRotation: false),
+        .init(id: "icon.night", name: "Night", slot: .icon, rarity: .common, rule: .coins(4_000), inDailyRotation: false),
+        .init(id: "icon.poster", name: "Poster", slot: .icon, rarity: .common, rule: .coins(8_000), inDailyRotation: false),
+        .init(id: "icon.stack", name: "À", slot: .icon, rarity: .rare, rule: .hole(.topStrength, 5), inDailyRotation: false),
+        .init(id: "icon.card", name: "Castell card", slot: .icon, rarity: .rare, rule: .hole(.levelsCleared, 7), inDailyRotation: false),
         .init(id: "icon.speed", name: "Speed", slot: .icon, rarity: .rare, rule: .hole(.fastAnswers, 6), inDailyRotation: false),
         // The one nobody is meant to get.
         .init(id: "shirt.orpur", name: "Or Pur", slot: .shirt, rarity: .mythic, rule: .coins(250_000), inDailyRotation: false),
@@ -415,6 +417,10 @@ public enum GoalKind: String, CaseIterable, Codable, Sendable {
 
 public enum DailyGoals {
     public static let coinsEach = 20
+    /// Coins for the first round of a day, on days without a gift.
+    public static let dayCoins = 25
+    /// A free cosmetic from the rotation on the 1st day played, then every this many days played (not in a row).
+    public static let giftEvery = 5
 
     /// Three goals for a local day, picked by the date, not at random: the same day always gives the same three.
     /// The crossword goal joins the pool only once the crossword is open.

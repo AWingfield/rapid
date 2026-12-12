@@ -34,10 +34,10 @@ import Engine
         #expect(!Combo.isQuick(responseMs: 6001, timerMs: 9000))
     }
 
-    @Test func coinsAreOnePerTenPoints() {
+    @Test func coinsAreOnePerTwentyPoints() {
         var c = Combo()
-        for _ in 0..<3 { c.record(correct: true, quick: false, lucky: false) }
-        #expect(c.coins == 3)
+        for _ in 0..<4 { c.record(correct: true, quick: false, lucky: false) }
+        #expect(c.coins == 2)
     }
 
     @Test func luckyIsAboutOneInThirtyAndNeverAFirstSight() {

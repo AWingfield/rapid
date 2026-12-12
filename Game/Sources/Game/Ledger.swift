@@ -126,11 +126,12 @@ public enum Ledger {
         if c.carregat, let t = Catalogue.byId["trophy.carregat"], !newlyOwned.contains(t.id) { r.unlocked.append(t); newlyOwned.insert(t.id) }
         if c.descarregat, let t = Catalogue.byId["finish.trencadis"], !newlyOwned.contains(t.id) { r.unlocked.append(t); newlyOwned.insert(t.id) }
 
-        // Daily bonus: the first round of each day.
+        // Daily bonus: the first round of each day. A gift on day 1 and every 5th day played after, coins otherwise.
         if l.dailyBonusDay != day {
             l.dailyBonusDay = day
-            if let b = Catalogue.dailyBonus(owned: newlyOwned) { r.dailyBonus = b; newlyOwned.insert(b.id) }
-            else { r.bonusCoins = DailyGoals.coinsEach }
+            let giftDay = (l.days.count - 1) % DailyGoals.giftEvery == 0
+            if giftDay, let b = Catalogue.dailyBonus(owned: newlyOwned) { r.dailyBonus = b; newlyOwned.insert(b.id) }
+            else { r.bonusCoins = DailyGoals.dayCoins }
         }
 
         // Daily goals.
@@ -147,7 +148,7 @@ public enum Ledger {
         }
         goals = DailyGoals.fit(goals, fadingCount: c.fadingCount, crosswordOpen: c.crosswordOpen)
 
-        r.roundCoins = s.points / 10 + s.crosswordCoins
+        r.roundCoins = s.points / Combo.pointsPerCoin + s.crosswordCoins
         return r
     }
 }
