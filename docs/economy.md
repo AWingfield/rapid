@@ -36,7 +36,8 @@ Built for a typical player who plays about 10 to 15 minutes a day.
 | Daily goals | 20 coins each, 3 a day | the main steady income |
 | First round of the day | 25 coins | or a gift on gift days (below) |
 | Gift days | a free common cosmetic | day 1 played, then every 5th day played (6, 11, 16, ...) |
-| Crosswords | 2 coins a word (1 with hints) + accents | |
+| Crosswords | 2 coins a word (1 with hints) + Expert accents | |
+| Crossword speed bonus | +1 a solved word under the target time (Ràpid), +2 under 60% of it (Llampec) | from PR 18; shown words earn nothing; tune in `CrosswordPace` in `CrosswordPlay.swift` |
 
 Rough coins per day (simulated combo, 3 warm-ups + 1 speed run per level):
 
@@ -67,7 +68,7 @@ Icons and scenes from milestones are set at holes most players reach in weeks to
 À icon at 200 words at top strength, Castell card icon at 30 levels cleared, Speed icon at 1,000 fast answers,
 Mar at 40 levels, Muntanya at 30 daily crosswords.
 
-## Changes, 12 December 2026 (build 20)
+## Changes, 12 December 2026 (build 21)
 
 Alexander found unlocks too easy. Before this, a typical player made about 2,000 coins an hour and got a free
 cosmetic every day, so the commons (120 coins) cost about 3 minutes of play.
