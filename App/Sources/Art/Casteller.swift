@@ -126,7 +126,13 @@ struct Casteller: View {
         line.addQuadCurve(to: CGPoint(x: w, y: h * 0.16), control: CGPoint(x: w / 2, y: h * 0.30))
         let leaf = Color(red: 0.30, green: 0.55, blue: 0.36)
         ctx.stroke(line, with: .color(id == "banner.garlands" ? leaf : Paper.ink.opacity(0.35)), lineWidth: id == "banner.garlands" ? 3 : 1)
-        let step: CGFloat = id == "banner.fanalets" ? 40 : 22
+        let step: CGFloat = switch id {
+        case "banner.fanalets": 40
+        case "banner.estels", "banner.roses": 30
+        case "banner.llums": 16
+        case "banner.gracia": 14
+        default: 22
+        }
         let n = Int(w / step)
         for k in 0..<n {
             let t: CGFloat = (CGFloat(k) + 0.5) / CGFloat(n)
@@ -151,6 +157,48 @@ struct Casteller: View {
                 ctx.fill(Path(roundedRect: body, cornerRadius: 6), with: .color(k % 2 == 0 ? Color(red: 0.95, green: 0.55, blue: 0.25) : Paper.coral))
                 ctx.fill(Path(ellipseIn: body.insetBy(dx: 4, dy: 5)), with: .color(Color(red: 1, green: 0.9, blue: 0.6).opacity(0.8)))
                 ctx.stroke(Path(roundedRect: body, cornerRadius: 6), with: .color(.white), lineWidth: 1)
+            case "banner.estels":
+                // Paper stars on threads of different lengths.
+                let drop: CGFloat = [4, 12, 7, 15][k % 4]
+                var thread = Path(); thread.move(to: CGPoint(x: px, y: py)); thread.addLine(to: CGPoint(x: px, y: py + drop))
+                ctx.stroke(thread, with: .color(Paper.ink.opacity(0.35)), lineWidth: 1)
+                let star = Self.star(center: CGPoint(x: px, y: py + drop + 8), outer: 9, inner: 4)
+                ctx.fill(star, with: .color(k % 3 == 1 ? Color(red: 0.96, green: 0.94, blue: 0.86) : Paper.gold))
+                ctx.stroke(star, with: .color(.white), lineWidth: 1)
+            case "banner.roses":
+                // A red rose, then a little book, in turn.
+                if k % 2 == 0 {
+                    let leaf = Color(red: 0.30, green: 0.55, blue: 0.36)
+                    ctx.fill(Path(ellipseIn: CGRect(x: px - 9, y: py + 4, width: 8, height: 5)), with: .color(leaf))
+                    ctx.fill(Path(ellipseIn: CGRect(x: px + 1, y: py + 4, width: 8, height: 5)), with: .color(leaf))
+                    ctx.fill(Path(ellipseIn: CGRect(x: px - 7, y: py - 2, width: 14, height: 13)), with: .color(Color(red: 0.80, green: 0.14, blue: 0.20)))
+                    var swirl = Path(); swirl.addArc(center: CGPoint(x: px, y: py + 4.5), radius: 3.5, startAngle: .degrees(0), endAngle: .degrees(270), clockwise: false)
+                    ctx.stroke(swirl, with: .color(Color(red: 0.55, green: 0.06, blue: 0.12)), lineWidth: 1.2)
+                } else {
+                    let book = CGRect(x: px - 7, y: py + 1, width: 14, height: 11)
+                    ctx.fill(Path(book), with: .color(k % 4 == 1 ? Paper.sky : Paper.gold))
+                    var spine = Path(); spine.move(to: CGPoint(x: px, y: book.minY)); spine.addLine(to: CGPoint(x: px, y: book.maxY))
+                    ctx.stroke(spine, with: .color(.white), lineWidth: 1.2)
+                    ctx.stroke(Path(book), with: .color(.white), lineWidth: 1)
+                }
+            case "banner.gracia":
+                // Gràcia's street decorations: long cut-paper strips and paper flowers.
+                let colours = [Paper.coral, Paper.gold, Paper.sky, Color(red: 0.30, green: 0.55, blue: 0.36), Color(red: 0.52, green: 0.38, blue: 0.66)]
+                let len: CGFloat = 16 + CGFloat((k * 7) % 4) * 5
+                ctx.fill(Path(CGRect(x: px - 3, y: py, width: 6, height: len)), with: .color(colours[k % 5]))
+                if k % 3 == 0 {
+                    for a in 0..<5 {
+                        let t = Double(a) / 5 * 2 * .pi
+                        ctx.fill(Path(ellipseIn: CGRect(x: px + cos(t) * 5 - 3.5, y: py + len + sin(t) * 5 - 3.5, width: 7, height: 7)), with: .color(colours[(k + 2) % 5]))
+                    }
+                    ctx.fill(Path(ellipseIn: CGRect(x: px - 2.5, y: py + len - 2.5, width: 5, height: 5)), with: .color(.white))
+                }
+            case "banner.llums":
+                // A string of warm bulbs with a soft glow.
+                let c = CGPoint(x: px, y: py + 6)
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - 9, y: c.y - 9, width: 18, height: 18)),
+                         with: .radialGradient(Gradient(colors: [Color(red: 1, green: 0.85, blue: 0.5).opacity(0.55), .clear]), center: c, startRadius: 1, endRadius: 9))
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - 3, y: c.y - 4, width: 6, height: 8)), with: .color(Color(red: 1, green: 0.88, blue: 0.56)))
             default:
                 // Bunting; gold for the Carregat trophy.
                 let colours = id == "trophy.carregat" ? [Paper.gold, Paper.gold, Paper.card] : [Paper.coral, Paper.gold, Paper.card]
@@ -160,6 +208,21 @@ struct Casteller: View {
                 ctx.stroke(flag, with: .color(.white), lineWidth: 1)
             }
         }
+    }
+}
+
+extension Casteller {
+    /// A five-pointed paper star.
+    static func star(center c: CGPoint, outer: CGFloat, inner: CGFloat) -> Path {
+        var p = Path()
+        for i in 0..<10 {
+            let r = i % 2 == 0 ? outer : inner
+            let a = Double(i) / 10 * 2 * .pi - .pi / 2
+            let pt = CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+            if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
+        }
+        p.closeSubpath()
+        return p
     }
 }
 
@@ -173,53 +236,5 @@ extension Color {
         b.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
         let t = CGFloat(t)
         return Color(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t, opacity: a1 + (a2 - a1) * t)
-    }
-}
-
-/// The plaça behind the tower: golden-hour sky, two rows of façades and bunting.
-struct Plaça: View {
-    @Environment(AppModel.self) private var app: AppModel?
-    /// The banner strung across the plaça; the equipped one in the app, bunting in share pictures.
-    var banner: String?
-
-    var body: some View {
-        let banner = banner ?? app?.equipped(.banner) ?? "banner.bunting"
-        Canvas { ctx, size in
-            let w = size.width, h = size.height
-            ctx.fill(Path(CGRect(origin: .zero, size: size)),
-                     with: .linearGradient(Gradient(colors: [Color(red: 0.56, green: 0.70, blue: 0.77), Color(red: 0.95, green: 0.86, blue: 0.72)]),
-                                           startPoint: .zero, endPoint: CGPoint(x: 0, y: h)))
-            let ochre = Color(red: 0.85, green: 0.64, blue: 0.36)
-            // Back row.
-            var x = -10.0
-            var i = 0
-            while x < w {
-                let bw = 48.0 + Double((i * 37) % 30)
-                let bh = h * (0.42 + Double((i * 53) % 20) / 100)
-                ctx.fill(Path(CGRect(x: x, y: h - bh, width: bw, height: bh)), with: .color(ochre.opacity(0.45)))
-                x += bw - 2; i += 1
-            }
-            // Front row with windows.
-            x = -20; i = 0
-            while x < w {
-                let bw = 64.0 + Double((i * 29) % 26)
-                let bh = h * (0.30 + Double((i * 41) % 14) / 100)
-                let rect = CGRect(x: x, y: h - bh, width: bw, height: bh)
-                ctx.fill(Path(rect), with: .color(ochre.mix(with: .white, by: 0.08)))
-                ctx.stroke(Path(rect), with: .color(.white.opacity(0.8)), lineWidth: 1.5)
-                var wy = rect.minY + 12
-                while wy < rect.maxY - 26 {
-                    var wx = rect.minX + 10
-                    while wx < rect.maxX - 16 {
-                        ctx.fill(Path(roundedRect: CGRect(x: wx, y: wy, width: 9, height: 14), cornerRadius: 4), with: .color(Paper.ink.opacity(0.28)))
-                        wx += 20
-                    }
-                    wy += 24
-                }
-                x += bw; i += 1
-            }
-            Casteller.drawBanner(banner, ctx: ctx, w: w, h: h)
-        }
-        .accessibilityHidden(true)
     }
 }
