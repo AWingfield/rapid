@@ -302,9 +302,11 @@ final class RapidUITests: XCTestCase {
         shot("13-xw-checked")
         el("xw.letter").tap()
         // Finish it with Show word.
+        var finaleShot = false
         for _ in 0..<20 where !el("xwdone.title").exists {
             if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
             usleep(500_000)
+            if !finaleShot && el("xw.finale").exists { usleep(700_000); shot("13-xw-finale"); finaleShot = true }
             if !el("xwdone.title").exists { _ = el("xwdone.title").waitForExistence(timeout: 1) }
         }
         XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing shows the summary")
@@ -497,6 +499,42 @@ final class RapidUITests: XCTestCase {
         }
         el("trophies.done").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5))
+    }
+
+    /// The plaça scenes behind a speed run, and the new rows in Trophies.
+    func testPlacaScenes() {
+        let looks = [
+            "placa.revetlla,banner.estels,timer.llamp,shirt.estiu",
+            "placa.mar,banner.llums,timer.castanyes,shirt.cel",
+            "placa.gegants,banner.gracia",
+            "placa.muntanya,banner.roses,shirt.blanc",
+            "placa.hivern,banner.estels",
+            "placa.nit,banner.llums",
+            "placa.alba,banner.flags",
+        ]
+        for look in looks {
+            launch("speedRun", extra: ["-equip", look])
+            XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+            if look.hasPrefix("placa.hivern") || look.hasPrefix("placa.nit") { shot("10-home-\(look.prefix(while: { $0 != "," }))") }
+            el("home.play").tap()
+            XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+            el("speedrun.start").tap()
+            tapOption(correct: true); usleep(600_000)
+            tapOption(correct: true); usleep(300_000)
+            shot("10-\(look.prefix(while: { $0 != "," }))")
+            app.terminate()
+        }
+        launch("home", extra: ["-equip", "finish.flors,icon.night,placa.hivern"])
+        XCTAssertTrue(el("home.trophies").waitForExistence(timeout: 15))
+        el("home.trophies").tap()
+        XCTAssertTrue(app.navigationBars["Trophies"].waitForExistence(timeout: 5))
+        let icon = el("cosmetic.icon.night")
+        for _ in 0..<10 where !icon.isHittable { app.swipeUp() }
+        shot("10-trophies-icons-placa")
+        app.swipeUp()
+        shot("10-trophies-more")
+        app.swipeUp()
+        shot("10-trophies-banners")
     }
 
     /// Every level cleared: the Carregat screen, then the top of the tower.

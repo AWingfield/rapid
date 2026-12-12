@@ -50,6 +50,9 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     public private(set) var hintsUsed = 0
     public var startedAt: Date
     public var updatedAt: Date
+    /// Seconds spent on this puzzle with it open on screen. The clock stops while it's closed.
+    /// Nil for puzzles saved before the clock existed: they have no clock and no speed bonus.
+    public private(set) var playedSeconds: Double?
 
     public init(puzzle: CrosswordPuzzle, now: Date) {
         self.puzzle = puzzle
@@ -61,6 +64,7 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
         state = Array(repeating: WordState(), count: puzzle.words.count)
         startedAt = now
         updatedAt = now
+        playedSeconds = 0
     }
 
     // MARK: Reading
@@ -248,4 +252,82 @@ public struct CrosswordPlay: Codable, Hashable, Sendable {
     public var finishCoins: Int { wordsEarned * (hintsUsed == 0 ? 2 : 1) + accentsEarned }
 
     public mutating func markReported(_ w: Int) { state[w].reported = true }
+
+    // MARK: The clock
+
+    /// This puzzle has a clock (puzzles saved before the clock don't).
+    public var timed: Bool { playedSeconds != nil }
+    public var seconds: Double { playedSeconds ?? 0 }
+
+    /// Add time spent with the puzzle open. The app stops adding once it's finished.
+    public mutating func addPlayed(_ s: Double) {
+        guard let p = playedSeconds, s > 0 else { return }
+        playedSeconds = p + s
+    }
+
+    /// The time to beat, in seconds.
+    public var targetSeconds: Int { CrosswordPace.target(words: words, expert: expert) }
+
+    /// How fast it went. Only meaningful once it's finished.
+    /// A puzzle filled in only with Show word has no pace to speak of.
+    public var pace: CrosswordPace {
+        timed && wordsEarned > 0 ? CrosswordPace.pace(seconds: seconds, target: targetSeconds) : .steady
+    }
+
+    /// The speed bonus: coins per word solved (not shown), by pace.
+    public var speedCoins: Int { wordsEarned * pace.coinsPerWord }
+}
+
+/// How fast a crossword was solved, and what speed pays. Every number to tune is here.
+public enum CrosswordPace: String, Codable, Sendable {
+    /// Under `llampecShare` of the target.
+    case llampec
+    /// Under the target.
+    case rapid
+    /// Over the target, or no clock.
+    case steady
+
+    /// Time per word: a base plus a bit per letter.
+    public static let secondsPerWord = 10.0
+    public static let secondsPerLetter = 2.0
+    /// A Catalan clue takes longer to read.
+    public static let catalanClueFactor = 1.3
+    /// Expert: accents typed by hand.
+    public static let expertFactor = 1.2
+    /// Llampec: finish in this share of the target.
+    public static let llampecShare = 0.6
+    /// Bonus coins per word solved without being shown.
+    public static let rapidCoinsPerWord = 1
+    public static let llampecCoinsPerWord = 2
+
+    public var coinsPerWord: Int {
+        switch self { case .llampec: Self.llampecCoinsPerWord; case .rapid: Self.rapidCoinsPerWord; case .steady: 0 }
+    }
+
+    public var name: String {
+        switch self { case .llampec: "Llampec"; case .rapid: "Ràpid"; case .steady: "" }
+    }
+
+    /// The target for a set of words, rounded up to the next 15 seconds.
+    public static func target(words: [CrosswordWord], expert: Bool) -> Int {
+        let raw = words.reduce(0.0) { sum, w in
+            sum + (secondsPerWord + secondsPerLetter * Double(w.length)) * (w.inCatalan ? catalanClueFactor : 1)
+        } * (expert ? expertFactor : 1)
+        return max(15, Int((raw / 15).rounded(.up)) * 15)
+    }
+
+    /// Llampec's line, in seconds.
+    public static func llampecSeconds(target: Int) -> Int { Int((Double(target) * llampecShare).rounded()) }
+
+    public static func pace(seconds: Double, target: Int) -> CrosswordPace {
+        if seconds <= Double(llampecSeconds(target: target)) { return .llampec }
+        if seconds <= Double(target) { return .rapid }
+        return .steady
+    }
+
+    /// "2:05"
+    public static func clock(_ seconds: Double) -> String {
+        let s = max(0, Int(seconds))
+        return "\(s / 60):" + String(format: "%02d", s % 60)
+    }
 }

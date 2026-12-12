@@ -13,6 +13,8 @@ struct LaunchOptions {
     var demo: Demo.Scene?
     /// UI tests: show share picture N instead of the app.
     var shareGallery: Int?
+    /// UI tests: own and wear these cosmetics, comma separated (the app icon itself isn't changed).
+    var equip: [String] = []
 
     static let current: LaunchOptions = {
         let args = ProcessInfo.processInfo.arguments
@@ -24,6 +26,9 @@ struct LaunchOptions {
         }
         if let i = args.firstIndex(of: "-demo"), i + 1 < args.count {
             o.demo = Demo.Scene(rawValue: args[i + 1])
+        }
+        if o.uiTesting, let i = args.firstIndex(of: "-equip"), i + 1 < args.count {
+            o.equip = args[i + 1].split(separator: ",").map(String.init)
         }
         if let i = args.firstIndex(of: "-shareGallery"), i + 1 < args.count { o.shareGallery = Int(args[i + 1]) }
         return o

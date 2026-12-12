@@ -2,10 +2,12 @@ import SwiftUI
 import Engine
 import Game
 
-/// A crossword, full screen: the grid on paper, the clue, three hints and our own paper keyboard.
-/// No clock. Closing it saves it.
+/// A crossword, full screen: the grid on paper, a clock racing a target, the clue, the hints and our own paper keyboard.
+/// Closing it saves it and stops the clock.
 struct CrosswordView: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Bindable var model: CrosswordModel
     @FocusState private var focused: Bool
 
@@ -13,7 +15,8 @@ struct CrosswordView: View {
         GeometryReader { geo in
             VStack(spacing: 10) {
                 topBar
-                board(side: min(geo.size.width - 24, geo.size.height * 0.48))
+                if model.play.timed { CrosswordClock(model: model) }
+                board(side: min(geo.size.width - 24, geo.size.height * 0.46))
                 clueCard
                 hints
                 Spacer(minLength: 0)
@@ -36,8 +39,19 @@ struct CrosswordView: View {
             model.type(ch)
             return .handled
         }
-        .onAppear { focused = true }
+        .onAppear { focused = true; model.resumeClock() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.resumeClock() } else { model.pauseClock() }
+        }
         .sensoryFeedback(trigger: model.solvedTick) { _, _ in app.profile.hapticsOn ? .success : nil }
+        .sensoryFeedback(trigger: model.finaleTick) { _, _ in app.profile.hapticsOn ? .impact(weight: .heavy) : nil }
+        .overlay {
+            if model.finale {
+                CrosswordFinale(model: model, reduceMotion: reduceMotion)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: model.finale)
     }
 
     private var keyboard: PaperKeyboard {
@@ -157,29 +171,140 @@ struct CrosswordView: View {
     // MARK: Hints
 
     private var hints: some View {
-        HStack(spacing: 6) {
-            HintButton(title: "Check", detail: "Free", enabled: !model.play.state[model.active].done) {
+        let open = !model.play.state[model.active].done
+        return HStack(spacing: 8) {
+            HintTile(icon: "checkmark", title: "Check", badge: nil, spoken: "Check, free", enabled: open) {
                 _ = model.check()
             }
             .accessibilityIdentifier("xw.check")
-            HintButton(title: "Show letter",
-                       detail: model.play.nextLetterCost == 0
-                           ? LocalizedStringKey("^[\(model.play.freeLetters) free](inflect: true) left")
-                           : LocalizedStringKey("\(CrosswordPlay.letterCost) coins"),
-                       enabled: model.canShowLetter) { model.showLetter() }
+            HintTile(icon: "character.cursor.ibeam", title: "Letter",
+                     badge: model.play.nextLetterCost == 0 ? .free(model.play.freeLetters) : .coins(CrosswordPlay.letterCost),
+                     spoken: model.play.nextLetterCost == 0 ? "Show a letter, \(model.play.freeLetters) free left"
+                                                           : "Show a letter, \(CrosswordPlay.letterCost) coins",
+                     enabled: model.canShowLetter) { model.showLetter() }
                 .accessibilityIdentifier("xw.letter")
             if model.hasCatalanClues {
-                HintButton(title: "Show English", detail: "\(CrosswordPlay.englishCost) coins", enabled: model.canShowEnglish) {
+                HintTile(icon: "globe", title: "English", badge: .coins(CrosswordPlay.englishCost),
+                         spoken: "Show the English, \(CrosswordPlay.englishCost) coins", enabled: model.canShowEnglish) {
                     model.showEnglish()
                 }
                 .accessibilityIdentifier("xw.english.hint")
             }
-            HintButton(title: "Show word", detail: "\(CrosswordPlay.wordCost) coins", enabled: model.canShowWord) {
+            HintTile(icon: "eye", title: "Word", badge: .coins(CrosswordPlay.wordCost),
+                     spoken: "Show the word, \(CrosswordPlay.wordCost) coins", enabled: model.canShowWord) {
                 model.showWord()
             }
             .accessibilityIdentifier("xw.word")
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .padding(.top, 4)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+}
+
+/// The clock: time so far, and a strip filling towards the target with a lightning mark for Llampec.
+private struct CrosswordClock: View {
+    let model: CrosswordModel
+
+    var body: some View {
+        let target = Double(model.play.targetSeconds)
+        let llampec = Double(CrosswordPace.llampecSeconds(target: model.play.targetSeconds))
+        TimelineView(.periodic(from: .now, by: 1)) { tl in
+            let t = model.elapsed(at: tl.date)
+            let pace = CrosswordPace.pace(seconds: t, target: Int(target))
+            let colour: Color = switch pace { case .llampec: Paper.gold; case .rapid: Paper.kraft; case .steady: Paper.softInk.opacity(0.5) }
+            HStack(spacing: 8) {
+                HStack(spacing: 4) {
+                    Image(systemName: pace == .llampec ? "bolt.fill" : "stopwatch")
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(pace == .steady ? Paper.softInk : Paper.coral)
+                    Text(verbatim: CrosswordPace.clock(t))
+                        .font(.subheadline.weight(.heavy).monospacedDigit())
+                        .contentTransition(.numericText())
+                }
+                .frame(minWidth: 62, alignment: .leading)
+                GeometryReader { g in
+                    let w = g.size.width
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Paper.ink.opacity(0.08))
+                        Capsule().fill(colour).frame(width: max(6, w * min(1, t / target)))
+                            .animation(.linear(duration: 1), value: t)
+                        // Llampec's line.
+                        Rectangle().fill(Paper.ink.opacity(0.35)).frame(width: 2, height: 12)
+                            .offset(x: w * llampec / target - 1)
+                    }
+                    .frame(height: 8)
+                    .frame(maxHeight: .infinity)
+                }
+                .frame(height: 14)
+                Text(verbatim: CrosswordPace.clock(target))
+                    .font(.caption.weight(.bold).monospacedDigit())
+                    .foregroundStyle(Paper.softInk)
+            }
+            .padding(.horizontal, 6)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Time \(CrosswordPace.clock(t)). Target \(CrosswordPace.clock(target))."))
+            .accessibilityIdentifier("xw.clock")
+        }
+    }
+}
+
+/// The last word is in: confetti and a big Fet stamp with the time and any speed medal. Tap to skip.
+private struct CrosswordFinale: View {
+    let model: CrosswordModel
+    let reduceMotion: Bool
+    @State private var landed = false
+    @State private var medal = false
+
+    var body: some View {
+        let play = model.play
+        ZStack {
+            Paper.ink.opacity(landed ? 0.18 : 0).ignoresSafeArea()
+            if !reduceMotion { Confetti().allowsHitTesting(false).ignoresSafeArea() }
+            VStack(spacing: 10) {
+                Text(verbatim: "Fet!")
+                    .font(.system(size: 76, weight: .heavy, design: .serif))
+                    .foregroundStyle(Paper.coral)
+                    .padding(.horizontal, 26).padding(.vertical, 2)
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Paper.coral, lineWidth: 6))
+                    .rotationEffect(.degrees(-8))
+                if play.timed {
+                    HStack(spacing: 8) {
+                        Image(systemName: "stopwatch")
+                        Text(verbatim: CrosswordPace.clock(play.seconds)).monospacedDigit()
+                    }
+                    .font(.title2.weight(.heavy))
+                    .foregroundStyle(Paper.ink)
+                    if play.pace != .steady {
+                        HStack(spacing: 6) {
+                            Image(systemName: "bolt.fill")
+                            Text(verbatim: play.pace.name)
+                        }
+                        .font(.title3.weight(.heavy))
+                        .foregroundStyle(Paper.ink)
+                        .padding(.horizontal, 16).padding(.vertical, 8)
+                        .background(Capsule().fill(Paper.gold))
+                        .overlay(Capsule().stroke(.white, lineWidth: 3))
+                        .rotationEffect(.degrees(medal ? 4 : 30))
+                        .scaleEffect(medal ? 1 : 2.4)
+                        .opacity(medal ? 1 : 0)
+                        .accessibilityIdentifier("xw.medal")
+                    }
+                }
+            }
+            .padding(28)
+            .background(RoundedRectangle(cornerRadius: 20).fill(Paper.card).shadow(color: .black.opacity(0.2), radius: 0, x: 3, y: 5))
+            .scaleEffect(landed || reduceMotion ? 1 : 2.2)
+            .opacity(landed || reduceMotion ? 1 : 0)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("xw.finale")
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { model.finishNow() }
+        .accessibilityAction { model.finishNow() }
+        .onAppear {
+            withAnimation(.spring(duration: 0.4, bounce: 0.35).delay(0.55)) { landed = true }
+            withAnimation(.spring(duration: 0.45, bounce: 0.5).delay(1.1)) { medal = true }
+        }
     }
 }
 
@@ -225,11 +350,36 @@ private struct CrosswordSquare: View {
             }
             .frame(width: size, height: size)
             .rotationEffect(.degrees(tilt))
+            .modifier(Ripple(tick: model.finaleTick, delay: Double(cell.row + cell.col) * 0.045, size: size))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: model.spoken(cell)))
         .accessibilityAddTraits(cell == model.cell ? .isSelected : [])
         .accessibilityIdentifier("xw.cell.\(cell.row).\(cell.col)")
+    }
+}
+
+/// The finale: every square hops in turn, corner to corner.
+private struct Ripple: ViewModifier {
+    let tick: Int
+    let delay: Double
+    let size: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        if reduceMotion {
+            content
+        } else {
+            content.keyframeAnimator(initialValue: 0.0, trigger: tick) { v, y in
+                v.offset(y: y).scaleEffect(1 - y / size * 0.4)
+            } keyframes: { _ in
+                KeyframeTrack {
+                    LinearKeyframe(0, duration: max(0.01, delay))
+                    SpringKeyframe(-size * 0.4, duration: 0.14)
+                    SpringKeyframe(0, duration: 0.5, spring: .bouncy)
+                }
+            }
+        }
     }
 }
 
@@ -259,26 +409,55 @@ private struct StampLetter: View {
     }
 }
 
-private struct HintButton: View {
+/// One hint: an icon, a one-word label and, in the corner, what it costs.
+private struct HintTile: View {
+    enum Badge { case coins(Int), free(Int) }
+    let icon: String
     let title: LocalizedStringKey
-    let detail: LocalizedStringKey
+    let badge: Badge?
+    let spoken: LocalizedStringKey
     let enabled: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 1) {
-                Text(title).font(.footnote.weight(.heavy))
-                Text(detail).font(.caption2.weight(.semibold)).opacity(0.8)
+            VStack(spacing: 2) {
+                Image(systemName: icon).font(.system(size: 17, weight: .heavy))
+                Text(title).font(.caption.weight(.heavy)).lineLimit(1).minimumScaleFactor(0.8)
             }
-            .frame(maxWidth: .infinity, minHeight: 46)
+            .frame(maxWidth: .infinity, minHeight: 48)
             .foregroundStyle(Paper.ink)
             .background(RoundedRectangle(cornerRadius: 10).fill(Paper.kraft))
             .shadow(color: Color(red: 0.65, green: 0.53, blue: 0.35), radius: 0, x: 0, y: 3)
+            .overlay(alignment: .topTrailing) {
+                if let badge { tag(badge).offset(x: 4, y: -7) }
+            }
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.45)
+        .accessibilityLabel(Text(spoken))
+    }
+
+    @ViewBuilder private func tag(_ b: Badge) -> some View {
+        switch b {
+        case .coins(let n):
+            HStack(spacing: 2) {
+                CoinDot(size: 10)
+                Text(verbatim: "\(n)")
+            }
+            .font(.system(size: 11, weight: .heavy, design: .rounded).monospacedDigit())
+            .foregroundStyle(Paper.ink)
+            .padding(.horizontal, 5).padding(.vertical, 2)
+            .background(Capsule().fill(Paper.card))
+            .overlay(Capsule().stroke(Paper.kraft, lineWidth: 1))
+        case .free(let n):
+            Text("\(n) free")
+                .font(.system(size: 11, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 6).padding(.vertical, 2)
+                .background(Capsule().fill(Paper.right))
+        }
     }
 }
 
