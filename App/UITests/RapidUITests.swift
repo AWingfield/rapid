@@ -382,10 +382,11 @@ final class RapidUITests: XCTestCase {
         el("diari.today").tap()
         XCTAssertTrue(el("xw.clue").waitForExistence(timeout: 15))
         // Wait past the summary's 0.9 s delay after each tap, so the last tap never races the screen change.
+        // One query for "there and enabled", so a vanished button reads as false instead of failing.
+        let showWord = app.buttons.matching(NSPredicate(format: "identifier == 'xw.word' AND enabled == true")).firstMatch
         for _ in 0..<40 where !el("xwdone.title").exists {
-            let word = el("xw.word")
-            if word.exists && word.isEnabled { word.tap() }
-            usleep(1_100_000)
+            if showWord.exists { showWord.tap() }
+            usleep(1_500_000)
         }
         XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing a day shows the summary")
         usleep(800_000)
