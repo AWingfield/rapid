@@ -112,6 +112,11 @@ final class AppModel {
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
             if launch.demo == .home || launch.demo == .diari || launch.demo == .expert { profile.coins = max(profile.coins, 1_340) }
+            for id in launch.equip {
+                guard let c = Catalogue.byId[id] else { continue }
+                owned.insert(id)
+                profile.equippedCosmetics[c.slot.rawValue] = id
+            }
         } catch {
             show(.failed(String(localized: "Ràpid couldn't open its words. Try closing and opening it again.")))
             return
@@ -458,6 +463,7 @@ final class AppModel {
         guard owned.contains(id), let c = Catalogue.byId[id] else { return }
         profile.equippedCosmetics[c.slot.rawValue] = id
         saveProfile()
+        if c.slot == .icon { AppIcon.set(id) }
     }
 
     func equipped(_ slot: Slot) -> String {

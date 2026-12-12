@@ -34,10 +34,10 @@ import Engine
         #expect(!Combo.isQuick(responseMs: 6001, timerMs: 9000))
     }
 
-    @Test func coinsAreOnePerTenPoints() {
+    @Test func coinsAreOnePerTwentyPoints() {
         var c = Combo()
-        for _ in 0..<3 { c.record(correct: true, quick: false, lucky: false) }
-        #expect(c.coins == 3)
+        for _ in 0..<4 { c.record(correct: true, quick: false, lucky: false) }
+        #expect(c.coins == 2)
     }
 
     @Test func luckyIsAboutOneInThirtyAndNeverAFirstSight() {
@@ -154,5 +154,53 @@ import Engine
         var s = RoundStats(); s.bestInARow = 9
         _ = g.add(s); _ = g.add(s)
         #expect(g.progress == 9)
+    }
+}
+
+@Suite struct FestivalTests {
+    var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "Europe/Madrid")!; return c }
+    func date(_ y: Int, _ m: Int, _ d: Int) -> Date { cal.date(from: DateComponents(year: y, month: m, day: d, hour: 12))! }
+
+    @Test func windowsRunOverNewYear() {
+        #expect(Festival.nadal.year(on: date(2026, 12, 20), cal) == 2026)
+        #expect(Festival.nadal.year(on: date(2027, 1, 5), cal) == 2026)
+        #expect(Festival.nadal.year(on: date(2027, 1, 7), cal) == nil)
+        #expect(Festival.winter.year(on: date(2027, 2, 28), cal) == 2026)
+        #expect(Festival.on(date(2026, 4, 23), cal) == [.santJordi, .spring])
+        #expect(Festival.on(date(2026, 7, 10), cal) == [.summer])
+    }
+
+    @Test func playingInAFestivalEarnsItsCosmeticOncePerYearOnTheCard() {
+        var l = Lifetime(), ms: [Track: Milestone] = [:], goals: [DailyGoal] = []
+        var owned = Set(Catalogue.starters.map(\.id))
+        func play(_ d: Date) -> RoundRewards {
+            let r = Ledger.settle(RoundStats(), context: RewardContext(now: d, calendar: cal, topStrengthCount: 0, levelsClearedCount: 0),
+                                  lifetime: &l, milestones: &ms, goals: &goals, owned: owned)
+            owned.formUnion(r.unlocked.map(\.id)); if let b = r.dailyBonus { owned.insert(b.id) }
+            return r
+        }
+        let first = play(date(2026, 12, 20))
+        #expect(Set(first.unlocked.map(\.id)) == ["banner.estels", "placa.hivern"])
+        #expect(ms[.festivals]?.count == 2)
+        let again = play(date(2026, 12, 21))
+        #expect(again.unlocked.isEmpty)
+        #expect(ms[.festivals]?.count == 2)
+        _ = play(date(2027, 12, 20))
+        #expect(ms[.festivals]?.count == 4, "A new year counts again")
+    }
+
+    @Test func everyFestivalHasACosmeticAndIconsHaveAStarter() {
+        let earned = Set(Catalogue.all.compactMap { c -> Festival? in if case .festival(let f) = c.rule { return f }; return nil })
+        #expect(earned == Set(Festival.allCases))
+        #expect(Catalogue.starters.contains { $0.id == "icon.dusk" })
+        #expect(Catalogue.all.filter { $0.slot == .icon }.count == 6)
+    }
+
+    @Test func oldSavesWithoutFestivalsStillLoad() throws {
+        var before = Lifetime(); before.sessions = 3
+        let old = try JSONEncoder().encode(before)
+        #expect(!String(decoding: old, as: UTF8.self).contains("festivals"), "Same shape as a save from before festivals")
+        let l = try JSONDecoder().decode(Lifetime.self, from: old)
+        #expect(l.sessions == 3 && l.festivals == nil)
     }
 }
