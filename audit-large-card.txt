@@ -1,0 +1,5 @@
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '0 of 3 misses' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Card 1 of 30' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'where' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Level 5 · Speed run' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Card 1 of 30' id=

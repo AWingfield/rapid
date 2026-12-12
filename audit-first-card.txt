@@ -1,0 +1,7 @@
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Hola' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'OH-luh' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'New words 0 / 20' id=round.newCount
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Hola' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'NEW WORD' id=prompt.new
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Level 1' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Hello' id=

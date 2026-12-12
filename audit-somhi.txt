@@ -1,0 +1,7 @@
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Build the tower' id=gather.build
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) 'Som-hi' id=gather.somhi
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Level 5' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Everyone's here. Now we build the tower.' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) '30 cards. Each right answer adds a casteller. Miss four and the tower falls.' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) '30 cards. Each right answer adds a casteller. Miss four and the tower falls.' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Everyone's here. Now we build the tower.' id=

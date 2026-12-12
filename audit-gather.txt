@@ -1,0 +1,4 @@
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Keep going' id=gather.continue
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Meet 2 more, then we build the tower.' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Level 5' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) '18 of 20 here' id=gather.count

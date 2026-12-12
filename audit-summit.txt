@@ -1,0 +1,2 @@
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Done' id=summit.done
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) 'Carregat!' id=

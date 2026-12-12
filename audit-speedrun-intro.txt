@@ -1,0 +1,6 @@
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '0 of 3 misses' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Start' id=speedrun.start
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Start' id=speedrun.start
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Speed run' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Level 5 · Speed run' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) '30 cards. Each right answer adds a casteller. Miss four and the tower falls.' id=

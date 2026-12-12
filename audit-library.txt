@@ -1,0 +1,5 @@
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Done' id=library.done
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | XCUIElementType(rawValue: 48) 'Level 1' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | -
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | -
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Done' id=library.done

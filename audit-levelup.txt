@@ -1,0 +1,6 @@
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | XCUIElementType(rawValue: 48) '4' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | XCUIElementType(rawValue: 48) '3' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | XCUIElementType(rawValue: 48) '2' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | XCUIElementType(rawValue: 48) '1' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Level 5 complete' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'New in Mots: Petit 9 × 9' id=levelup.crossword

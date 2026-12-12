@@ -1,0 +1,1 @@
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Play today's puzzle' id=diari.today

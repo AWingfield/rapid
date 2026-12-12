@@ -1,0 +1,11 @@
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Done' id=settings.done
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 1): Contrast nearly passed | -
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Turn on reminders' id=settings.reminders.on
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Done' id=settings.done
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Export progress' id=
