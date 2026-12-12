@@ -232,6 +232,58 @@ enum XW {
         #expect(p.finishCoins == 4)
     }
 
+    @Test func theClockSetsAPaceAndAPaysForSpeed() {
+        var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        #expect(p.timed)
+        // Two words of 3 letters: 2 × (10 + 6) = 32 s, rounded up to 45.
+        #expect(p.targetSeconds == 45)
+        #expect(CrosswordPace.llampecSeconds(target: 45) == 27)
+        p.addPlayed(20)
+        for (i, l) in "MES".enumerated() { p.type(l, at: GridCell(0, i), active: 0, now: Self.now) }
+        p.type("E", at: GridCell(1, 2), active: 1, now: Self.now)
+        p.type("T", at: GridCell(2, 2), active: 1, now: Self.now)
+        #expect(p.isFinished)
+        #expect(p.pace == .llampec)
+        #expect(p.speedCoins == 2 * CrosswordPace.llampecCoinsPerWord)
+        p.addPlayed(20)                               // 40 s: under the target, over Llampec
+        #expect(p.pace == .rapid)
+        #expect(p.speedCoins == 2 * CrosswordPace.rapidCoinsPerWord)
+        p.addPlayed(10)                               // 50 s: over
+        #expect(p.pace == .steady)
+        #expect(p.speedCoins == 0)
+    }
+
+    @Test func shownWordsEarnNoSpeedBonus() {
+        var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        var coins = 100
+        _ = p.showWord(word: 0, coins: &coins, now: Self.now)
+        _ = p.showWord(word: 1, coins: &coins, now: Self.now)
+        #expect(p.isFinished)
+        #expect(p.pace == .llampec)
+        #expect(p.speedCoins == 0)
+    }
+
+    @Test func catalanCluesAndExpertGetMoreTime() {
+        let w = CrosswordWord(cardId: "a", answer: "CASA", clue: "House", row: 0, col: 0, across: true, number: 1)
+        var ca = w
+        ca.clueCa = "On vius"
+        #expect(CrosswordPace.target(words: [w], expert: false) == 30)    // 18 s
+        #expect(CrosswordPace.target(words: [ca], expert: false) == 30)   // 23.4 s
+        #expect(CrosswordPace.target(words: Array(repeating: ca, count: 10), expert: true) == 285) // 280.8 s
+        #expect(CrosswordPace.clock(125) == "2:05")
+    }
+
+    @Test func oldSavesHaveNoClock() throws {
+        let p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(p)) as! [String: Any]
+        json.removeValue(forKey: "playedSeconds")
+        var old = try JSONDecoder().decode(CrosswordPlay.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(!old.timed)
+        old.addPlayed(30)
+        #expect(old.seconds == 0)
+        #expect(old.pace == .steady)
+    }
+
     @Test func roundTripsThroughJSON() throws {
         var p = CrosswordPlay(puzzle: Self.puzzle, now: Self.now)
         p.type("M", at: GridCell(0, 0), active: 0, now: Self.now)

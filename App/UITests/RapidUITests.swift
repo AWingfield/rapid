@@ -302,9 +302,11 @@ final class RapidUITests: XCTestCase {
         shot("13-xw-checked")
         el("xw.letter").tap()
         // Finish it with Show word.
+        var finaleShot = false
         for _ in 0..<20 where !el("xwdone.title").exists {
             if el("xw.word").exists && el("xw.word").isEnabled { el("xw.word").tap() }
             usleep(500_000)
+            if !finaleShot && el("xw.finale").exists { usleep(1_400_000); shot("13-xw-finale"); finaleShot = true }
             if !el("xwdone.title").exists { _ = el("xwdone.title").waitForExistence(timeout: 1) }
         }
         XCTAssertTrue(el("xwdone.title").waitForExistence(timeout: 5), "Finishing shows the summary")

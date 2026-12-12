@@ -73,6 +73,8 @@ final class AppModel {
     var diariBand: DailyBand = .one
     /// The local day each word last counted as a crossword review: at most one a day.
     var crosswordReviewed: [String: String] = [:]
+    /// Best crossword time in seconds, by size ("petit", "petit-expert").
+    var crosswordBest: [String: Int] = [:]
     /// Expert crosswords: every clue in Catalan, accents typed. Opens at level 20.
     var crosswordExpert: Bool = LaunchOptions.current.uiTesting ? false : UserDefaults.standard.bool(forKey: "crosswordExpert") {
         didSet { UserDefaults.standard.set(crosswordExpert, forKey: "crosswordExpert") }
@@ -143,6 +145,7 @@ final class AppModel {
             p.puzzle.daily.map { (CrosswordDaily.key(day: $0, band: DailyBand(rawValue: p.puzzle.band ?? 1) ?? .one), p) }
         }) { a, _ in a }
         crosswordReviewed = try store.game(kind: "state", id: "crosswordReviewed", as: [String: String].self) ?? [:]
+        crosswordBest = try store.game(kind: "state", id: "crosswordBest", as: [String: Int].self) ?? [:]
         if lifetime.sessions == 0 {
             // After an import, rebuild the running totals from the punch cards.
             lifetime.sessions = milestones[.sessions]?.count ?? 0

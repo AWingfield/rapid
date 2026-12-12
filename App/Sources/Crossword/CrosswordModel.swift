@@ -21,6 +21,14 @@ struct CrosswordResult {
     let doubled: Bool
     let minutes: Int
     var rewards: RoundRewards?
+    /// The clock: nil for puzzles from before it.
+    var seconds: Double? = nil
+    var target: Int = 0
+    var pace: CrosswordPace = .steady
+    var speedCoins: Int = 0
+    /// The best time for this size before this one, if any.
+    var bestBefore: Int? = nil
+    var newBest: Bool = false
 }
 
 enum HomeSide: String { case torre, mots }
@@ -35,13 +43,13 @@ extension AppModel {
     /// New puzzles are Expert when the switch is on and it has opened.
     var expertNow: Bool { crosswordExpert && crosswordExpertOpen }
 
-    /// The unfinished puzzle touched last, for "Carry on". Your own puzzles and El diari both count.
+    /// The unfinished puzzle touched last, for "Continue". Your own puzzles and El diari both count.
     var carryOnCrossword: CrosswordPlay? {
         (Array(crosswords.values) + Array(dailies.values)).filter { !$0.isFinished && $0.doneCount < $0.words.count }
             .max { $0.updatedAt < $1.updatedAt }
     }
 
-    /// Open a puzzle from "Carry on", whichever kind it is.
+    /// Open a puzzle from "Continue", whichever kind it is.
     func carryOn(_ play: CrosswordPlay) {
         show(.crossword(CrosswordModel(app: self, play: play)))
     }
@@ -169,14 +177,26 @@ extension AppModel {
         stats.crosswordFinished = true
         stats.dailyFinished = play.puzzle.daily != nil
         stats.crosswordWords = play.wordsEarned
-        stats.crosswordCoins = play.finishCoins
+        // Speed pays on top: see CrosswordPace for the numbers.
+        stats.crosswordCoins = play.finishCoins + play.speedCoins
+        let bestKey = play.puzzle.size.rawValue + (play.expert ? "-expert" : "")
+        let bestBefore = crosswordBest[bestKey]
+        let secs = Int(play.seconds.rounded())
+        let newBest = play.timed && secs > 0 && (bestBefore.map { secs < $0 } ?? true)
+        if newBest {
+            crosswordBest[bestKey] = secs
+            save(crosswordBest, id: "crosswordBest")
+        }
         let rewards = settle(stats)
         let shown = play.words.indices.filter { play.state[$0].shown }.map { deck.byId[play.words[$0].cardId]?.catalan ?? play.words[$0].answer }
-        let minutes = max(1, Int(play.updatedAt.timeIntervalSince(play.startedAt) / 60))
+        let minutes = max(1, Int((play.timed ? play.seconds : play.updatedAt.timeIntervalSince(play.startedAt)) / 60))
         let result = CrosswordResult(size: play.puzzle.size, puzzle: play.puzzle, solved: play.wordsEarned,
                                      total: play.words.count, stronger: stronger, shown: shown,
                                      hintsUsed: play.hintsUsed, coins: rewards.totalCoins,
-                                     doubled: play.hintsUsed == 0, minutes: minutes, rewards: rewards)
+                                     doubled: play.hintsUsed == 0, minutes: minutes, rewards: rewards,
+                                     seconds: play.timed ? play.seconds : nil, target: play.targetSeconds,
+                                     pace: play.pace, speedCoins: play.speedCoins,
+                                     bestBefore: bestBefore, newBest: newBest && bestBefore != nil)
         reminders.played()
         show(.crosswordDone(result))
     }
@@ -199,11 +219,18 @@ final class CrosswordModel {
     private(set) var note: String?
     /// Words made stronger in this puzzle so far (this sitting and earlier ones).
     @ObservationIgnored private var stronger = 0
+    /// When the clock last started running. Nil while paused or finished.
+    @ObservationIgnored private var clockFrom: Date?
+    /// The last word is in: the grid ripples and the Fet stamp lands.
+    private(set) var finale = false
+    private(set) var finaleTick = 0
+    @ObservationIgnored private var summaryShown = false
 
     init(app: AppModel, play: CrosswordPlay) {
         self.app = app
         self.play = play
         stronger = 0
+        clockFrom = play.isFinished ? nil : Date()
         if let first = play.words.indices.first(where: { !play.state[$0].done }) {
             active = first
             pos = firstOpenSquare(in: first) ?? 0
@@ -374,19 +401,64 @@ final class CrosswordModel {
             solvedTick += 1
             Sound.shared.play(.right(combo: 1), enabled: app.profile.soundOn)
         }
-        if play.isFinished {
+        if play.isFinished && !finale {
+            foldClock()
+            clockFrom = nil
             Sound.shared.play(.cleared, enabled: app.profile.soundOn)
-            let p = play, s = stronger
-            Task { @MainActor [app] in
-                try? await Task.sleep(for: .milliseconds(900))
-                app.finishCrossword(p, stronger: s)
+            // Let the last letter land, then the ripple, confetti and the Fet stamp. A tap skips it.
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(350))
+                guard let self else { return }
+                self.finale = true
+                self.finaleTick += 1
+                try? await Task.sleep(for: .milliseconds(2600))
+                self.finishNow()
             }
         }
     }
 
-    private func save() { app.saveCrossword(play) }
+    private func save() {
+        foldClock()
+        app.saveCrossword(play)
+    }
 
-    func close() { app.closeCrossword(play) }
+    func close() {
+        pauseClock()
+        app.closeCrossword(play)
+    }
+
+    // MARK: The clock
+
+    /// Seconds on the clock right now.
+    func elapsed(at now: Date) -> Double {
+        play.seconds + (clockFrom.map { max(0, now.timeIntervalSince($0)) } ?? 0)
+    }
+
+    private func foldClock(now: Date = Date()) {
+        guard let from = clockFrom else { return }
+        play.addPlayed(now.timeIntervalSince(from))
+        clockFrom = play.isFinished ? nil : now
+    }
+
+    /// Leaving the app or closing the puzzle stops the clock.
+    func pauseClock() {
+        foldClock()
+        clockFrom = nil
+        app.saveCrossword(play)
+    }
+
+    func resumeClock() {
+        if clockFrom == nil && !play.isFinished { clockFrom = Date() }
+    }
+
+    // MARK: The end
+
+    /// Skip the finale straight to the summary.
+    func finishNow() {
+        guard play.isFinished, !summaryShown else { return }
+        summaryShown = true
+        app.finishCrossword(play, stronger: stronger)
+    }
 
     // MARK: Reading out
 
