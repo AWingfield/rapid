@@ -34,9 +34,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -.01em
 .hero-phone { position: relative; z-index: 2; justify-self: center; margin: 24px 0 36px; }
 
 /* ---------- Phones ---------- */
-.phone { width: 270px; border-radius: 40px; padding: 9px; background: var(--card);
-  box-shadow: 0 0 0 1px rgba(27,42,58,.08), 0 18px 40px rgba(27,42,58,.22); }
-.phone img { border-radius: 32px; width: 100%; aspect-ratio: 600 / 1305; object-fit: cover; }
+.phone { width: 270px; border-radius: 42px; padding: 7px; background: #1b2a3a;
+  box-shadow: 0 0 0 3px var(--edge), 0 18px 40px rgba(27,42,58,.28); }
+.phone img { border-radius: 35px; width: 100%; height: auto; aspect-ratio: 600 / 1305; object-fit: cover; }
 .phone.tilt-l { transform: rotate(-3deg); }
 .phone.tilt-r { transform: rotate(3deg); }
 
@@ -53,7 +53,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -.01em
 .feature p { margin: 0 0 12px; color: var(--soft); font-size: 19px; max-width: 34ch; }
 .tag { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   color: var(--coral); background: var(--card); padding: 5px 11px; border-radius: 8px; margin-bottom: 16px; box-shadow: var(--shadow); }
-.shots { display: flex; justify-content: center; }
+.shots { display: flex; justify-content: center; align-items: flex-start; }
 .shots .phone + .phone { margin-left: -70px; margin-top: 70px; }
 .shots .phone { width: 240px; }
 
