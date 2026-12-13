@@ -24,6 +24,22 @@ import Engine
         #expect(g.count == 3)
     }
 
+    @Test func sessionRewardsAddUpAcrossRounds() {
+        var a = RoundRewards(); a.roundCoins = 10; a.goalCoins = 5
+        a.punches = [Punch(track: .sessions, hole: 3)]
+        a.unlocked = [Catalogue.all[0]]
+        var b = RoundRewards(); b.roundCoins = 7; b.bonusCoins = 2
+        b.punches = [Punch(track: .sessions, hole: 4)]
+        b.unlocked = [Catalogue.all[0], Catalogue.all[1]]
+        b.dailyBonus = Catalogue.all[2]
+        let r = a.adding(b)
+        #expect(r.totalCoins == 24)
+        #expect(r.punches.count == 2)
+        #expect(r.headlinePunch == Punch(track: .sessions, hole: 3))
+        #expect(r.unlocked.map(\.id) == [Catalogue.all[0].id, Catalogue.all[1].id])
+        #expect(r.dailyBonus?.id == Catalogue.all[2].id)
+    }
+
     @Test func dailyBonusOnlyOnceADay() {
         var l = Lifetime(), m: [Track: Milestone] = [:], g: [DailyGoal] = []
         _ = settle(RoundStats(), at("2026-12-09T09:00:00Z"), &l, &m, &g)

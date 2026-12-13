@@ -252,6 +252,18 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
         usleep(500_000)
         shot("05b-next-level")
+
+        // Stop partway through the next level: the summary still covers the level cleared before it.
+        tapOption(correct: true)
+        tapOption(correct: true)
+        el("round.stop").tap()
+        XCTAssertTrue(el("summary.session").waitForExistence(timeout: 5), "The summary covers the whole session")
+        walkSummary(prefix: "05b-session")
+        // Tap the left side of the last card to go back through the story.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.25)).tap()
+        usleep(800_000)
+        XCTAssertFalse(el("summary.end").exists, "A left tap on the last card goes back")
+        shot("05b-session-back")
     }
 
     /// Warm-ups gather the colla word by word; once everyone is here, "Som-hi" leads into the tower.
