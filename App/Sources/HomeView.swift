@@ -15,7 +15,7 @@ struct HomeView: View {
     var body: some View {
         @Bindable var app = app
         ZStack {
-            ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel)
+            ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
             KioskBackdrop()
                 .opacity(app.homeSide == .mots ? 1 : 0)
                 .animation(.easeInOut(duration: 0.3), value: app.homeSide)

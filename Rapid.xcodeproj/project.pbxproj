@@ -24,6 +24,7 @@
 		4ADB95248A945441432C4CE6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25F857CA6E37222D901BB518 /* HomeView.swift */; };
 		60B115BB915EE60153FC8F05 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78846F391CDC480EEFCCBF0 /* Reminders.swift */; };
 		63532B6CB2135FEC84E9F4A7 /* Climb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 859FF8F480CAA4467EE4D9EB /* Climb.swift */; };
+		A1C0FFEE00000000000000B1 /* PlacaScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE00000000000000F1 /* PlacaScene.swift */; };
 		645CCDBDAD01D8E61C1E5D7B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2AFBB0F483355E19223B1DE6 /* PrivacyInfo.xcprivacy */; };
 		6467D45B4D9E33A0B0A2A0ED /* RapidApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9357A3FA740ABA07A6AB76C0 /* RapidApp.swift */; };
 		64A35FF6AD1D817634658301 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4437644FA207CADDA557F8BF /* SummaryView.swift */; };
@@ -78,6 +79,7 @@
 		5E2D6574C83778E5E39D1F10 /* Casteller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Casteller.swift; sourceTree = "<group>"; };
 		729C94CE762A38E1697B9CA3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		859FF8F480CAA4467EE4D9EB /* Climb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Climb.swift; sourceTree = "<group>"; };
+		A1C0FFEE00000000000000F1 /* PlacaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacaScene.swift; sourceTree = "<group>"; };
 		8AAEBED7B8F87ED83E86F881 /* Launch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Launch.swift; sourceTree = "<group>"; };
 		91700E51C3E3C43794EAA26A /* LevelUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelUpView.swift; sourceTree = "<group>"; };
 		9357A3FA740ABA07A6AB76C0 /* RapidApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RapidApp.swift; sourceTree = "<group>"; };
@@ -210,6 +212,7 @@
 			children = (
 				5E2D6574C83778E5E39D1F10 /* Casteller.swift */,
 				859FF8F480CAA4467EE4D9EB /* Climb.swift */,
+				A1C0FFEE00000000000000F1 /* PlacaScene.swift */,
 				B3025C3422DA570432360DE4 /* WarmUpScene.swift */,
 			);
 			path = Art;
@@ -340,6 +343,7 @@
 				B696585E32E3B1E2A7FAABA4 /* AppModel.swift in Sources */,
 				1D618DF8E96B8A5A957F9B75 /* Casteller.swift in Sources */,
 				63532B6CB2135FEC84E9F4A7 /* Climb.swift in Sources */,
+				A1C0FFEE00000000000000B1 /* PlacaScene.swift in Sources */,
 				A4CAF04201B5004A7A072DA2 /* Cosmetics.swift in Sources */,
 				253557B66B045282DA415513 /* CrosswordModel.swift in Sources */,
 				6B97F216F9572588D7D03512 /* CrosswordSummaryView.swift in Sources */,
@@ -468,6 +472,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Night AppIcon-Poster AppIcon-Stack AppIcon-Card AppIcon-Speed";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
@@ -574,6 +579,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Night AppIcon-Poster AppIcon-Stack AppIcon-Card AppIcon-Speed";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;

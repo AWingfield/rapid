@@ -20,7 +20,7 @@ import Engine
         #expect(r.punches.contains(Punch(track: .sessions, hole: 1)))
         #expect(r.punches.contains(Punch(track: .daysPlayed, hole: 1)))
         #expect(r.dailyBonus?.id == Catalogue.dailyBonus(owned: Set(Catalogue.starters.map(\.id)))?.id)
-        #expect(r.roundCoins == 12)
+        #expect(r.roundCoins == 6)
         #expect(g.count == 3)
     }
 
@@ -30,8 +30,13 @@ import Engine
         let second = settle(RoundStats(), at("2026-12-09T18:00:00Z"), &l, &m, &g)
         #expect(second.dailyBonus == nil)
         let next = settle(RoundStats(), at("2026-12-10T09:00:00Z"), &l, &m, &g)
-        #expect(next.dailyBonus != nil)
+        #expect(next.dailyBonus == nil, "Day 2 pays coins, not a gift")
+        #expect(next.bonusCoins == DailyGoals.dayCoins)
         #expect(l.days.count == 2)
+        for d in 11...14 { _ = settle(RoundStats(), at("2026-12-\(d)T09:00:00Z"), &l, &m, &g) }
+        #expect(l.days.count == 6)
+        let sixth = settle(RoundStats(), at("2026-12-14T19:00:00Z"), &l, &m, &g)
+        #expect(sixth.dailyBonus == nil, "Already had today's bonus")
     }
 
     @Test func daysPlayedNeverNeedsConsecutiveDays() {
