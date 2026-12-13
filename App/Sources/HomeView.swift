@@ -230,6 +230,7 @@ private struct Chip<Content: View>: View {
             .background(
                 Capsule().fill(ShareCard.cream)
                     .overlay(Capsule().stroke(.white, lineWidth: 2))
+                    .compositingGroup() // one shadow for fill and edge, no grey line inside the pill
                     .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
             )
             .accessibilityElement(children: .combine)
