@@ -241,9 +241,9 @@ struct SummaryView: View {
                     Text(stamp == .gold ? "Gold seal" : stamp == .colour ? "Colour stamp" : "Ink stamp")
                         .font(.title3.weight(.bold))
                 }
-                if p.completesCard { Text("Full card. New badge for your colla.").font(.callout) }
+                if p.completesCard { Text("Full card!").font(.callout) }
                 let more = (result.rewards?.punches.count ?? 1) - 1
-                if more > 0 { Text("+\(more) more in your trophy room").font(.callout).foregroundStyle(Paper.softInk) }
+                if more > 0 { Text("+\(more) more in Trophies").font(.callout).foregroundStyle(Paper.softInk) }
                 ShareButton(subject: .punch(p)).padding(.top, 6)
             }
         }

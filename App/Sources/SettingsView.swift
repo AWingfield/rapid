@@ -33,7 +33,7 @@ struct SettingsView: View {
                         }
                     }
                 } header: { Text("Play") } footer: {
-                    Text("No timer is fine for learning. Speed runs still use the clock.")
+                    Text("No timer takes the clock off every card, speed runs too.")
                 }
 
                 Section("Feel") {
@@ -47,7 +47,6 @@ struct SettingsView: View {
                             .accessibilityIdentifier("settings.reminders")
                         if app.notifications.enabled {
                             DatePicker("Time", selection: sendTime, displayedComponents: .hourAndMinute)
-                            Toggle("Festivals", isOn: $app.notifications.festivals)
                         }
                     } else {
                         Button("Turn on reminders") { Task { await app.reminders.requestPermission() } }
