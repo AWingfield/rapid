@@ -225,9 +225,12 @@ private struct Chip<Content: View>: View {
             .font(.subheadline.weight(.bold).monospacedDigit())
             .foregroundStyle(Paper.ink)
             .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Capsule().fill(ShareCard.cream))
-            .overlay(Capsule().stroke(.white, lineWidth: 2))
-            .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            .background(
+                // Shadow on the paper only, so the text doesn't get a ghost copy.
+                Capsule().fill(ShareCard.cream)
+                    .overlay(Capsule().stroke(.white, lineWidth: 2))
+                    .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            )
             .accessibilityElement(children: .combine)
     }
 }
