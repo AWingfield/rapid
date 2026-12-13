@@ -74,7 +74,7 @@ struct HomeView: View {
             Text(verbatim: "Ràpid")
                 .font(.system(.title, design: .serif).weight(.heavy))
                 .foregroundStyle(ShareCard.cream)
-                .shadow(color: .black.opacity(0.3), radius: 0, x: 2, y: 2)
+                .textLift()
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button { app.sheet = .trophies } label: {
@@ -225,9 +225,14 @@ private struct Chip<Content: View>: View {
             .font(.subheadline.weight(.bold).monospacedDigit())
             .foregroundStyle(Paper.ink)
             .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Capsule().fill(ShareCard.cream))
-            .overlay(Capsule().stroke(.white, lineWidth: 2))
-            .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            // The shadow sits on the paper only. On the whole chip it also
+            // drew a ghost copy of the text, which read as blurry.
+            .background(
+                Capsule().fill(ShareCard.cream)
+                    .overlay(Capsule().stroke(.white, lineWidth: 2))
+                    .compositingGroup() // one shadow for fill and edge, no grey line inside the pill
+                    .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            )
             .accessibilityElement(children: .combine)
     }
 }
@@ -322,7 +327,7 @@ private struct TowerColumn: View {
                             .textCase(.uppercase)
                             .tracking(1.5)
                             .foregroundStyle(ShareCard.cream)
-                            .shadow(color: .black.opacity(0.35), radius: 0, x: 1, y: 1)
+                            .textLift()
                             .padding(.top, 4)
                             .accessibilityAddTraits(.isHeader)
                     }

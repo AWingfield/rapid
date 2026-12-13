@@ -330,6 +330,7 @@ struct OptionButton: View {
             .frame(maxWidth: .infinity, minHeight: 56)
             .background(RoundedRectangle(cornerRadius: 14).fill(fill))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(border, lineWidth: style == .glow ? 3 : 2))
+            .compositingGroup()
             .shadow(color: style == .glow ? Paper.coral.opacity(pulse ? 0.55 : 0.2) : .black.opacity(0.08),
                     radius: style == .glow ? 12 : 5, y: 2)
             .opacity(style == .dimmed ? 0.45 : 1)
@@ -533,6 +534,7 @@ struct CaigutBanner: View {
             .background(Rectangle().fill(Paper.wrong))
             .overlay(Rectangle().stroke(.white, lineWidth: 4))
             .rotationEffect(.degrees(-4))
+            .compositingGroup()
             .shadow(radius: 10, y: 4)
             .accessibilityLabel(Text("Caigut. The tower fell."))
     }
