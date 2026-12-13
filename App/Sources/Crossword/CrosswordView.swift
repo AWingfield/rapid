@@ -274,6 +274,7 @@ private struct HintButton: View {
             .frame(maxWidth: .infinity, minHeight: 46)
             .foregroundStyle(Paper.ink)
             .background(RoundedRectangle(cornerRadius: 10).fill(Paper.kraft))
+            .compositingGroup()
             .shadow(color: Color(red: 0.65, green: 0.53, blue: 0.35), radius: 0, x: 0, y: 3)
         }
         .buttonStyle(.plain)
@@ -318,6 +319,7 @@ struct PaperKeyboard: View {
                 .frame(maxWidth: wide ? 58 : 36, minHeight: 46)
                 .frame(maxWidth: .infinity)
                 .background(RoundedRectangle(cornerRadius: 7).fill(accent ? Color(red: 0.91, green: 0.83, blue: 0.94) : Paper.card))
+                .compositingGroup()
                 .shadow(color: Color(red: 0.85, green: 0.8, blue: 0.72), radius: 0, x: 0, y: 2)
         }
         .buttonStyle(.plain)

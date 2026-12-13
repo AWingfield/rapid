@@ -102,6 +102,7 @@ struct LevelUpView: View {
         .frame(maxWidth: 240 * s.widthShare + (isNew ? 20 : 0))
         .background(RoundedRectangle(cornerRadius: 10).fill(s.colour))
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 3))
+        .compositingGroup()
         .shadow(color: .black.opacity(isNew ? 0.25 : 0.1), radius: isNew ? 10 : 3, y: isNew ? 6 : 2)
         .opacity(isNew ? 1 : 0.9)
     }

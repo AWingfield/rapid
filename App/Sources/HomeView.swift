@@ -74,7 +74,7 @@ struct HomeView: View {
             Text(verbatim: "Ràpid")
                 .font(.system(.title, design: .serif).weight(.heavy))
                 .foregroundStyle(ShareCard.cream)
-                .shadow(color: .black.opacity(0.3), radius: 0, x: 2, y: 2)
+                .textLift()
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button { app.sheet = .trophies } label: {
@@ -327,7 +327,7 @@ private struct TowerColumn: View {
                             .textCase(.uppercase)
                             .tracking(1.5)
                             .foregroundStyle(ShareCard.cream)
-                            .shadow(color: .black.opacity(0.35), radius: 0, x: 1, y: 1)
+                            .textLift()
                             .padding(.top, 4)
                             .accessibilityAddTraits(.isHeader)
                     }
