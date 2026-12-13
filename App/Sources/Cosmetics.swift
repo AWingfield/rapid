@@ -461,7 +461,8 @@ struct PurchaseView: View {
                         // On the night sky a dark paper strip keeps the label readable over the rays and rooftops.
                         if mythic && !bought { RoundedRectangle(cornerRadius: 6).fill(Self.night.opacity(0.85)) }
                     }
-                    .shadow(color: .black.opacity(mythic ? 0.45 : 0), radius: 0, x: 2, y: 2)
+                    .compositingGroup()
+                    .shadow(color: .black.opacity(mythic ? 0.45 : 0), radius: 2, x: 0, y: 1)
                     .contentTransition(.opacity)
                 KraftParcel(cosmetic: cosmetic, peeled: bought ? 1 : 0, animated: false)
                     .frame(width: 210, height: 210)

@@ -30,6 +30,12 @@ enum Paper {
 }
 
 extension View {
+    /// Lift for text on a busy background: a soft, tight shadow. Never a hard offset copy
+    /// of the letters, which reads as blurry. `scale` is for the big share images.
+    func textLift(scale: CGFloat = 1) -> some View {
+        shadow(color: .black.opacity(0.35), radius: 1.5 * scale, x: 0, y: 1 * scale)
+    }
+
     func paperCut(corner: CGFloat = 14) -> some View { modifier(Paper.Cut(corner: corner)) }
 }
 
@@ -47,6 +53,7 @@ struct PaperButton: View {
                 .foregroundStyle(prominent ? .white : Paper.ink)
                 .background(RoundedRectangle(cornerRadius: 14).fill(prominent ? Paper.coral : Paper.card))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: prominent ? 0 : 3))
+                .compositingGroup()
                 .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
         }
         .buttonStyle(.plain)

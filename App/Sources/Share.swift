@@ -112,6 +112,7 @@ struct ShareCard: View {
                 .background(Rectangle().fill(Paper.coral))
                 .overlay(Rectangle().stroke(.white, lineWidth: 6))
                 .rotationEffect(.degrees(-3))
+                .compositingGroup()
                 .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 6)
             Text(verbatim: "I'm learning Catalan")
                 .font(.system(size: 40, weight: .bold))
@@ -180,7 +181,7 @@ struct ShareCard: View {
                 Text(verbatim: name)
                     .font(.system(size: 170, weight: .heavy, design: .serif))
                     .foregroundStyle(Self.cream)
-                    .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 6)
+                    .textLift(scale: 3)
             }
         }
     }
@@ -197,7 +198,7 @@ struct ShareCard: View {
             .font(.system(size: 72, weight: .heavy, design: .serif))
             .multilineTextAlignment(.center)
             .foregroundStyle(Self.cream)
-            .shadow(color: .black.opacity(0.3), radius: 0, x: 4, y: 4)
+            .textLift(scale: 3)
             .frame(maxWidth: .infinity)
     }
 
@@ -210,6 +211,7 @@ struct ShareCard: View {
         .padding(.horizontal, 48).padding(.vertical, 26)
         .background(Capsule().fill(Self.cream))
         .overlay(Capsule().stroke(.white, lineWidth: 5))
+        .compositingGroup()
         .shadow(color: .black.opacity(0.25), radius: 0, x: 5, y: 6)
     }
 }
@@ -243,7 +245,7 @@ private struct BigNumber: View {
             .font(.system(size: 260, weight: .heavy, design: .serif).monospacedDigit())
             .minimumScaleFactor(0.5).lineLimit(1)
             .foregroundStyle(ShareCard.cream)
-            .shadow(color: .black.opacity(0.35), radius: 0, x: 10, y: 10)
+            .textLift(scale: 4)
     }
 }
 
@@ -268,6 +270,7 @@ private struct StampBadge: View {
             .padding(.horizontal, 36).padding(.vertical, 14)
             .background(RoundedRectangle(cornerRadius: 14).fill(colour))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: 7))
+            .compositingGroup()
             .shadow(color: .black.opacity(0.3), radius: 0, x: 6, y: 8)
     }
 }

@@ -15,7 +15,7 @@ v1 teaches Central (Barcelona) Catalan to English speakers: 57 levels, 1,140 wor
 | `Tools/PackBuilder/` | Command-line tool: CSV in, checked JSON packs out. Writes nothing if any row fails. |
 | `App/` | The SwiftUI app, its UI tests (`App/UITests`) and resources, including the privacy manifest. |
 | `Tests/` | Swift Testing suites for Engine, PackBuilder and Game. |
-| `docs/site/` | The one-page privacy and support site, for GitHub Pages. |
+| `docs/site/` | The privacy policy and support pages, published to GitHub Pages by `.github/workflows/pages.yml`. |
 | `Art/` | Written art briefs. Every asset is made from these. |
 | `Config/` | `Secrets.example.xcconfig`. Copy it to `Secrets.xcconfig` (gitignored) and fill in real values. |
 
