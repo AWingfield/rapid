@@ -6,6 +6,7 @@ struct CrosswordSummaryView: View {
     @Environment(AppModel.self) private var app
     let result: CrosswordResult
     @State private var shown = false
+    @State private var counted = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -26,7 +27,49 @@ struct CrosswordSummaryView: View {
                     if result.stronger > 0 {
                         row("arrow.up.circle.fill", Paper.sky, "^[\(result.stronger) word](inflect: true) made stronger")
                     }
-                    row("circle.fill", Paper.gold, result.doubled ? "+\(result.coins) coins, doubled for no hints" : "+\(result.coins) coins")
+                    if let secs = result.seconds {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Image(systemName: result.pace == .steady ? "stopwatch" : "bolt.fill")
+                                .foregroundStyle(result.pace == .steady ? Paper.softInk : Paper.coral)
+                            Text(verbatim: CrosswordPace.clock(secs)).font(.headline.monospacedDigit())
+                            Text("target \(CrosswordPace.clock(Double(result.target)))")
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+                            Spacer(minLength: 0)
+                            if result.newBest {
+                                Text("New best")
+                                    .font(.caption.weight(.heavy)).foregroundStyle(.white)
+                                    .padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(Capsule().fill(Paper.right))
+                                    .accessibilityIdentifier("xwdone.best")
+                            } else if let best = result.bestBefore {
+                                Text("Best \(CrosswordPace.clock(Double(best)))")
+                                    .font(.caption.weight(.bold)).foregroundStyle(Paper.softInk)
+                            }
+                        }
+                        .foregroundStyle(Paper.ink)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("xwdone.time")
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Image(systemName: "circle.fill").foregroundStyle(Paper.gold)
+                            Text(verbatim: "+\(counted)").font(.headline.monospacedDigit()).contentTransition(.numericText())
+                            Text("coins").font(.headline)
+                        }
+                        .foregroundStyle(Paper.ink)
+                        if result.doubled {
+                            Text("Doubled for no hints").font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+                                .padding(.leading, 30)
+                        }
+                        if result.speedCoins > 0 {
+                            Text("\(result.pace.name): +\(result.speedCoins)")
+                                .font(.subheadline.weight(.heavy)).foregroundStyle(Paper.coral)
+                                .padding(.leading, 30)
+                                .accessibilityIdentifier("xwdone.speed")
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text("\(result.coins) coins"))
                     if !result.shown.isEmpty {
                         row("arrow.uturn.backward.circle.fill", Paper.coral,
                             "Back in your next warm-up: \(result.shown.joined(separator: ", "))")
@@ -64,7 +107,27 @@ struct CrosswordSummaryView: View {
         }
         .background(Paper.background.ignoresSafeArea())
         .onAppear {
-            if reduceMotion { shown = true } else { withAnimation(.spring(duration: 0.5).delay(0.2)) { shown = true } }
+            if reduceMotion {
+                shown = true
+                counted = result.coins
+            } else {
+                withAnimation(.spring(duration: 0.5).delay(0.2)) { shown = true }
+                countUp()
+            }
+        }
+    }
+
+    /// The coins tick up, a few steps a second, so the reward lands.
+    private func countUp() {
+        let total = result.coins
+        guard total > 0 else { return }
+        let steps = min(total, 24)
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(600))
+            for i in 1...steps {
+                withAnimation(.snappy(duration: 0.08)) { counted = total * i / steps }
+                try? await Task.sleep(for: .milliseconds(45))
+            }
         }
     }
 
