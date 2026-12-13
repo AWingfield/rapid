@@ -3,40 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ràpid: Learn Catalan</title>
-<style>
-  body { margin: 0; background: #fbf3e6; color: #1b2a3a; font: 17px/1.6 -apple-system, system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font: 800 44px/1.05 Georgia, serif; margin: 0 0 8px; }
-  h2 { font-size: 22px; margin: 40px 0 8px; }
-  .card { background: #fffdf8; border-radius: 16px; padding: 4px 22px 18px; box-shadow: 0 0 0 4px #fff, 4px 6px 0 4px rgba(27,42,58,.12); }
-  a { color: #b8473a; }
-  small { color: #4c5a68; }
-</style>
+<title>Ràpid: Learn Catalan, fast</title>
+<meta name="description" content="Learn Catalan from zero in quick-fire rounds. Every right answer adds someone to a human tower. Free for iPhone.">
+<meta property="og:title" content="Ràpid: Learn Catalan, fast">
+<meta property="og:description" content="Learn Catalan from zero in quick-fire rounds. Every right answer adds someone to a human tower.">
+<meta property="og:image" content="https://awingfield.github.io/rapid/img/icon.png">
+<meta name="theme-color" content="#2d4a5c">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<header class="hero">
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="roofs" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 120 L120 96 L120 70 L250 70 L250 92 L420 92 L420 58 L470 40 L520 58 L520 100 L700 100 L700 76 L860 76 L860 50 L960 50 L960 88 L1120 88 L1120 64 L1250 64 L1250 96 L1440 96 L1440 190 L0 190 Z"
+            fill="#b07c4a" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M0 150 L180 132 L180 112 L330 112 L330 138 L560 138 L560 120 L640 120 L640 104 L760 104 L760 134 L980 134 L980 110 L1090 110 L1090 128 L1300 128 L1300 116 L1440 116 L1440 190 L0 190 Z"
+            fill="#c98c4f" stroke="#fffdf8" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="0" y="168" width="1440" height="22" fill="#a2713f"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="brand"><img src="img/icon.png" alt="">Ràpid</div>
+    <div class="hero-copy">
+      <h1>Learn Catalan, fast.</h1>
+      <p class="lede">Pick the right word before the timer runs out. Every right answer adds someone to your human tower.</p>
+      <a class="cta" href="#beta">Join the beta</a>
+      <span class="cta-note">Free for iPhone. Starts from zero.</span>
+    </div>
+    <div class="hero-phone">
+      <div class="phone"><img src="img/speedrun.webp" alt="A speed run: a tall human tower above the English prompt How's it going?, with four Catalan answers to pick from"></div>
+    </div>
+  </div>
+</header>
+
+<section class="facts">
+  <ul>
+    <li><b>1,140</b>words and phrases</li>
+    <li><b>57</b>levels</li>
+    <li><b>0</b>sign-ups</li>
+  </ul>
+</section>
+
 <main>
-  <h1>Ràpid</h1>
-  <p>Quick-fire Catalan from zero. Free, offline, with no ads and no account.</p>
+  <section class="feature">
+    <div>
+      <span class="tag">Speed runs</span>
+      <h2>Build the tower.</h2>
+      <p>Each right answer climbs a casteller onto the tower. Miss and one drops into the crowd. Miss four and the whole thing falls.</p>
+      <p>Every right answer makes the next card a little quicker.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/miss.webp" alt="A wrong answer: two castellers have dropped into the crowd" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/somhi.webp" alt="The Som-hi screen: the team gathers before the speed run" loading="lazy"></div>
+    </div>
+  </section>
 
-  <div class="card" id="privacy">
-    <h2>Privacy</h2>
-    <p>Ràpid collects no data. It has no account, no analytics, no ads and no tracking, and it makes no network requests.</p>
-    <p>Your progress stays on your phone. You can export it to a file yourself from Settings, and nothing is sent anywhere unless you choose to share that file.</p>
-    <p>Reminders are local notifications set on your phone. They are off until you say yes, and you can turn them off at any time.</p>
-    <p>Sharing a result uses the iPhone share sheet. The picture shows the paper art and the achievement, never your name or the words you missed, and it only leaves your phone if you tap Share.</p>
-    <p>"Report a mistake" opens your own mail app with the card filled in. Nothing is sent unless you tap Send.</p>
-    <p><a href="privacy.html">Full privacy policy</a></p>
-  </div>
+  <section class="feature">
+    <div>
+      <span class="tag">From zero</span>
+      <h2>No lessons. Just play.</h2>
+      <p>New words turn up in short warm-ups, with a sound-it-out hint and a little trick to remember them.</p>
+      <p>Words you start to forget come back before they slip away.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/newword.webp" alt="A new word card: behind, darrere, with a pronunciation hint" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/levelup.webp" alt="Level 5 complete" loading="lazy"></div>
+    </div>
+  </section>
 
-  <div class="card" id="support">
-    <h2>Support</h2>
-    <p>Found a wrong translation? Open the word in the Words list and tap Report a mistake.</p>
-    <p>Moving to a new phone? Settings, Export progress, then Import progress on the new phone.</p>
-    <p>For anything else, open an issue on the project's source page, linked from Settings, About.</p>
-  </div>
+  <section class="feature">
+    <div>
+      <span class="tag">Mots</span>
+      <h2>Crosswords in Catalan.</h2>
+      <p>Made only from words you already know. Pick a size, or try El diari, a new puzzle every day.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/kiosk.webp" alt="The crossword kiosk with Mini, Petit, Mitjà and Gran puzzles" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/crossword.webp" alt="A mini crossword being filled in" loading="lazy"></div>
+    </div>
+  </section>
 
-  <p><small>Code under the MIT licence. Word deck under CC BY-SA 4.0. Word ranking from wordfreq by Robyn Speer (CC BY-SA 4.0).</small></p>
+  <section class="feature">
+    <div>
+      <span class="tag">Your plaça</span>
+      <h2>Earn it all.</h2>
+      <p>Win coins and stamps as you play. Spend them on new shirts, banners and evenings in the square.</p>
+      <p>None of it is for sale. You earn every bit.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/trophies.webp" alt="The trophy room with shirts, paper styles and banners" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/revetlla.webp" alt="A speed run under festival fireworks" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div>
+      <span class="tag">Private</span>
+      <h2>Just you and the words.</h2>
+      <p>No account and no tracking. Your progress stays on your phone, and it works offline.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-r"><img src="img/share.webp" alt="A share card: 1,140 words at top strength" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="closing" id="beta">
+    <img src="img/icon.png" alt="">
+    <h2>Try Ràpid early.</h2>
+    <p>Ràpid is in beta on TestFlight. The public link is coming soon.</p>
+    <a class="cta" href="https://github.com/awingfield/rapid">Follow along on GitHub</a>
+  </section>
 </main>
+
+<footer>
+  <div class="in">
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="https://github.com/awingfield/rapid">Source code</a>
+    </nav>
+    <span>Published by Tendermark</span>
+    <small>Code under the MIT licence. Word deck under CC BY-SA 4.0. Word ranking from wordfreq by Robyn Speer (CC BY-SA 4.0).</small>
+  </div>
+</footer>
+
 </body>
 </html>
