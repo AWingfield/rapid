@@ -468,10 +468,9 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("goals.sheet").waitForExistence(timeout: 5), "The noticeboard opens today's goals")
         usleep(500_000)
         shot("16-tauler")
-        el("goals.sheet").swipeDown()
-        usleep(600_000)
-        el("home.nou.forn").tap()
-        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 5))
+        // Go on the forn goal closes the noticeboard and walks over to the forn.
+        el("goals.go.spell8").tap()
+        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8), "Go takes you to the forn")
         usleep(600_000)
         shot("16-forn")
         audit("forn")

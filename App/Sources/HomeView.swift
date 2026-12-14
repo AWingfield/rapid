@@ -33,15 +33,31 @@ struct HomeView: View {
                     header
                     counts
                     PlaceSwitch(side: $app.homeSide)
-                    TabView(selection: $app.homeSide) {
-                        FornView().tag(HomeSide.forn)
-                        torre
-                            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { pageX = $0 }
-                            .tag(HomeSide.torre)
-                        KioskView().tag(HomeSide.mots)
+                    // A paging scroll view rather than a page TabView: its offset is reliable,
+                    // so the scenery can follow the finger without a layout loop.
+                    ScrollViewReader { pager in
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 0) {
+                            FornView().containerRelativeFrame(.horizontal).id(HomeSide.forn)
+                            torre.containerRelativeFrame(.horizontal).id(HomeSide.torre)
+                            KioskView().containerRelativeFrame(.horizontal).id(HomeSide.mots)
+                        }
+                        .scrollTargetLayout()
                     }
-                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .scrollTargetBehavior(.paging)
+                    .scrollIndicators(.hidden)
+                    .scrollPosition(id: Binding(get: { Optional(app.homeSide) },
+                                                set: { if let s = $0, s != app.homeSide { app.homeSide = s } }))
+                    .onScrollGeometryChange(for: CGFloat.self) { g in
+                        // 0 at the forn, 1 at the tower, 2 at the kiosk.
+                        g.containerSize.width > 0 ? (g.contentOffset.x + g.contentInsets.leading) / g.containerSize.width : 1
+                    } action: { _, x in
+                        let p = (1 - x) * w
+                        if abs(p - pageX) > 0.5 { pageX = p }
+                    }
+                    .onAppear { pager.scrollTo(app.homeSide) }
                     .ignoresSafeArea(edges: .bottom)
+                    }
                 }
             }
         }
@@ -76,8 +92,8 @@ struct HomeView: View {
                     proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
                 }
             }
-            .overlay(alignment: .leading) { if app.isNew(.forn) { NouTab(side: .forn) } }
-            .overlay(alignment: .trailing) { if app.isNew(.mots) { NouTab(side: .mots) } }
+            .overlay(alignment: .topLeading) { if app.isNew(.forn) { NouTab(side: .forn).padding(.top, 6) } }
+            .overlay(alignment: .topTrailing) { if app.isNew(.mots) { NouTab(side: .mots).padding(.top, 6) } }
             footer
         }
     }
@@ -127,15 +143,12 @@ struct HomeView: View {
     /// Coins, words and levels: cream paper chips.
     private var counts: some View {
         HStack(spacing: 8) {
-            Chip {
-                Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
-                                             startPoint: .top, endPoint: .bottom))
-                    .overlay(Circle().stroke(.white, lineWidth: 1.5)).frame(width: 16, height: 16)
-                Text(verbatim: app.profile.coins.formatted())
+            // Drop the levels chip before any chip wraps onto two lines.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { coinChip; wordChip; levelChip }
+                HStack(spacing: 8) { coinChip; wordChip }
+                HStack(spacing: 8) { coinChip }
             }
-            .accessibilityLabel(Text("\(app.profile.coins) coins"))
-            Chip { Text("^[\(app.metCount) word](inflect: true)") }
-            Chip { Text("^[\(app.clearedLevels.count) level](inflect: true)") }
             Spacer(minLength: 0)
             Tauler()
         }
@@ -145,6 +158,18 @@ struct HomeView: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("home.counts")
     }
+
+    private var coinChip: some View {
+        Chip {
+            Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                         startPoint: .top, endPoint: .bottom))
+                .overlay(Circle().stroke(.white, lineWidth: 1.5)).frame(width: 16, height: 16)
+            Text(verbatim: app.profile.coins.formatted())
+        }
+        .accessibilityLabel(Text("\(app.profile.coins) coins"))
+    }
+    private var wordChip: some View { Chip { Text("^[\(app.metCount) word](inflect: true)") } }
+    private var levelChip: some View { Chip { Text("^[\(app.clearedLevels.count) level](inflect: true)") } }
 
     private var footer: some View {
         VStack(spacing: 10) {
@@ -354,7 +379,7 @@ struct GoalsSheet: View {
                 }
                 .padding(12)
                 .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: .contain)
             }
             Text("New goals every day. Nothing counts days in a row.")
                 .font(.footnote).foregroundStyle(Paper.softInk)
@@ -380,6 +405,8 @@ private struct Chip<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View {
         HStack(spacing: 6) { content }
+            .lineLimit(1)
+            .fixedSize()
             .font(.subheadline.weight(.bold).monospacedDigit())
             .foregroundStyle(Paper.ink)
             .padding(.horizontal, 12).padding(.vertical, 6)
