@@ -2,11 +2,25 @@ import SwiftUI
 import Engine
 import Game
 
-/// Every word met so far, with how fresh it is.
+/// The library: Words by topic (or level), Phrases by situation, and the Verbs book.
 struct LibraryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
+    @State private var tab: Tab = .words
+    @State private var byLevel = false
+
+    enum Tab: String, CaseIterable, Identifiable {
+        case words, phrases, verbs
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .words: String(localized: "Words")
+            case .phrases: String(localized: "Phrases")
+            case .verbs: String(localized: "Verbs")
+            }
+        }
+    }
 
     struct Row: Identifiable {
         let card: Card
@@ -14,65 +28,210 @@ struct LibraryView: View {
         var id: String { card.id }
     }
 
-    var rows: [Row] {
-        let now = Date()
+    /// A titled group with its Practise button.
+    struct ListGroup: Identifiable {
+        let id: String
+        let title: String
+        var subtitle: String? = nil
+        let rows: [Row]
+        /// Every card the Practise button may use, met or not.
+        let practise: [String]
+        var locked: Int? = nil
+    }
+
+    private func matches(_ card: Card) -> Bool {
         let q = search.trimmingCharacters(in: .whitespaces).lowercased()
-        return app.deck.cards.compactMap { card in
-            guard let item = app.items[card.id], item.isMet else { return nil }
-            if !q.isEmpty && !card.english.lowercased().contains(q) && !card.catalan.lowercased().contains(q) { return nil }
-            return Row(card: card, freshness: app.scheduler.retrievability(item, at: now))
+        return q.isEmpty || card.english.lowercased().contains(q) || card.catalan.lowercased().contains(q)
+    }
+
+    private func row(_ card: Card, now: Date) -> Row? {
+        guard let item = app.items[card.id], item.isMet, matches(card) else { return nil }
+        return Row(card: card, freshness: app.scheduler.retrievability(item, at: now))
+    }
+
+    private var wordGroups: [ListGroup] {
+        let now = Date()
+        let words = app.deck.main.filter { $0.type != .phrase }
+        if byLevel {
+            return Dictionary(grouping: words, by: \.level).sorted { $0.key < $1.key }.compactMap { level, cards in
+                let rows = cards.compactMap { row($0, now: now) }
+                guard !rows.isEmpty else { return nil }
+                return ListGroup(id: "level-\(level)", title: String(localized: "Level \(level)"), rows: rows, practise: rows.map(\.id))
+            }
+        }
+        let grouped = Dictionary(grouping: words) { Topics.topic(for: $0).id }
+        return (Topics.all + [Topics.more]).compactMap { topic in
+            guard let cards = grouped[topic.id] else { return nil }
+            let rows = cards.compactMap { row($0, now: now) }
+            guard !rows.isEmpty || search.isEmpty else { return nil }
+            return ListGroup(id: topic.id, title: topic.name, subtitle: String(localized: "\(rows.count) of \(cards.count)"),
+                         rows: rows, practise: cards.map(\.id))
         }
     }
 
+    private var phraseGroups: [ListGroup] {
+        let now = Date()
+        var out: [ListGroup] = []
+        for s in Topics.situations {
+            let cards = app.deck.extras.filter { $0.situation == s.id }.sorted { $0.order < $1.order }
+            let open = s.opensAt <= app.currentLevel
+            let rows = cards.compactMap { row($0, now: now) }
+            if !search.isEmpty && rows.isEmpty { continue }
+            out.append(ListGroup(id: s.id, title: s.name, subtitle: s.english, rows: rows,
+                             practise: open ? cards.map(\.id) : [], locked: open ? nil : s.opensAt))
+        }
+        let everyday = app.deck.main.filter { $0.type == .phrase }
+        let grouped = Dictionary(grouping: everyday) { Topics.topic(for: $0).id }
+        for topic in Topics.all + [Topics.more] {
+            guard let cards = grouped[topic.id] else { continue }
+            let rows = cards.compactMap { row($0, now: now) }
+            guard !rows.isEmpty else { continue }
+            out.append(ListGroup(id: "everyday-\(topic.id)", title: topic.name, rows: rows, practise: rows.map(\.id)))
+        }
+        return out
+    }
+
     var body: some View {
-        let rows = rows
-        let byLevel = Dictionary(grouping: rows, by: \.card.level)
         NavigationStack {
             List {
                 Section {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("^[\(app.metCount) word](inflect: true)").font(.title3.weight(.bold))
-                            if let health = app.libraryHealth {
-                                Text("\(Int((health * 100).rounded()))% fresh").foregroundStyle(Paper.softInk)
-                            }
-                        }
-                        Spacer()
-                        if app.dueCount > 0 {
-                            Button("Review \(app.dueCount)") { dismiss(); app.startReview() }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Paper.coral)
-                                .accessibilityIdentifier("library.review")
-                        }
+                    summary.listRowBackground(Paper.card)
+                    Picker("Show", selection: $tab) {
+                        ForEach(Tab.allCases) { Text($0.title).tag($0) }
                     }
-                    .listRowBackground(Paper.card)
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                    .accessibilityIdentifier("library.tabs")
                 }
-                if rows.isEmpty {
-                    Text(search.isEmpty ? "Words you meet show up here." : "No words match.")
-                        .foregroundStyle(Paper.softInk)
-                        .listRowBackground(Color.clear)
-                }
-                ForEach(byLevel.keys.sorted(), id: \.self) { level in
-                    Section("Level \(level)") {
-                        ForEach(byLevel[level] ?? []) { row in
-                            WordRow(row: row)
-                        }
-                    }
+                switch tab {
+                case .words: groups(wordGroups, cards: false)
+                case .phrases: groups(phraseGroups, cards: true)
+                case .verbs: VerbsBookSection(search: search)
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Paper.background)
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search"))
             .contentMargins(.bottom, 40, for: .scrollContent)
-            .navigationTitle("Words")
+            .navigationTitle("Library")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }.accessibilityIdentifier("library.done")
                 }
+                if tab == .words {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(byLevel ? "By topic" : "By level") { byLevel.toggle() }
+                            .accessibilityIdentifier("library.grouping")
+                    }
+                }
             }
         }
         .tint(Paper.ink)
+    }
+
+    private var summary: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("^[\(app.metCount) word](inflect: true)").font(.title3.weight(.bold))
+                if let health = app.libraryHealth {
+                    Text("\(Int((health * 100).rounded()))% fresh").foregroundStyle(Paper.softInk)
+                }
+            }
+            Spacer()
+            if app.dueCount > 0 {
+                Button("Review \(app.dueCount)") { dismiss(); app.startReview() }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Paper.coral)
+                    .accessibilityIdentifier("library.review")
+            }
+        }
+    }
+
+    @ViewBuilder private func groups(_ groups: [ListGroup], cards: Bool) -> some View {
+        if groups.allSatisfy({ $0.rows.isEmpty && $0.locked == nil }) {
+            Text(search.isEmpty ? "Words you meet show up here." : "Nothing matches.")
+                .foregroundStyle(Paper.softInk)
+                .listRowBackground(Color.clear)
+        }
+        ForEach(groups) { g in
+            Section {
+                if let level = g.locked {
+                    Text("Opens at level \(level)").font(.callout).foregroundStyle(Paper.softInk)
+                        .listRowBackground(Paper.card.opacity(0.6))
+                } else if g.rows.isEmpty {
+                    Text("Nothing met yet. Practise to meet them.").font(.callout).foregroundStyle(Paper.softInk)
+                        .listRowBackground(Paper.card.opacity(0.6))
+                }
+                ForEach(g.rows) { row in
+                    if cards { PhraseRow(row: row) } else { WordRow(row: row) }
+                }
+            } header: {
+                GroupHeader(title: g.title, subtitle: g.subtitle, canPractise: !g.practise.isEmpty) {
+                    dismiss()
+                    app.practise(g.practise, title: g.title)
+                }
+                .accessibilityIdentifier("library.group.\(g.id)")
+            }
+        }
+    }
+}
+
+/// A section title with a small Practise button.
+struct GroupHeader: View {
+    let title: String
+    var subtitle: String?
+    let canPractise: Bool
+    let practise: () -> Void
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.headline).foregroundStyle(Paper.ink).textCase(nil)
+                if let subtitle { Text(subtitle).font(.caption).foregroundStyle(Paper.softInk).textCase(nil) }
+            }
+            Spacer()
+            if canPractise {
+                Button("Practise", action: practise)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Paper.coral)
+                    .textCase(nil)
+                    .accessibilityLabel(Text("Practise \(title)"))
+            }
+        }
+        .padding(.top, 6)
+    }
+}
+
+/// A phrase on its own small paper card: the Catalan large, the English under it.
+private struct PhraseRow: View {
+    let row: LibraryView.Row
+    @State private var open = false
+
+    var body: some View {
+        Button { open.toggle() } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .top) {
+                    Text(row.card.catalan).font(.system(.title3, design: .serif).weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer()
+                    FreshnessBar(value: row.freshness).padding(.top, 8)
+                }
+                Text(row.card.english).font(.callout).foregroundStyle(Paper.softInk)
+                if open {
+                    if !row.card.hint.isEmpty { Text("Say it: \(row.card.hint)").font(.callout).padding(.top, 4) }
+                    if let note = row.card.note, !note.isEmpty { Text(note).font(.footnote).foregroundStyle(Paper.softInk) }
+                }
+            }
+            .foregroundStyle(Paper.ink)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(Paper.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text("\(Int((row.freshness * 100).rounded()))% fresh"))
     }
 }
 
@@ -117,7 +276,7 @@ private struct WordRow: View {
     }
 }
 
-private struct FreshnessBar: View {
+struct FreshnessBar: View {
     let value: Double
     var colour: Color {
         switch BlockState(value) {

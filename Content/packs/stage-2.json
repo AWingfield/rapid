@@ -1190,6 +1190,544 @@
       "alternates" : [
 
       ],
+      "catalan" : "Una taula per a dos",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "La carta, si us plau",
+        "Un moment",
+        "De primer, una amanida"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A table for two",
+      "hidden" : false,
+      "hint" : "OO-nuh TOW-luh puhr uh DOS",
+      "id" : "S12-01",
+      "level" : 12,
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "La carta, si us plau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "El compte, si us plau",
+        "Un cafè amb llet",
+        "Una taula per a dos"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "The menu, please",
+      "hidden" : false,
+      "hint" : "luh KAR-tuh see oos PLOW",
+      "id" : "S12-02",
+      "level" : 12,
+      "note" : "La carta is the full menu; el menú is the set menu.",
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què ens recomana?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què vol dir...?",
+        "Com s'hi va?",
+        "Parles anglès?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What do you recommend?",
+      "hidden" : false,
+      "hint" : "KEH uhns ruh-koo-MA-nuh",
+      "id" : "S12-03",
+      "level" : 12,
+      "note" : "Recomana is the polite vostè form.",
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Soc vegetariana"
+      ],
+      "catalan" : "Soc vegetarià",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Soc de...",
+        "És meu",
+        "No ho entenc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm vegetarian",
+      "hidden" : false,
+      "hint" : "SOK buh-zhuh-tuh-ree-A",
+      "id" : "S12-04",
+      "level" : 12,
+      "note" : "A woman says vegetariana.",
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Estava tot molt bo",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Molt de gust",
+        "És a prop d'aquí",
+        "Aquest és el meu germà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It was all very good",
+      "hidden" : false,
+      "hint" : "uhs-TA-buh TOT MOL BO",
+      "id" : "S12-05",
+      "level" : 12,
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Té reserva?"
+      ],
+      "catalan" : "Tenen reserva?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Parles anglès?",
+        "És lluny?",
+        "Com s'hi va?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have a booking?",
+      "hidden" : false,
+      "hint" : "TEH-nuhn ruh-ZEHR-buh",
+      "id" : "S12-06",
+      "level" : 12,
+      "note" : "Staff say tenen to a group and té to one person (vostè forms).",
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tenim una reserva",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc un germà",
+        "Tinc vint anys",
+        "Soc vegetarià"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "We have a booking",
+      "hidden" : false,
+      "hint" : "tuh-NEEM OO-nuh ruh-ZEHR-buh",
+      "id" : "S12-07",
+      "level" : 12,
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "I per beure?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com s'hi va?",
+        "És lluny?",
+        "Estava tot molt bo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "And to drink?",
+      "hidden" : false,
+      "hint" : "EE puhr BEH-oo-ruh",
+      "id" : "S12-08",
+      "level" : 12,
+      "note" : "The waiter asks this after you order food.",
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Hi ha menú del dia?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quants anys tens?",
+        "Ja han decidit?",
+        "Parles anglès?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Is there a set lunch menu?",
+      "hidden" : false,
+      "hint" : "ee A muh-NOO duhl DEE-uh",
+      "id" : "S12-09",
+      "level" : 12,
+      "note" : "The menú del dia is a fixed-price weekday lunch.",
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "De primer, una amanida",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "La carta, si us plau",
+        "Una taula per a dos",
+        "La segona a l'esquerra"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "For starters, a salad",
+      "hidden" : false,
+      "hint" : "duh pree-MEH OO-nuh uh-muh-NEE-duh",
+      "id" : "S12-10",
+      "level" : 12,
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ja han decidit?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què ens recomana?",
+        "Com et dius?",
+        "Parles anglès?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Are you ready to order?",
+      "hidden" : false,
+      "hint" : "ZHA AN duh-see-DEET",
+      "id" : "S12-11",
+      "level" : 12,
+      "note" : "Waiter to a group, vostès form. Literally 'Have you decided?'",
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "El menú del dia",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "La carta, si us plau",
+        "El compte, si us plau",
+        "Un moment"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "The set menu of the day",
+      "hidden" : false,
+      "hint" : "uhl muh-NOO duhl DEE-uh",
+      "id" : "S12-12",
+      "level" : 12,
+      "note" : "A fixed-price lunch: first course, second course and dessert.",
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el plat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el pa",
+        "el vi",
+        "el mapa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "plate (also dish)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PLAT",
+      "id" : "S12-13",
+      "level" : 12,
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "les postres",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la sopa",
+        "la fruita",
+        "la forquilla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dessert",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs POS-truhs",
+      "id" : "S12-14",
+      "level" : 12,
+      "note" : "Always plural and feminine: les postres.",
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'amanida",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'esmorzar",
+        "l'aigua",
+        "l'avinguda"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "salad",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-muh-NEE-duh",
+      "id" : "S12-15",
+      "level" : 12,
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la forquilla",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la cullera",
+        "la xocolata",
+        "la cantonada"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fork",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh foor-KEE-lyuh",
+      "id" : "S12-16",
+      "level" : 12,
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el ganivet",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el formatge",
+        "el plat",
+        "el semàfor"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "knife",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl guh-nee-BET",
+      "id" : "S12-17",
+      "level" : 12,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cullera",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la forquilla",
+        "la sopa",
+        "la clau"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "spoon",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh koo-LYEH-ruh",
+      "id" : "S12-18",
+      "level" : 12,
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la propina",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la resposta",
+        "la paraula",
+        "la plaça"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "tip (for service)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh proo-PEE-nuh",
+      "id" : "S12-19",
+      "level" : 12,
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la carta",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la sopa",
+        "la fruita",
+        "la xocolata"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "menu",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KAR-tuh",
+      "id" : "S12-20",
+      "level" : 12,
+      "note" : "El menú usually means the fixed-price menu.",
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "restaurant",
+      "theme" : "situation-restaurant",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
       "catalan" : "el matí",
       "clueCa" : "Quan diem bon dia",
       "deckDifficulty" : 2,
@@ -2143,7 +2681,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|1"
     },
     {
       "alternates" : [
@@ -2172,7 +2711,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|3"
     },
     {
       "alternates" : [
@@ -2200,7 +2740,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|4"
     },
     {
       "alternates" : [
@@ -2228,7 +2769,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|6"
     },
     {
       "alternates" : [
@@ -2286,7 +2828,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|2"
     },
     {
       "alternates" : [
@@ -2315,7 +2858,8 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "parlar|present|5"
     },
     {
       "alternates" : [
@@ -2343,7 +2887,450 @@
       "pos" : "verb",
       "theme" : "verbs-ar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballes",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballa",
+        "treballem",
+        "treballeu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you work",
+      "hidden" : false,
+      "hint" : "truh-BA-lyus",
+      "id" : "V-treballar-present-2",
+      "level" : 14,
+      "order" : 502,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballem",
+        "treballeu",
+        "treballen"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she works",
+      "hidden" : false,
+      "hint" : "truh-BA-lyuh",
+      "id" : "V-treballar-present-3",
+      "level" : 14,
+      "order" : 503,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballeu",
+        "treballen",
+        "treballo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we work",
+      "hidden" : false,
+      "hint" : "truh-buh-LYEM",
+      "id" : "V-treballar-present-4",
+      "level" : 14,
+      "order" : 504,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballeu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballen",
+        "treballo",
+        "treballes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all work",
+      "hidden" : false,
+      "hint" : "truh-buh-LYEH-oo",
+      "id" : "V-treballar-present-5",
+      "level" : 14,
+      "order" : 505,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballen",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballo",
+        "treballes",
+        "treballa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they work",
+      "hidden" : false,
+      "hint" : "truh-BA-lyun",
+      "id" : "V-treballar-present-6",
+      "level" : 14,
+      "order" : 506,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudio",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudies",
+        "estudia",
+        "estudiem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I study",
+      "hidden" : false,
+      "hint" : "uhs-TOO-dee-oo",
+      "id" : "V-estudiar-present-1",
+      "level" : 14,
+      "order" : 521,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudies",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudia",
+        "estudiem",
+        "estudieu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you study",
+      "hidden" : false,
+      "hint" : "uhs-TOO-dee-uhs",
+      "id" : "V-estudiar-present-2",
+      "level" : 14,
+      "order" : 522,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudia",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiem",
+        "estudieu",
+        "estudien"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she studies",
+      "hidden" : false,
+      "hint" : "uhs-TOO-dee-uh",
+      "id" : "V-estudiar-present-3",
+      "level" : 14,
+      "order" : 523,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudieu",
+        "estudien",
+        "estudio"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-EM",
+      "id" : "V-estudiar-present-4",
+      "level" : 14,
+      "order" : 524,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudieu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudien",
+        "estudio",
+        "estudies"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-EH-oo",
+      "id" : "V-estudiar-present-5",
+      "level" : 14,
+      "order" : 525,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudien",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudio",
+        "estudies",
+        "estudia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they study",
+      "hidden" : false,
+      "hint" : "uhs-TOO-dee-uhn",
+      "id" : "V-estudiar-present-6",
+      "level" : 14,
+      "order" : 526,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafo",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafes",
+        "agafa",
+        "agafem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I take",
+      "hidden" : false,
+      "hint" : "uh-GA-foo",
+      "id" : "V-agafar-present-1",
+      "level" : 14,
+      "order" : 601,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafes",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafa",
+        "agafem",
+        "agafeu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you take",
+      "hidden" : false,
+      "hint" : "uh-GA-fuhs",
+      "id" : "V-agafar-present-2",
+      "level" : 14,
+      "order" : 602,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafem",
+        "agafeu",
+        "agafen"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she takes",
+      "hidden" : false,
+      "hint" : "uh-GA-fuh",
+      "id" : "V-agafar-present-3",
+      "level" : 14,
+      "order" : 603,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafeu",
+        "agafen",
+        "agafo"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we take",
+      "hidden" : false,
+      "hint" : "uh-guh-FEM",
+      "id" : "V-agafar-present-4",
+      "level" : 14,
+      "order" : 604,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafeu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafen",
+        "agafo",
+        "agafes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all take",
+      "hidden" : false,
+      "hint" : "uh-guh-FEH-oo",
+      "id" : "V-agafar-present-5",
+      "level" : 14,
+      "order" : 605,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafen",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafo",
+        "agafes",
+        "agafa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they take",
+      "hidden" : false,
+      "hint" : "uh-GA-fuhn",
+      "id" : "V-agafar-present-6",
+      "level" : 14,
+      "order" : 606,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|present|6"
     },
     {
       "alternates" : [
@@ -3547,6 +4534,540 @@
       "alternates" : [
 
       ],
+      "catalan" : "On és la parada?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és el lavabo?",
+        "A quina hora?",
+        "És lluny?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where's the stop?",
+      "hidden" : false,
+      "hint" : "oh-NAYS luh puh-RA-duh",
+      "id" : "S16-01",
+      "level" : 16,
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On he de baixar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és la parada?",
+        "Com s'hi va?",
+        "Quina línia agafo?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where do I get off?",
+      "hidden" : false,
+      "hint" : "oh-NEH duh buh-SHA",
+      "id" : "S16-02",
+      "level" : 16,
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Baixo a la propera",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tira recte",
+        "Gira a la dreta",
+        "Ara mateix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm getting off at the next one",
+      "hidden" : false,
+      "hint" : "BA-shoo uh luh proo-PEH-ruh",
+      "id" : "S16-03",
+      "level" : 16,
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quantes parades queden?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quants anys tens?",
+        "Quina hora és?",
+        "On és la parada?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How many stops are left?",
+      "hidden" : false,
+      "hint" : "KWAN-tuhs puh-RA-duhs KEH-duhn",
+      "id" : "S16-04",
+      "level" : 16,
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quina línia agafo?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quina hora és?",
+        "A quina hora?",
+        "Com s'hi va?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Which line do I take?",
+      "hidden" : false,
+      "hint" : "KEE-nuh LEE-nee-uh uh-GA-foo",
+      "id" : "S16-05",
+      "level" : 16,
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quina línia va a Sants?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com s'hi va?",
+        "A quina hora?",
+        "Quina hora és?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Which line goes to Sants?",
+      "hidden" : false,
+      "hint" : "KEE-nuh LEE-nee-uh BA uh SANS",
+      "id" : "S16-06",
+      "level" : 16,
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Aquest autobús va al centre?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quina línia agafo?",
+        "Com s'hi va?",
+        "Quantes parades queden?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Does this bus go to the centre?",
+      "hidden" : false,
+      "hint" : "uh-KEST ow-too-BOOS BA uhl SEN-truh",
+      "id" : "S16-07",
+      "level" : 16,
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On puc comprar bitllets?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és el lavabo?",
+        "On faig transbord?",
+        "On he de baixar?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where can I buy tickets?",
+      "hidden" : false,
+      "hint" : "ON POOK koom-PRA bee-LYETS",
+      "id" : "S16-08",
+      "level" : 16,
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Propera estació",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "La segona a l'esquerra",
+        "Ara mateix",
+        "Tira recte"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Next station (announcement)",
+      "hidden" : false,
+      "hint" : "proo-PEH-ruh uhs-tuh-see-OH",
+      "id" : "S16-09",
+      "level" : 16,
+      "note" : "You hear this on the metro before each stop.",
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "He de canviar de línia?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quina línia agafo?",
+        "On he de baixar?",
+        "A quina hora?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do I have to change lines?",
+      "hidden" : false,
+      "hint" : "EH duh kuhm-bee-A duh LEE-nee-uh",
+      "id" : "S16-10",
+      "level" : 16,
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On faig transbord?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On he de baixar?",
+        "On és la parada?",
+        "Com s'hi va?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where do I change lines?",
+      "hidden" : false,
+      "hint" : "ON FATCH truhnz-BORT",
+      "id" : "S16-11",
+      "level" : 16,
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Una targeta de deu viatges",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un moment",
+        "La segona a l'esquerra",
+        "Propera estació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A ten-journey card",
+      "hidden" : false,
+      "hint" : "OO-nuh tuhr-ZHEH-tuh duh DEH-oo bee-AD-zhuhs",
+      "id" : "S16-12",
+      "level" : 16,
+      "note" : "In Barcelona the T-casual is a ten-journey card.",
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la línia",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la plaça",
+        "la ciutat",
+        "la zona"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "line (metro or bus)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh LEE-nee-uh",
+      "id" : "S16-13",
+      "level" : 16,
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el transbord",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el carrer",
+        "el barri",
+        "el semàfor"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "change (between lines)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl truhnz-BORT",
+      "id" : "S16-14",
+      "level" : 16,
+      "note" : "Fer transbord = to change lines.",
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el vagó",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el pont",
+        "el parc",
+        "el bar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "carriage (of a train)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl buh-GOH",
+      "id" : "S16-15",
+      "level" : 16,
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el conductor",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el cambrer",
+        "el metge",
+        "el mestre"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "driver",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koon-dook-TOH",
+      "id" : "S16-16",
+      "level" : 16,
+      "note" : "A woman is la conductora.",
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la zona",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la plaça",
+        "la setmana",
+        "la línia"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "fare zone",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh ZOH-nuh",
+      "id" : "S16-17",
+      "level" : 16,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el passatger",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el conductor",
+        "el dependent",
+        "el cuiner"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "passenger",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl puh-suhd-ZHEH",
+      "id" : "S16-18",
+      "level" : 16,
+      "note" : "A woman is la passatgera.",
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el plànol",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el pont",
+        "el carrer",
+        "el minut"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "street plan (city or metro map)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl PLA-nool",
+      "id" : "S16-19",
+      "level" : 16,
+      "note" : "El mapa is for countries; el plànol is for a city or a metro network.",
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'escala mecànica",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'avinguda",
+        "l'oficina",
+        "l'hora"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "escalator",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luhs-KAH-luh muh-KAH-nee-kuh",
+      "id" : "S16-20",
+      "level" : 16,
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "metro",
+      "theme" : "situation-metro",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
       "catalan" : "a",
       "deckDifficulty" : 2,
       "distractors" : [
@@ -3886,7 +5407,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|1"
     },
     {
       "alternates" : [
@@ -3913,7 +5435,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|3"
     },
     {
       "alternates" : [
@@ -3942,7 +5465,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|6"
     },
     {
       "alternates" : [
@@ -4062,7 +5586,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|2"
     },
     {
       "alternates" : [
@@ -4092,7 +5617,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|4"
     },
     {
       "alternates" : [
@@ -4121,7 +5647,8 @@
       "pos" : "verb",
       "theme" : "verbs-anar",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|present|5"
     },
     {
       "alternates" : [
@@ -5686,7 +7213,8 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|3"
     },
     {
       "alternates" : [
@@ -5716,7 +7244,8 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|3"
     },
     {
       "alternates" : [
@@ -5745,7 +7274,8 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|1"
     },
     {
       "alternates" : [
@@ -5803,7 +7333,8 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|2"
     },
     {
       "alternates" : [
@@ -5832,7 +7363,8 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|2"
     },
     {
       "alternates" : [
@@ -5861,10 +7393,2055 @@
       "pos" : "verb",
       "theme" : "verbs-voler-poder",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tinc mal de cap",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc tos",
+        "Tinc un germà",
+        "Tinc vint anys"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have a headache",
+      "hidden" : false,
+      "hint" : "TEENG MAL duh KAP",
+      "id" : "S20-01",
+      "level" : 20,
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tinc tos",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc mal de cap",
+        "Tinc vint anys",
+        "Vaig a casa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have a cough",
+      "hidden" : false,
+      "hint" : "TEENG TOS",
+      "id" : "S20-02",
+      "level" : 20,
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Té ibuprofèn?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Cal recepta?",
+        "Vols un cafè?",
+        "On vas?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have ibuprofen?",
+      "hidden" : false,
+      "hint" : "TEH ee-boo-proo-FEN",
+      "id" : "S20-03",
+      "level" : 20,
+      "note" : "Té is the polite vostè form.",
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Cal recepta?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Té ibuprofèn?",
+        "Quantes vegades al dia?",
+        "Em pots ajudar?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do I need a prescription?",
+      "hidden" : false,
+      "hint" : "KAL ruh-SEP-tuh",
+      "id" : "S20-04",
+      "level" : 20,
+      "note" : "La recepta is also a cooking recipe.",
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quantes vegades al dia?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quina hora és?",
+        "A quina hora?",
+        "Quants anys tens?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How many times a day?",
+      "hidden" : false,
+      "hint" : "KWAN-tuhs buh-GA-duhs uhl DEE-uh",
+      "id" : "S20-05",
+      "level" : 20,
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Tres vegades al dia"
+      ],
+      "catalan" : "Tres cops al dia",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Després de menjar",
+        "Són les tres",
+        "De tant en tant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Three times a day",
+      "hidden" : false,
+      "hint" : "TRES KOPS uhl DEE-uh",
+      "id" : "S20-06",
+      "level" : 20,
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tinc mal de coll",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc mal de cap",
+        "Tinc tos",
+        "Soc al·lèrgic a la penicil·lina"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have a sore throat",
+      "hidden" : false,
+      "hint" : "TEENG MAL duh KAWLY",
+      "id" : "S20-07",
+      "level" : 20,
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Després de menjar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tres cops al dia",
+        "Ara mateix",
+        "De tant en tant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "After meals",
+      "hidden" : false,
+      "hint" : "duhs-PRES duh muhn-ZHA",
+      "id" : "S20-08",
+      "level" : 20,
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tinc una recepta",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc un germà",
+        "Tinc mal de cap",
+        "Tinc tos"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I have a prescription",
+      "hidden" : false,
+      "hint" : "TEENG OO-nuh ruh-SEP-tuh",
+      "id" : "S20-09",
+      "level" : 20,
+      "note" : "La recepta is both a prescription and a recipe.",
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Cada vuit hores",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Són les tres",
+        "Ara mateix",
+        "De tant en tant"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Every eight hours",
+      "hidden" : false,
+      "hint" : "KA-duh BOOYT AW-ruhs",
+      "id" : "S20-10",
+      "level" : 20,
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Soc al·lèrgica a la penicil·lina"
+      ],
+      "catalan" : "Soc al·lèrgic a la penicil·lina",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Soc de...",
+        "Tinc tos",
+        "Tinc mal de cap"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm allergic to penicillin",
+      "hidden" : false,
+      "hint" : "SOK uh-LEHR-zheek uh luh puh-nee-see-LEE-nuh",
+      "id" : "S20-11",
+      "level" : 20,
+      "note" : "A woman says al·lèrgica.",
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Abans o després de menjar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quantes vegades al dia?",
+        "A quina hora?",
+        "De quin color és?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Before or after meals?",
+      "hidden" : false,
+      "hint" : "uh-BANS oo duhs-PRES duh muhn-ZHA",
+      "id" : "S20-12",
+      "level" : 20,
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la pastilla",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la tireta",
+        "la crema",
+        "la dutxa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "tablet (pill)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh puhs-TEE-lyuh",
+      "id" : "S20-13",
+      "level" : 20,
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el xarop",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el suc",
+        "el sabó",
+        "el medicament"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "syrup (medicine)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl shuh-ROP",
+      "id" : "S20-14",
+      "level" : 20,
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la tos",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la crema",
+        "la pastilla",
+        "la nit"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cough",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh TOS",
+      "id" : "S20-15",
+      "level" : 20,
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la tireta",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la tovallola",
+        "la crema",
+        "la pastilla"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "plaster (for a cut)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tee-REH-tuh",
+      "id" : "S20-16",
+      "level" : 20,
+      "note" : "Band-Aid in US English.",
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la crema",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la tos",
+        "la tireta",
+        "la sopa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cream",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh KREH-muh",
+      "id" : "S20-17",
+      "level" : 20,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el farmacèutic",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el metge",
+        "el dependent",
+        "el cambrer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "pharmacist",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl fuhr-muh-SEH-oo-teek",
+      "id" : "S20-18",
+      "level" : 20,
+      "note" : "A woman is la farmacèutica.",
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el medicament",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el xarop",
+        "el rellotge",
+        "el sabó"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "medicine",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl muh-dee-kuh-MEN",
+      "id" : "S20-19",
+      "level" : 20,
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'antibiòtic",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'abric",
+        "l'horari",
+        "l'oficina"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "antibiotic",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luhn-tee-bee-AW-teek",
+      "id" : "S20-20",
+      "level" : 20,
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "farmacia",
+      "theme" : "situation-farmacia",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig ser",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas ser",
+        "vam ser",
+        "vau ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I was (ser)",
+      "hidden" : false,
+      "hint" : "BATCH SEH",
+      "id" : "V-ser-past-1",
+      "level" : 20,
+      "note" : "vaig ser; vas not vares",
+      "order" : 207,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas ser",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam ser",
+        "vau ser",
+        "van ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you were (ser)",
+      "hidden" : false,
+      "hint" : "BAS SEH",
+      "id" : "V-ser-past-2",
+      "level" : 20,
+      "order" : 208,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam ser",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau ser",
+        "van ser",
+        "vaig ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we were (ser)",
+      "hidden" : false,
+      "hint" : "BAM SEH",
+      "id" : "V-ser-past-4",
+      "level" : 20,
+      "order" : 210,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau ser",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van ser",
+        "vaig ser",
+        "vas ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all were (ser)",
+      "hidden" : false,
+      "hint" : "BOW SEH",
+      "id" : "V-ser-past-5",
+      "level" : 20,
+      "order" : 211,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van ser",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig ser",
+        "vas ser",
+        "vam ser"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they were (ser)",
+      "hidden" : false,
+      "hint" : "BAN SEH",
+      "id" : "V-ser-past-6",
+      "level" : 20,
+      "order" : 212,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas tenir",
+        "va tenir",
+        "vam tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I had",
+      "hidden" : false,
+      "hint" : "BATCH tuh-NEE",
+      "id" : "V-tenir-past-1",
+      "level" : 20,
+      "order" : 247,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va tenir",
+        "vam tenir",
+        "vau tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you had",
+      "hidden" : false,
+      "hint" : "BAS tuh-NEE",
+      "id" : "V-tenir-past-2",
+      "level" : 20,
+      "order" : 248,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam tenir",
+        "vau tenir",
+        "van tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she had",
+      "hidden" : false,
+      "hint" : "BA tuh-NEE",
+      "id" : "V-tenir-past-3",
+      "level" : 20,
+      "order" : 249,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau tenir",
+        "van tenir",
+        "vaig tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we had",
+      "hidden" : false,
+      "hint" : "BAM tuh-NEE",
+      "id" : "V-tenir-past-4",
+      "level" : 20,
+      "order" : 250,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van tenir",
+        "vaig tenir",
+        "vas tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all had",
+      "hidden" : false,
+      "hint" : "BOW tuh-NEE",
+      "id" : "V-tenir-past-5",
+      "level" : 20,
+      "order" : 251,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van tenir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig tenir",
+        "vas tenir",
+        "va tenir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they had",
+      "hidden" : false,
+      "hint" : "BAN tuh-NEE",
+      "id" : "V-tenir-past-6",
+      "level" : 20,
+      "order" : 252,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig anar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va anar",
+        "vam anar",
+        "vau anar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I went",
+      "hidden" : false,
+      "hint" : "BATCH uh-NA",
+      "id" : "V-anar-past-1",
+      "level" : 20,
+      "note" : "vaig anar = I went",
+      "order" : 267,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va anar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam anar",
+        "vau anar",
+        "van anar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she went",
+      "hidden" : false,
+      "hint" : "BA uh-NA",
+      "id" : "V-anar-past-3",
+      "level" : 20,
+      "order" : 269,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam anar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau anar",
+        "van anar",
+        "vaig anar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we went",
+      "hidden" : false,
+      "hint" : "BAM uh-NA",
+      "id" : "V-anar-past-4",
+      "level" : 20,
+      "order" : 270,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau anar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van anar",
+        "vaig anar",
+        "va anar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all went",
+      "hidden" : false,
+      "hint" : "BOW uh-NA",
+      "id" : "V-anar-past-5",
+      "level" : 20,
+      "order" : 271,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van anar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig anar",
+        "va anar",
+        "vam anar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they went",
+      "hidden" : false,
+      "hint" : "BAN uh-NA",
+      "id" : "V-anar-past-6",
+      "level" : 20,
+      "order" : 272,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podeu",
+        "poden",
+        "puc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we can",
+      "hidden" : false,
+      "hint" : "poo-DEM",
+      "id" : "V-poder-present-4",
+      "level" : 20,
+      "order" : 304,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podeu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "poden",
+        "puc",
+        "pots"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all can",
+      "hidden" : false,
+      "hint" : "poo-DEH-oo",
+      "id" : "V-poder-present-5",
+      "level" : 20,
+      "order" : 305,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "poden",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "puc",
+        "pots",
+        "pot"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they can",
+      "hidden" : false,
+      "hint" : "POH-duhn",
+      "id" : "V-poder-present-6",
+      "level" : 20,
+      "order" : 306,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas poder",
+        "va poder",
+        "vam poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I was able to",
+      "hidden" : false,
+      "hint" : "BATCH poo-DEH",
+      "id" : "V-poder-past-1",
+      "level" : 20,
+      "order" : 307,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va poder",
+        "vam poder",
+        "vau poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you were able to",
+      "hidden" : false,
+      "hint" : "BAS poo-DEH",
+      "id" : "V-poder-past-2",
+      "level" : 20,
+      "order" : 308,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam poder",
+        "vau poder",
+        "van poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she was able to",
+      "hidden" : false,
+      "hint" : "BA poo-DEH",
+      "id" : "V-poder-past-3",
+      "level" : 20,
+      "order" : 309,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau poder",
+        "van poder",
+        "vaig poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we were able to",
+      "hidden" : false,
+      "hint" : "BAM poo-DEH",
+      "id" : "V-poder-past-4",
+      "level" : 20,
+      "order" : 310,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van poder",
+        "vaig poder",
+        "vas poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all were able to",
+      "hidden" : false,
+      "hint" : "BOW poo-DEH",
+      "id" : "V-poder-past-5",
+      "level" : 20,
+      "order" : 311,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van poder",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig poder",
+        "vas poder",
+        "va poder"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they were able to",
+      "hidden" : false,
+      "hint" : "BAN poo-DEH",
+      "id" : "V-poder-past-6",
+      "level" : 20,
+      "order" : 312,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "volem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voleu",
+        "volen",
+        "vull"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we want",
+      "hidden" : false,
+      "hint" : "boo-LEM",
+      "id" : "V-voler-present-4",
+      "level" : 20,
+      "order" : 324,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voleu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "volen",
+        "vull",
+        "vols"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all want",
+      "hidden" : false,
+      "hint" : "boo-LEH-oo",
+      "id" : "V-voler-present-5",
+      "level" : 20,
+      "order" : 325,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "volen",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vull",
+        "vols",
+        "vol"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they want",
+      "hidden" : false,
+      "hint" : "BOH-luhn",
+      "id" : "V-voler-present-6",
+      "level" : 20,
+      "order" : 326,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas voler",
+        "va voler",
+        "vam voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I wanted",
+      "hidden" : false,
+      "hint" : "BATCH boo-LEH",
+      "id" : "V-voler-past-1",
+      "level" : 20,
+      "order" : 327,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va voler",
+        "vam voler",
+        "vau voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you wanted",
+      "hidden" : false,
+      "hint" : "BAS boo-LEH",
+      "id" : "V-voler-past-2",
+      "level" : 20,
+      "order" : 328,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam voler",
+        "vau voler",
+        "van voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she wanted",
+      "hidden" : false,
+      "hint" : "BA boo-LEH",
+      "id" : "V-voler-past-3",
+      "level" : 20,
+      "order" : 329,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau voler",
+        "van voler",
+        "vaig voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we wanted",
+      "hidden" : false,
+      "hint" : "BAM boo-LEH",
+      "id" : "V-voler-past-4",
+      "level" : 20,
+      "order" : 330,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van voler",
+        "vaig voler",
+        "vas voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all wanted",
+      "hidden" : false,
+      "hint" : "BOW boo-LEH",
+      "id" : "V-voler-past-5",
+      "level" : 20,
+      "order" : 331,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van voler",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig voler",
+        "vas voler",
+        "va voler"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they wanted",
+      "hidden" : false,
+      "hint" : "BAN boo-LEH",
+      "id" : "V-voler-past-6",
+      "level" : 20,
+      "order" : 332,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas parlar",
+        "va parlar",
+        "vam parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I spoke",
+      "hidden" : false,
+      "hint" : "BATCH pur-LA",
+      "id" : "V-parlar-past-1",
+      "level" : 20,
+      "order" : 427,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va parlar",
+        "vam parlar",
+        "vau parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you spoke",
+      "hidden" : false,
+      "hint" : "BAS pur-LA",
+      "id" : "V-parlar-past-2",
+      "level" : 20,
+      "order" : 428,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam parlar",
+        "vau parlar",
+        "van parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she spoke",
+      "hidden" : false,
+      "hint" : "BA pur-LA",
+      "id" : "V-parlar-past-3",
+      "level" : 20,
+      "order" : 429,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau parlar",
+        "van parlar",
+        "vaig parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we spoke",
+      "hidden" : false,
+      "hint" : "BAM pur-LA",
+      "id" : "V-parlar-past-4",
+      "level" : 20,
+      "order" : 430,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van parlar",
+        "vaig parlar",
+        "vas parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all spoke",
+      "hidden" : false,
+      "hint" : "BOW pur-LA",
+      "id" : "V-parlar-past-5",
+      "level" : 20,
+      "order" : 431,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van parlar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig parlar",
+        "vas parlar",
+        "va parlar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they spoke",
+      "hidden" : false,
+      "hint" : "BAN pur-LA",
+      "id" : "V-parlar-past-6",
+      "level" : 20,
+      "order" : 432,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas treballar",
+        "va treballar",
+        "vam treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I worked",
+      "hidden" : false,
+      "hint" : "BATCH truh-buh-LYA",
+      "id" : "V-treballar-past-1",
+      "level" : 20,
+      "order" : 507,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va treballar",
+        "vam treballar",
+        "vau treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you worked",
+      "hidden" : false,
+      "hint" : "BAS truh-buh-LYA",
+      "id" : "V-treballar-past-2",
+      "level" : 20,
+      "order" : 508,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam treballar",
+        "vau treballar",
+        "van treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she worked",
+      "hidden" : false,
+      "hint" : "BA truh-buh-LYA",
+      "id" : "V-treballar-past-3",
+      "level" : 20,
+      "order" : 509,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau treballar",
+        "van treballar",
+        "vaig treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we worked",
+      "hidden" : false,
+      "hint" : "BAM truh-buh-LYA",
+      "id" : "V-treballar-past-4",
+      "level" : 20,
+      "order" : 510,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van treballar",
+        "vaig treballar",
+        "vas treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all worked",
+      "hidden" : false,
+      "hint" : "BOW truh-buh-LYA",
+      "id" : "V-treballar-past-5",
+      "level" : 20,
+      "order" : 511,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van treballar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig treballar",
+        "vas treballar",
+        "va treballar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they worked",
+      "hidden" : false,
+      "hint" : "BAN truh-buh-LYA",
+      "id" : "V-treballar-past-6",
+      "level" : 20,
+      "order" : 512,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas estudiar",
+        "va estudiar",
+        "vam estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I studied",
+      "hidden" : false,
+      "hint" : "BATCH uhs-too-dee-A",
+      "id" : "V-estudiar-past-1",
+      "level" : 20,
+      "order" : 527,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va estudiar",
+        "vam estudiar",
+        "vau estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you studied",
+      "hidden" : false,
+      "hint" : "BAS uhs-too-dee-A",
+      "id" : "V-estudiar-past-2",
+      "level" : 20,
+      "order" : 528,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam estudiar",
+        "vau estudiar",
+        "van estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she studied",
+      "hidden" : false,
+      "hint" : "BA uhs-too-dee-A",
+      "id" : "V-estudiar-past-3",
+      "level" : 20,
+      "order" : 529,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau estudiar",
+        "van estudiar",
+        "vaig estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we studied",
+      "hidden" : false,
+      "hint" : "BAM uhs-too-dee-A",
+      "id" : "V-estudiar-past-4",
+      "level" : 20,
+      "order" : 530,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van estudiar",
+        "vaig estudiar",
+        "vas estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all studied",
+      "hidden" : false,
+      "hint" : "BOW uhs-too-dee-A",
+      "id" : "V-estudiar-past-5",
+      "level" : 20,
+      "order" : 531,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van estudiar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig estudiar",
+        "vas estudiar",
+        "va estudiar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they studied",
+      "hidden" : false,
+      "hint" : "BAN uhs-too-dee-A",
+      "id" : "V-estudiar-past-6",
+      "level" : 20,
+      "order" : 532,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas agafar",
+        "va agafar",
+        "vam agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I took",
+      "hidden" : false,
+      "hint" : "BATCH uh-guh-FA",
+      "id" : "V-agafar-past-1",
+      "level" : 20,
+      "order" : 607,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va agafar",
+        "vam agafar",
+        "vau agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you took",
+      "hidden" : false,
+      "hint" : "BAS uh-guh-FA",
+      "id" : "V-agafar-past-2",
+      "level" : 20,
+      "order" : 608,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam agafar",
+        "vau agafar",
+        "van agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she took",
+      "hidden" : false,
+      "hint" : "BA uh-guh-FA",
+      "id" : "V-agafar-past-3",
+      "level" : 20,
+      "order" : 609,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau agafar",
+        "van agafar",
+        "vaig agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we took",
+      "hidden" : false,
+      "hint" : "BAM uh-guh-FA",
+      "id" : "V-agafar-past-4",
+      "level" : 20,
+      "order" : 610,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van agafar",
+        "vaig agafar",
+        "vas agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all took",
+      "hidden" : false,
+      "hint" : "BOW uh-guh-FA",
+      "id" : "V-agafar-past-5",
+      "level" : 20,
+      "order" : 611,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van agafar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig agafar",
+        "vas agafar",
+        "va agafar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they took",
+      "hidden" : false,
+      "hint" : "BAN uh-guh-FA",
+      "id" : "V-agafar-past-6",
+      "level" : 20,
+      "order" : 612,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|past|6"
     }
   ],
-  "deckVersion" : 5,
+  "deckVersion" : 6,
   "format" : 1,
   "stage" : 2
 }

@@ -85,6 +85,8 @@ struct HomeView: View {
             }
             .overlay(alignment: .topLeading) { if app.isNew(.forn) { NouTab(side: .forn).padding(.top, 6) } }
             .overlay(alignment: .topTrailing) { if app.isNew(.mots) { NouTab(side: .mots).padding(.top, 6) } }
+            .overlay(alignment: .leading) { if !app.isNew(.forn) { EdgeChevron(side: .forn) } }
+            .overlay(alignment: .trailing) { if !app.isNew(.mots) { EdgeChevron(side: .mots) } }
             footer
         }
     }
@@ -268,6 +270,26 @@ private struct PlaceSwitch: View {
 }
 
 /// A paper tab at the screen's edge when a shop has just opened: "Nou", bobbing towards it.
+/// A quiet half-opacity chevron at the screen edge: there's more of the plaça this way.
+private struct EdgeChevron: View {
+    let side: HomeSide
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        Button { withAnimation(.easeInOut(duration: 0.3)) { app.homeSide = side } } label: {
+            Image(systemName: side == .forn ? "chevron.left" : "chevron.right")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(ShareCard.cream)
+                .opacity(0.5)
+                .frame(width: 28, height: 48)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(side == .forn ? "Forn" : "Mots"))
+        .accessibilityIdentifier("home.edge.\(side.rawValue)")
+    }
+}
+
 private struct NouTab: View {
     let side: HomeSide
     @Environment(AppModel.self) private var app
@@ -375,6 +397,23 @@ struct GoalsSheet: View {
                 .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
                 .accessibilityElement(children: .contain)
             }
+            if let pack = app.newSituation {
+                // A pack that has opened and still has phrases to meet is pinned here.
+                HStack(spacing: 12) {
+                    Text(verbatim: "Nou").font(.caption.weight(.heavy)).foregroundStyle(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(Capsule().fill(Paper.coral))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: pack.name).font(.headline)
+                        Text("Its phrases join your warm-ups.").font(.subheadline).foregroundStyle(Paper.softInk)
+                    }
+                    Spacer()
+                }
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("goals.nou")
+            }
             Text("New goals every day. Nothing counts days in a row.")
                 .font(.footnote).foregroundStyle(Paper.softInk)
             Spacer(minLength: 0)
@@ -452,33 +491,72 @@ private struct ReminderAsk: View {
 
 // MARK: - The tower
 
+/// The castell: a row of cut-paper castellers per level, 14 wide at the base, one enxaneta at the top,
+/// with the pinya crowd around the base.
 private struct TowerColumn: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         let max = Swift.max(app.deck.maxLevel, 1)
-        VStack(spacing: 18) {
-            ForEach(TowerStage.allCases.reversed(), id: \.self) { stage in
-                let levels = stage.levels.clamped(to: 1...max)
-                if stage.levels.lowerBound <= max {
-                    VStack(spacing: 4) {
-                        ForEach(Array(levels).reversed(), id: \.self) { level in
-                            Block(level: level, stage: stage)
-                                .id(level)
+        let shirt = CosmeticSwatch.shirtColour(app.equipped(.shirt))
+        VStack(spacing: 0) {
+            Color.clear.frame(height: 24)   // room for the top figure's head
+            ForEach((1...max).reversed(), id: \.self) { level in
+                let stage = TowerStage.allCases.first { $0.levels.contains(level) } ?? .pomDeDalt
+                Block(level: level, stage: stage, shirt: shirt)
+                    .overlay(alignment: .leading) {
+                        if level == stage.levels.upperBound || level == max {
+                            Text(verbatim: stage.name)
+                                .font(.caption2.weight(.bold))
+                                .textCase(.uppercase)
+                                .tracking(1)
+                                .foregroundStyle(ShareCard.cream)
+                                .textLift()
+                                .fixedSize()
+                                .padding(.leading, 6)
+                                .accessibilityAddTraits(.isHeader)
                         }
-                        Text(verbatim: stage.name)
-                            .font(.caption.weight(.bold))
-                            .textCase(.uppercase)
-                            .tracking(1.5)
-                            .foregroundStyle(ShareCard.cream)
-                            .textLift()
-                            .padding(.top, 4)
-                            .accessibilityAddTraits(.isHeader)
                     }
+                    .id(level)
+            }
+            PinyaCrowd(shirt: shirt)
+                .frame(height: 70)
+                .padding(.top, -12)
+        }
+    }
+}
+
+/// Size of one casteller on the home tower, and the height of each level's row.
+enum CastellMetrics {
+    static let figureWidth: CGFloat = 26
+    static let figureHeight: CGFloat = 64
+    /// Each row stands on the shoulders of the one below.
+    static let rowStep: CGFloat = 44
+}
+
+/// The crowd holding the base: two loose rows of people, a little darker, behind level 1.
+private struct PinyaCrowd: View {
+    let shirt: Color
+
+    var body: some View {
+        Canvas { ctx, size in
+            let fw: CGFloat = 22, fh: CGFloat = 54
+            for row in 0..<2 {
+                let n = Int(size.width / fw) + 1
+                let shift: CGFloat = row == 0 ? fw / 2 : 0
+                var c = ctx
+                c.opacity = row == 0 ? 0.7 : 0.9
+                for i in 0..<n {
+                    let x = CGFloat(i) * fw - shift
+                    let y = CGFloat(row) * 16
+                    var f = c
+                    f.translateBy(x: x, y: y)
+                    let tint = shirt.mix(with: Paper.ink, by: row == 0 ? 0.35 : 0.2)
+                    Casteller.draw(f, size: CGSize(width: fw, height: fh), shirt: tint, index: 200 + row * 40 + i)
                 }
             }
         }
-        .padding(.horizontal, 20)
+        .accessibilityHidden(true)
     }
 }
 
@@ -509,30 +587,40 @@ private struct Block: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let level: Int
     let stage: TowerStage
+    let shirt: Color
     @State private var shake = 0
 
     var body: some View {
         let look = app.look(level: level)
+        let count = CastellShape.rowCount(level: level)
+        let rowWidth = CGFloat(count) * CastellMetrics.figureWidth
         Button { app.tap(level: level) } label: {
-            ZStack {
-                shape(look)
-                HStack {
-                    Text("\(level)")
-                        .font(.subheadline.weight(.bold).monospacedDigit())
-                    Spacer()
-                    badge(look)
+            Color.clear
+                .frame(width: rowWidth, height: CastellMetrics.rowStep)
+                .contentShape(Rectangle())
+                .overlay(alignment: .bottom) {
+                    row(look, count: count)
+                        .frame(width: rowWidth + 8, height: CastellMetrics.figureHeight)
+                        .allowsHitTesting(false)
                 }
-                .padding(.horizontal, 14)
-                .foregroundStyle(textColour(look))
-            }
-            .padding(.vertical, 6)
-            .frame(minHeight: 36)
-            .rotationEffect(.degrees(tilt(look)))
-            .offset(x: offset(look))
+                .overlay(alignment: .trailing) {
+                    // Small marks sit just past the row's end.
+                    if look != .next {
+                        badge(look)
+                            .alignmentGuide(.trailing) { d in d[.leading] - 6 }
+                    }
+                }
+                .overlay(alignment: .top) {
+                    // The "Level N" pill sits centred on the next row, so a wide row never pushes it off screen.
+                    if look == .next {
+                        badge(look).offset(y: -4)
+                    }
+                }
+                .rotationEffect(.degrees(tilt(look)), anchor: .bottom)
         }
         .buttonStyle(.plain)
         .disabled(look == .locked)
-        .containerRelativeFrame(.horizontal) { width, _ in (width - 40) * stage.widthShare }
+        .frame(maxWidth: .infinity)
         .phaseAnimator([0.0, -2, 2, -1, 0], trigger: shake) { content, x in
             content.offset(x: reduceMotion ? 0 : x)
         }
@@ -544,43 +632,64 @@ private struct Block: View {
         .accessibilityValue(Text(verbatim: idValue(look)))
     }
 
-    @ViewBuilder private func shape(_ look: BlockLook) -> some View {
-        let r = RoundedRectangle(cornerRadius: 6)
+    /// The row of people for this level, drawn in one canvas.
+    private func row(_ look: BlockLook, count: Int) -> some View {
+        Canvas { ctx, size in
+            let fw = CastellMetrics.figureWidth, fh = CastellMetrics.figureHeight
+            let x0 = (size.width - CGFloat(count) * fw) / 2
+            let top = level == CastellShape.topLevel
+            for i in 0..<count {
+                var c = ctx
+                c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
+                Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirtColour(look),
+                               index: level * 7 + i, enxaneta: top, raisedArm: top && isCleared(look),
+                               ghost: ghost(look))
+            }
+            if case .cleared(let state) = look, state == .cracked || state == .loose {
+                let crack = Crack().path(in: CGRect(x: size.width * 0.3, y: size.height - fh + 14, width: 12, height: 30))
+                ctx.stroke(crack, with: .color(Color(red: 1, green: 0.97, blue: 0.92)), lineWidth: 2)
+            }
+        }
+        .opacity(look == .locked ? 0.5 : 1)
+        .shadow(color: isCleared(look) ? .black.opacity(0.25) : .clear, radius: 0, x: 1, y: 2)
+    }
+
+    private func isCleared(_ look: BlockLook) -> Bool {
+        if case .cleared = look { return true }
+        return false
+    }
+
+    private func shirtColour(_ look: BlockLook) -> Color {
+        if case .cleared(let state) = look, state != .crisp { return shirt.mix(with: Paper.card, by: 0.45) }
+        return shirt
+    }
+
+    private func ghost(_ look: BlockLook) -> Casteller.Ghost? {
         switch look {
-        case .locked:
-            r.fill(Paper.card.mix(with: Paper.background, by: 0.35))
-                .overlay(r.stroke(.white.opacity(0.7), lineWidth: 1.5))
-        case .next:
-            r.fill(Paper.card)
-                .overlay(r.strokeBorder(Paper.coral, style: StrokeStyle(lineWidth: 2, dash: [6, 4])))
-        case .cleared(let state):
-            // Solid paper, so the scenery behind never shows through a block.
-            r.fill(state == .crisp ? stage.colour : stage.colour.mix(with: Paper.card, by: 0.45))
-                .overlay(r.stroke(.white, lineWidth: 2.5))
-                .overlay { if state == .cracked || state == .loose { Crack().stroke(Paper.ink.opacity(0.55), lineWidth: 1.5) } }
-                .shadow(color: .black.opacity(0.28), radius: 3, y: 2)
-        case .fallen:
-            r.fill(Paper.card.opacity(0.6))
-                .overlay(r.strokeBorder(Paper.softInk.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])))
+        case .cleared: nil
+        case .next: .init(fill: Color(red: 1, green: 0.94, blue: 0.88).opacity(0.5), edge: Paper.coral)
+        case .locked: .init(fill: Color(red: 1, green: 0.98, blue: 0.94).opacity(0.08), edge: Color(red: 1, green: 0.98, blue: 0.94).opacity(0.75))
+        case .fallen: .init(fill: Paper.card.opacity(0.25), edge: Paper.softInk.opacity(0.8))
         }
     }
 
     @ViewBuilder private func badge(_ look: BlockLook) -> some View {
         switch look {
-        case .next: Text("Next").font(.caption.weight(.semibold))
+        case .next:
+            Text("Level \(level)")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Paper.coral)
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(Capsule().fill(Paper.card))
+                .fixedSize()
         case .cleared(.faded): Circle().fill(.white).frame(width: 8, height: 8)
-        case .cleared(.cracked), .cleared(.loose): Image(systemName: "exclamationmark").font(.caption.weight(.heavy))
-        case .fallen: Image(systemName: "arrow.down").font(.caption.weight(.bold))
+        case .cleared(.cracked), .cleared(.loose):
+            Image(systemName: "exclamationmark").font(.caption.weight(.heavy)).foregroundStyle(Paper.wrong)
+                .frame(width: 18, height: 18).background(Circle().fill(Paper.card))
+        case .fallen:
+            Image(systemName: "arrow.down").font(.caption.weight(.bold)).foregroundStyle(Paper.ink)
+                .frame(width: 18, height: 18).background(Circle().fill(Paper.card.opacity(0.8)))
         default: EmptyView()
-        }
-    }
-
-    private func textColour(_ look: BlockLook) -> Color {
-        switch look {
-        case .cleared(.crisp): stage.lightBlock ? Paper.ink : .white
-        case .cleared: Paper.ink
-        case .next: Paper.coral
-        default: Paper.ink.opacity(0.72)
         }
     }
 
@@ -590,10 +699,6 @@ private struct Block: View {
         case .fallen: level.isMultiple(of: 2) ? 1.5 : -1.5
         default: 0
         }
-    }
-
-    private func offset(_ look: BlockLook) -> CGFloat {
-        return 0
     }
 
     private func label(_ look: BlockLook) -> String {

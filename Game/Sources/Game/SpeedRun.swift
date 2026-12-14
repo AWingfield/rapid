@@ -49,6 +49,26 @@ public struct SpeedRun: Sendable, Equatable {
         wobbles += 1
         return fallen ? .fall : .wobble(count: wobbles)
     }
+
+    /// Rebobina: take the last miss back for the tower. The card still counts as answered
+    /// and wrong, so the score and a perfect run are unchanged; only the wobble goes.
+    public mutating func rewindMiss() {
+        guard wobbles > 0 else { return }
+        wobbles -= 1
+    }
+}
+
+/// Coin power-ups in a speed run. They change the game, never the learning.
+public enum PowerUp: String, Sendable, CaseIterable {
+    /// Stop the clock on this card.
+    case congela
+    /// Take the last miss back for the tower.
+    case rebobina
+
+    public var price: Int { self == .congela ? 15 : 30 }
+    public var perRun: Int { self == .congela ? 2 : 1 }
+    /// Seconds Rebobina stays on screen after a miss.
+    public static let rewindWindow: Double = 2
 }
 
 extension LevelProgress {

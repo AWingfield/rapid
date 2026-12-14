@@ -2935,6 +2935,3610 @@
       "alternates" : [
 
       ],
+      "catalan" : "Només porto equipatge de mà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Només miro",
+        "La maleta no ha arribat",
+        "Pesa massa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I only have hand luggage",
+      "hidden" : false,
+      "hint" : "noo-MES POR-too uh-kee-PAD-zhuh duh MA",
+      "id" : "S35-01",
+      "level" : 35,
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "La meva maleta no ha arribat"
+      ],
+      "catalan" : "La maleta no ha arribat",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "El meu vol s'ha cancel·lat",
+        "He perdut el vol",
+        "Què ha passat?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "My suitcase hasn't arrived",
+      "hidden" : false,
+      "hint" : "luh muh-LEH-tuh NOH a uh-ree-BAT",
+      "id" : "S35-02",
+      "level" : 35,
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Pesa massa",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fa calor",
+        "Estic bé",
+        "Fa fred"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It's too heavy",
+      "hidden" : false,
+      "hint" : "PEH-zuh MA-suh",
+      "id" : "S35-03",
+      "level" : 35,
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On es factura?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és el lavabo?",
+        "On estàs?",
+        "Què ha passat?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where do I check in?",
+      "hidden" : false,
+      "hint" : "ON uhs fuhk-TOO-ruh",
+      "id" : "S35-04",
+      "level" : 35,
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Té alguna cosa a declarar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Té equipatge per facturar?",
+        "Tens plans?",
+        "Què has fet avui?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Anything to declare?",
+      "hidden" : false,
+      "hint" : "TEH uhl-GOO-nuh KOH-zuh uh duh-kluh-RA",
+      "id" : "S35-05",
+      "level" : 35,
+      "note" : "Customs officers use té, the polite vostè form.",
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "La seva targeta d'embarcament",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un bitllet per a Girona",
+        "D'anada i tornada",
+        "Només porto equipatge de mà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Your boarding pass",
+      "hidden" : false,
+      "hint" : "luh SEH-buh tuhr-ZHEH-tuh duhm-buhr-kuh-MEN",
+      "id" : "S35-06",
+      "level" : 35,
+      "note" : "Seva is the polite vostè form here.",
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On és la recollida d'equipatges?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és el lavabo?",
+        "On vas?",
+        "Quina és la porta d'embarcament?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where's baggage reclaim?",
+      "hidden" : false,
+      "hint" : "ON AYS luh ruh-koo-LYEE-duh duh-kee-PAD-zhuhs",
+      "id" : "S35-07",
+      "level" : 35,
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Té equipatge per facturar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tens plans?",
+        "Tens gos?",
+        "Què ha passat?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have any bags to check in?",
+      "hidden" : false,
+      "hint" : "TEH uh-kee-PAD-zhuh puhr fuhk-too-RA",
+      "id" : "S35-08",
+      "level" : 35,
+      "note" : "Check-in staff use té, the polite vostè form.",
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Quina és la porta d'embarcament?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "A quina hora surt?",
+        "De quin color és?",
+        "Quina hora és?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What's the boarding gate?",
+      "hidden" : false,
+      "hint" : "KEE-nuh AYS luh PAWR-tuh duhm-buhr-kuh-MEN",
+      "id" : "S35-09",
+      "level" : 35,
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "El meu vol s'ha cancel·lat",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "He perdut el vol",
+        "La maleta no ha arribat",
+        "Què ha passat?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "My flight has been cancelled",
+      "hidden" : false,
+      "hint" : "uhl MEH-oo BOL sa kuhn-suh-LAT",
+      "id" : "S35-10",
+      "level" : 35,
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Puc portar això a bord?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Puc pagar amb targeta?",
+        "Em pots ajudar?",
+        "Té alguna cosa a declarar?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Can I take this on board?",
+      "hidden" : false,
+      "hint" : "POOK poor-TA uh-SHAW uh BORT",
+      "id" : "S35-11",
+      "level" : 35,
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "He perdut el vol",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "El meu vol s'ha cancel·lat",
+        "Què ha passat?",
+        "Què has fet avui?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I've missed my flight",
+      "hidden" : false,
+      "hint" : "EH puhr-DOOT uhl BOL",
+      "id" : "S35-12",
+      "level" : 35,
+      "note" : "Perdre means both to lose and to miss (a flight or train).",
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el vol",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el tren",
+        "el viatge",
+        "el vaixell"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "flight",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl BOL",
+      "hook" : "Volar means to fly.",
+      "id" : "S35-13",
+      "level" : 35,
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'equipatge",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'avió",
+        "l'aeroport",
+        "l'autobús"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "luggage",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-kee-PAD-zhuh",
+      "id" : "S35-14",
+      "level" : 35,
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la targeta d'embarcament",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la porta d'embarcament",
+        "la reserva",
+        "la facturació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "boarding pass",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tuhr-ZHEH-tuh duhm-buhr-kuh-MEN",
+      "id" : "S35-15",
+      "level" : 35,
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la facturació",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la duana",
+        "la sortida",
+        "la maleta"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "check-in (desk)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh fuhk-too-ruh-see-OH",
+      "id" : "S35-16",
+      "level" : 35,
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la duana",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la terminal",
+        "la facturació",
+        "la maleta"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "customs",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh doo-A-nuh",
+      "id" : "S35-17",
+      "level" : 35,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la terminal",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la duana",
+        "la parada",
+        "la sortida"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "terminal",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tuhr-mee-NAL",
+      "id" : "S35-18",
+      "level" : 35,
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el control de seguretat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el bitllet",
+        "el seient",
+        "el vol"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "security check",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl koon-TROL duh suh-goo-ruh-TAT",
+      "id" : "S35-19",
+      "level" : 35,
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la porta d'embarcament",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la targeta d'embarcament",
+        "la sortida",
+        "la facturació"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "boarding gate",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh POR-tuh duhm-buhr-kuh-MEN",
+      "id" : "S35-20",
+      "level" : 35,
+      "note" : "Often just la porta: Quina porta és?",
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "aeroport",
+      "theme" : "situation-aeroport",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "seràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "serem",
+        "sereu",
+        "seran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will be (ser)",
+      "hidden" : false,
+      "hint" : "suh-RAS",
+      "id" : "V-ser-future-2",
+      "level" : 35,
+      "order" : 214,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "serem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sereu",
+        "seran",
+        "seràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will be (ser)",
+      "hidden" : false,
+      "hint" : "suh-REM",
+      "id" : "V-ser-future-4",
+      "level" : 35,
+      "order" : 216,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sereu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "seran",
+        "seràs",
+        "serem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will be (ser)",
+      "hidden" : false,
+      "hint" : "suh-REH-oo",
+      "id" : "V-ser-future-5",
+      "level" : 35,
+      "order" : 217,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "seran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "seràs",
+        "serem",
+        "sereu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will be (ser)",
+      "hidden" : false,
+      "hint" : "suh-RAN",
+      "id" : "V-ser-future-6",
+      "level" : 35,
+      "order" : 218,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estaràs",
+        "estarà",
+        "estarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-RAY",
+      "id" : "V-estar-future-1",
+      "level" : 35,
+      "order" : 233,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estarà",
+        "estarem",
+        "estareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-RAS",
+      "id" : "V-estar-future-2",
+      "level" : 35,
+      "order" : 234,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estarem",
+        "estareu",
+        "estaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-RA",
+      "id" : "V-estar-future-3",
+      "level" : 35,
+      "order" : 235,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estareu",
+        "estaran",
+        "estaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-REM",
+      "id" : "V-estar-future-4",
+      "level" : 35,
+      "order" : 236,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estaran",
+        "estaré",
+        "estaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-REH-oo",
+      "id" : "V-estar-future-5",
+      "level" : 35,
+      "order" : 237,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estaré",
+        "estaràs",
+        "estarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will be (estar)",
+      "hidden" : false,
+      "hint" : "uhs-tuh-RAN",
+      "id" : "V-estar-future-6",
+      "level" : 35,
+      "order" : 238,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tindrà",
+        "tindrem",
+        "tindreu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will have",
+      "hidden" : false,
+      "hint" : "teen-DRAS",
+      "id" : "V-tenir-future-2",
+      "level" : 35,
+      "order" : 254,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindrà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tindrem",
+        "tindreu",
+        "tindran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will have",
+      "hidden" : false,
+      "hint" : "teen-DRA",
+      "id" : "V-tenir-future-3",
+      "level" : 35,
+      "order" : 255,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindrem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tindreu",
+        "tindran",
+        "tindràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will have",
+      "hidden" : false,
+      "hint" : "teen-DREM",
+      "id" : "V-tenir-future-4",
+      "level" : 35,
+      "order" : 256,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindreu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tindran",
+        "tindràs",
+        "tindrà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will have",
+      "hidden" : false,
+      "hint" : "teen-DREH-oo",
+      "id" : "V-tenir-future-5",
+      "level" : 35,
+      "order" : 257,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "tindran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "tindràs",
+        "tindrà",
+        "tindrem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will have",
+      "hidden" : false,
+      "hint" : "teen-DRAN",
+      "id" : "V-tenir-future-6",
+      "level" : 35,
+      "order" : 258,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "aniràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "anirà",
+        "anireu",
+        "aniran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will go",
+      "hidden" : false,
+      "hint" : "uh-nee-RAS",
+      "id" : "V-anar-future-2",
+      "level" : 35,
+      "order" : 274,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "anirà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "anireu",
+        "aniran",
+        "aniràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will go",
+      "hidden" : false,
+      "hint" : "uh-nee-RA",
+      "id" : "V-anar-future-3",
+      "level" : 35,
+      "order" : 275,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "anireu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "aniran",
+        "aniràs",
+        "anirà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will go",
+      "hidden" : false,
+      "hint" : "uh-nee-REH-oo",
+      "id" : "V-anar-future-5",
+      "level" : 35,
+      "order" : 277,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "aniran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "aniràs",
+        "anirà",
+        "anireu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will go",
+      "hidden" : false,
+      "hint" : "uh-nee-RAN",
+      "id" : "V-anar-future-6",
+      "level" : 35,
+      "order" : 278,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "faràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "farà",
+        "fareu",
+        "faran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will do (fer)",
+      "hidden" : false,
+      "hint" : "fuh-RAS",
+      "id" : "V-fer-future-2",
+      "level" : 35,
+      "order" : 294,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "farà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "fareu",
+        "faran",
+        "faràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will do (fer)",
+      "hidden" : false,
+      "hint" : "fuh-RA",
+      "id" : "V-fer-future-3",
+      "level" : 35,
+      "order" : 295,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "fareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "faran",
+        "faràs",
+        "farà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will do (fer)",
+      "hidden" : false,
+      "hint" : "fuh-REH-oo",
+      "id" : "V-fer-future-5",
+      "level" : 35,
+      "order" : 297,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "faran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "faràs",
+        "farà",
+        "fareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will do (fer)",
+      "hidden" : false,
+      "hint" : "fuh-RAN",
+      "id" : "V-fer-future-6",
+      "level" : 35,
+      "order" : 298,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podrà",
+        "podrem",
+        "podreu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will be able to",
+      "hidden" : false,
+      "hint" : "poo-DRAS",
+      "id" : "V-poder-future-2",
+      "level" : 35,
+      "order" : 314,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podrà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podrem",
+        "podreu",
+        "podran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will be able to",
+      "hidden" : false,
+      "hint" : "poo-DRA",
+      "id" : "V-poder-future-3",
+      "level" : 35,
+      "order" : 315,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podrem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podreu",
+        "podran",
+        "podràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will be able to",
+      "hidden" : false,
+      "hint" : "poo-DREM",
+      "id" : "V-poder-future-4",
+      "level" : 35,
+      "order" : 316,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podreu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podran",
+        "podràs",
+        "podrà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will be able to",
+      "hidden" : false,
+      "hint" : "poo-DREH-oo",
+      "id" : "V-poder-future-5",
+      "level" : 35,
+      "order" : 317,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "podran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "podràs",
+        "podrà",
+        "podrem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will be able to",
+      "hidden" : false,
+      "hint" : "poo-DRAN",
+      "id" : "V-poder-future-6",
+      "level" : 35,
+      "order" : 318,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldràs",
+        "voldrà",
+        "voldrem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will want",
+      "hidden" : false,
+      "hint" : "bool-DRAY",
+      "id" : "V-voler-future-1",
+      "level" : 35,
+      "note" : "stem voldr-",
+      "order" : 333,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldrà",
+        "voldrem",
+        "voldreu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will want",
+      "hidden" : false,
+      "hint" : "bool-DRAS",
+      "id" : "V-voler-future-2",
+      "level" : 35,
+      "order" : 334,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldrà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldrem",
+        "voldreu",
+        "voldran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will want",
+      "hidden" : false,
+      "hint" : "bool-DRA",
+      "id" : "V-voler-future-3",
+      "level" : 35,
+      "order" : 335,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldrem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldreu",
+        "voldran",
+        "voldré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will want",
+      "hidden" : false,
+      "hint" : "bool-DREM",
+      "id" : "V-voler-future-4",
+      "level" : 35,
+      "order" : 336,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldreu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldran",
+        "voldré",
+        "voldràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will want",
+      "hidden" : false,
+      "hint" : "bool-DREH-oo",
+      "id" : "V-voler-future-5",
+      "level" : 35,
+      "order" : 337,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "voldran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "voldré",
+        "voldràs",
+        "voldrà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will want",
+      "hidden" : false,
+      "hint" : "bool-DRAN",
+      "id" : "V-voler-future-6",
+      "level" : 35,
+      "order" : 338,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "voler|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "diré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "diràs",
+        "dirà",
+        "direm"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will say",
+      "hidden" : false,
+      "hint" : "dee-RAY",
+      "id" : "V-dir-future-1",
+      "level" : 35,
+      "order" : 373,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "diràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "dirà",
+        "direm",
+        "direu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will say",
+      "hidden" : false,
+      "hint" : "dee-RAS",
+      "id" : "V-dir-future-2",
+      "level" : 35,
+      "order" : 374,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "dirà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "direm",
+        "direu",
+        "diran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will say",
+      "hidden" : false,
+      "hint" : "dee-RA",
+      "id" : "V-dir-future-3",
+      "level" : 35,
+      "order" : 375,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "direm",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "direu",
+        "diran",
+        "diré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will say",
+      "hidden" : false,
+      "hint" : "dee-REM",
+      "id" : "V-dir-future-4",
+      "level" : 35,
+      "order" : 376,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "direu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "diran",
+        "diré",
+        "diràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will say",
+      "hidden" : false,
+      "hint" : "dee-REH-oo",
+      "id" : "V-dir-future-5",
+      "level" : 35,
+      "order" : 377,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "diran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "diré",
+        "diràs",
+        "dirà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will say",
+      "hidden" : false,
+      "hint" : "dee-RAN",
+      "id" : "V-dir-future-6",
+      "level" : 35,
+      "order" : 378,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "dir|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veuré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veuràs",
+        "veurà",
+        "veurem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will see",
+      "hidden" : false,
+      "hint" : "buh-oo-RAY",
+      "id" : "V-veure-future-1",
+      "level" : 35,
+      "order" : 413,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veuràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veurà",
+        "veurem",
+        "veureu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will see",
+      "hidden" : false,
+      "hint" : "buh-oo-RAS",
+      "id" : "V-veure-future-2",
+      "level" : 35,
+      "order" : 414,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veurà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veurem",
+        "veureu",
+        "veuran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will see",
+      "hidden" : false,
+      "hint" : "buh-oo-RA",
+      "id" : "V-veure-future-3",
+      "level" : 35,
+      "order" : 415,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veurem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veureu",
+        "veuran",
+        "veuré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will see",
+      "hidden" : false,
+      "hint" : "buh-oo-REM",
+      "id" : "V-veure-future-4",
+      "level" : 35,
+      "order" : 416,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veureu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veuran",
+        "veuré",
+        "veuràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will see",
+      "hidden" : false,
+      "hint" : "buh-oo-REH-oo",
+      "id" : "V-veure-future-5",
+      "level" : 35,
+      "order" : 417,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veuran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veuré",
+        "veuràs",
+        "veurà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will see",
+      "hidden" : false,
+      "hint" : "buh-oo-RAN",
+      "id" : "V-veure-future-6",
+      "level" : 35,
+      "order" : 418,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "veure|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlaràs",
+        "parlarà",
+        "parlarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-RAY",
+      "id" : "V-parlar-future-1",
+      "level" : 35,
+      "order" : 433,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlarà",
+        "parlarem",
+        "parlareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-RAS",
+      "id" : "V-parlar-future-2",
+      "level" : 35,
+      "order" : 434,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlarem",
+        "parlareu",
+        "parlaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-RA",
+      "id" : "V-parlar-future-3",
+      "level" : 35,
+      "order" : 435,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlareu",
+        "parlaran",
+        "parlaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-REM",
+      "id" : "V-parlar-future-4",
+      "level" : 35,
+      "order" : 436,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlaran",
+        "parlaré",
+        "parlaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-REH-oo",
+      "id" : "V-parlar-future-5",
+      "level" : 35,
+      "order" : 437,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "parlaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "parlaré",
+        "parlaràs",
+        "parlarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will speak",
+      "hidden" : false,
+      "hint" : "pur-luh-RAN",
+      "id" : "V-parlar-future-6",
+      "level" : 35,
+      "order" : 438,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "parlar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjaràs",
+        "menjarà",
+        "menjarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-RAY",
+      "id" : "V-menjar-future-1",
+      "level" : 35,
+      "order" : 453,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjarà",
+        "menjarem",
+        "menjareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-RAS",
+      "id" : "V-menjar-future-2",
+      "level" : 35,
+      "order" : 454,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjarem",
+        "menjareu",
+        "menjaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-RA",
+      "id" : "V-menjar-future-3",
+      "level" : 35,
+      "order" : 455,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjareu",
+        "menjaran",
+        "menjaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-REM",
+      "id" : "V-menjar-future-4",
+      "level" : 35,
+      "order" : 456,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjaran",
+        "menjaré",
+        "menjaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-REH-oo",
+      "id" : "V-menjar-future-5",
+      "level" : 35,
+      "order" : 457,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "menjaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "menjaré",
+        "menjaràs",
+        "menjarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will eat",
+      "hidden" : false,
+      "hint" : "muhn-zhuh-RAN",
+      "id" : "V-menjar-future-6",
+      "level" : 35,
+      "order" : 458,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "menjar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beuré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beuràs",
+        "beurà",
+        "beurem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-RAY",
+      "id" : "V-beure-future-1",
+      "level" : 35,
+      "order" : 473,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beuràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beurà",
+        "beurem",
+        "beureu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-RAS",
+      "id" : "V-beure-future-2",
+      "level" : 35,
+      "order" : 474,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beurà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beurem",
+        "beureu",
+        "beuran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-RA",
+      "id" : "V-beure-future-3",
+      "level" : 35,
+      "order" : 475,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beurem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beureu",
+        "beuran",
+        "beuré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-REM",
+      "id" : "V-beure-future-4",
+      "level" : 35,
+      "order" : 476,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beureu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beuran",
+        "beuré",
+        "beuràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-REH-oo",
+      "id" : "V-beure-future-5",
+      "level" : 35,
+      "order" : 477,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "beuran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "beuré",
+        "beuràs",
+        "beurà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will drink",
+      "hidden" : false,
+      "hint" : "buh-oo-RAN",
+      "id" : "V-beure-future-6",
+      "level" : 35,
+      "order" : 478,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "beure|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viuré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viuràs",
+        "viurà",
+        "viurem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will live",
+      "hidden" : false,
+      "hint" : "bee-oo-RAY",
+      "id" : "V-viure-future-1",
+      "level" : 35,
+      "order" : 493,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viuràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viurà",
+        "viurem",
+        "viureu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will live",
+      "hidden" : false,
+      "hint" : "bee-oo-RAS",
+      "id" : "V-viure-future-2",
+      "level" : 35,
+      "order" : 494,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viurà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viurem",
+        "viureu",
+        "viuran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will live",
+      "hidden" : false,
+      "hint" : "bee-oo-RA",
+      "id" : "V-viure-future-3",
+      "level" : 35,
+      "order" : 495,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viurem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viureu",
+        "viuran",
+        "viuré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will live",
+      "hidden" : false,
+      "hint" : "bee-oo-REM",
+      "id" : "V-viure-future-4",
+      "level" : 35,
+      "order" : 496,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viureu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viuran",
+        "viuré",
+        "viuràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will live",
+      "hidden" : false,
+      "hint" : "bee-oo-REH-oo",
+      "id" : "V-viure-future-5",
+      "level" : 35,
+      "order" : 497,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "viuran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "viuré",
+        "viuràs",
+        "viurà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will live",
+      "hidden" : false,
+      "hint" : "bee-oo-RAN",
+      "id" : "V-viure-future-6",
+      "level" : 35,
+      "order" : 498,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "viure|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballaràs",
+        "treballarà",
+        "treballarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-RAY",
+      "id" : "V-treballar-future-1",
+      "level" : 35,
+      "order" : 513,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballarà",
+        "treballarem",
+        "treballareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-RAS",
+      "id" : "V-treballar-future-2",
+      "level" : 35,
+      "order" : 514,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballarem",
+        "treballareu",
+        "treballaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-RA",
+      "id" : "V-treballar-future-3",
+      "level" : 35,
+      "order" : 515,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballareu",
+        "treballaran",
+        "treballaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-REM",
+      "id" : "V-treballar-future-4",
+      "level" : 35,
+      "order" : 516,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballaran",
+        "treballaré",
+        "treballaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-REH-oo",
+      "id" : "V-treballar-future-5",
+      "level" : 35,
+      "order" : 517,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "treballaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "treballaré",
+        "treballaràs",
+        "treballarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will work",
+      "hidden" : false,
+      "hint" : "truh-buh-lyuh-RAN",
+      "id" : "V-treballar-future-6",
+      "level" : 35,
+      "order" : 518,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "treballar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiaràs",
+        "estudiarà",
+        "estudiarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-RAY",
+      "id" : "V-estudiar-future-1",
+      "level" : 35,
+      "order" : 533,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiarà",
+        "estudiarem",
+        "estudiareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-RAS",
+      "id" : "V-estudiar-future-2",
+      "level" : 35,
+      "order" : 534,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiarem",
+        "estudiareu",
+        "estudiaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-RA",
+      "id" : "V-estudiar-future-3",
+      "level" : 35,
+      "order" : 535,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiareu",
+        "estudiaran",
+        "estudiaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-REM",
+      "id" : "V-estudiar-future-4",
+      "level" : 35,
+      "order" : 536,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiaran",
+        "estudiaré",
+        "estudiaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-REH-oo",
+      "id" : "V-estudiar-future-5",
+      "level" : 35,
+      "order" : 537,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "estudiaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "estudiaré",
+        "estudiaràs",
+        "estudiarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will study",
+      "hidden" : false,
+      "hint" : "uhs-too-dee-uh-RAN",
+      "id" : "V-estudiar-future-6",
+      "level" : 35,
+      "order" : 538,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "estudiar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegiré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegiràs",
+        "llegirà",
+        "llegirem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-RAY",
+      "id" : "V-llegir-future-1",
+      "level" : 35,
+      "order" : 553,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegiràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegirà",
+        "llegirem",
+        "llegireu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-RAS",
+      "id" : "V-llegir-future-2",
+      "level" : 35,
+      "order" : 554,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegirà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegirem",
+        "llegireu",
+        "llegiran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-RA",
+      "id" : "V-llegir-future-3",
+      "level" : 35,
+      "order" : 555,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegirem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegireu",
+        "llegiran",
+        "llegiré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-REM",
+      "id" : "V-llegir-future-4",
+      "level" : 35,
+      "order" : 556,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegireu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegiran",
+        "llegiré",
+        "llegiràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-REH-oo",
+      "id" : "V-llegir-future-5",
+      "level" : 35,
+      "order" : 557,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "llegiran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "llegiré",
+        "llegiràs",
+        "llegirà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will read",
+      "hidden" : false,
+      "hint" : "lyuh-zhee-RAN",
+      "id" : "V-llegir-future-6",
+      "level" : 35,
+      "order" : 558,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "llegir|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "compraré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "compraràs",
+        "comprarà",
+        "comprarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-RAY",
+      "id" : "V-comprar-future-1",
+      "level" : 35,
+      "order" : 573,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "compraràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "comprarà",
+        "comprarem",
+        "comprareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-RAS",
+      "id" : "V-comprar-future-2",
+      "level" : 35,
+      "order" : 574,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "comprarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "comprarem",
+        "comprareu",
+        "compraran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-RA",
+      "id" : "V-comprar-future-3",
+      "level" : 35,
+      "order" : 575,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "comprarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "comprareu",
+        "compraran",
+        "compraré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-REM",
+      "id" : "V-comprar-future-4",
+      "level" : 35,
+      "order" : 576,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "comprareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "compraran",
+        "compraré",
+        "compraràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-REH-oo",
+      "id" : "V-comprar-future-5",
+      "level" : 35,
+      "order" : 577,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "compraran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "compraré",
+        "compraràs",
+        "comprarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will buy",
+      "hidden" : false,
+      "hint" : "koom-pruh-RAN",
+      "id" : "V-comprar-future-6",
+      "level" : 35,
+      "order" : 578,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "comprar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "m'agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "t'agradarà",
+        "li agradarà",
+        "ens agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will like it",
+      "hidden" : false,
+      "hint" : "muh-gruh-duh-RA",
+      "id" : "V-agradar-future-1",
+      "level" : 35,
+      "note" : "agradaran for plural things",
+      "order" : 593,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "t'agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "li agradarà",
+        "ens agradarà",
+        "us agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will like it",
+      "hidden" : false,
+      "hint" : "tuh-gruh-duh-RA",
+      "id" : "V-agradar-future-2",
+      "level" : 35,
+      "order" : 594,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "li agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ens agradarà",
+        "us agradarà",
+        "els agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will like it",
+      "hidden" : false,
+      "hint" : "lee uh-gruh-duh-RA",
+      "id" : "V-agradar-future-3",
+      "level" : 35,
+      "order" : 595,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "ens agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "us agradarà",
+        "els agradarà",
+        "m'agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will like it",
+      "hidden" : false,
+      "hint" : "uhn-zuh-gruh-duh-RA",
+      "id" : "V-agradar-future-4",
+      "level" : 35,
+      "order" : 596,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "us agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "els agradarà",
+        "m'agradarà",
+        "t'agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will like it",
+      "hidden" : false,
+      "hint" : "oo-zuh-gruh-duh-RA",
+      "id" : "V-agradar-future-5",
+      "level" : 35,
+      "order" : 597,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "els agradarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "m'agradarà",
+        "t'agradarà",
+        "li agradarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will like it",
+      "hidden" : false,
+      "hint" : "uhl-zuh-gruh-duh-RA",
+      "id" : "V-agradar-future-6",
+      "level" : 35,
+      "order" : 598,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agradar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafaràs",
+        "agafarà",
+        "agafarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-RAY",
+      "id" : "V-agafar-future-1",
+      "level" : 35,
+      "order" : 613,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafarà",
+        "agafarem",
+        "agafareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-RAS",
+      "id" : "V-agafar-future-2",
+      "level" : 35,
+      "order" : 614,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafarem",
+        "agafareu",
+        "agafaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-RA",
+      "id" : "V-agafar-future-3",
+      "level" : 35,
+      "order" : 615,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafareu",
+        "agafaran",
+        "agafaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-REM",
+      "id" : "V-agafar-future-4",
+      "level" : 35,
+      "order" : 616,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafaran",
+        "agafaré",
+        "agafaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-REH-oo",
+      "id" : "V-agafar-future-5",
+      "level" : 35,
+      "order" : 617,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "agafaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "agafaré",
+        "agafaràs",
+        "agafarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will take",
+      "hidden" : false,
+      "hint" : "uh-guh-fuh-RAN",
+      "id" : "V-agafar-future-6",
+      "level" : 35,
+      "order" : 618,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "agafar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortiré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortiràs",
+        "sortirà",
+        "sortirem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-RAY",
+      "id" : "V-sortir-future-1",
+      "level" : 35,
+      "order" : 653,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortiràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortirà",
+        "sortirem",
+        "sortireu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-RAS",
+      "id" : "V-sortir-future-2",
+      "level" : 35,
+      "order" : 654,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortirà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortirem",
+        "sortireu",
+        "sortiran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-RA",
+      "id" : "V-sortir-future-3",
+      "level" : 35,
+      "order" : 655,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortirem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortireu",
+        "sortiran",
+        "sortiré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-REM",
+      "id" : "V-sortir-future-4",
+      "level" : 35,
+      "order" : 656,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortireu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortiran",
+        "sortiré",
+        "sortiràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-REH-oo",
+      "id" : "V-sortir-future-5",
+      "level" : 35,
+      "order" : 657,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sortiran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sortiré",
+        "sortiràs",
+        "sortirà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will go out",
+      "hidden" : false,
+      "hint" : "soor-tee-RAN",
+      "id" : "V-sortir-future-6",
+      "level" : 35,
+      "order" : 658,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "sortir|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribaràs",
+        "arribarà",
+        "arribarem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-RAY",
+      "id" : "V-arribar-future-1",
+      "level" : 35,
+      "order" : 673,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribaràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribarà",
+        "arribarem",
+        "arribareu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-RAS",
+      "id" : "V-arribar-future-2",
+      "level" : 35,
+      "order" : 674,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribarà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribarem",
+        "arribareu",
+        "arribaran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-RA",
+      "id" : "V-arribar-future-3",
+      "level" : 35,
+      "order" : 675,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribarem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribareu",
+        "arribaran",
+        "arribaré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-REM",
+      "id" : "V-arribar-future-4",
+      "level" : 35,
+      "order" : 676,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribareu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribaran",
+        "arribaré",
+        "arribaràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-REH-oo",
+      "id" : "V-arribar-future-5",
+      "level" : 35,
+      "order" : 677,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "arribaran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "arribaré",
+        "arribaràs",
+        "arribarà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will arrive",
+      "hidden" : false,
+      "hint" : "uh-ree-buh-RAN",
+      "id" : "V-arribar-future-6",
+      "level" : 35,
+      "order" : 678,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "arribar|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
       "catalan" : "el moment",
       "clueCa" : "Un ___, si us plau",
       "deckDifficulty" : 2,
@@ -3309,7 +6913,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|past|2"
     },
     {
       "alternates" : [
@@ -3337,7 +6942,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "dir|past|3"
     },
     {
       "alternates" : [
@@ -3366,7 +6972,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|past|3"
     },
     {
       "alternates" : [
@@ -3394,7 +7001,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "veure|past|4"
     },
     {
       "alternates" : [
@@ -3422,7 +7030,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "arribar|past|6"
     },
     {
       "alternates" : [
@@ -3450,7 +7059,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "sortir|past|1"
     },
     {
       "alternates" : [
@@ -3479,7 +7089,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "menjar|past|1"
     },
     {
       "alternates" : [
@@ -3508,7 +7119,8 @@
       "pos" : "verb",
       "theme" : "past",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "fer|past|5"
     },
     {
       "alternates" : [
@@ -5569,7 +9181,8 @@
       "pos" : "verb",
       "theme" : "verbs-dir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "dir|present|3"
     },
     {
       "alternates" : [
@@ -5655,7 +9268,8 @@
       "pos" : "verb",
       "theme" : "verbs-saber",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|1"
     },
     {
       "alternates" : [
@@ -5683,7 +9297,8 @@
       "pos" : "verb",
       "theme" : "verbs-saber",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|4"
     },
     {
       "alternates" : [
@@ -5713,7 +9328,8 @@
       "pos" : "verb",
       "theme" : "verbs-dir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "dir|present|1"
     },
     {
       "alternates" : [
@@ -5743,7 +9359,8 @@
       "pos" : "verb",
       "theme" : "verbs-saber",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|2"
     },
     {
       "alternates" : [
@@ -5772,7 +9389,8 @@
       "pos" : "verb",
       "theme" : "verbs-saber",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|3"
     },
     {
       "alternates" : [
@@ -5802,7 +9420,8 @@
       "pos" : "verb",
       "theme" : "verbs-conèixer",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|1"
     },
     {
       "alternates" : [
@@ -5831,10 +9450,1336 @@
       "pos" : "verb",
       "theme" : "verbs-conèixer",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Voldria demanar hora",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc febre",
+        "Com va anar?",
+        "Què en penses?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'd like to make an appointment",
+      "hidden" : false,
+      "hint" : "bool-DREE-uh duh-muh-NA OH-ruh",
+      "id" : "S40-01",
+      "level" : 40,
+      "note" : "Demanar hora = to ask for an appointment.",
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què li passa?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Com va anar?",
+        "Què hi ha de nou?",
+        "Com s'escriu?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What's the matter?",
+      "hidden" : false,
+      "hint" : "KEH lee PA-suh",
+      "id" : "S40-02",
+      "level" : 40,
+      "note" : "The doctor asks this, in the polite vostè form.",
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Des de quan?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fa dos dies",
+        "Encara no",
+        "A quina hora?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Since when?",
+      "hidden" : false,
+      "hint" : "DEZ duh KWAN",
+      "id" : "S40-03",
+      "level" : 40,
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Estic marejada"
+      ],
+      "catalan" : "Estic marejat",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Estic bé",
+        "Tinc febre",
+        "Ja ho sé"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I feel dizzy",
+      "hidden" : false,
+      "hint" : "uhs-TEEK muh-ruh-ZHAT",
+      "id" : "S40-04",
+      "level" : 40,
+      "note" : "A woman says marejada.",
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Estiri's aquí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "No dormo bé",
+        "Em fa mal aquí",
+        "Vostè primer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Lie down here",
+      "hidden" : false,
+      "hint" : "uhs-TEE-rees uh-KEE",
+      "id" : "S40-05",
+      "level" : 40,
+      "note" : "Polite vostè command from the doctor.",
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Em fa mal aquí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Estiri's aquí",
+        "Tinc febre",
+        "Fa dos dies"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It hurts here",
+      "hidden" : false,
+      "hint" : "uhm fuh MAL uh-KEE",
+      "id" : "S40-06",
+      "level" : 40,
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Fa tres dies",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fa dos dies",
+        "Fa bon temps",
+        "Des de quan?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It's been three days",
+      "hidden" : false,
+      "hint" : "fa TREZ DEE-uhs",
+      "id" : "S40-07",
+      "level" : 40,
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Des de fa una setmana",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Fa dos dies",
+        "De tant en tant",
+        "Bon cap de setmana"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "For a week now",
+      "hidden" : false,
+      "hint" : "dez duh FA OO-nuh suht-MAH-nuh",
+      "id" : "S40-08",
+      "level" : 40,
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "No dormo bé",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Estic bé",
+        "Encara no",
+        "No ho entenc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm not sleeping well",
+      "hidden" : false,
+      "hint" : "NOH DOR-moo BEH",
+      "id" : "S40-09",
+      "level" : 40,
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Respiri fondo"
+      ],
+      "catalan" : "Respiri profundament",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Vostè primer",
+        "Amb molt de gust",
+        "Encara no"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Breathe in deeply",
+      "hidden" : false,
+      "hint" : "ruhs-PEE-ree proo-foon-duh-MEN",
+      "id" : "S40-10",
+      "level" : 40,
+      "note" : "Doctor to patient, vostè form.",
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "És greu?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "És lluny?",
+        "Com estàs?",
+        "I tu?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Is it serious?",
+      "hidden" : false,
+      "hint" : "AYS GREH-oo",
+      "id" : "S40-11",
+      "level" : 40,
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Pren algun medicament?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tens plans?",
+        "Tens gos?",
+        "Com està?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Are you taking any medication?",
+      "hidden" : false,
+      "hint" : "PREN uhl-GOON muh-dee-kuh-MEN",
+      "id" : "S40-12",
+      "level" : 40,
+      "note" : "Doctor to patient, vostè form.",
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el mareig",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el refredat",
+        "el cap",
+        "el soroll"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "dizziness",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl muh-RETCH",
+      "id" : "S40-13",
+      "level" : 40,
+      "note" : "Estic marejat = I feel dizzy.",
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el símptoma",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el refredat",
+        "el record",
+        "el significat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "symptom",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl SEEM-too-muh",
+      "id" : "S40-14",
+      "level" : 40,
+      "note" : "Masculine, though it ends in -a.",
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la targeta sanitària",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la cita",
+        "la temperatura",
+        "la veu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "health card",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tuhr-ZHEH-tuh suh-nee-TA-ree-uh",
+      "id" : "S40-15",
+      "level" : 40,
+      "note" : "You show it to use public healthcare in Catalonia.",
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la gola",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la boca",
+        "la cara",
+        "la dent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "throat",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh GOH-luh",
+      "id" : "S40-16",
+      "level" : 40,
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la pressió arterial",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la febre",
+        "la temperatura",
+        "la gola"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "blood pressure",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh pruh-see-OH uhr-tuh-ree-AL",
+      "id" : "S40-17",
+      "level" : 40,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la grip",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la febre",
+        "la panxa",
+        "la pluja"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "flu",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh GREEP",
+      "id" : "S40-18",
+      "level" : 40,
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'anàlisi de sang",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el símptoma",
+        "l'esquena",
+        "l'ull"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "blood test",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh-NA-lee-zee duh SANG",
+      "id" : "S40-19",
+      "level" : 40,
+      "note" : "Feminine: una anàlisi.",
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la ferida",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la febre",
+        "la mà",
+        "la dent"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "wound (cut)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh fuh-REE-duh",
+      "id" : "S40-20",
+      "level" : 40,
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "metge",
+      "theme" : "situation-metge",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabeu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "saben",
+        "sé",
+        "saps"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BEH-oo",
+      "id" : "V-saber-present-5",
+      "level" : 40,
+      "order" : 345,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "saben",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sé",
+        "saps",
+        "sap"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they know (saber)",
+      "hidden" : false,
+      "hint" : "SA-buhn",
+      "id" : "V-saber-present-6",
+      "level" : 40,
+      "order" : 346,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas saber",
+        "va saber",
+        "vam saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I knew (saber)",
+      "hidden" : false,
+      "hint" : "BATCH suh-BEH",
+      "id" : "V-saber-past-1",
+      "level" : 40,
+      "order" : 347,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va saber",
+        "vam saber",
+        "vau saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you knew (saber)",
+      "hidden" : false,
+      "hint" : "BAS suh-BEH",
+      "id" : "V-saber-past-2",
+      "level" : 40,
+      "order" : 348,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam saber",
+        "vau saber",
+        "van saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she knew (saber)",
+      "hidden" : false,
+      "hint" : "BA suh-BEH",
+      "id" : "V-saber-past-3",
+      "level" : 40,
+      "order" : 349,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau saber",
+        "van saber",
+        "vaig saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we knew (saber)",
+      "hidden" : false,
+      "hint" : "BAM suh-BEH",
+      "id" : "V-saber-past-4",
+      "level" : 40,
+      "order" : 350,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van saber",
+        "vaig saber",
+        "vas saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all knew (saber)",
+      "hidden" : false,
+      "hint" : "BOW suh-BEH",
+      "id" : "V-saber-past-5",
+      "level" : 40,
+      "order" : 351,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van saber",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig saber",
+        "vas saber",
+        "va saber"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they knew (saber)",
+      "hidden" : false,
+      "hint" : "BAN suh-BEH",
+      "id" : "V-saber-past-6",
+      "level" : 40,
+      "order" : 352,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabràs",
+        "sabrà",
+        "sabrem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BRAY",
+      "id" : "V-saber-future-1",
+      "level" : 40,
+      "note" : "stem sabr-",
+      "order" : 353,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabrà",
+        "sabrem",
+        "sabreu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BRAS",
+      "id" : "V-saber-future-2",
+      "level" : 40,
+      "order" : 354,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabrà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabrem",
+        "sabreu",
+        "sabran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BRA",
+      "id" : "V-saber-future-3",
+      "level" : 40,
+      "order" : 355,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabrem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabreu",
+        "sabran",
+        "sabré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BREM",
+      "id" : "V-saber-future-4",
+      "level" : 40,
+      "order" : 356,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabreu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabran",
+        "sabré",
+        "sabràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BREH-oo",
+      "id" : "V-saber-future-5",
+      "level" : 40,
+      "order" : 357,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "sabran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "sabré",
+        "sabràs",
+        "sabrà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will know (saber)",
+      "hidden" : false,
+      "hint" : "suh-BRAN",
+      "id" : "V-saber-future-6",
+      "level" : 40,
+      "order" : 358,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "saber|future|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneix",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixem",
+        "coneixeu",
+        "coneixen"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she knows (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-NESH",
+      "id" : "V-conèixer-present-3",
+      "level" : 40,
+      "order" : 623,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixeu",
+        "coneixen",
+        "conec"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-SHEM",
+      "id" : "V-conèixer-present-4",
+      "level" : 40,
+      "order" : 624,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixeu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixen",
+        "conec",
+        "coneixes"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-SHEH-oo",
+      "id" : "V-conèixer-present-5",
+      "level" : 40,
+      "order" : 625,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixen",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "conec",
+        "coneixes",
+        "coneix"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-NEH-shuhn",
+      "id" : "V-conèixer-present-6",
+      "level" : 40,
+      "order" : 626,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas conèixer",
+        "va conèixer",
+        "vam conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I met (conèixer)",
+      "hidden" : false,
+      "hint" : "BATCH koo-NEH-shuh",
+      "id" : "V-conèixer-past-1",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 627,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va conèixer",
+        "vam conèixer",
+        "vau conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you met (conèixer)",
+      "hidden" : false,
+      "hint" : "BAS koo-NEH-shuh",
+      "id" : "V-conèixer-past-2",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 628,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam conèixer",
+        "vau conèixer",
+        "van conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she met (conèixer)",
+      "hidden" : false,
+      "hint" : "BA koo-NEH-shuh",
+      "id" : "V-conèixer-past-3",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 629,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau conèixer",
+        "van conèixer",
+        "vaig conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we met (conèixer)",
+      "hidden" : false,
+      "hint" : "BAM koo-NEH-shuh",
+      "id" : "V-conèixer-past-4",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 630,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van conèixer",
+        "vaig conèixer",
+        "vas conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all met (conèixer)",
+      "hidden" : false,
+      "hint" : "BOW koo-NEH-shuh",
+      "id" : "V-conèixer-past-5",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 631,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van conèixer",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig conèixer",
+        "vas conèixer",
+        "va conèixer"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they met (conèixer)",
+      "hidden" : false,
+      "hint" : "BAN koo-NEH-shuh",
+      "id" : "V-conèixer-past-6",
+      "level" : 40,
+      "note" : "Vaig conèixer usually means \"I met\" (someone, for the first time).",
+      "order" : 632,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixeré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixeràs",
+        "coneixerà",
+        "coneixerem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-RAY",
+      "id" : "V-conèixer-future-1",
+      "level" : 40,
+      "order" : 633,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixeràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixerà",
+        "coneixerem",
+        "coneixereu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-RAS",
+      "id" : "V-conèixer-future-2",
+      "level" : 40,
+      "order" : 634,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixerà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixerem",
+        "coneixereu",
+        "coneixeran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-RA",
+      "id" : "V-conèixer-future-3",
+      "level" : 40,
+      "order" : 635,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixerem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixereu",
+        "coneixeran",
+        "coneixeré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-REM",
+      "id" : "V-conèixer-future-4",
+      "level" : 40,
+      "order" : 636,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixereu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixeran",
+        "coneixeré",
+        "coneixeràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-REH-oo",
+      "id" : "V-conèixer-future-5",
+      "level" : 40,
+      "order" : 637,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "coneixeran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "coneixeré",
+        "coneixeràs",
+        "coneixerà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will know (conèixer)",
+      "hidden" : false,
+      "hint" : "koo-nuh-shuh-RAN",
+      "id" : "V-conèixer-future-6",
+      "level" : 40,
+      "order" : 638,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "conèixer|future|6"
     }
   ],
-  "deckVersion" : 5,
+  "deckVersion" : 6,
   "format" : 1,
   "stage" : 4
 }

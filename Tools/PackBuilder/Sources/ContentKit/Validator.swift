@@ -49,8 +49,16 @@ public enum DeckValidator {
             if !seenIds.insert(id).inserted {
                 issues.append(DeckIssue(kind: .duplicateId, id: id, message: "id is used more than once")); rowOK = false
             }
-            if id.range(of: #"^L\d{2}-\d{2}$"#, options: .regularExpression) == nil {
-                issues.append(DeckIssue(kind: .badValue, id: id, message: "id must look like L01-01"))
+            let isSituation = id.range(of: #"^S\d{2}-\d{2}$"#, options: .regularExpression) != nil
+            let isVerbForm = id.range(of: #"^V-[^-]+-(present|past|future)-[1-6]$"#, options: .regularExpression) != nil
+            if id.range(of: #"^L\d{2}-\d{2}$"#, options: .regularExpression) == nil && !isSituation && !isVerbForm {
+                issues.append(DeckIssue(kind: .badValue, id: id, message: "id must look like L01-01, S05-01 or V-parlar-present-1"))
+            }
+            if isSituation && row["situation"].trimmed.isEmpty {
+                issues.append(DeckIssue(kind: .missingField, id: id, message: "situation is empty"))
+            }
+            if isVerbForm && row["verb_slot"].trimmed.isEmpty {
+                issues.append(DeckIssue(kind: .missingField, id: id, message: "verb_slot is empty"))
             }
             guard rowOK else { continue }
 
@@ -63,7 +71,7 @@ public enum DeckValidator {
             guard let level = int("level"), let order = int("order"), let diff = int("deck_difficulty"), let tier = int("tier")
             else { continue }
             if !(1...57).contains(level) { issues.append(DeckIssue(kind: .badValue, id: id, message: "level \(level) is outside 1 to 57")) }
-            if !(1...20).contains(order) { issues.append(DeckIssue(kind: .badValue, id: id, message: "order \(order) is outside 1 to 20")) }
+            if !(isSituation || isVerbForm) && !(1...20).contains(order) { issues.append(DeckIssue(kind: .badValue, id: id, message: "order \(order) is outside 1 to 20")) }
             if !(1...10).contains(diff) {
                 issues.append(DeckIssue(kind: .difficultyRange, id: id, message: "deck_difficulty \(diff) is outside 1 to 10"))
             }
@@ -86,7 +94,11 @@ public enum DeckValidator {
                 note: row["note"].trimmed.nilIfEmpty,
                 gridAnswer: row["grid_answer"].trimmed.nilIfEmpty,
                 sameAsEnglish: row["same_as_english"].trimmed == "yes" ? true : nil,
-                clueCa: row["clue_ca"].trimmed.nilIfEmpty))
+                clueCa: row["clue_ca"].trimmed.nilIfEmpty,
+                situation: row["situation"].trimmed.nilIfEmpty, verbSlot: row["verb_slot"].trimmed.nilIfEmpty))
+            if let slot = row["verb_slot"].trimmed.nilIfEmpty, VerbSlot(slot) == nil {
+                issues.append(DeckIssue(kind: .badValue, id: id, message: "verb_slot \"\(slot)\" must look like parlar|present|1"))
+            }
             if !row["clue_ca"].trimmed.isEmpty && row["grid_answer"].trimmed.isEmpty {
                 issues.append(DeckIssue(kind: .badValue, id: id, message: "clue_ca is set but the card has no grid_answer"))
             }
@@ -96,7 +108,7 @@ public enum DeckValidator {
         }
 
         // Order gaps: each level's orders must be exactly 1...n.
-        for (level, group) in Dictionary(grouping: cards, by: \.level).sorted(by: { $0.key < $1.key }) {
+        for (level, group) in Dictionary(grouping: cards.filter { !$0.isExtra }, by: \.level).sorted(by: { $0.key < $1.key }) {
             let orders = group.map(\.order).sorted()
             if orders != Array(1...orders.count) {
                 let first = group.sorted { $0.order < $1.order }.first!.id

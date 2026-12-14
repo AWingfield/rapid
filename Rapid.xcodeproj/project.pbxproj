@@ -19,6 +19,7 @@
 		3447C1B260E92CDF8774A32C /* Game in Frameworks */ = {isa = PBXBuildFile; productRef = 5503E20CB8C135BE7DCA9348 /* Game */; };
 		3B82AE27723E82342729C78F /* FornView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A261B519E580ECFC36835C /* FornView.swift */; };
 		3D1E101752E3BF59AE8391A0 /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3506B0760CAE05F8C16CC4D0 /* Share.swift */; };
+		3FF6E45475B91A8035DDB8C5 /* VerbsBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DDC2D01A20D059E425DBE37 /* VerbsBook.swift */; };
 		44820523AF485376EAB7305B /* KioskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D72AD507A7248AA6A3E63AF /* KioskView.swift */; };
 		4632F537752A651049006BCF /* WarmUpScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3025C3422DA570432360DE4 /* WarmUpScene.swift */; };
 		46D7248B582A576A1D7326D4 /* TowerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5BBD47799F5A5F22304626B /* TowerView.swift */; };
@@ -81,6 +82,7 @@
 		4437644FA207CADDA557F8BF /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
 		4D72AD507A7248AA6A3E63AF /* KioskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KioskView.swift; sourceTree = "<group>"; };
 		4DB54F53F3AD2D7DC0CD4049 /* PlacaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacaScene.swift; sourceTree = "<group>"; };
+		4DDC2D01A20D059E425DBE37 /* VerbsBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerbsBook.swift; sourceTree = "<group>"; };
 		4F15C81E2EF201E63A9493A7 /* FornadaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FornadaView.swift; sourceTree = "<group>"; };
 		5494308205B7F8A225132E5E /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		5D6FB5983C69F7CE1F36D03C /* Rapid.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Rapid.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -164,6 +166,7 @@
 				2C911352A2C0D806DB967578 /* SummitView.swift */,
 				19CDA6D2D392FEAF8711EB61 /* Theme.swift */,
 				C5BBD47799F5A5F22304626B /* TowerView.swift */,
+				4DDC2D01A20D059E425DBE37 /* VerbsBook.swift */,
 				BC87418742BC45BD593B968C /* Art */,
 				8A21894DBE08E47231AFA716 /* Crossword */,
 				77715280175A15CDC769F762 /* Forn */,
@@ -395,6 +398,7 @@
 				DD4D77918635ACED83019A2E /* SummitView.swift in Sources */,
 				E1923908333859626954CEDC /* Theme.swift in Sources */,
 				46D7248B582A576A1D7326D4 /* TowerView.swift in Sources */,
+				3FF6E45475B91A8035DDB8C5 /* VerbsBook.swift in Sources */,
 				4632F537752A651049006BCF /* WarmUpScene.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -2,6 +2,7 @@ import Testing
 import Foundation
 @testable import ContentKit
 import Engine
+import Game
 
 let header = "id,level,order,english,catalan,alternates,do_not_pair,pos,gender,theme,type,deck_difficulty,freq_rank,tier,pronunciation_hint,memory_hook,distractor_1,distractor_2,distractor_3,note,example,source,review_status"
 
@@ -148,8 +149,21 @@ enum CSVTestSplit {
     @Test func fullDeckBuildsAndPacksAreUpToDate() throws {
         let text = try String(contentsOf: Self.repoRoot.appendingPathComponent("Content/items.csv"), encoding: .utf8)
         let cards = try DeckValidator.build(csv: text).get()
-        #expect(cards.count == 1140)
+        #expect(cards.count == 1675)
+        #expect(cards.filter { !$0.isExtra }.count == 1140)
+        #expect(cards.filter { $0.situation != nil }.count == 180)
+        #expect(Set(cards.compactMap(\.verbSlot)).count == 432, "Every Verbs book slot has exactly one card")
         #expect(cards.first?.catalan == "Hola")
+        let themes = Set(cards.filter { !$0.isExtra }.map(\.theme))
+        let unmapped = themes.filter { t in !Topics.all.contains { $0.themes.contains(t) } }
+        #expect(unmapped.isEmpty, "Themes with no library topic: \(unmapped.sorted())")
+        let situations = Set(cards.compactMap(\.situation))
+        #expect(situations == Set(Topics.situations.map(\.id)))
+        for s in Topics.situations {
+            #expect(cards.filter { $0.situation == s.id }.allSatisfy { $0.level == s.opensAt })
+        }
+        let book = VerbBook.verbs(deck: Deck(cards))
+        #expect(book.count == 24 && book.allSatisfy { $0.slots.count == 18 })
         #expect(Set(cards.map(\.level)) == Set(1...57))
         let version = Int(try String(contentsOf: Self.repoRoot.appendingPathComponent("Content/DECK_VERSION"), encoding: .utf8)
             .trimmingCharacters(in: .whitespacesAndNewlines))!
@@ -165,8 +179,8 @@ enum CSVTestSplit {
         let cards = try DeckValidator.build(csv: text).get()
         let (manifest, packs) = PackWriter.makePacks(cards: cards, deckVersion: 1)
         #expect(packs.count == 5)
-        #expect(manifest.cardCount == 1140)
-        #expect(packs.map(\.cards.count) == [200, 200, 200, 200, 340])
+        #expect(manifest.cardCount == 1675)
+        #expect(packs.map { $0.cards.filter { !$0.isExtra }.count } == [200, 200, 200, 200, 340])
         for p in packs { #expect(p.cards.allSatisfy { p.stage.levels.contains($0.level) }) }
     }
 }

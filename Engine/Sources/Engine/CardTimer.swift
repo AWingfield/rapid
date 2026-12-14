@@ -1,7 +1,7 @@
 import Foundation
 
 public enum CardTimer {
-    /// Level timer in seconds: max(2.5, 6 × 0.97^(n − 1)).
+    /// Level timer in seconds: max(2.5, 6 × 0.98^(n − 1)).
     public static func levelSeconds(_ level: Int, tuning: Tuning = .standard) -> Double {
         max(tuning.timerFloorSeconds, tuning.baseTimerSeconds * pow(tuning.timerDecay, Double(max(level, 1) - 1)))
     }
@@ -38,7 +38,7 @@ public struct RoundTimer: Sendable {
     public init(kind: RoundKind, level: Int, timerScale: Double = 1, relaxed: Bool = false,
                 steady: Bool = false, speedLevel: Int = 0, tuning: Tuning = .standard) {
         self.kind = kind; self.level = max(level, 1); self.relaxed = relaxed; self.steady = steady; self.tuning = tuning
-        self.speedLevel = max(0, speedLevel)
+        self.speedLevel = min(max(0, speedLevel), tuning.speedCapSteps)
         self.timerScale = min(max(timerScale, tuning.timerScaleRange.lowerBound), tuning.timerScaleRange.upperBound)
     }
 
@@ -59,14 +59,22 @@ public struct RoundTimer: Sendable {
     public mutating func record(correct: Bool) {
         rightInARow = correct ? rightInARow + 1 : 0
         hot = rightInARow >= tuning.hotStreakLength
-        speedLevel = correct ? speedLevel + 1 : max(0, speedLevel - tuning.missDrop)
+        speedLevel = correct ? min(tuning.speedCapSteps, speedLevel + 1) : max(0, speedLevel - tuning.missDrop)
     }
 
     /// The speed the next round in the same session starts at: a little easier, like one miss.
     public var carriedSpeed: Int { max(0, speedLevel - tuning.levelCarryDrop) }
 
-    /// 0.95 per step up the scale: 10 right in a row is 60% of the time, 20 is 36%.
+    /// 0.97 per step up the scale, up to 15 steps: 10 right in a row is 74% of the time,
+    /// 15 or more is 63%.
     public var rollFactor: Double {
-        pow(1 - tuning.speedStep, Double(speedLevel))
+        pow(1 - tuning.speedStep, Double(min(speedLevel, tuning.speedCapSteps)))
+    }
+
+    /// Rebobina: put the scale back to where it was before a miss.
+    public mutating func rewind(speedLevel: Int, rightInARow: Int) {
+        self.speedLevel = max(0, speedLevel)
+        self.rightInARow = rightInARow
+        hot = rightInARow >= tuning.hotStreakLength
     }
 }

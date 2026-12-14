@@ -52,10 +52,22 @@ struct RoundView: View {
                 }
                 .background(CardStack(remaining: cardsLeft))
                 .animation(reduceMotion ? .easeOut(duration: 0.12) : .spring(response: 0.28, dampingFraction: 0.82), value: round.shownCount)
-                TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
-                    .frame(height: 8)
-                    .opacity(round.timeLimit == nil ? 0 : 1)
-                    .accessibilityHidden(true)
+                HStack(spacing: 10) {
+                    TimerBar(start: round.cardStartedAt, limit: round.timeLimit, frozenAt: round.frozenAt)
+                        .frame(height: 8)
+                        .opacity(round.timeLimit == nil ? 0 : 1)
+                        .overlay {
+                            if round.clockStopped {
+                                Image(systemName: "snowflake").font(.caption.weight(.bold)).foregroundStyle(Paper.sky)
+                            }
+                        }
+                        .accessibilityHidden(true)
+                    if round.speedRun != nil && round.timeLimit != nil {
+                        PowerUpButton(power: .congela, enabled: round.canCongela) { round.congela() }
+                            .opacity(round.congelaShown ? 1 : 0.35)
+                            .accessibilityIdentifier("round.congela")
+                    }
+                }
                 options(card)
             }
         }
@@ -75,6 +87,16 @@ struct RoundView: View {
                 .transition(.opacity)
             }
         }
+        .overlay(alignment: .bottom) {
+            if round.canRebobina {
+                PowerUpButton(power: .rebobina, enabled: true) { round.rebobina() }
+                    .padding(.bottom, 24)
+                    .transition(.scale(scale: 0.8).combined(with: .opacity))
+                    .accessibilityIdentifier("round.rebobina")
+            }
+        }
+        .animation(.spring(response: 0.25, dampingFraction: 0.8), value: round.canRebobina)
+        .sensoryFeedback(.impact(weight: .medium), trigger: round.rebobinaUsed) { _, _ in app.profile.hapticsOn }
         .sensoryFeedback(.success, trigger: round.rightCount) { _, _ in app.profile.hapticsOn }
         .onChange(of: round.rightCount) { _, _ in
             Sound.shared.play(round.speedRun != nil ? .drop : .right(combo: round.combo.multiplier), enabled: app.profile.soundOn)
@@ -537,6 +559,9 @@ struct SpeedRunIntro: View {
             if steady {
                 Text("Steady: a little more time on every card.").font(.callout).foregroundStyle(Paper.softInk)
             }
+            Text("Coins can help. Congela stops the clock. Rebobina takes a miss back.")
+                .fixedSize(horizontal: false, vertical: true)
+                .font(.callout).multilineTextAlignment(.center).foregroundStyle(Paper.softInk)
             PaperButton(title: "Start", action: start)
                 .accessibilityIdentifier("speedrun.start")
         }
@@ -557,5 +582,38 @@ struct CaigutBanner: View {
             .compositingGroup()
             .shadow(radius: 10, y: 4)
             .accessibilityLabel(Text("Caigut. The tower fell."))
+    }
+}
+
+/// Congela and Rebobina: a small paper pill with the price in coins.
+struct PowerUpButton: View {
+    let power: PowerUp
+    let enabled: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: power == .congela ? "snowflake" : "arrow.uturn.backward")
+                    .font(.subheadline.weight(.bold))
+                if power == .rebobina {
+                    Text(verbatim: "Rebobina").font(.subheadline.weight(.bold))
+                }
+                Circle().fill(Paper.gold).frame(width: 10, height: 10)
+                Text(verbatim: "\(power.price)").font(.caption.weight(.bold).monospacedDigit())
+            }
+            .foregroundStyle(power == .congela ? Paper.sky : Paper.ink)
+            .padding(.horizontal, power == .congela ? 9 : 16)
+            .frame(minHeight: 44)
+            .background(Capsule().fill(Paper.card))
+            .overlay(Capsule().stroke(Paper.ink.opacity(0.12), lineWidth: 1))
+            .compositingGroup()
+            .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.45)
+        .accessibilityLabel(Text(power == .congela ? "Congela: stop the clock for \(power.price) coins"
+                                                   : "Rebobina: take the miss back for \(power.price) coins"))
     }
 }

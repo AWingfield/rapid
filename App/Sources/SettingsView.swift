@@ -22,18 +22,14 @@ struct SettingsView: View {
                         Text("Intense").tag(Pace.intense)
                     }
                     .accessibilityIdentifier("settings.pace")
-                    Toggle("No timer", isOn: $app.profile.relaxedMode)
-                        .accessibilityIdentifier("settings.relaxed")
-                    if !app.profile.relaxedMode {
-                        VStack(alignment: .leading) {
-                            Text("More time: \(app.profile.timerScale, format: .number.precision(.fractionLength(1)))×")
-                            Slider(value: $app.profile.timerScale, in: 1...2, step: 0.1)
-                                .accessibilityLabel(Text("More time"))
-                                .accessibilityIdentifier("settings.timer")
-                        }
+                    Picker("Timer", selection: $app.profile.timerMode) {
+                        Text("Relaxed").tag(TimerMode.relaxed)
+                        Text("Normal").tag(TimerMode.normal)
+                        Text("No timer").tag(TimerMode.off)
                     }
+                    .accessibilityIdentifier("settings.timer")
                 } header: { Text("Play") } footer: {
-                    Text("No timer takes the clock off every card, speed runs too.")
+                    Text("Relaxed gives you half as much time again. No timer takes the clock off every card, speed runs too.")
                 }
 
                 Section("Feel") {

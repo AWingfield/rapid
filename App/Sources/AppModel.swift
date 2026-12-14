@@ -126,6 +126,8 @@ final class AppModel {
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
             if launch.demo == .home || launch.demo == .diari || launch.demo == .expert { profile.coins = max(profile.coins, 1_340) }
+            // Speed-run screenshots show the power-ups, and one fall already counted so the Relaxed offer shows.
+            if launch.demo == .speedRun { profile.coins = max(profile.coins, 200); profile.fallsInARow = 1 }
             for id in launch.equip {
                 guard let c = Catalogue.byId[id] else { continue }
                 owned.insert(id)
@@ -242,12 +244,35 @@ final class AppModel {
 
     private func nextSeed() -> UInt64 { seed &+= 0x9E37_79B9; return seed }
 
-    func makeSession(_ kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false) -> RoundSession {
+    func makeSession(_ kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false,
+                     focus: [String]? = nil) -> RoundSession {
         gate.pace = profile.pace
         let setup = RoundSetup(kind: kind, level: level, onlyLevel: onlyLevel, pace: profile.pace,
                                recentAnswers: recentAnswers, gate: gate, clearedLevels: clearedLevels,
-                               firstRound: firstRound, seed: nextSeed())
+                               firstRound: firstRound, seed: nextSeed(),
+                               extraNew: kind == .warmUp ? extrasToMeet(upTo: level) : [], focus: focus)
         return RoundSession(setup: setup, deck: deck, items: items, confusions: confusions, scheduler: scheduler)
+    }
+
+    /// Situation pack cards and verb forms open at or below `level` and not seen yet, in the order they open.
+    func extrasToMeet(upTo level: Int) -> [String] {
+        deck.extras.filter { $0.level <= level && !(items[$0.id]?.isSeen ?? false) }
+            .sorted { ($0.level, $0.order, $0.id) < ($1.level, $1.order, $1.id) }
+            .map(\.id)
+    }
+
+    /// The latest situation pack that is open and still has cards to meet, for the tauler.
+    var newSituation: Topics.Situation? {
+        Topics.situations.last { s in
+            s.opensAt <= currentLevel && deck.extras.contains { $0.situation == s.id && !(items[$0.id]?.isSeen ?? false) }
+        }
+    }
+
+    /// Practise one group from the library: a topic, a situation or a verb. Cards not met yet are met first.
+    func practise(_ ids: [String], title: String) {
+        guard !ids.isEmpty else { return }
+        sheet = nil
+        show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), focus: ids, focusTitle: title)))
     }
 
     func startFirstRound() {
@@ -325,7 +350,23 @@ final class AppModel {
         p.apply(run, at: Date())
         levels[level] = p
         try? store?.setGame(kind: "level", id: String(level), value: p)
-        try? store?.context.save()
+        profile.noteSpeedRun(fell: run.fallen)
+        saveProfile()
+    }
+
+    /// Pay for a power-up. False when there aren't enough coins.
+    func spend(_ power: PowerUp) -> Bool {
+        guard profile.coins >= power.price else { return false }
+        profile.coins -= power.price
+        saveProfile()
+        return true
+    }
+
+    /// The summary's one-tap offer after two falls in a row. Asked once.
+    func answerRelaxedOffer(yes: Bool) {
+        profile.relaxedOfferAnswered = true
+        if yes { profile.timerMode = .relaxed }
+        saveProfile()
     }
 
     func saveProfile() {
@@ -460,7 +501,7 @@ final class AppModel {
     func settle(_ stats: RoundStats) -> RoundRewards {
         let carregat = !wasCarregat && clearedLevels.contains(deck.maxLevel) && deck.maxLevel >= 57
         let descarregat = !owned.contains("finish.trencadis") && clearedLevels.contains(deck.maxLevel)
-            && deck.cards.allSatisfy { c in items[c.id].map { $0.isMet && scheduler.retrievability($0, at: Date()) > 0.9 } ?? false }
+            && deck.main.allSatisfy { c in items[c.id].map { $0.isMet && scheduler.retrievability($0, at: Date()) > 0.9 } ?? false }
         let ctx = RewardContext(now: Date(), calendar: calendar, topStrengthCount: topStrengthCount,
                                 levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat,
                                 crosswordOpen: crosswordOpen, fadingCount: fadingCount)

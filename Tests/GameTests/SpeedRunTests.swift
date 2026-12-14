@@ -18,6 +18,16 @@ import Foundation
         #expect(r.record(correct: true) == nil)  // nothing after a fall
     }
 
+    @Test func rebobinaTakesTheWobbleBack() {
+        var r = SpeedRun()
+        for _ in 0..<3 { _ = r.record(correct: false) }
+        r.rewindMiss()
+        #expect(r.record(correct: false) == .wobble(count: 3))   // the fall waits one more miss
+        #expect(!r.fallen)
+        #expect(PowerUp.congela.price == 15 && PowerUp.rebobina.price == 30)
+        #expect(PowerUp.congela.perRun == 2 && PowerUp.rebobina.perRun == 1)
+    }
+
     @Test func threeMissesStillClears() {
         var r = SpeedRun()
         for _ in 0..<3 { _ = r.record(correct: false) }
@@ -58,5 +68,38 @@ import Foundation
         p.apply(steady, at: now)
         #expect(p.cleared && p.steadyClear && !p.perfect && !p.offerSteadyRetry)
         #expect(p.bestScore == 30 && p.clearedAt == now)
+    }
+
+    @Test func relaxedIsOfferedOnceAfterTwoFallsInARow() throws {
+        var p = Profile(createdAt: Date(timeIntervalSince1970: 0))
+        p.noteSpeedRun(fell: true)
+        #expect(!p.offerRelaxed)
+        p.noteSpeedRun(fell: false)
+        p.noteSpeedRun(fell: true)
+        #expect(!p.offerRelaxed)
+        p.noteSpeedRun(fell: true)
+        #expect(p.offerRelaxed)
+        p.relaxedOfferAnswered = true          // "Not now"
+        #expect(!p.offerRelaxed)
+        var q = Profile(createdAt: Date(timeIntervalSince1970: 0), fallsInARow: 2)
+        q.timerMode = .relaxed
+        #expect(q.timerScale == 1.5 && !q.relaxedMode && !q.offerRelaxed)
+        q.timerMode = .off
+        #expect(q.relaxedMode && q.timerMode == .off)
+        q.timerMode = .normal
+        #expect(q.timerScale == 1 && !q.relaxedMode)
+    }
+
+    @Test func oldProfilesStillLoad() throws {
+        let old = #"{"pace":"normal","timerScale":1.3,"relaxedMode":false,"soundOn":true,"hapticsOn":true,"coins":5,"equippedCosmetics":{},"createdAt":0}"#
+        let p = try JSONDecoder().decode(Profile.self, from: Data(old.utf8))
+        #expect(p.fallsInARow == 0 && !p.relaxedOfferAnswered && p.timerMode == .relaxed)
+    }
+
+    @Test func castellNarrowsFromFourteenToOne() {
+        #expect(CastellShape.rowCount(level: 1) == 14)
+        #expect(CastellShape.rowCount(level: 57) == 1)
+        #expect(CastellShape.rowCount(level: 29) == 8)
+        for l in 2...57 { #expect(CastellShape.rowCount(level: l) <= CastellShape.rowCount(level: l - 1)) }
     }
 }
