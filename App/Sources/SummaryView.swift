@@ -3,7 +3,8 @@ import Engine
 import Game
 
 /// The round summary: short full-screen story cards with progress segments.
-/// Tap the right side for next, the left for back, the cross to skip to the end.
+/// Tap the right side for next, the left for back (on the last card too), the cross to skip to the end.
+/// After chained levels it covers the whole session, not just the last round.
 struct SummaryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -94,7 +95,7 @@ struct SummaryView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
-            .gesture(stories[index] == .end ? nil : press)
+            .gesture(press)
             .accessibilityAction(named: Text("Next")) { go(to: index + 1) }
         }
         .padding(20)
@@ -107,6 +108,7 @@ struct SummaryView: View {
     }
 
     /// Tap the left third to go back, anywhere else to go on. Hold to pause.
+    /// The last card only goes back: its buttons say where to go on.
     private var press: some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged { _ in
@@ -119,7 +121,7 @@ struct SummaryView: View {
                 holding = false
                 guard held < 0.3 else { return }
                 guard abs(value.translation.width) < 30, abs(value.translation.height) < 30 else { return }
-                if value.location.x < 120 { go(to: index - 1) } else { go(to: index + 1) }
+                if value.location.x < 120 { go(to: index - 1) } else if stories[index] != .end { go(to: index + 1) }
             }
     }
 
@@ -146,7 +148,9 @@ struct SummaryView: View {
 
     private var scoreCard: some View {
         StoryCard {
-            if result.firstRound {
+            if result.roundsInSession > 1 {
+                sessionScore
+            } else if result.firstRound {
                 Big("Your first words")
                 Text("\(result.newWords.count) words in one round.").font(.title3)
             } else if let run = result.speedRun {
@@ -176,6 +180,39 @@ struct SummaryView: View {
             }
         }
         .accessibilityIdentifier("summary.score")
+    }
+
+    /// Levels chained in one session: what went on the tower, and the score for all of it.
+    @ViewBuilder private var sessionScore: some View {
+        if !result.clearedRuns.isEmpty {
+            Text(verbatim: "Carregat!")
+                .font(.system(size: 56, weight: .heavy, design: .serif))
+                .foregroundStyle(Paper.right)
+            Text(onTower).font(.title3).accessibilityIdentifier("summary.session")
+        } else {
+            Big(result.stoppedEarly ? "Stopped" : "Round done")
+        }
+        if result.answered > 0 {
+            Text("\(result.right) / \(result.answered)").font(.system(size: 40, weight: .bold).monospacedDigit())
+        }
+        if let run = result.speedRun, !run.cleared {
+            Text("Level \(result.level): \(run.score) / \(run.total)").font(.callout).foregroundStyle(Paper.softInk)
+        }
+        stats
+        if let last = result.clearedRuns.last {
+            ShareButton(subject: .score(title: "Carregat!", score: "\(last.score) / \(last.total)",
+                                        level: last.level, height: last.score))
+                .padding(.top, 8)
+        }
+    }
+
+    /// "Level 5 is on the tower." or "Levels 5 to 7 are on the tower."
+    private var onTower: String {
+        let levels = result.clearedRuns.map(\.level)
+        guard let first = levels.min(), let last = levels.max() else { return "" }
+        if first == last { return String(localized: "Level \(first) is on the tower.") }
+        if levels.count == 2 { return String(localized: "Levels \(first) and \(last) are on the tower.") }
+        return String(localized: "Levels \(first) to \(last) are on the tower.")
     }
 
     @ViewBuilder private var stats: some View {
@@ -258,6 +295,8 @@ struct SummaryView: View {
                 KraftParcel(cosmetic: got, peeled: 1).frame(width: 140, height: 140)
                 Text(verbatim: got.name).font(.title3.weight(.semibold))
                 if result.rewards?.dailyBonus?.id == got.id { Text("Today's gift").font(.callout).foregroundStyle(Paper.softInk) }
+                let more = (result.rewards?.unlocked.count ?? 0) + (result.rewards?.dailyBonus == nil ? 0 : 1) - 1
+                if more > 0 { Text("+\(more) more").font(.callout).foregroundStyle(Paper.softInk) }
             } else if let a = result.almost.first {
                 Text("Almost yours").font(.title2.weight(.bold))
                 KraftPeek(item: a).frame(width: 160, height: 160)
@@ -280,6 +319,9 @@ struct SummaryView: View {
     /// A short word of encouragement for the last card.
     private var cheer: (title: LocalizedStringKey, line: LocalizedStringKey) {
         if result.firstRound { return ("Well done", "You know \(result.newWords.count) Catalan words now.") }
+        if result.roundsInSession > 1, !result.clearedRuns.isEmpty, result.speedRun?.cleared != false {
+            return ("Well done", "\(onTower) Keep going.")
+        }
         if let run = result.speedRun {
             return run.cleared ? ("Well done", "Level \(result.level) is on the tower. Keep going.")
                                : ("Good try", "Every round makes your words stronger.")

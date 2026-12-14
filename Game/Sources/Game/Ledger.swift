@@ -61,6 +61,20 @@ public struct RoundRewards: Sendable, Equatable {
         punches.max { a, b in (a.stamp.map(rank) ?? 0, a.hole) < (b.stamp.map(rank) ?? 0, b.hole) }
     }
     private func rank(_ s: Stamp) -> Int { switch s { case .ink: 1; case .colour: 2; case .gold: 3 } }
+
+    /// Everything two rounds earned, for a summary of a whole session.
+    public func adding(_ other: RoundRewards) -> RoundRewards {
+        var r = self
+        r.roundCoins += other.roundCoins
+        r.goalCoins += other.goalCoins
+        r.bonusCoins += other.bonusCoins
+        r.punches += other.punches
+        r.unlocked += other.unlocked.filter { u in !r.unlocked.contains { $0.id == u.id } }
+        r.goalsDone += other.goalsDone.filter { !r.goalsDone.contains($0) }
+        r.dailyBonus = r.dailyBonus ?? other.dailyBonus
+        r.secretsFound += other.secretsFound.filter { !r.secretsFound.contains($0) }
+        return r
+    }
 }
 
 /// Settles a finished round into coins, punch cards, goals and unlocks. Pure, so it can be tested.

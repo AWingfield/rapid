@@ -180,6 +180,7 @@ final class AppModel {
     }
 
     func show(_ s: Screen) {
+        if case .home = s { sessionSoFar = [] }
         screen = s
         screenKey += 1
     }
@@ -383,7 +384,18 @@ final class AppModel {
         result.tomorrow = Memory.tomorrowForecast(items.values, at: Date())
         if !result.stoppedEarly || result.answered > 0 { settleRewards(&result) }
         reminders.played()
-        if result.speedRun?.cleared == true { show(.levelUp(result)) } else { show(.summary(result)) }
+        if result.speedRun?.cleared == true { show(.levelUp(result)) } else { showSummary(result) }
+    }
+
+    /// Levels cleared earlier in this session. Continue on the level-up screen chains levels,
+    /// and the summary at the end covers all of them, not just the last round.
+    @ObservationIgnored private var sessionSoFar: [RoundResult] = []
+
+    /// The summary for the whole session.
+    private func showSummary(_ result: RoundResult) {
+        let whole = result.session(after: sessionSoFar)
+        sessionSoFar = []
+        show(.summary(whole))
     }
 
     /// Keep the session's speed for the next round (a few steps easier), opened with a countdown.
@@ -393,7 +405,7 @@ final class AppModel {
 
     /// Level-up screen, cross: end the session with this round's summary.
     func levelUpClose(_ result: RoundResult) {
-        if case .levelUp = screen { show(.summary(result)) }
+        if case .levelUp = screen { showSummary(result) }
     }
 
     /// Level-up screen, Continue: straight into the next level, unless this was the top
@@ -403,9 +415,10 @@ final class AppModel {
         let bigUnlock = result.rewards?.unlocked.contains { $0.id == "trophy.carregat" || $0.id == "finish.trencadis" } ?? false
         if result.level < deck.maxLevel && !tower.isDown && !bigUnlock {
             carry(result)
+            sessionSoFar.append(result)
             play(level: result.level + 1)
         } else {
-            show(.summary(result))
+            showSummary(result)
         }
     }
 
@@ -560,10 +573,10 @@ struct RoundResult {
     let steady: Bool
     let rebuild: Bool
     let speedRun: SpeedRun?
-    let right: Int
-    let answered: Int
-    let bestRun: Int
-    let fastestMs: Int?
+    var right: Int
+    var answered: Int
+    var bestRun: Int
+    var fastestMs: Int?
     var newWords: [String]
     var missed: [Missed]
     let stoppedEarly: Bool
@@ -578,4 +591,37 @@ struct RoundResult {
     var lightning = 0
     var rewards: RoundRewards?
     var almost: [AlmostYours] = []
+    /// Rounds in the session this summary covers: more than one when levels were chained.
+    var roundsInSession = 1
+    /// Levels cleared in the session, oldest first, with their speed-run scores.
+    var clearedRuns: [(level: Int, score: Int, total: Int)] = []
+}
+
+extension RoundResult {
+    /// This round with the rounds before it in the same session folded in:
+    /// words, misses, coins, stamps and unlocks from every level played.
+    func session(after earlier: [RoundResult]) -> RoundResult {
+        let all = earlier + [self]
+        var r = self
+        r.roundsInSession = all.count
+        r.clearedRuns = all.compactMap { x in
+            guard let run = x.speedRun, run.cleared else { return nil }
+            return (level: x.level, score: run.score, total: run.total)
+        }
+        guard !earlier.isEmpty else { return r }
+        r.right = all.reduce(0) { $0 + $1.right }
+        r.answered = all.reduce(0) { $0 + $1.answered }
+        r.bestRun = all.map(\.bestRun).max() ?? bestRun
+        r.fastestMs = all.compactMap(\.fastestMs).min()
+        r.lightning = all.reduce(0) { $0 + $1.lightning }
+        var words = Set<String>()
+        r.newWords = all.flatMap(\.newWords).filter { words.insert($0).inserted }
+        var misses = Set<String>()
+        r.missed = all.flatMap(\.missed).filter { misses.insert($0.english + "|" + $0.catalan).inserted }
+        r.rewards = all.compactMap(\.rewards).reduce(nil) { (sum: RoundRewards?, x: RoundRewards) -> RoundRewards? in
+            sum.map { $0.adding(x) } ?? x
+        }
+        r.almost = all.last { !$0.almost.isEmpty }?.almost ?? []
+        return r
+    }
 }
