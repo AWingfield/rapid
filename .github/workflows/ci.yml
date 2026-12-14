@@ -97,8 +97,12 @@ jobs:
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath UITests.xcresult \
             -retry-tests-on-failure -test-iterations 2 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui-test.log | grep -E "error:|Test Case|Executed|Failing" || true
-          grep -q "\*\* TEST SUCCEEDED \*\*" ui-test.log
+          if ! grep -q "\*\* TEST SUCCEEDED \*\*" ui-test.log; then
+            echo "::error title=UI tests failed::$(grep -E 'error:|exceeded execution time|Failed to initialize' ui-test.log | head -5 | tr '\n' ' ')"
+            exit 1
+          fi
       - name: Export screenshots and audit notes
         if: always()
         run: |

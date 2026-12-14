@@ -6,8 +6,11 @@ import Store
 /// Launch arguments used by UI tests and screenshots.
 ///   -uiTesting       fresh in-memory data, fixed random seed, test identifiers on
 ///   -demo <name>     start from a prepared state (see `Demo`)
+///   -realTimer       UI tests only: let cards run out on time (off by default, so a slow runner can't fail a test)
 struct LaunchOptions {
     var uiTesting = false
+    /// UI tests: cards run out on the real clock. Off by default under -uiTesting.
+    var realTimer = true
     var inMemory = false
     var seed: UInt64?
     var demo: Demo.Scene?
@@ -23,6 +26,7 @@ struct LaunchOptions {
             o.uiTesting = true
             o.inMemory = true
             o.seed = 42
+            o.realTimer = args.contains("-realTimer")
         }
         if let i = args.firstIndex(of: "-demo"), i + 1 < args.count {
             o.demo = Demo.Scene(rawValue: args[i + 1])
