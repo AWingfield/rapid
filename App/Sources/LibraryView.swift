@@ -7,8 +7,8 @@ struct LibraryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
-    @State private var tab: Tab = .words
-    @State private var byLevel = false
+    private var tab: Tab { app.libraryTab }
+    private var byLevel: Bool { app.libraryByLevel }
 
     enum Tab: String, CaseIterable, Identifiable {
         case words, phrases, verbs
@@ -34,7 +34,7 @@ struct LibraryView: View {
         let title: String
         var subtitle: String? = nil
         let rows: [Row]
-        /// Every card the Practise button may use, met or not.
+        /// The group's cards. Practise uses only the ones already met.
         let practise: [String]
         var locked: Int? = nil
     }
@@ -96,7 +96,7 @@ struct LibraryView: View {
             List {
                 Section {
                     summary.listRowBackground(Paper.card)
-                    Picker("Show", selection: $tab) {
+                    Picker("Show", selection: Binding(get: { app.libraryTab }, set: { app.libraryTab = $0 })) {
                         ForEach(Tab.allCases) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
@@ -122,7 +122,7 @@ struct LibraryView: View {
                 }
                 if tab == .words {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button(byLevel ? "By topic" : "By level") { byLevel.toggle() }
+                        Button(byLevel ? "By topic" : "By level") { app.libraryByLevel.toggle() }
                             .accessibilityIdentifier("library.grouping")
                     }
                 }
@@ -141,7 +141,7 @@ struct LibraryView: View {
             }
             Spacer()
             if app.dueCount > 0 {
-                Button("Review \(app.dueCount)") { dismiss(); app.startReview() }
+                Button("Review \(app.dueCount)") { dismiss(); app.startReview(); app.backToLibrary = true }
                     .buttonStyle(.borderedProminent)
                     .tint(Paper.coral)
                     .accessibilityIdentifier("library.review")
@@ -161,14 +161,14 @@ struct LibraryView: View {
                     Text("Opens at level \(level)").font(.callout).foregroundStyle(Paper.softInk)
                         .listRowBackground(Paper.card.opacity(0.6))
                 } else if g.rows.isEmpty {
-                    Text("Nothing met yet. Practise to meet them.").font(.callout).foregroundStyle(Paper.softInk)
+                    Text("Nothing met yet. Play levels to meet them.").font(.callout).foregroundStyle(Paper.softInk)
                         .listRowBackground(Paper.card.opacity(0.6))
                 }
                 ForEach(g.rows) { row in
                     if cards { PhraseRow(row: row) } else { WordRow(row: row) }
                 }
             } header: {
-                GroupHeader(title: g.title, subtitle: g.subtitle, canPractise: !g.practise.isEmpty) {
+                GroupHeader(title: g.title, subtitle: g.subtitle, canPractise: !app.met(g.practise).isEmpty) {
                     dismiss()
                     app.practise(g.practise, title: g.title)
                 }

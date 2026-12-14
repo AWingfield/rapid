@@ -41,6 +41,11 @@ final class AppModel {
     /// Changes whenever the screen does, for animation.
     private(set) var screenKey = 0
     var sheet: Sheet?
+    /// The library's tab and grouping, kept so the library opens where the player left it.
+    var libraryTab: LibraryView.Tab = .words
+    var libraryByLevel = false
+    /// Set when a round starts from the library, so leaving it goes back to the library.
+    @ObservationIgnored var backToLibrary = false
 
     private(set) var deck = Deck([])
     // Set by rounds and by finished crossword words.
@@ -202,7 +207,10 @@ final class AppModel {
     }
 
     func show(_ s: Screen) {
-        if case .home = s { sessionSoFar = [] }
+        if case .home = s {
+            sessionSoFar = []
+            if backToLibrary { backToLibrary = false; sheet = .library }
+        }
         screen = s
         screenKey += 1
     }
@@ -268,10 +276,15 @@ final class AppModel {
         }
     }
 
-    /// Practise one group from the library: a topic, a situation or a verb. Cards not met yet are met first.
+    /// The cards in `ids` the player has already met. Practise never brings in new cards.
+    func met(_ ids: [String]) -> [String] { ids.filter { items[$0]?.isMet ?? false } }
+
+    /// Practise one group from the library: a topic, a situation or a verb. Only cards already met.
     func practise(_ ids: [String], title: String) {
+        let ids = met(ids)
         guard !ids.isEmpty else { return }
         sheet = nil
+        backToLibrary = true
         show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), focus: ids, focusTitle: title)))
     }
 
