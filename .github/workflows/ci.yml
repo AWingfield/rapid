@@ -4,6 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Quick screenshot run: one UI test only, e.g. only=testSpeedRunClear. Skips the Mac builds.
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "UI test to run on its own (blank = all)"
+        required: false
+        default: ""
 
 # A newer push to a PR cancels the older run, so Mac runners aren't tied up.
 concurrency:
@@ -24,6 +31,7 @@ jobs:
 
   macos:
     name: Build (macOS, SwiftData)
+    if: ${{ !inputs.only && !contains(join(github.event.pull_request.labels.*.name, ','), 'ui:') }}
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
@@ -91,11 +99,20 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
       - name: Run the UI tests
+        env:
+          # A PR label "ui:testName" (or the workflow_dispatch input) runs just that one UI test, for a quick screenshot.
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          ONLY_INPUT: ${{ inputs.only }}
         run: |
           set -o pipefail
+          PICK="$ONLY_INPUT"
+          if [ -z "$PICK" ]; then PICK=$(echo "$LABELS" | tr ',' '\n' | sed -n 's/^ui://p' | head -1); fi
+          ONLY=""
+          if [ -n "$PICK" ]; then ONLY="-only-testing:RapidUITests/RapidUITests/$PICK"; echo "Running only $PICK"; fi
           xcodebuild test -project Rapid.xcodeproj -scheme Rapid \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath UITests.xcresult \
+            $ONLY \
             -retry-tests-on-failure -test-iterations 2 \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 600 \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui-test.log | grep -E "error:|Test Case|Executed|Failing" || true
@@ -134,15 +151,15 @@ jobs:
           PY
           ls -la screenshots | head -150
       - name: Publish screenshots to the ci-screenshots branch
-        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: always() && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || github.event_name == 'workflow_dispatch')
         run: |
           cd screenshots
-          echo "${{ github.event.pull_request.head.sha }}" > COMMIT
+          echo "${{ github.event.pull_request.head.sha || github.sha }}" > COMMIT
           git init -q -b ci-screenshots
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Screenshots for ${{ github.event.pull_request.head.sha }}"
+          git commit -q -m "Screenshots for ${{ github.event.pull_request.head.sha || github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screenshots
       - name: Upload screenshots
         if: always()
