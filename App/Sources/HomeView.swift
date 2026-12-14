@@ -9,21 +9,20 @@ struct HomeView: View {
     @Environment(AppModel.self) private var app
     /// How far up the tower the scroll is, for the scenery behind and in front of it.
     @State private var climb = Climb(progress: 0, range: 1)
+    /// The pager's sideways offset from the tower page: the tower's scenery moves with it.
+    @State private var pageX: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
-        // 0 on the tower, +1 on the forn (left), -1 on the kiosk (right).
-        let page: CGFloat = app.homeSide == .forn ? 1 : app.homeSide == .mots ? -1 : 0
         ZStack {
-                // The shops' night sky sits behind; the tower's scenery slides aside and fades over it.
+                // The shops' night sky sits behind; the tower's scenery slides sideways with the finger,
+                // one piece with the tower, so a swipe moves the whole square and never cross-fades.
                 KioskBackdrop()
                 ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
-                    .offset(x: reduceMotion ? 0 : page * 90)
-                    .opacity(1 - abs(page))
-                    .animation(.easeInOut(duration: 0.35), value: app.homeSide)
+                    .offset(x: -pageX)
                 VStack(spacing: 0) {
                     header
                     counts
@@ -48,10 +47,18 @@ struct HomeView: View {
                     .scrollPosition(id: Binding(get: { Optional(app.homeSide) },
                                                 set: { if let s = $0, s != app.homeSide { app.homeSide = s } }))
                     .onAppear { pager.scrollTo(app.homeSide) }
+                    // How far the pager is from the tower page, in points (negative = towards the forn).
+                    .onScrollGeometryChange(for: CGFloat.self) { g in
+                        g.contentOffset.x - g.containerSize.width
+                    } action: { _, x in
+                        pageX = x
+                    }
                     .ignoresSafeArea(edges: .bottom)
                     }
                 }
         }
+        // A tick each time a swipe lands on another place.
+        .sensoryFeedback(.selection, trigger: app.homeSide) { _, _ in app.profile.hapticsOn }
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
         .sheet(item: $app.sheet) { sheet in
