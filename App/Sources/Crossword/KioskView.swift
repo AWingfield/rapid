@@ -69,7 +69,7 @@ struct KioskView: View {
         // The tower wins the words, the kiosk tests the spelling: the same tower mark as on the locks.
         HStack(spacing: 6) {
             TowerGlyph().frame(width: 15, height: 14)
-            Text("Spell the words you've won on the tower.")
+            Text("Understand the words you've won on the tower.")
         }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(ShareCard.cream)

@@ -31,7 +31,13 @@ final class RapidUITests: XCTestCase {
 
     /// Runs Apple's accessibility audit and keeps the findings as a text attachment.
     /// It records issues rather than failing, so reviewers can judge them.
+    /// Screens on the plaça hold hundreds of elements (three places, 57 tower rows). Auditing them can stall
+    /// for minutes on a slow CI simulator, so they are only audited when RAPID_AUDIT_PLACA is set.
+    static let placaAudits: Set<String> = ["home", "home-top", "home-new-player", "tower-down", "placa",
+                                           "large-home", "forn-locked", "forn", "kiosk"]
+
     func audit(_ name: String) {
+        if Self.placaAudits.contains(name), ProcessInfo.processInfo.environment["RAPID_AUDIT_PLACA"] == nil { return }
         var lines: [String] = []
         try? app.performAccessibilityAudit { issue in
             let who = issue.element.map { "\($0.elementType) '\($0.label)' id=\($0.identifier)" } ?? "-"
@@ -242,16 +248,16 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
         usleep(500_000)
         el("speedrun.start").tap()
-        playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
-        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05b-no-levelup") }
+        playUntilSummary(prefix: "05-levelup-run", shotsAt: [])
+        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05-no-levelup") }
         XCTAssertTrue(el("levelup.continue").exists, "A cleared run shows the level-up")
         usleep(1_200_000)
         el("levelup.continue").tap()
         XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
-        shot("05b-countdown")
+        shot("05-countdown")
         XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
         usleep(500_000)
-        shot("05b-next-level")
+        shot("05-next-level")
 
         // Stop partway through the next level: the summary still covers the level cleared before it.
         tapOption(correct: true)
@@ -272,12 +278,13 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
         el("home.play").tap()
         var rounds = 0
-        while rounds < 5 {
+        while rounds < 7 {
             playUntilSummary(prefix: "12-warmup-\(rounds)", maxTaps: 40, shotsAt: rounds == 0 ? [3] : [])
             XCTAssertTrue(el("gather.close").waitForExistence(timeout: 5), "A warm-up ends on the gather screen")
             usleep(900_000)
             if el("gather.somhi").exists { break }
-            if rounds == 0 { shot("12-gather"); audit("gather") }
+            shot(String(format: "12-gather-%02d", rounds))
+            if rounds == 0 { audit("gather") }
             el("gather.continue").tap()
             rounds += 1
         }
@@ -413,9 +420,110 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("kiosk.diari").waitForExistence(timeout: 5))
     }
 
+    /// The plaça: three places, shops shuttered before their level.
+    func testPlacaLocked() {
+        launch("newcomer")
+        XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 15))
+        shot("16-placa-newcomer")
+        el("home.side.forn").tap()
+        XCTAssertTrue(el("forn.shutter").waitForExistence(timeout: 5), "The forn is shuttered before level 4")
+        usleep(500_000)
+        shot("16-forn-locked")
+        audit("forn-locked")
+        el("forn.toTower").tap()
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 5), "The locked shop sends you to the tower")
+    }
+
+    /// Spell the word on screen by tapping its scraps in order. `wrongFirst` puts a decoy in the first slot.
+    func spell(wrongFirst: Bool = false) {
+        let answer = el("forn.answer")
+        XCTAssertTrue(answer.waitForExistence(timeout: 5))
+        let units = answer.label.components(separatedBy: "|")
+        var scraps: [(Int, String)] = []
+        for i in 0..<20 {
+            let s = el("forn.scrap.\(i)")
+            guard s.exists else { break }
+            scraps.append((i, s.label))
+        }
+        var used: Set<Int> = []
+        for (k, u) in units.enumerated() {
+            let pick = (wrongFirst && k == 0) ? scraps.first { !used.contains($0.0) && $0.1 != u }
+                                              : scraps.first { !used.contains($0.0) && $0.1 == u }
+            guard let (i, _) = pick else { XCTFail("No scrap for \(u)"); return }
+            used.insert(i)
+            el("forn.scrap.\(i)").tap()
+        }
+    }
+
+    /// Wait for the next word (or the summary) after a bake.
+    func nextWord(after old: String) {
+        for _ in 0..<30 {
+            if el("forndone.title").exists { return }
+            if el("forn.answer").exists, el("forn.answer").label != old { return }
+            usleep(200_000)
+        }
+    }
+
+    /// Fornada: the plaça with its new shops, the noticeboard, a batch with a wrong bake, Pista, and the summary.
+    func testFornada() {
+        launch("home")
+        XCTAssertTrue(el("home.nou.forn").waitForExistence(timeout: 15), "A newly opened forn gets a Nou tab")
+        usleep(500_000)
+        shot("16-placa-nou")
+        audit("placa")
+        el("home.tauler").tap()
+        XCTAssertTrue(el("goals.sheet").waitForExistence(timeout: 5), "The noticeboard opens today's goals")
+        usleep(500_000)
+        shot("16-tauler")
+        // Go on the forn goal closes the noticeboard and walks over to the forn.
+        el("goals.go.spell8").tap()
+        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8), "Go takes you to the forn")
+        usleep(600_000)
+        shot("16-forn")
+        audit("forn")
+        el("forn.bake").tap()
+        XCTAssertTrue(el("forn.answer").waitForExistence(timeout: 10), "A batch opens")
+        usleep(400_000)
+        shot("16-fornada-start")
+        audit("fornada")
+        // Word 1: a wrong letter first. It glows red and pops back out.
+        var old = el("forn.answer").label
+        spell(wrongFirst: true)
+        usleep(450_000)
+        shot("16-fornada-wrong")
+        usleep(900_000)
+        let units = old.components(separatedBy: "|")
+        for i in 0..<20 where el("forn.scrap.\(i)").exists && el("forn.scrap.\(i)").isHittable && el("forn.scrap.\(i)").label == units[0] {
+            el("forn.scrap.\(i)").tap(); break
+        }
+        nextWord(after: old)
+        // Word 2: with Pista.
+        old = el("forn.answer").label
+        el("forn.pista").tap()
+        usleep(300_000)
+        shot("16-fornada-pista")
+        spell()
+        nextWord(after: old)
+        // The rest clean, so the oven heats up.
+        for k in 0..<6 where !el("forndone.title").exists {
+            old = el("forn.answer").label
+            spell()
+            if k == 2 { usleep(600_000); shot("16-fornada-hot") }
+            nextWord(after: old)
+        }
+        XCTAssertTrue(el("forndone.title").waitForExistence(timeout: 8), "8 loaves end the batch")
+        usleep(900_000)
+        shot("16-fornada-done")
+        audit("fornada-done")
+        el("forndone.done").tap()
+        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 5), "Done goes back to the forn")
+        usleep(500_000)
+        shot("16-forn-after")
+    }
+
     /// Every share picture, rendered on the phone.
     func testSharePictures() {
-        for i in 0..<6 {
+        for i in 0..<7 {
             launch(nil, extra: ["-shareGallery", "\(i)"])
             XCTAssertTrue(el("share.gallery").waitForExistence(timeout: 15))
             sleep(1)

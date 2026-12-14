@@ -62,6 +62,11 @@ struct RootView: View {
                 CrosswordSummaryView(result: result)
             case .diari:
                 DiariView()
+            case .fornada(let model):
+                FornadaView(model: model)
+                    .id(ObjectIdentifier(model))
+            case .fornadaDone(let result):
+                FornadaSummaryView(result: result)
             }
             }
         }

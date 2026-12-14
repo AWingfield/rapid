@@ -9,27 +9,48 @@ struct HomeView: View {
     @Environment(AppModel.self) private var app
     /// How far up the tower the scroll is, for the scenery behind and in front of it.
     @State private var climb = Climb(progress: 0, range: 1)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
+        // 0 on the tower, +1 on the forn (left), -1 on the kiosk (right).
+        let page: CGFloat = app.homeSide == .forn ? 1 : app.homeSide == .mots ? -1 : 0
         ZStack {
-            ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
-            KioskBackdrop()
-                .opacity(app.homeSide == .mots ? 1 : 0)
-                .animation(.easeInOut(duration: 0.3), value: app.homeSide)
-            VStack(spacing: 0) {
-                header
-                counts
-                SideSwitch(side: $app.homeSide)
-                TabView(selection: $app.homeSide) {
-                    torre.tag(HomeSide.torre)
-                    KioskView().tag(HomeSide.mots)
+                // The shops' night sky sits behind; the tower's scenery slides aside and fades over it.
+                KioskBackdrop()
+                ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
+                    .offset(x: reduceMotion ? 0 : page * 90)
+                    .opacity(1 - abs(page))
+                    .animation(.easeInOut(duration: 0.35), value: app.homeSide)
+                VStack(spacing: 0) {
+                    header
+                    counts
+                    PlaceSwitch(side: $app.homeSide)
+                    // A paging scroll view: the shops slide by under the finger.
+                    ScrollViewReader { pager in
+                    ScrollView(.horizontal) {
+                        // Lazy, and only the place on screen is in the accessibility tree:
+                        // VoiceOver and the UI tests' audits see one place at a time.
+                        LazyHStack(spacing: 0) {
+                            FornView().containerRelativeFrame(.horizontal).id(HomeSide.forn)
+                                .accessibilityHidden(app.homeSide != .forn)
+                            torre.containerRelativeFrame(.horizontal).id(HomeSide.torre)
+                                .accessibilityHidden(app.homeSide != .torre)
+                            KioskView().containerRelativeFrame(.horizontal).id(HomeSide.mots)
+                                .accessibilityHidden(app.homeSide != .mots)
+                        }
+                        .scrollTargetLayout()
+                    }
+                    .scrollTargetBehavior(.paging)
+                    .scrollIndicators(.hidden)
+                    .scrollPosition(id: Binding(get: { Optional(app.homeSide) },
+                                                set: { if let s = $0, s != app.homeSide { app.homeSide = s } }))
+                    .onAppear { pager.scrollTo(app.homeSide) }
+                    .ignoresSafeArea(edges: .bottom)
+                    }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
-                .ignoresSafeArea(edges: .bottom)
-            }
         }
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
@@ -38,6 +59,7 @@ struct HomeView: View {
             case .library: LibraryView()
             case .settings: SettingsView()
             case .trophies: TrophyRoomView()
+            case .goals: GoalsSheet().presentationDetents([.medium])
             }
         }
     }
@@ -61,6 +83,8 @@ struct HomeView: View {
                     proxy.scrollTo(app.tower.fallenFrom ?? app.currentLevel, anchor: .center)
                 }
             }
+            .overlay(alignment: .topLeading) { if app.isNew(.forn) { NouTab(side: .forn).padding(.top, 6) } }
+            .overlay(alignment: .topTrailing) { if app.isNew(.mots) { NouTab(side: .mots).padding(.top, 6) } }
             footer
         }
     }
@@ -110,16 +134,14 @@ struct HomeView: View {
     /// Coins, words and levels: cream paper chips.
     private var counts: some View {
         HStack(spacing: 8) {
-            Chip {
-                Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
-                                             startPoint: .top, endPoint: .bottom))
-                    .overlay(Circle().stroke(.white, lineWidth: 1.5)).frame(width: 16, height: 16)
-                Text(verbatim: app.profile.coins.formatted())
+            // Drop the levels chip before any chip wraps onto two lines.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { coinChip; wordChip; levelChip }
+                HStack(spacing: 8) { coinChip; wordChip }
+                HStack(spacing: 8) { coinChip }
             }
-            .accessibilityLabel(Text("\(app.profile.coins) coins"))
-            Chip { Text("^[\(app.metCount) word](inflect: true)") }
-            Chip { Text("^[\(app.clearedLevels.count) level](inflect: true)") }
             Spacer(minLength: 0)
+            Tauler()
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.horizontal, 20)
@@ -128,9 +150,20 @@ struct HomeView: View {
         .accessibilityIdentifier("home.counts")
     }
 
+    private var coinChip: some View {
+        Chip {
+            Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                         startPoint: .top, endPoint: .bottom))
+                .overlay(Circle().stroke(.white, lineWidth: 1.5)).frame(width: 16, height: 16)
+            Text(verbatim: app.profile.coins.formatted())
+        }
+        .accessibilityLabel(Text("\(app.profile.coins) coins"))
+    }
+    private var wordChip: some View { Chip { Text("^[\(app.metCount) word](inflect: true)") } }
+    private var levelChip: some View { Chip { Text("^[\(app.clearedLevels.count) level](inflect: true)") } }
+
     private var footer: some View {
         VStack(spacing: 10) {
-            TodayCard()
             if app.askAboutReminders {
                 ReminderAsk()
             } else if let message = app.towerMessage {
@@ -181,15 +214,16 @@ struct HomeView: View {
     }
 }
 
-/// Torre or Mots: a paper switch under the coins. A sideways swipe does the same.
-private struct SideSwitch: View {
+/// Forn, Torre, Mots: the three places on the plaça, with a dot for the one you're on.
+/// A sideways swipe does the same. Locked shops show a padlock; a newly opened one a small light.
+private struct PlaceSwitch: View {
     @Binding var side: HomeSide
+    @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 4) {
-            button(.torre, "Torre")
-            button(.mots, "Mots")
+            ForEach(HomeSide.allCases, id: \.self) { s in button(s) }
         }
         .padding(4)
         .background(RoundedRectangle(cornerRadius: 14).fill(.black.opacity(0.25)))
@@ -200,20 +234,163 @@ private struct SideSwitch: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func button(_ s: HomeSide, _ title: LocalizedStringKey) -> some View {
+    private func name(_ s: HomeSide) -> String {
+        switch s { case .forn: "Forn"; case .torre: "Torre"; case .mots: "Mots" }
+    }
+
+    private func button(_ s: HomeSide) -> some View {
         Button {
             if reduceMotion { side = s } else { withAnimation(.easeInOut(duration: 0.3)) { side = s } }
         } label: {
-            Text(title)
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 40)
-                .foregroundStyle(side == s ? Paper.ink : ShareCard.cream)
-                .background(RoundedRectangle(cornerRadius: 10).fill(side == s ? ShareCard.cream : .clear)
-                    .shadow(color: .black.opacity(side == s ? 0.25 : 0), radius: 0, x: 0, y: 2))
+            HStack(spacing: 4) {
+                Text(verbatim: name(s))
+                if !app.isOpen(s) { Image(systemName: "lock.fill").font(.caption2.weight(.bold)) }
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .foregroundStyle(side == s ? Paper.ink : ShareCard.cream)
+            .background(RoundedRectangle(cornerRadius: 10).fill(side == s ? ShareCard.cream : .clear)
+                .shadow(color: .black.opacity(side == s ? 0.25 : 0), radius: 0, x: 0, y: 2))
+            .overlay(alignment: .topTrailing) {
+                if app.isNew(s) {
+                    Circle().fill(Paper.gold).frame(width: 8, height: 8)
+                        .shadow(color: Paper.gold, radius: 4)
+                        .padding(6)
+                }
+            }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: name(s)))
+        .accessibilityValue(Text(app.isNew(s) ? "New" : app.isOpen(s) ? "" : "Locked"))
         .accessibilityAddTraits(side == s ? .isSelected : [])
         .accessibilityIdentifier("home.side.\(s.rawValue)")
+    }
+}
+
+/// A paper tab at the screen's edge when a shop has just opened: "Nou", bobbing towards it.
+private struct NouTab: View {
+    let side: HomeSide
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var bob = false
+
+    var body: some View {
+        let left = side == .forn
+        Button { withAnimation(.easeInOut(duration: 0.3)) { app.homeSide = side } } label: {
+            HStack(spacing: 3) {
+                if left { Image(systemName: "chevron.left") }
+                Text(verbatim: "Nou")
+                if !left { Image(systemName: "chevron.right") }
+            }
+            .font(.subheadline.weight(.heavy))
+            .foregroundStyle(Paper.ink)
+            .padding(.horizontal, 10).padding(.vertical, 9)
+            .background(UnevenRoundedRectangle(topLeadingRadius: left ? 0 : 9, bottomLeadingRadius: left ? 0 : 9,
+                                               bottomTrailingRadius: left ? 9 : 0, topTrailingRadius: left ? 9 : 0)
+                .fill(Paper.card)
+                .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3))
+            .offset(x: bob && !reduceMotion ? (left ? 6 : -6) : 0)
+        }
+        .buttonStyle(.plain)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.6).repeatCount(5, autoreverses: true)) { bob = true }
+        }
+        .accessibilityLabel(Text(left ? "New: the forn is open" : "New: the kiosk is open"))
+        .accessibilityIdentifier("home.nou.\(side.rawValue)")
+    }
+}
+
+/// Today's three goals as notes pinned to a small wooden noticeboard by the coins. Tap for the list.
+private struct Tauler: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let goals = app.todaysGoals
+        Button { app.sheet = .goals } label: {
+            HStack(spacing: 3) {
+                ForEach(goals, id: \.goalId) { g in
+                    ZStack(alignment: .top) {
+                        RoundedRectangle(cornerRadius: 1.5).fill(g.done ? Paper.card : Color(red: 0.94, green: 0.89, blue: 0.82))
+                            .frame(width: 17, height: 21)
+                            .overlay {
+                                if g.done { Image(systemName: "checkmark").font(.system(size: 10, weight: .heavy)).foregroundStyle(Paper.right) }
+                            }
+                        Circle().fill(Paper.coral).frame(width: 5, height: 5).offset(y: -2)
+                    }
+                }
+            }
+            .padding(.horizontal, 6).padding(.top, 6).padding(.bottom, 4)
+            .background(RoundedRectangle(cornerRadius: 4).fill(Bakery.wood))
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(.white.opacity(0.8), lineWidth: 1.5))
+            .compositingGroup()
+            .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
+            .rotationEffect(.degrees(2))
+            .frame(minWidth: 44, minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .animation(.spring(duration: 0.4), value: goals.filter(\.done).count)
+        .accessibilityLabel(Text("Today's goals"))
+        .accessibilityValue(Text("\(goals.filter(\.done).count) of \(goals.count) done"))
+        .accessibilityIdentifier("home.tauler")
+    }
+}
+
+/// The noticeboard opened: today's three goals, each with a Go button to the right place.
+struct GoalsSheet: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let goals = app.todaysGoals
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Today").font(.system(.title2, design: .serif).weight(.heavy))
+                Spacer()
+                Text("20 coins each").font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+            }
+            ForEach(goals, id: \.goalId) { g in
+                HStack(spacing: 12) {
+                    Image(systemName: g.done ? "checkmark.circle.fill" : "circle")
+                        .font(.title3).foregroundStyle(g.done ? Paper.right : Paper.softInk)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: g.kind?.title ?? g.goalId).font(.headline)
+                        Text(g.done ? "Done" : "\(min(g.progress, g.target)) of \(g.target)")
+                            .font(.subheadline.monospacedDigit()).foregroundStyle(Paper.softInk)
+                    }
+                    Spacer()
+                    if !g.done {
+                        Button("Go") {
+                            let place = Self.place(g.kind)
+                            dismiss()
+                            withAnimation { app.homeSide = place }
+                        }
+                        .font(.headline)
+                        .buttonStyle(.borderedProminent)
+                        .tint(Paper.coral)
+                        .accessibilityIdentifier("goals.go.\(g.goalId)")
+                    }
+                }
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
+                .accessibilityElement(children: .contain)
+            }
+            Text("New goals every day. Nothing counts days in a row.")
+                .font(.footnote).foregroundStyle(Paper.softInk)
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(Paper.ink)
+        .padding(20)
+        .background(Paper.background.ignoresSafeArea())
+        .accessibilityIdentifier("goals.sheet")
+    }
+
+    static func place(_ k: GoalKind?) -> HomeSide {
+        switch k {
+        case .spell8?: .forn
+        case .crossword10?: .mots
+        default: .torre
+        }
     }
 }
 
@@ -222,6 +399,8 @@ private struct Chip<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View {
         HStack(spacing: 6) { content }
+            .lineLimit(1)
+            .fixedSize()
             .font(.subheadline.weight(.bold).monospacedDigit())
             .foregroundStyle(Paper.ink)
             .padding(.horizontal, 12).padding(.vertical, 6)
@@ -234,41 +413,6 @@ private struct Chip<Content: View>: View {
                     .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
             )
             .accessibilityElement(children: .combine)
-    }
-}
-
-/// Today's three goals as small paper tags. They reset each day; nothing counts days in a row.
-private struct TodayCard: View {
-    @Environment(AppModel.self) private var app
-    var body: some View {
-        let goals = app.todaysGoals
-        if !goals.isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text("Today").font(.subheadline.weight(.bold))
-                    Spacer()
-                    Text("\(goals.filter(\.done).count) of \(goals.count) · 20 coins each")
-                        .font(.caption.monospacedDigit()).foregroundStyle(Paper.softInk)
-                }
-                HStack(spacing: 6) {
-                    ForEach(goals, id: \.goalId) { g in
-                        HStack(spacing: 4) {
-                            Image(systemName: g.done ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(g.done ? Paper.right : Paper.softInk)
-                            Text(verbatim: g.kind?.title ?? g.goalId).lineLimit(2).minimumScaleFactor(0.8)
-                        }
-                        .font(.caption.weight(.medium))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(8)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(g.done ? Paper.right.opacity(0.12) : Paper.ink.opacity(0.06)))
-                        .accessibilityElement(children: .combine)
-                        .accessibilityValue(Text(g.done ? "Done" : "\(min(g.progress, g.target)) of \(g.target)"))
-                    }
-                }
-            }
-            .foregroundStyle(Paper.ink)
-            .accessibilityIdentifier("home.today")
-        }
     }
 }
 

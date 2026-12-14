@@ -61,7 +61,7 @@ public struct LuckyCards: Sendable, Equatable {
 // MARK: - Punch cards
 
 public enum Track: String, CaseIterable, Codable, Sendable {
-    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, crosswords, dailies, secret
+    case sessions, daysPlayed, topStrength, perfectRuns, fastAnswers, levelsCleared, correctAnswers, festivals, rescued, crosswords, dailies, jocs, secret
 
     public var name: String {
         switch self {
@@ -76,6 +76,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .rescued: "Words rescued"
         case .crosswords: "Crosswords solved"
         case .dailies: "Daily crosswords"
+        case .jocs: "Batches baked"
         case .secret: "Secret card"
         }
     }
@@ -94,6 +95,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .rescued: [10, 25, 50, 100, 200, 300, 400, 500, 750, 1000]
         case .crosswords: [1, 3, 5, 10, 25, 50, 100, 150, 200, 250]
         case .dailies: [1, 3, 7, 14, 30, 60, 100, 150, 250, 365]
+        case .jocs: [1, 3, 5, 10, 25, 50, 100, 200, 350, 500]
         case .secret: Array(1...10)
         }
     }
@@ -388,12 +390,15 @@ public enum GoalKind: String, CaseIterable, Codable, Sendable {
     case inARow15, newWords10, revive5, rounds3, correct50, fast10, review20, clearLevel
     /// Only offered once the crossword is open.
     case crossword10
+    /// Only offered once the forn is open.
+    case spell8
 
     public var target: Int {
         switch self {
         case .inARow15: 15; case .newWords10: 10; case .revive5: 5; case .rounds3: 3
         case .correct50: 50; case .fast10: 10; case .review20: 20; case .clearLevel: 1
         case .crossword10: 10
+        case .spell8: 8
         }
     }
 
@@ -408,6 +413,7 @@ public enum GoalKind: String, CaseIterable, Codable, Sendable {
         case .review20: "Review 20 words"
         case .clearLevel: "Clear a speed run"
         case .crossword10: "Solve 10 words in a crossword"
+        case .spell8: "Spell 8 words in the forn"
         }
     }
 
@@ -425,8 +431,13 @@ public enum DailyGoals {
     /// Three goals for a local day, picked by the date, not at random: the same day always gives the same three.
     /// The crossword goal joins the pool only once the crossword is open.
     /// "Bring back 5 fading words" only comes up when at least 5 words are fading.
-    public static func goals(for day: String, crosswordOpen: Bool = false, fadingCount: Int = .max) -> [DailyGoal] {
-        let all = GoalKind.allCases.filter { (crosswordOpen || $0 != .crossword10) && (fadingCount >= GoalKind.revive5.target || $0 != .revive5) }
+    /// Once a shop is open, one of the three is always a shop goal.
+    public static func goals(for day: String, crosswordOpen: Bool = false, fornOpen: Bool = false,
+                             fadingCount: Int = .max) -> [DailyGoal] {
+        let all = GoalKind.allCases.filter {
+            (crosswordOpen || $0 != .crossword10) && (fornOpen || $0 != .spell8)
+                && (fadingCount >= GoalKind.revive5.target || $0 != .revive5)
+        }
         var h: UInt64 = 1469598103934665603
         for b in day.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
         var r = SeededRandom(seed: h)
@@ -434,6 +445,10 @@ public enum DailyGoals {
         var picked: [GoalKind] = []
         while picked.count < 3 && !pool.isEmpty {
             picked.append(pool.remove(at: Int(r.next() % UInt64(pool.count))))
+        }
+        let shop = all.filter { $0 == .crossword10 || $0 == .spell8 }
+        if !shop.isEmpty, !picked.contains(where: shop.contains), picked.count == 3 {
+            picked[2] = shop[Int(r.next() % UInt64(shop.count))]
         }
         return picked.map { DailyGoal(date: day, goalId: $0.rawValue, target: $0.target) }
     }
@@ -477,6 +492,12 @@ public struct RoundStats: Sendable, Equatable {
     public var crosswordWords = 0
     /// Coins a finished crossword pays.
     public var crosswordCoins = 0
+    /// A finished Fornada batch.
+    public var fornadaFinished = false
+    /// Words spelled in the forn, for the daily goal.
+    public var fornadaWords = 0
+    /// Coins a batch pays.
+    public var fornadaCoins = 0
     public init() {}
 }
 
@@ -497,6 +518,7 @@ public extension DailyGoal {
         case .review20: progress += s.reviewed
         case .clearLevel: progress += s.clearedLevel == nil ? 0 : 1
         case .crossword10: progress += s.crosswordWords
+        case .spell8: progress += s.fornadaWords
         }
         return done
     }

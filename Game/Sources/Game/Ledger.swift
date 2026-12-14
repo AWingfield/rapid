@@ -31,6 +31,8 @@ public struct RewardContext: Sendable {
     public var crosswordOpen: Bool
     /// Words below the cracked line right now: the fading-words goal needs enough of them.
     public var fadingCount: Int
+    /// The forn is open, so its daily goal can come up.
+    public var fornOpen: Bool = false
 
     public init(now: Date, calendar: Calendar, topStrengthCount: Int, levelsClearedCount: Int,
                 carregat: Bool = false, descarregat: Bool = false, crosswordOpen: Bool = false, fadingCount: Int = .max) {
@@ -125,6 +127,7 @@ public enum Ledger {
         ]
         if s.crosswordFinished { counts[.crosswords] = (milestones[.crosswords]?.count ?? 0) + 1 }
         if s.dailyFinished { counts[.dailies] = (milestones[.dailies]?.count ?? 0) + 1 }
+        if s.fornadaFinished { counts[.jocs] = (milestones[.jocs]?.count ?? 0) + 1 }
         for (t, n) in counts {
             var m = milestones[t] ?? Milestone(track: t.rawValue)
             r.punches += m.update(count: n)
@@ -150,7 +153,7 @@ public enum Ledger {
 
         // Daily goals.
         if !goals.contains(where: { $0.date == day }) {
-            goals = DailyGoals.goals(for: day, crosswordOpen: c.crosswordOpen, fadingCount: c.fadingCount)
+            goals = DailyGoals.goals(for: day, crosswordOpen: c.crosswordOpen, fornOpen: c.fornOpen, fadingCount: c.fadingCount)
         }
         goals.removeAll { $0.date != day }
         // A fading-words goal that was out of reach before this round is shown as its swap, so count that.
@@ -162,7 +165,7 @@ public enum Ledger {
         }
         goals = DailyGoals.fit(goals, fadingCount: c.fadingCount, crosswordOpen: c.crosswordOpen)
 
-        r.roundCoins = s.points / Combo.pointsPerCoin + s.crosswordCoins
+        r.roundCoins = s.points / Combo.pointsPerCoin + s.crosswordCoins + s.fornadaCoins
         return r
     }
 }
