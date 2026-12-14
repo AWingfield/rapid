@@ -604,8 +604,17 @@ private struct Block: View {
                         .allowsHitTesting(false)
                 }
                 .overlay(alignment: .trailing) {
-                    badge(look)
-                        .alignmentGuide(.trailing) { d in d[.leading] - 6 }
+                    // Small marks sit just past the row's end.
+                    if look != .next {
+                        badge(look)
+                            .alignmentGuide(.trailing) { d in d[.leading] - 6 }
+                    }
+                }
+                .overlay(alignment: .top) {
+                    // The "Level N" pill sits centred on the next row, so a wide row never pushes it off screen.
+                    if look == .next {
+                        badge(look).offset(y: -4)
+                    }
                 }
                 .rotationEffect(.degrees(tilt(look)), anchor: .bottom)
         }
