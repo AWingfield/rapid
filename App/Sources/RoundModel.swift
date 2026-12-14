@@ -22,6 +22,8 @@ final class RoundModel {
     let firstRound: Bool
     let steady: Bool
     let rebuild: Bool
+    /// A practice round from the library: its group's name.
+    let focusTitle: String?
 
     private(set) var card: PlannedCard?
     private(set) var phase: Phase = .asking
@@ -86,17 +88,17 @@ final class RoundModel {
     }
 
     init(app: AppModel, kind: RoundKind, level: Int, onlyLevel: Int? = nil, firstRound: Bool = false,
-         steady: Bool = false, rebuild: Bool = false) {
+         steady: Bool = false, rebuild: Bool = false, focus: [String]? = nil, focusTitle: String? = nil) {
         self.app = app
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel
-        self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild
-        session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound)
+        self.firstRound = firstRound; self.steady = steady; self.rebuild = rebuild; self.focusTitle = focusTitle
+        session = app.makeSession(kind, level: level, onlyLevel: onlyLevel, firstRound: firstRound, focus: focus)
         newToMeet = kind == .warmUp ? app.unseenCount(level: level) : 0
         levelTotal = app.gathered(level: level).total
         switch kind {
         case .warmUp: plannedCards = firstRound ? nil : Tuning.standard.warmUpMaxCards
         case .review, .blitz:
-            let pool = onlyLevel.map { app.deck.cards(level: $0).count } ?? app.dueCount
+            let pool = focus?.count ?? onlyLevel.map { app.deck.cards(level: $0).count } ?? app.dueCount
             plannedCards = max(1, min(Tuning.standard.reviewRoundSize, pool))
         case .speedRun: plannedCards = nil
         }
@@ -323,6 +325,7 @@ final class RoundModel {
         case .warmUp: return String(localized: "Level \(level) · Warm-up")
         case .speedRun: return String(localized: "Level \(level) · Speed run")
         case .review, .blitz:
+            if let focusTitle { return focusTitle }
             if rebuild, let only = onlyLevel { return String(localized: "Rebuild level \(only)") }
             if let only = onlyLevel { return String(localized: "Level \(only) · Review") }
             return String(localized: "Review")

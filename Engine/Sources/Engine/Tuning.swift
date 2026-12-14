@@ -59,6 +59,8 @@ public struct Tuning: Sendable, Equatable {
     public var warmUpMaxCards: Int = 18
     /// New words a warm-up meets, so each gets its first sight, a follow-up and a last check.
     public var warmUpNewCards: Int = 6
+    /// Situation pack cards and verb forms that join a warm-up on top of its own new words.
+    public var warmUpExtraNew: Int = 2
     public var leechMisses: Int = 6
     public var firstRoundNewCards: Int = 8       // round one teaches 6 to 8 words
     public var firstRoundOpening: Int = 4        // glowing new cards back to back at the very start

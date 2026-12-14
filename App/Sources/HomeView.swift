@@ -397,6 +397,23 @@ struct GoalsSheet: View {
                 .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
                 .accessibilityElement(children: .contain)
             }
+            if let pack = app.newSituation {
+                // A pack that has opened and still has phrases to meet is pinned here.
+                HStack(spacing: 12) {
+                    Text(verbatim: "Nou").font(.caption.weight(.heavy)).foregroundStyle(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(Capsule().fill(Paper.coral))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: pack.name).font(.headline)
+                        Text("Its phrases join your warm-ups.").font(.subheadline).foregroundStyle(Paper.softInk)
+                    }
+                    Spacer()
+                }
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("goals.nou")
+            }
             Text("New goals every day. Nothing counts days in a row.")
                 .font(.footnote).foregroundStyle(Paper.softInk)
             Spacer(minLength: 0)

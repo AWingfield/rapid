@@ -2926,6 +2926,546 @@
       "alternates" : [
 
       ],
+      "catalan" : "Un tallat, si us plau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un cafè amb llet",
+        "Una canya, si us plau",
+        "Un got d'aigua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A cortado, please",
+      "hidden" : false,
+      "hint" : "oon tuh-LYAT see oos PLOW",
+      "hook" : "Tallat means 'cut': coffee cut with a little milk.",
+      "id" : "S05-01",
+      "level" : 5,
+      "note" : "A small strong coffee with a dash of milk.",
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Un cafè"
+      ],
+      "catalan" : "Un cafè sol",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un cafè amb llet",
+        "Un tallat, si us plau",
+        "Un got d'aigua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "An espresso",
+      "hidden" : false,
+      "hint" : "oon kuh-FEH SOL",
+      "hook" : "Sol means 'alone': coffee on its own.",
+      "id" : "S05-02",
+      "level" : 5,
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Per emportar",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Per prendre aquí",
+        "Fins aviat",
+        "De res"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "To take away",
+      "hidden" : false,
+      "hint" : "puhr uhm-poor-TA",
+      "id" : "S05-03",
+      "level" : 5,
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Per prendre aquí",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Per emportar",
+        "Fins demà",
+        "Molt bé"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "To have here",
+      "hidden" : false,
+      "hint" : "puhr PREN-druh uh-KEE",
+      "id" : "S05-04",
+      "level" : 5,
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Un got d'aigua",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un cafè sol",
+        "Un tallat, si us plau",
+        "Un cafè amb llet"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A glass of water",
+      "hidden" : false,
+      "hint" : "oon GOT DIGH-gwuh",
+      "id" : "S05-05",
+      "level" : 5,
+      "note" : "Un got is a drinking glass.",
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Què vol prendre?"
+      ],
+      "catalan" : "Què li poso?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què tal?",
+        "Quant costa?",
+        "Un cafè sol"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What can I get you?",
+      "hidden" : false,
+      "hint" : "KEH lee PAW-zoo",
+      "id" : "S05-06",
+      "level" : 5,
+      "note" : "Staff to customer, vostè form (li).",
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Una canya, si us plau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un got d'aigua",
+        "Un tallat, si us plau",
+        "El compte, si us plau"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A small beer, please",
+      "hidden" : false,
+      "hint" : "OO-nuh KA-nyuh see oos PLOW",
+      "id" : "S05-07",
+      "level" : 5,
+      "note" : "Una canya is a small draught beer.",
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què li dec?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què tal?",
+        "Com et dius?",
+        "On és...?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "What do I owe you?",
+      "hidden" : false,
+      "hint" : "KEH lee DEK",
+      "id" : "S05-08",
+      "level" : 5,
+      "note" : "Li is the polite vostè form.",
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Sense sucre, si us plau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un cafè amb llet",
+        "El compte, si us plau",
+        "Una canya, si us plau"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "No sugar, please",
+      "hidden" : false,
+      "hint" : "SEN-suh SOO-kruh see oos PLOW",
+      "id" : "S05-09",
+      "level" : 5,
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Una aigua sense gas",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Un cafè amb llet",
+        "Un cafè sol",
+        "Amb gel, si us plau"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "A still water",
+      "hidden" : false,
+      "hint" : "OO-nuh EYE-gwuh SEN-suh GAS",
+      "id" : "S05-10",
+      "level" : 5,
+      "note" : "Sparkling is amb gas.",
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Tenen llet de civada?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què tal?",
+        "Quant costa?",
+        "On és el lavabo?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have oat milk?",
+      "hidden" : false,
+      "hint" : "TEH-nuhn LYET duh see-BA-duh",
+      "id" : "S05-11",
+      "level" : 5,
+      "note" : "Tenen is the polite form, asking the café.",
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Amb gel, si us plau",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Si us plau",
+        "El compte, si us plau",
+        "Un tallat, si us plau"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "With ice, please",
+      "hidden" : false,
+      "hint" : "uhm ZHEL see-oos-PLOW",
+      "id" : "S05-12",
+      "level" : 5,
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la tassa",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la llet",
+        "la sopa",
+        "la sal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "cup",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh TA-suh",
+      "id" : "S05-13",
+      "level" : 5,
+      "note" : "For hot drinks; a glass is el got.",
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el got",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el suc",
+        "el te",
+        "el pa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "glass (for drinking)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl GOT",
+      "id" : "S05-14",
+      "level" : 5,
+      "note" : "Un got d'aigua = a glass of water.",
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'entrepà",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'esmorzar",
+        "l'ou",
+        "l'aigua"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "sandwich",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luhn-truh-PA",
+      "hook" : "Entre (between) + pa (bread): something between bread.",
+      "id" : "S05-15",
+      "level" : 5,
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el gel",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el sucre",
+        "el formatge",
+        "el vi"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "ice",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl ZHEL",
+      "id" : "S05-16",
+      "level" : 5,
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el tovalló",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el got",
+        "el sucre",
+        "el sopar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "napkin",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl too-buh-LYOH",
+      "id" : "S05-17",
+      "level" : 5,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cullereta",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la tassa",
+        "la sal",
+        "la sopa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "teaspoon",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh koo-lyuh-REH-tuh",
+      "id" : "S05-18",
+      "level" : 5,
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la terrassa",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la fruita",
+        "la xocolata",
+        "la cervesa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "terrace (outdoor tables)",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh tuh-RA-suh",
+      "id" : "S05-19",
+      "level" : 5,
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el descafeïnat",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el got",
+        "el suc",
+        "el formatge"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "decaf",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl dus-kuh-fuh-ee-NAT",
+      "id" : "S05-20",
+      "level" : 5,
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "cafe",
+      "theme" : "situation-cafe",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
       "catalan" : "i",
       "deckDifficulty" : 2,
       "distractors" : [
@@ -3264,7 +3804,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|4"
     },
     {
       "alternates" : [
@@ -3380,7 +3921,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|6"
     },
     {
       "alternates" : [
@@ -3409,7 +3951,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|1"
     },
     {
       "alternates" : [
@@ -3438,7 +3981,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|2"
     },
     {
       "alternates" : [
@@ -3465,7 +4009,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|3"
     },
     {
       "alternates" : [
@@ -3494,7 +4039,8 @@
       "pos" : "verb",
       "theme" : "verbs-ser",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|present|5"
     },
     {
       "alternates" : [
@@ -4397,7 +4943,8 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|6"
     },
     {
       "alternates" : [
@@ -4536,7 +5083,8 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|1"
     },
     {
       "alternates" : [
@@ -4563,7 +5111,8 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|3"
     },
     {
       "alternates" : [
@@ -4591,7 +5140,8 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|4"
     },
     {
       "alternates" : [
@@ -4620,7 +5170,8 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|2"
     },
     {
       "alternates" : [
@@ -4649,7 +5200,545 @@
       "pos" : "verb",
       "theme" : "verbs-tenir",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Què desitja?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què és això?",
+        "Quants anys tens?",
+        "D'on ets?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Can I help you?",
+      "hidden" : false,
+      "hint" : "KEH duh-ZEED-zhuh",
+      "id" : "S08-01",
+      "level" : 8,
+      "note" : "Shop staff say this to customers, in the polite vostè form.",
+      "order" : 101,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Té una talla més gran?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quants anys tens?",
+        "Vol una bossa?",
+        "Ho pot embolicar?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you have a bigger size?",
+      "hidden" : false,
+      "hint" : "TEH OO-nuh TA-lyuh MES GRAN",
+      "id" : "S08-02",
+      "level" : 8,
+      "note" : "Té is the polite vostè form.",
+      "order" : 102,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Me l'emporto",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Busco un regal",
+        "És massa car",
+        "Tinc un germà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'll take it",
+      "hidden" : false,
+      "hint" : "muh luhm-POR-too",
+      "id" : "S08-03",
+      "level" : 8,
+      "order" : 103,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "On són els emprovadors?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "On és el lavabo?",
+        "D'on ets?",
+        "Què és això?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Where are the changing rooms?",
+      "hidden" : false,
+      "hint" : "ON SON uhlz uhm-proo-buh-DOS",
+      "id" : "S08-04",
+      "level" : 8,
+      "order" : 104,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Busco un regal",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Tinc un germà",
+        "Me l'emporto",
+        "Soc de..."
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'm looking for a present",
+      "hidden" : false,
+      "hint" : "BOOS-koo oon ruh-GAL",
+      "id" : "S08-05",
+      "level" : 8,
+      "order" : 105,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Quant costa això?"
+      ],
+      "catalan" : "Quant val això?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Què és això?",
+        "Quants anys tens?",
+        "Té una talla més gran?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "How much is this?",
+      "hidden" : false,
+      "hint" : "KWAN BAL uh-SHAW",
+      "id" : "S08-06",
+      "level" : 8,
+      "order" : 106,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+        "Puc pagar amb targeta?"
+      ],
+      "catalan" : "Accepten targeta?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Vol una bossa?",
+        "Té una talla més gran?",
+        "Quant costa?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Do you take cards?",
+      "hidden" : false,
+      "hint" : "uhk-SEP-tuhn tuhr-ZHEH-tuh",
+      "id" : "S08-07",
+      "level" : 8,
+      "note" : "Accepten = do you (the shop) accept; it is the plain plural.",
+      "order" : 107,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "M'ho pensaré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Me l'emporto",
+        "Molt de gust",
+        "Fins aviat"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I'll think about it",
+      "hidden" : false,
+      "hint" : "moo puhn-suh-REH",
+      "id" : "S08-08",
+      "level" : 8,
+      "order" : 108,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Vol una bossa?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Quant val això?",
+        "Què desitja?",
+        "D'on ets?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Would you like a bag?",
+      "hidden" : false,
+      "hint" : "BOL OO-nuh BO-suh",
+      "id" : "S08-09",
+      "level" : 8,
+      "note" : "Staff use vol, the polite vostè form.",
+      "order" : 109,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "Ho pot embolicar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "És per regalar?",
+        "Té una talla més gran?",
+        "Què desitja?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Could you wrap it?",
+      "hidden" : false,
+      "hint" : "oo PAWT um-boo-lee-KA",
+      "id" : "S08-10",
+      "level" : 8,
+      "note" : "Vostè form.",
+      "order" : 110,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "És massa car",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Me l'emporto",
+        "Tinc vint anys",
+        "Molt bé"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "It's too expensive",
+      "hidden" : false,
+      "hint" : "AYS MA-suh KAR",
+      "id" : "S08-11",
+      "level" : 8,
+      "order" : 111,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "És per regalar?",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "Vol una bossa?",
+        "Què és això?",
+        "D'on ets?"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "Is it a gift?",
+      "hidden" : false,
+      "hint" : "AYS puhr ruh-guh-LA",
+      "id" : "S08-12",
+      "level" : 8,
+      "note" : "Shops often offer to gift-wrap if you say yes.",
+      "order" : 112,
+      "pos" : "phrase",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "phrase"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el regal",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el preu",
+        "el pare",
+        "el pa"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "present (gift)",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl ruh-GAL",
+      "id" : "S08-13",
+      "level" : 8,
+      "order" : 113,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'emprovador",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'esmorzar",
+        "l'euro",
+        "l'amic"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "changing room",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luhm-proo-buh-DOH",
+      "hook" : "Emprovar-se means to try on.",
+      "id" : "S08-14",
+      "level" : 8,
+      "order" : 114,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el descompte",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el preu",
+        "el regal",
+        "el sopar"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "discount",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl duhs-KOM-tuh",
+      "id" : "S08-15",
+      "level" : 8,
+      "note" : "The p is silent, as in compte.",
+      "order" : 115,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "l'aparador",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "l'emprovador",
+        "l'esmorzar",
+        "l'home"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "shop window",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "luh-puh-ruh-DOH",
+      "id" : "S08-16",
+      "level" : 8,
+      "order" : 116,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la cistella",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la família",
+        "la xocolata",
+        "la fruita"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "shopping basket",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh sees-TEH-lyuh",
+      "id" : "S08-17",
+      "level" : 8,
+      "order" : 117,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la devolució",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la cistella",
+        "la marca",
+        "la família"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "refund",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh duh-boo-loo-see-OH",
+      "id" : "S08-18",
+      "level" : 8,
+      "order" : 118,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "el client",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "el germà",
+        "el noi",
+        "el fill"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "customer",
+      "gender" : "m",
+      "hidden" : false,
+      "hint" : "uhl klee-EN",
+      "id" : "S08-19",
+      "level" : 8,
+      "note" : "A woman is la clienta.",
+      "order" : 119,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "la marca",
+      "deckDifficulty" : 2,
+      "distractors" : [
+        "la mare",
+        "la noia",
+        "la sal"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "brand",
+      "gender" : "f",
+      "hidden" : false,
+      "hint" : "luh MAR-kuh",
+      "id" : "S08-20",
+      "level" : 8,
+      "order" : 120,
+      "pos" : "noun",
+      "situation" : "botiga",
+      "theme" : "situation-botiga",
+      "tier" : 1,
+      "type" : "word"
     },
     {
       "alternates" : [
@@ -5818,7 +6907,7 @@
       "type" : "phrase"
     }
   ],
-  "deckVersion" : 5,
+  "deckVersion" : 6,
   "format" : 1,
   "stage" : 1
 }

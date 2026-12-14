@@ -29,6 +29,9 @@ import Game
     public var gridAnswer: String?
     public var sameAsEnglish: Bool?
     public var clueCa: String?
+    // Added with the situation packs and Verbs book (deck version 6). Optional for the same reason.
+    public var situation: String?
+    public var verbSlot: String?
 
     public init(_ c: Card) {
         id = c.id; level = c.level; order = c.order; english = c.english; catalan = c.catalan
@@ -36,6 +39,7 @@ import Game
         theme = c.theme; type = c.type.rawValue; deckDifficulty = c.deckDifficulty; freqRank = c.freqRank
         tier = c.tier; hint = c.hint; hook = c.hook; distractors = c.distractors; note = c.note; hidden = c.hidden
         gridAnswer = c.gridAnswer; sameAsEnglish = c.sameAsEnglish; clueCa = c.clueCa
+        situation = c.situation; verbSlot = c.verbSlot
     }
 
     public func update(from c: Card) {
@@ -44,6 +48,7 @@ import Game
         theme = c.theme; type = c.type.rawValue; deckDifficulty = c.deckDifficulty; freqRank = c.freqRank
         tier = c.tier; hint = c.hint; hook = c.hook; distractors = c.distractors; note = c.note; hidden = c.hidden
         gridAnswer = c.gridAnswer; sameAsEnglish = c.sameAsEnglish; clueCa = c.clueCa
+        situation = c.situation; verbSlot = c.verbSlot
     }
 
     public var value: Card {
@@ -51,7 +56,8 @@ import Game
              doNotPair: doNotPair, pos: pos, gender: gender.flatMap(Gender.init(rawValue:)), theme: theme,
              type: CardType(rawValue: type) ?? .word, deckDifficulty: deckDifficulty, freqRank: freqRank, tier: tier,
              hint: hint, hook: hook, distractors: distractors, note: note, hidden: hidden,
-             gridAnswer: gridAnswer, sameAsEnglish: sameAsEnglish, clueCa: clueCa)
+             gridAnswer: gridAnswer, sameAsEnglish: sameAsEnglish, clueCa: clueCa,
+             situation: situation, verbSlot: verbSlot)
     }
 }
 

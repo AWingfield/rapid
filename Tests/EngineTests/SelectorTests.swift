@@ -35,6 +35,36 @@ import Foundation
 
     func ids(level: Int) -> [String] { Fixture.deck.cards(level: level).map(\.id) }
 
+    // MARK: Situation packs and verb forms
+
+    @Test func extrasJoinAWarmUpWithoutMakingItLonger() {
+        var its: [String: MemoryItem] = [:]
+        for l in 1...5 { for c in Fixture.deck.cards(level: l) { its[c.id] = Fixture.reviewed(c.id, stability: 30, daysAgo: 1) } }
+        let cafe = Fixture.deck.extras.filter { $0.situation == "cafe" }.map(\.id)
+        var s = RoundSession(setup: RoundSetup(kind: .warmUp, level: 6, clearedLevels: Set(1...5), seed: 1, extraNew: cafe),
+                             deck: Fixture.deck, items: its, clock: FixedClock(now), calendar: Fixture.utc)
+        let cards = play(&s)
+        let firsts = cards.filter(\.isFirstSight)
+        #expect(firsts.filter { $0.card.situation == "cafe" }.count == 2)
+        #expect(firsts.filter { !$0.card.isExtra }.count == 6, "the level still meets its six words")
+        #expect(cards.count <= 20)
+        #expect(firsts.first?.card.isExtra == false)
+    }
+
+    @Test func practiceRoundStaysInItsGroup() {
+        var its: [String: MemoryItem] = [:]
+        let food = Fixture.deck.cards.filter { $0.theme == "food" }
+        for c in food.prefix(10) { its[c.id] = Fixture.reviewed(c.id, stability: 3, daysAgo: 2) }
+        for c in Fixture.deck.cards(level: 1) { its[c.id] = Fixture.reviewed(c.id, stability: 1, daysAgo: 5) }
+        let focus = food.map(\.id)
+        var s = RoundSession(setup: RoundSetup(kind: .review, level: 5, seed: 1, focus: focus),
+                             deck: Fixture.deck, items: its, clock: FixedClock(now), calendar: Fixture.utc)
+        let cards = play(&s)
+        #expect(!cards.isEmpty)
+        #expect(cards.allSatisfy { focus.contains($0.card.id) })
+        #expect(cards.contains { $0.isFirstSight }, "unmet words in the group are met")
+    }
+
     // MARK: First round
 
     @Test func firstRoundStartsOnHolaAndNeverShowsTwoNewInARow() {

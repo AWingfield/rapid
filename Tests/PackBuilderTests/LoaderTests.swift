@@ -70,7 +70,7 @@ import Engine
     @Test func readsBundledPacks() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let (m, packs) = try ContentLoader.readPacks(from: root.appendingPathComponent("Content/packs"))
-        #expect(m.cardCount == 1140)
-        #expect(packs.flatMap(\.cards).count == 1140)
+        #expect(m.cardCount == 1675)
+        #expect(packs.flatMap(\.cards).filter { !$0.isExtra }.count == 1140)
     }
 }

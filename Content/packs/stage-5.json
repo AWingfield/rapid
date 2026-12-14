@@ -2737,7 +2737,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "tenir|future|1"
     },
     {
       "alternates" : [
@@ -2766,7 +2767,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|3"
     },
     {
       "alternates" : [
@@ -2795,7 +2797,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|4"
     },
     {
       "alternates" : [
@@ -2823,7 +2826,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|1"
     },
     {
       "alternates" : [
@@ -2851,7 +2855,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "poder|future|1"
     },
     {
       "alternates" : [
@@ -2879,7 +2884,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "anar|future|4"
     },
     {
       "alternates" : [
@@ -2907,7 +2913,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "ser|future|1"
     },
     {
       "alternates" : [
@@ -2936,7 +2943,8 @@
       "pos" : "verb",
       "theme" : "verbs-future",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "fer|future|1"
     },
     {
       "alternates" : [
@@ -3367,7 +3375,8 @@
       "pos" : "verb",
       "theme" : "movement",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|3"
     },
     {
       "alternates" : [
@@ -3395,7 +3404,8 @@
       "pos" : "verb",
       "theme" : "movement",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "sortir|present|1"
     },
     {
       "alternates" : [
@@ -3452,7 +3462,8 @@
       "pos" : "verb",
       "theme" : "movement",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "arribar|present|1"
     },
     {
       "alternates" : [
@@ -3509,7 +3520,426 @@
       "pos" : "verb",
       "theme" : "movement",
       "tier" : 1,
-      "type" : "verb_form"
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vens",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "ve",
+        "venim",
+        "veniu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you come",
+      "hidden" : false,
+      "hint" : "BENS",
+      "id" : "V-venir-present-2",
+      "level" : 46,
+      "order" : 382,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "venim",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "veniu",
+        "venen",
+        "vinc"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we come",
+      "hidden" : false,
+      "hint" : "buh-NEEM",
+      "id" : "V-venir-present-4",
+      "level" : 46,
+      "order" : 384,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "veniu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "venen",
+        "vinc",
+        "vens"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all come",
+      "hidden" : false,
+      "hint" : "buh-NEE-oo",
+      "id" : "V-venir-present-5",
+      "level" : 46,
+      "order" : 385,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "venen",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vinc",
+        "vens",
+        "ve"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they come",
+      "hidden" : false,
+      "hint" : "BEH-nuhn",
+      "id" : "V-venir-present-6",
+      "level" : 46,
+      "note" : "IEC 2016: venen (no accent)",
+      "order" : 386,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|present|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vaig venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vas venir",
+        "va venir",
+        "vam venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I came",
+      "hidden" : false,
+      "hint" : "BATCH buh-NEE",
+      "id" : "V-venir-past-1",
+      "level" : 46,
+      "order" : 387,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vas venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "va venir",
+        "vam venir",
+        "vau venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you came",
+      "hidden" : false,
+      "hint" : "BAS buh-NEE",
+      "id" : "V-venir-past-2",
+      "level" : 46,
+      "order" : 388,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "va venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vam venir",
+        "vau venir",
+        "van venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she came",
+      "hidden" : false,
+      "hint" : "BA buh-NEE",
+      "id" : "V-venir-past-3",
+      "level" : 46,
+      "order" : 389,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vam venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vau venir",
+        "van venir",
+        "vaig venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we came",
+      "hidden" : false,
+      "hint" : "BAM buh-NEE",
+      "id" : "V-venir-past-4",
+      "level" : 46,
+      "order" : 390,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vau venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "van venir",
+        "vaig venir",
+        "vas venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all came",
+      "hidden" : false,
+      "hint" : "BOW buh-NEE",
+      "id" : "V-venir-past-5",
+      "level" : 46,
+      "order" : 391,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "van venir",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vaig venir",
+        "vas venir",
+        "va venir"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they came",
+      "hidden" : false,
+      "hint" : "BAN buh-NEE",
+      "id" : "V-venir-past-6",
+      "level" : 46,
+      "order" : 392,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|past|6"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindré",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindràs",
+        "vindrà",
+        "vindrem"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "I will come",
+      "hidden" : false,
+      "hint" : "been-DRAY",
+      "id" : "V-venir-future-1",
+      "level" : 46,
+      "note" : "stem vindr-",
+      "order" : 393,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|1"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindràs",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindrà",
+        "vindrem",
+        "vindreu"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you will come",
+      "hidden" : false,
+      "hint" : "been-DRAS",
+      "id" : "V-venir-future-2",
+      "level" : 46,
+      "order" : 394,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|2"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindrà",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindrem",
+        "vindreu",
+        "vindran"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "he/she will come",
+      "hidden" : false,
+      "hint" : "been-DRA",
+      "id" : "V-venir-future-3",
+      "level" : 46,
+      "order" : 395,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|3"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindrem",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindreu",
+        "vindran",
+        "vindré"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "we will come",
+      "hidden" : false,
+      "hint" : "been-DREM",
+      "id" : "V-venir-future-4",
+      "level" : 46,
+      "order" : 396,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|4"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindreu",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindran",
+        "vindré",
+        "vindràs"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "you all will come",
+      "hidden" : false,
+      "hint" : "been-DREH-oo",
+      "id" : "V-venir-future-5",
+      "level" : 46,
+      "order" : 397,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|5"
+    },
+    {
+      "alternates" : [
+
+      ],
+      "catalan" : "vindran",
+      "deckDifficulty" : 3,
+      "distractors" : [
+        "vindré",
+        "vindràs",
+        "vindrà"
+      ],
+      "doNotPair" : [
+
+      ],
+      "english" : "they will come",
+      "hidden" : false,
+      "hint" : "been-DRAN",
+      "id" : "V-venir-future-6",
+      "level" : 46,
+      "order" : 398,
+      "pos" : "verb",
+      "theme" : "verbs",
+      "tier" : 2,
+      "type" : "verb_form",
+      "verbSlot" : "venir|future|6"
     },
     {
       "alternates" : [
@@ -9934,7 +10364,7 @@
       "type" : "phrase"
     }
   ],
-  "deckVersion" : 5,
+  "deckVersion" : 6,
   "format" : 1,
   "stage" : 5
 }

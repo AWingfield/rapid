@@ -43,13 +43,19 @@ public struct RoundSetup: Sendable {
     /// teaches a handful of words. See `Tuning.firstRound...`.
     public var firstRound: Bool
     public var seed: UInt64
+    /// Warm-ups: situation pack cards and verb forms that are open and not yet seen, in the order to meet them.
+    /// A few join each warm-up on top of the level's own new words.
+    public var extraNew: [String]
+    /// A topic, situation or verb practice round: only these cards. Unseen ones are met first.
+    public var focus: [String]?
 
     public init(kind: RoundKind, level: Int, onlyLevel: Int? = nil, pace: Pace = .normal,
                 recentAnswers: [Bool] = [], gate: NewCardGate? = nil, clearedLevels: Set<Int> = [],
-                firstRound: Bool = false, seed: UInt64) {
+                firstRound: Bool = false, seed: UInt64, extraNew: [String] = [], focus: [String]? = nil) {
         self.kind = kind; self.level = level; self.onlyLevel = onlyLevel; self.pace = pace
         self.recentAnswers = recentAnswers; self.gate = gate ?? NewCardGate(pace: pace)
         self.clearedLevels = clearedLevels; self.firstRound = firstRound; self.seed = seed
+        self.extraNew = extraNew; self.focus = focus
     }
 }
 
@@ -86,6 +92,8 @@ public struct RoundSession: Sendable {
     private var reviewsServed = 0
     private var longOverdueServed = 0
     private var newQueue: [Card] = []
+    /// Extras added to this warm-up's new cards.
+    private var extrasQueued = 0
     private var fixedQueue: [String] = []
     private let newShare: Double
     private let extraHookLevels: Set<Int>
@@ -115,11 +123,22 @@ public struct RoundSession: Sendable {
         switch setup.kind {
         case .warmUp:
             newQueue = deck.cards(level: setup.level).filter { !(items[$0.id]?.isSeen ?? false) }
-            if setup.firstRound { newQueue = Array(newQueue.prefix(tuning.firstRoundNewCards)) }
+            if setup.firstRound {
+                newQueue = Array(newQueue.prefix(tuning.firstRoundNewCards))
+            } else {
+                let extras = setup.extraNew.compactMap { deck.byId[$0] }
+                    .filter { !(items[$0.id]?.isSeen ?? false) }.prefix(tuning.warmUpExtraNew)
+                // Spread them in: the level's first word comes first, then an extra every other new card.
+                for (i, c) in extras.enumerated() { newQueue.insert(c, at: min(newQueue.count, 1 + i * 2)) }
+                extrasQueued = extras.count
+            }
         case .speedRun, .blitz:
             fixedQueue = buildSpeedRun(now: now)
         case .review:
-            break
+            if let focus = setup.focus {
+                newQueue = Array(focus.compactMap { deck.byId[$0] }.filter { !(items[$0.id]?.isSeen ?? false) }
+                    .prefix(tuning.warmUpNewCards))
+            }
         }
         gate.update(recent: recentAnswers, tuning: tuning)
     }
@@ -193,7 +212,7 @@ public struct RoundSession: Sendable {
         case .warmUp:
             if served.count >= tuning.warmUpMaxCards || firstRoundDone { return nil }
             let share = served.isEmpty ? 0 : Double(newServed) / Double(served.count)
-            let newRoom = setup.firstRound || newServed < tuning.warmUpNewCards
+            let newRoom = setup.firstRound || newServed < tuning.warmUpNewCards + extrasQueued
             if canIntroduceNew, newRoom, share < newShare, let id = popNew() { return plan(id, now: now, retry: false) }
             if let id = practiceCard() { return plan(id, now: now, retry: false) }
             // A warm-up mixes in a few reviews, or as many as it takes while a block is cracked.
@@ -211,6 +230,9 @@ public struct RoundSession: Sendable {
                 return plan(id, now: now, retry: false)
             }
         case .review:
+            if setup.focus != nil, !newQueue.isEmpty, !lastWasNew, served.count < tuning.reviewRoundSize, let id = popNew() {
+                return plan(id, now: now, retry: false)
+            }
             if served.count < tuning.reviewRoundSize, let id = reviewCard(now: now) {
                 return plan(id, now: now, retry: false)
             }
@@ -279,7 +301,13 @@ public struct RoundSession: Sendable {
                 && !(capReached && item.due < longOverdueLine)
         }
         var pickId: String?
-        if let only = setup.onlyLevel {
+        if let focus = setup.focus {
+            // A practice round: this group's met cards, stalest first.
+            pickId = focus.compactMap { items[$0] }
+                .filter { $0.isMet && eligible($0) }
+                .map { ($0.cardId, scheduler.retrievability($0, at: now)) }
+                .sorted { ($0.1, $0.0) < ($1.1, $1.0) }.first?.0
+        } else if let only = setup.onlyLevel {
             // A single block's cards (tower tap or rebuild), stalest first.
             pickId = deck.cards(level: only).compactMap { items[$0.id] }
                 .filter { $0.isMet && eligible($0) }

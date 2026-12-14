@@ -37,13 +37,22 @@ public struct Card: Codable, Sendable, Hashable, Identifiable {
     public var sameAsEnglish: Bool?
     /// A short checked Catalan crossword clue, using only words from this level or earlier. Nil when there is none.
     public var clueCa: String?
+    /// The situation pack this card belongs to (cafe, hotel...). Pack cards sit outside the tower's levels.
+    public var situation: String?
+    /// The Verbs book slot this card fills, as verb|tense|person (parlar|present|1).
+    public var verbSlot: String?
+
+    /// Part of a tower level. Situation pack cards and verb forms written for the Verbs book are extras:
+    /// they open at `level` but don't count toward it.
+    public var isExtra: Bool { situation != nil || (verbSlot != nil && order > 20) }
 
     public init(
         id: String, level: Int, order: Int, english: String, catalan: String,
         alternates: [String] = [], doNotPair: [String] = [], pos: String, gender: Gender? = nil,
         theme: String, type: CardType = .word, deckDifficulty: Int, freqRank: Int? = nil, tier: Int = 1,
         hint: String, hook: String? = nil, distractors: [String], note: String? = nil, hidden: Bool = false,
-        gridAnswer: String? = nil, sameAsEnglish: Bool? = nil, clueCa: String? = nil
+        gridAnswer: String? = nil, sameAsEnglish: Bool? = nil, clueCa: String? = nil,
+        situation: String? = nil, verbSlot: String? = nil
     ) {
         self.id = id; self.level = level; self.order = order; self.english = english; self.catalan = catalan
         self.alternates = alternates; self.doNotPair = doNotPair; self.pos = pos; self.gender = gender
@@ -51,6 +60,7 @@ public struct Card: Codable, Sendable, Hashable, Identifiable {
         self.tier = tier; self.hint = hint; self.hook = hook; self.distractors = distractors
         self.note = note; self.hidden = hidden
         self.gridAnswer = gridAnswer; self.sameAsEnglish = sameAsEnglish; self.clueCa = clueCa
+        self.situation = situation; self.verbSlot = verbSlot
     }
 
     /// Content equality, ignoring `hidden`.
@@ -95,4 +105,34 @@ public enum OptionStyle {
         }
         return true
     }
+}
+
+/// A place in the Verbs book: one verb, one tense, one person.
+public struct VerbSlot: Hashable, Sendable, Comparable {
+    public enum Tense: String, CaseIterable, Sendable, Comparable {
+        case present, past, future
+        public static func < (a: Tense, b: Tense) -> Bool { allCases.firstIndex(of: a)! < allCases.firstIndex(of: b)! }
+    }
+    public var verb: String
+    public var tense: Tense
+    /// 1 to 6: jo, tu, ell/ella, nosaltres, vosaltres, ells/elles.
+    public var person: Int
+
+    public init(verb: String, tense: Tense, person: Int) { self.verb = verb; self.tense = tense; self.person = person }
+
+    /// Parses verb|tense|person, such as parlar|present|1.
+    public init?(_ text: String) {
+        let parts = text.split(separator: "|").map(String.init)
+        guard parts.count == 3, !parts[0].isEmpty, let t = Tense(rawValue: parts[1]), let p = Int(parts[2]), (1...6).contains(p)
+        else { return nil }
+        verb = parts[0]; tense = t; person = p
+    }
+
+    public static func < (a: VerbSlot, b: VerbSlot) -> Bool { (a.tense, a.person) < (b.tense, b.person) }
+
+    public static let pronouns = ["jo", "tu", "ell, ella", "nosaltres", "vosaltres", "ells, elles"]
+}
+
+extension Card {
+    public var slot: VerbSlot? { verbSlot.flatMap(VerbSlot.init) }
 }

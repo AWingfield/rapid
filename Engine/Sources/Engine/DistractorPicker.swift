@@ -32,7 +32,16 @@ public struct DistractorPicker: Sendable {
         if card.alternates.contains(candidate.catalan) || card.doNotPair.contains(candidate.catalan) { return false }
         if candidate.alternates.contains(card.catalan) || candidate.doNotPair.contains(card.catalan) { return false }
         if candidate.english.caseInsensitiveCompare(card.english) == .orderedSame { return false }
+        if !sameFamily(candidate, card) { return false }
         return OptionStyle.matches(answer: card, option: candidate.catalan)
+    }
+
+    /// Situation pack cards only meet cards of their own pack, verb forms only forms of the same verb,
+    /// and tower cards only tower cards. A pack phrase could otherwise be a near-synonym of a tower phrase.
+    static func sameFamily(_ a: Card, _ b: Card) -> Bool {
+        if let s = b.situation { return a.situation == s }
+        if b.isExtra, let v = b.slot?.verb { return a.slot?.verb == v }
+        return !a.isExtra
     }
 
     /// Pick options for `card`.
@@ -87,9 +96,10 @@ public struct DistractorPicker: Sendable {
         }
 
         // Tier A: the card's own defaults, if the player has met all three.
-        if tier == .a {
+        if tier == .a || card.slot != nil {
             let defaults = card.distractors.compactMap { deck.byCatalan[$0] }
-            if defaults.count == need, defaults.allSatisfy({ met.contains($0.id) && Self.isAllowed($0, for: card) }) {
+            // Verb forms always start from their own other forms, met or not: telling them apart is the point.
+            if defaults.count == need, defaults.allSatisfy({ (card.slot != nil || met.contains($0.id)) && Self.isAllowed($0, for: card) }) {
                 var d = defaults
                 if shuffleExtra { d.removeLast() }  // vary the set if it repeats
                 d.forEach { _ = take($0) }
