@@ -144,8 +144,9 @@ final class RoundModel {
         (timeLimit, timerCanRunOut) = limit(for: next)
         // UI tests tap slowly on CI simulators, so by default cards never run out there:
         // a test passes or fails on what it taps, never on how fast the runner is.
-        if app?.launch.realTimer == false { timerCanRunOut = false }
-        if timerCanRunOut, let limit = timeLimit {
+        // (The clock still shows and Congela still works; it just never ends the card.)
+        let expires = timerCanRunOut && app?.launch.realTimer != false
+        if expires, let limit = timeLimit {
             let shown = next
             pending = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(limit))
@@ -240,7 +241,8 @@ final class RoundModel {
         phase = .feedback(picked: option, correct: outcome.correct)
 
         var wait: Double = speedRun?.fallen == true ? 2.0 : (outcome.correct ? 0.45 : 1.5)
-        if rewindOffered { wait = max(wait, PowerUp.rewindWindow) }
+        // UI tests tap slowly on CI, so the Rebobina window stays open longer there.
+        if rewindOffered { wait = max(wait, app?.launch.realTimer == false ? 15 : PowerUp.rewindWindow) }
         after(wait) { $0.advance() }
     }
 

@@ -572,13 +572,13 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
         shot("06-library")
         audit("library")
-        app.buttons["Phrases"].firstMatch.tap()
+        el("library.tabs").buttons["Phrases"].firstMatch.tap()
         usleep(500_000)
         shot("06-library-phrases")
-        app.buttons["Verbs"].firstMatch.tap()
+        el("library.tabs").buttons["Verbs"].firstMatch.tap()
         usleep(500_000)
         shot("06-library-verbs")
-        app.buttons["Words"].firstMatch.tap()
+        el("library.tabs").buttons["Words"].firstMatch.tap()
         let search = app.searchFields.firstMatch
         if search.waitForExistence(timeout: 3) {
             search.tap()
