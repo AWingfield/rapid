@@ -22,7 +22,7 @@ struct VerbsBookSection: View {
                 .listRowBackground(Color.clear)
         }
         ForEach(verbs, id: \.verb) { v in
-            let open = v.slots.values.filter { $0.level <= app.currentLevel }.map(\.id)
+            let open = app.met(v.slots.values.map(\.id))
             Section {
                 VerbCard(verb: v.verb, slots: v.slots, now: now, stamped: { stamped($0, now: now) })
                     .listRowBackground(Paper.card)
