@@ -52,6 +52,8 @@ enum Demo {
         case expert
         /// Levels 1 to 30 cleared and fresh: two bands of El diari.
         case diari
+        /// Levels 1 and 2 cleared: both shops still shuttered.
+        case newcomer
     }
 
     @MainActor
@@ -80,6 +82,9 @@ enum Demo {
         case .diari:
             cleared = 1...30
             for l in cleared { fresh[l] = 0.95 }
+        case .newcomer:
+            cleared = 1...2
+            for l in 1...3 { fresh[l] = 0.93 }
         case .warmUp:
             cleared = 1...4
             for l in 1...4 { fresh[l] = 0.93 }

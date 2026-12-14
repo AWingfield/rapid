@@ -10,6 +10,8 @@ enum ShareSubject {
     /// A finished crossword: the grid's shape, filled in, with no answers.
     /// `day` is El diari's date, when it was one.
     case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int, day: String? = nil)
+    /// A batch from the forn: the shelf of loaves, no words shown.
+    case fornada(results: [Loaf], golden: Int)
 
     /// Short alt text and file title.
     var line: String {
@@ -19,6 +21,7 @@ enum ShareSubject {
         case .summit(let name): name
         case .badge(let t): "\(t.name): full card"
         case .crossword(let size, _, _, _, let day): day.map { "El diari, \(DiariView.longDate($0))" } ?? "Crossword: \(size.name)"
+        case .fornada(let r, let g): "Fornada \(g)/\(r.count)"
         }
     }
 
@@ -31,6 +34,9 @@ enum ShareSubject {
         case .punch(let p): "\(Self.brag(p.track, hole: p.hole)). Learning Catalan on Ràpid."
         case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
         case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
+        case .fornada(let r, let g):
+            g == r.count ? "A perfect batch: \(g) Catalan words spelled, accents and all. On Ràpid."
+                         : "\(g) of \(r.count) Catalan words spelled clean, accents and all. On Ràpid."
         case .crossword(_, _, let words, let hints, let day):
             if let day {
                 hints == 0 ? "The Catalan crossword for \(DiariView.longDate(day)), \(words) words, no hints. On Ràpid. Can you do it?"
@@ -61,6 +67,7 @@ enum ShareSubject {
         case .rescued: "words rescued"
         case .crosswords: n == 1 ? "crossword solved" : "crosswords solved"
         case .dailies: n == 1 ? "daily crossword" : "daily crosswords"
+        case .jocs: n == 1 ? "batch baked" : "batches baked"
         case .secret: "secret holes"
         }
     }
@@ -99,7 +106,7 @@ struct ShareCard: View {
         switch subject {
         case .summit, .badge: true
         case .punch(let p): p.hole == 10
-        case .score, .crossword: false
+        case .score, .crossword, .fornada: false
         }
     }
 
@@ -171,6 +178,20 @@ struct ShareCard: View {
             .padding(48)
             .background(PaperSheet())
             .rotationEffect(.degrees(-2))
+        case .fornada(let results, _):
+            VStack(spacing: 30) {
+                Text(verbatim: "FORNADA")
+                    .font(.system(size: 44, weight: .heavy)).tracking(8)
+                    .foregroundStyle(Bakery.green)
+                VStack(spacing: 26) {
+                    LoafShelf(loaves: Array(results.prefix(4)).map { Optional($0) }, loafWidth: 140)
+                    LoafShelf(loaves: Array(results.dropFirst(4)).map { Optional($0) }, loafWidth: 140)
+                }
+                .frame(width: 700)
+            }
+            .padding(48)
+            .background(PaperSheet())
+            .rotationEffect(.degrees(2))
         case .summit(let name):
             VStack(spacing: 20) {
                 Image(systemName: "trophy.fill")
@@ -192,6 +213,7 @@ struct ShareCard: View {
         case .punch(let p): ShareSubject.noun(p.track, p.track.holes[max(0, min(9, p.hole - 1))])
         case .badge(let t): ShareSubject.noun(t, t.holes[9]) + ". Full card."
         case .crossword(_, _, let words, let hints, _): hints == 0 ? "\(words) words, no hints" : "\(words) words solved"
+        case .fornada(let r, let g): g == r.count ? "A perfect batch" : "\(g) of \(r.count) golden"
         case .summit: "Every level of the castell"
         }
         return Text(verbatim: text)
@@ -351,6 +373,7 @@ struct ShareGallery: View {
         .crossword(size: .mitja, cells: (0..<11).map { GridCell(5, $0) } + (0..<9).map { GridCell($0 + 1, 3) }
                        + (2..<8).map { GridCell($0, 8) } + (0..<5).map { GridCell(8, $0 + 4) },
                    words: 14, hints: 2, day: "2026-12-11"),
+        .fornada(results: [.golden, .golden, .pale, .ensaimada, .golden, .dark, .golden, .golden], golden: 6),
     ]
     var body: some View {
         GeometryReader { geo in

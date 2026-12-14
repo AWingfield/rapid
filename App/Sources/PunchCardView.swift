@@ -250,6 +250,7 @@ extension Track {
         case .rescued: "lifepreserver.fill"
         case .crosswords: "square.grid.3x3.fill"
         case .dailies: "newspaper.fill"
+        case .jocs: "birthday.cake.fill"
         case .secret: "questionmark"
         }
     }

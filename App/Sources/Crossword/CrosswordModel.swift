@@ -31,7 +31,7 @@ struct CrosswordResult {
     var newBest: Bool = false
 }
 
-enum HomeSide: String { case torre, mots }
+enum HomeSide: String, CaseIterable { case forn, torre, mots }
 
 // MARK: - The app's side of the crossword
 

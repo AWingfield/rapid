@@ -148,6 +148,7 @@ struct Confetti: View {
 extension LevelUpView {
     /// What opens in Mots at this level, if anything: a crossword size, El diari, or both.
     static func motsLine(_ level: Int) -> String? {
+        if level == Fornada.opensAtLevel { return String(localized: "New: the forn, left of the tower. Spell your words, accents and all.") }
         let size = CrosswordSize.allCases.first { $0.unlockLevel == level }
         let band = DailyBand.allCases.first { $0.opensAtLevel == level }
         switch (size, band) {

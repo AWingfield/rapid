@@ -26,10 +26,14 @@ final class AppModel {
         case crosswordDone(CrosswordResult)
         /// El diari: the rack of daily puzzles.
         case diari
+        /// A Fornada batch, full screen. Closing it saves it.
+        case fornada(FornadaModel)
+        /// A finished batch.
+        case fornadaDone(FornadaResult)
     }
 
     enum Sheet: String, Identifiable {
-        case library, settings, trophies
+        case library, settings, trophies, goals
         var id: String { rawValue }
     }
 
@@ -79,11 +83,21 @@ final class AppModel {
     var crosswordExpert: Bool = LaunchOptions.current.uiTesting ? false : UserDefaults.standard.bool(forKey: "crosswordExpert") {
         didSet { UserDefaults.standard.set(crosswordExpert, forKey: "crosswordExpert") }
     }
-    /// Which side of the plaça the home screen shows: the tower or the crossword kiosk. Opens where you were last.
-    var homeSide: HomeSide = LaunchOptions.current.uiTesting ? .torre
-        : HomeSide(rawValue: UserDefaults.standard.string(forKey: "homeSide") ?? "") ?? .torre {
-        didSet { UserDefaults.standard.set(homeSide.rawValue, forKey: "homeSide") }
+    /// Which place on the plaça the home screen shows: the forn, the tower or the kiosk. Always opens on the tower.
+    var homeSide: HomeSide = .torre {
+        didSet { markSeen(homeSide) }
     }
+    /// Shops the player has visited since they opened, so the "Nou" tab can go.
+    var seenShops: Set<String> = LaunchOptions.current.uiTesting ? []
+        : Set(UserDefaults.standard.stringArray(forKey: "seenShops") ?? []) {
+        didSet { if !launch.uiTesting { UserDefaults.standard.set(Array(seenShops), forKey: "seenShops") } }
+    }
+
+    // Fornada
+    /// The batch in the oven, finished or not.
+    var fornada: FornadaBatch?
+    /// The local day each word was last spelled in the forn, for picking and the once-a-day review.
+    var spelledOn: [String: String] = [:]
 
     @ObservationIgnored private var container: ModelContainer?
     @ObservationIgnored private(set) var store: SwiftDataStore?
@@ -150,6 +164,8 @@ final class AppModel {
             p.puzzle.daily.map { (CrosswordDaily.key(day: $0, band: DailyBand(rawValue: p.puzzle.band ?? 1) ?? .one), p) }
         }) { a, _ in a }
         crosswordReviewed = try store.game(kind: "state", id: "crosswordReviewed", as: [String: String].self) ?? [:]
+        fornada = try store.game(kind: "state", id: "fornada", as: FornadaBatch.self)
+        spelledOn = try store.game(kind: "state", id: "spelledOn", as: [String: String].self) ?? [:]
         crosswordBest = try store.game(kind: "state", id: "crosswordBest", as: [String: Int].self) ?? [:]
         if lifetime.sessions == 0 {
             // After an import, rebuild the running totals from the punch cards.
@@ -160,6 +176,10 @@ final class AppModel {
             lifetime.perfectRuns = milestones[.perfectRuns]?.count ?? 0
         }
         try store.context.save()
+        // First run with the three-place plaça: a kiosk that was already open isn't news.
+        if !launch.uiTesting, UserDefaults.standard.stringArray(forKey: "seenShops") == nil {
+            seenShops = crosswordOpen ? [HomeSide.mots.rawValue] : []
+        }
     }
 
     /// The app came to the front: check the tower and tidy reminders.
@@ -444,7 +464,9 @@ final class AppModel {
         let ctx = RewardContext(now: Date(), calendar: calendar, topStrengthCount: topStrengthCount,
                                 levelsClearedCount: clearedLevels.count, carregat: carregat, descarregat: descarregat,
                                 crosswordOpen: crosswordOpen, fadingCount: fadingCount)
-        let rewards = Ledger.settle(stats, context: ctx, lifetime: &lifetime, milestones: &milestones, goals: &goals, owned: owned)
+        var ctxF = ctx
+        ctxF.fornOpen = fornOpen
+        let rewards = Ledger.settle(stats, context: ctxF, lifetime: &lifetime, milestones: &milestones, goals: &goals, owned: owned)
         profile.coins += rewards.totalCoins
         let now = Date()
         for c in rewards.unlocked + [rewards.dailyBonus].compactMap({ $0 }) {
@@ -491,7 +513,7 @@ final class AppModel {
     var todaysGoals: [DailyGoal] {
         let day = TowerSupport.day(Date(), calendar)
         let g = goals.filter { $0.date == day }
-        return g.isEmpty ? DailyGoals.goals(for: day, crosswordOpen: crosswordOpen, fadingCount: fadingCount)
+        return g.isEmpty ? DailyGoals.goals(for: day, crosswordOpen: crosswordOpen, fornOpen: fornOpen, fadingCount: fadingCount)
                          : DailyGoals.fit(g, fadingCount: fadingCount, crosswordOpen: crosswordOpen)
     }
 
