@@ -61,9 +61,10 @@ struct FornadaView: View {
     /// The soft clock: beat it on a clean word for a Ràpid coin. Nothing happens when it runs out.
     private var clock: some View {
         TimelineView(.animation(minimumInterval: 0.1, paused: model.baking)) { t in
-            let left = max(0, 1 - t.date.timeIntervalSince(model.batch.wordStartedAt) / model.batch.target)
+            let left = min(1, max(0, 1 - t.date.timeIntervalSince(model.batch.wordStartedAt) / model.batch.target))
             GeometryReader { g in
                 Capsule().fill(.black.opacity(0.08))
+                    .clipShape(Capsule())
                     .overlay(alignment: .leading) {
                         Capsule().fill(left > 0 ? Paper.right : Paper.kraft).frame(width: g.size.width * left)
                     }
@@ -148,7 +149,8 @@ struct FornadaView: View {
     private var oven: some View {
         ZStack(alignment: .bottom) {
             OvenView(heat: model.batch.heat)
-                .frame(maxWidth: 260, maxHeight: 150)
+                .frame(width: 240, height: 140)
+                .padding(.bottom, 30)
                 .animation(.easeInOut(duration: 0.4), value: model.batch.heat)
             if model.batch.heat > 1 {
                 Text("Forn calent +\(model.batch.heat - 1)")
@@ -160,8 +162,10 @@ struct FornadaView: View {
                     .accessibilityIdentifier("forn.heat")
             }
             FreshLoaf(loaf: model.lastLoaf, tick: model.loafTick, fast: model.lastFast)
+                .padding(.bottom, 30)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .clipped()
         .padding(.top, 8)
     }
 

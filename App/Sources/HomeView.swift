@@ -9,32 +9,26 @@ struct HomeView: View {
     @Environment(AppModel.self) private var app
     /// How far up the tower the scroll is, for the scenery behind and in front of it.
     @State private var climb = Climb(progress: 0, range: 1)
-    /// Where the tower page sits across the screen, for the parallax.
-    @State private var pageX: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
-        GeometryReader { geo in
-            let w = max(1, geo.size.width)
-            // 0 on the tower, +1 on the forn (left), -1 on the kiosk (right), in between while swiping.
-            let page = max(-1, min(1, pageX / w))
-            ZStack {
+        // 0 on the tower, +1 on the forn (left), -1 on the kiosk (right).
+        let page: CGFloat = app.homeSide == .forn ? 1 : app.homeSide == .mots ? -1 : 0
+        ZStack {
+                // The shops' night sky sits behind; the tower's scenery slides aside and fades over it.
+                KioskBackdrop()
                 ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
-                    .padding(.horizontal, -w * 0.3)
-                    .offset(x: reduceMotion ? 0 : page * w * 0.25)
-                KioskBackdrop()
-                    .opacity(max(0, -page))
-                KioskBackdrop()
-                    .opacity(max(0, page))
+                    .offset(x: reduceMotion ? 0 : page * 90)
+                    .opacity(1 - abs(page))
+                    .animation(.easeInOut(duration: 0.35), value: app.homeSide)
                 VStack(spacing: 0) {
                     header
                     counts
                     PlaceSwitch(side: $app.homeSide)
-                    // A paging scroll view rather than a page TabView: its offset is reliable,
-                    // so the scenery can follow the finger without a layout loop.
+                    // A paging scroll view: the shops slide by under the finger.
                     ScrollViewReader { pager in
                     ScrollView(.horizontal) {
                         HStack(spacing: 0) {
@@ -48,18 +42,10 @@ struct HomeView: View {
                     .scrollIndicators(.hidden)
                     .scrollPosition(id: Binding(get: { Optional(app.homeSide) },
                                                 set: { if let s = $0, s != app.homeSide { app.homeSide = s } }))
-                    .onScrollGeometryChange(for: CGFloat.self) { g in
-                        // 0 at the forn, 1 at the tower, 2 at the kiosk.
-                        g.containerSize.width > 0 ? (g.contentOffset.x + g.contentInsets.leading) / g.containerSize.width : 1
-                    } action: { _, x in
-                        let p = (1 - x) * w
-                        if abs(p - pageX) > 0.5 { pageX = p }
-                    }
                     .onAppear { pager.scrollTo(app.homeSide) }
                     .ignoresSafeArea(edges: .bottom)
                     }
                 }
-            }
         }
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
@@ -301,7 +287,10 @@ private struct NouTab: View {
             .offset(x: bob && !reduceMotion ? (left ? 6 : -6) : 0)
         }
         .buttonStyle(.plain)
-        .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { bob = true } }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.6).repeatCount(5, autoreverses: true)) { bob = true }
+        }
         .accessibilityLabel(Text(left ? "New: the forn is open" : "New: the kiosk is open"))
         .accessibilityIdentifier("home.nou.\(side.rawValue)")
     }
