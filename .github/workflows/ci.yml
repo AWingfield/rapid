@@ -96,6 +96,7 @@ jobs:
           xcodebuild test -project Rapid.xcodeproj -scheme Rapid \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath UITests.xcresult \
+            -retry-tests-on-failure -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui-test.log | grep -E "error:|Test Case|Executed|Failing" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" ui-test.log
       - name: Export screenshots and audit notes

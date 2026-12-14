@@ -242,16 +242,16 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
         usleep(500_000)
         el("speedrun.start").tap()
-        playUntilSummary(prefix: "05b-speedrun", shotsAt: [])
-        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05b-no-levelup") }
+        playUntilSummary(prefix: "05-levelup-run", shotsAt: [])
+        if !el("levelup.continue").waitForExistence(timeout: 5) { shot("05-no-levelup") }
         XCTAssertTrue(el("levelup.continue").exists, "A cleared run shows the level-up")
         usleep(1_200_000)
         el("levelup.continue").tap()
         XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 5), "The next level opens with a countdown")
-        shot("05b-countdown")
+        shot("05-countdown")
         XCTAssertTrue(app.buttons["option.correct"].firstMatch.waitForExistence(timeout: 6), "Then the cards start")
         usleep(500_000)
-        shot("05b-next-level")
+        shot("05-next-level")
 
         // Stop partway through the next level: the summary still covers the level cleared before it.
         tapOption(correct: true)
