@@ -1,7 +1,7 @@
 import SwiftUI
 import Game
 
-/// The pause between levels: the new block drops onto the tower with a thud.
+/// The pause between levels: the new row of castellers drops onto the tower with a thud.
 /// Continue goes straight into the next level; the cross ends the session with the round's summary.
 struct LevelUpView: View {
     @Environment(AppModel.self) private var app
@@ -63,19 +63,35 @@ struct LevelUpView: View {
         }
     }
 
-    /// The four levels below, then the new block falling into place.
+    /// The four rows below, then the new row of castellers dropping onto their shoulders.
     private var tower: some View {
-        VStack(spacing: 6) {
+        let shirt = CosmeticSwatch.shirtColour(app.equipped(.shirt))
+        let below = Array((max(1, level - 4)..<level).reversed())
+        let widest = CGFloat(CastellShape.rowCount(level: max(1, level - 4))) * CastellMetrics.figureWidth
+        return VStack(spacing: 0) {
             Spacer(minLength: 0)
-            block(level, isNew: true)
+            row(level, shirt: shirt)
+                .overlay(alignment: .top) {
+                    Text("Level \(level)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Paper.coral)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(Paper.card))
+                        .fixedSize()
+                        .offset(y: -30)
+                        .opacity(landed ? 1 : 0)
+                }
                 .offset(y: landed || reduceMotion ? 0 : -420)
-                .rotationEffect(.degrees(landed || reduceMotion ? 0 : -6))
+                .rotationEffect(.degrees(landed || reduceMotion ? 0 : -4))
                 .opacity(landed || !reduceMotion ? 1 : 0)
-            ForEach((max(1, level - 4)..<level).reversed(), id: \.self) { l in
-                block(l, isNew: false)
+                .zIndex(1)
+            ForEach(below, id: \.self) { l in
+                row(l, shirt: shirt)
             }
         }
-        // The tower takes the hit as the block lands.
+        // Wide base rows still fit on a small phone.
+        .scaleEffect(min(1, 330 / max(widest, 1)), anchor: .bottom)
+        // The tower takes the hit as the row lands.
         .keyframeAnimator(initialValue: CGFloat(0), trigger: landed) { view, y in
             view.offset(y: reduceMotion ? 0 : y)
         } keyframes: { _ in
@@ -89,22 +105,26 @@ struct LevelUpView: View {
         .accessibilityLabel(Text("Level \(level) is on the tower"))
     }
 
-    private func block(_ l: Int, isNew: Bool) -> some View {
-        let s = TowerStage.allCases.first { $0.levels.contains(l) } ?? .pinya
-        return HStack {
-            Text("\(l)").font(.headline.monospacedDigit())
-            Spacer()
-            if isNew { Image(systemName: "sparkles").font(.headline) }
-        }
-        .foregroundStyle(s.lightBlock ? Paper.ink : .white)
-        .padding(.horizontal, 16)
-        .frame(height: isNew ? 54 : 40)
-        .frame(maxWidth: 240 * s.widthShare + (isNew ? 20 : 0))
-        .background(RoundedRectangle(cornerRadius: 10).fill(s.colour))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 3))
-        .compositingGroup()
-        .shadow(color: .black.opacity(isNew ? 0.25 : 0.1), radius: isNew ? 10 : 3, y: isNew ? 6 : 2)
-        .opacity(isNew ? 1 : 0.9)
+    /// One level's row of castellers, the same people as on the home castell.
+    private func row(_ l: Int, shirt: Color) -> some View {
+        let count = CastellShape.rowCount(level: l)
+        let fw = CastellMetrics.figureWidth, fh = CastellMetrics.figureHeight
+        let top = l == CastellShape.topLevel
+        return Color.clear
+            .frame(width: CGFloat(count) * fw, height: CastellMetrics.rowStep)
+            .overlay(alignment: .bottom) {
+                Canvas { ctx, size in
+                    let x0 = (size.width - CGFloat(count) * fw) / 2
+                    for i in 0..<count {
+                        var c = ctx
+                        c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
+                        Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirt,
+                                       index: l * 7 + i, enxaneta: top, raisedArm: top)
+                    }
+                }
+                .frame(width: CGFloat(count) * fw + 8, height: fh)
+                .shadow(color: .black.opacity(0.25), radius: 0, x: 1, y: 2)
+            }
     }
 }
 
