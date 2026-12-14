@@ -97,7 +97,7 @@ public struct NotificationPlanner: Sendable {
             let f = forecast(at)
             if let level = f.wobblingLevels.min() {
                 out.append(.init(at: at, kind: .wobbling, level: level,
-                                 body: "Your tower is wobbling. Rebuild level \(level) to keep it standing."))
+                                 body: "Your tower is wobbling. Review level \(level) to keep it standing."))
             } else if let level = f.crackingLevels.sorted().first(where: { lv in
                 lastCracking[lv].map { at.timeIntervalSince($0) >= 3 * 86_400 } ?? true
             }) {
