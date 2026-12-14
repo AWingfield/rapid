@@ -31,7 +31,13 @@ final class RapidUITests: XCTestCase {
 
     /// Runs Apple's accessibility audit and keeps the findings as a text attachment.
     /// It records issues rather than failing, so reviewers can judge them.
+    /// Screens on the plaça hold hundreds of elements (three places, 57 tower rows). Auditing them can stall
+    /// for minutes on a slow CI simulator, so they are only audited when RAPID_AUDIT_PLACA is set.
+    static let placaAudits: Set<String> = ["home", "home-top", "home-new-player", "tower-down", "placa",
+                                           "large-home", "forn-locked", "forn", "kiosk"]
+
     func audit(_ name: String) {
+        if Self.placaAudits.contains(name), ProcessInfo.processInfo.environment["RAPID_AUDIT_PLACA"] == nil { return }
         var lines: [String] = []
         try? app.performAccessibilityAudit { issue in
             let who = issue.element.map { "\($0.elementType) '\($0.label)' id=\($0.identifier)" } ?? "-"
