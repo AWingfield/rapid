@@ -76,7 +76,7 @@ struct DiariView: View {
                 Label("Solved", systemImage: "checkmark.seal.fill")
                     .font(.headline).foregroundStyle(Paper.right)
             } else {
-                PaperButton(title: play == nil ? "Play today's puzzle" : "Carry on") {
+                PaperButton(title: play == nil ? "Play today's puzzle" : "Continue") {
                     app.openDaily(app.today, band: app.diariBand)
                 }
                 .accessibilityIdentifier("diari.today")

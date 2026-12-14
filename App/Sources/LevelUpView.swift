@@ -156,7 +156,7 @@ extension LevelUpView {
         case (let s?, let b?): return String(localized: "New in Mots: \(s.name) \(s.side) × \(s.side), and El diari with words from \(b.name.lowercased())")
         case (let s?, nil): return String(localized: "New in Mots: \(s.name) \(s.side) × \(s.side)")
         case (nil, let b?): return String(localized: "New in El diari: words from \(b.name.lowercased())")
-        case (nil, nil): return nil
+        case (nil, nil): return level == AppModel.expertLevel ? String(localized: "New in Mots: all clues in Catalan") : nil
         }
     }
 }

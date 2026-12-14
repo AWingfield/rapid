@@ -137,7 +137,7 @@ struct HomeView: View {
                 Note(text: Text(message), color: Paper.wrong)
                     .accessibilityIdentifier("home.message")
             } else if let level = app.crackingLevel {
-                Note(text: Text("Level \(level) is cracking. Two minutes fixes it."), color: Paper.wrong)
+                Note(text: Text("Level \(level) is cracking. Tap it on the tower to fix it."), color: Paper.wrong)
                     .accessibilityIdentifier("home.cracking")
             } else if let line = app.sinceLastTime {
                 Note(text: Text(line), color: Paper.softInk)
