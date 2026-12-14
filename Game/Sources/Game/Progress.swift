@@ -20,6 +20,17 @@ public struct LevelProgress: Codable, Sendable, Hashable {
     }
 }
 
+/// The Timer setting.
+public enum TimerMode: String, Codable, Sendable, CaseIterable {
+    /// Half as much time again on every card.
+    case relaxed
+    case normal
+    /// No clock at all, speed runs too.
+    case off
+
+    public static let relaxedScale = 1.5
+}
+
 /// Player settings and wallet. One row.
 public struct Profile: Codable, Sendable, Hashable {
     public var pace: Pace
@@ -31,12 +42,55 @@ public struct Profile: Codable, Sendable, Hashable {
     /// Slot name (for example "shirt", "finish") to cosmetic id.
     public var equippedCosmetics: [String: String]
     public var createdAt: Date
+    /// Speed runs that fell one after another, any level. A clear resets it.
+    public var fallsInARow: Int
+    /// The one-tap Relaxed offer was answered (yes or no), so it never shows again.
+    public var relaxedOfferAnswered: Bool
 
     public init(pace: Pace = .normal, timerScale: Double = 1, relaxedMode: Bool = false, soundOn: Bool = true,
-                hapticsOn: Bool = true, coins: Int = 0, equippedCosmetics: [String: String] = [:], createdAt: Date) {
+                hapticsOn: Bool = true, coins: Int = 0, equippedCosmetics: [String: String] = [:], createdAt: Date,
+                fallsInARow: Int = 0, relaxedOfferAnswered: Bool = false) {
         self.pace = pace; self.timerScale = timerScale; self.relaxedMode = relaxedMode; self.soundOn = soundOn
         self.hapticsOn = hapticsOn; self.coins = coins; self.equippedCosmetics = equippedCosmetics; self.createdAt = createdAt
+        self.fallsInARow = fallsInARow; self.relaxedOfferAnswered = relaxedOfferAnswered
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case pace, timerScale, relaxedMode, soundOn, hapticsOn, coins, equippedCosmetics, createdAt
+        case fallsInARow, relaxedOfferAnswered
+    }
+
+    /// Older saves have no fallsInARow or relaxedOfferAnswered.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        pace = try c.decode(Pace.self, forKey: .pace)
+        timerScale = try c.decode(Double.self, forKey: .timerScale)
+        relaxedMode = try c.decode(Bool.self, forKey: .relaxedMode)
+        soundOn = try c.decode(Bool.self, forKey: .soundOn)
+        hapticsOn = try c.decode(Bool.self, forKey: .hapticsOn)
+        coins = try c.decode(Int.self, forKey: .coins)
+        equippedCosmetics = try c.decode([String: String].self, forKey: .equippedCosmetics)
+        createdAt = try c.decode(Date.self, forKey: .createdAt)
+        fallsInARow = try c.decodeIfPresent(Int.self, forKey: .fallsInARow) ?? 0
+        relaxedOfferAnswered = try c.decodeIfPresent(Bool.self, forKey: .relaxedOfferAnswered) ?? false
+    }
+
+    /// Relaxed, Normal or No timer. Any old "More time" above 1x reads as Relaxed.
+    public var timerMode: TimerMode {
+        get { relaxedMode ? .off : (timerScale > 1.001 ? .relaxed : .normal) }
+        set {
+            relaxedMode = newValue == .off
+            timerScale = newValue == .relaxed ? TimerMode.relaxedScale : 1
+        }
+    }
+
+    /// Count a finished speed run toward the Relaxed offer.
+    public mutating func noteSpeedRun(fell: Bool) {
+        fallsInARow = fell ? fallsInARow + 1 : 0
+    }
+
+    /// Two falls in a row on Normal, and never asked before.
+    public var offerRelaxed: Bool { !relaxedOfferAnswered && timerMode == .normal && fallsInARow >= 2 }
 }
 
 /// One punch card track.

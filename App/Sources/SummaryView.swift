@@ -349,6 +349,7 @@ struct SummaryView: View {
                                 .accessibilityIdentifier("summary.next")
                         }
                     } else {
+                        if run.fallen && app.profile.offerRelaxed { relaxedOffer }
                         PaperButton(title: "Try again") { app.startSpeedRun(level: result.level, steady: result.steady) }
                             .accessibilityIdentifier("summary.retry")
                         if app.progress(level: result.level).offerSteadyRetry && !result.steady {
@@ -376,6 +377,27 @@ struct SummaryView: View {
             }
         }
         .accessibilityIdentifier("summary.end")
+    }
+
+    /// After two falls in a row: switch the Timer to Relaxed in one tap. Asked once.
+    private var relaxedOffer: some View {
+        VStack(spacing: 10) {
+            Text("Too fast? Relaxed gives you more time on every card.")
+                .font(.body.weight(.semibold)).foregroundStyle(Paper.ink)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                PaperButton(title: "Use Relaxed") { app.answerRelaxedOffer(yes: true) }
+                    .accessibilityIdentifier("summary.relaxed.yes")
+                PaperButton(title: "Not now", prominent: false) { app.answerRelaxedOffer(yes: false) }
+                    .accessibilityIdentifier("summary.relaxed.no")
+            }
+            Text("You can change it in Settings.").font(.footnote).foregroundStyle(Paper.softInk)
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Paper.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("summary.relaxed")
     }
 }
 

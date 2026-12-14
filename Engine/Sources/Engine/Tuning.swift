@@ -22,7 +22,7 @@ public struct Tuning: Sendable, Equatable {
 
     // Timer
     public var baseTimerSeconds: Double = 6
-    public var timerDecay: Double = 0.97
+    public var timerDecay: Double = 0.98
     public var timerFloorSeconds: Double = 2.5
     public var readingFactorPerWord: Double = 0.15
     public var readingFactorCap: Double = 1.6
@@ -33,14 +33,16 @@ public struct Tuning: Sendable, Equatable {
     public var hotStreakFactor: Double = 0.90   // the first step once on a roll
     public var steadyRetryFactor: Double = 1.15
     /// Speed scale: each right answer moves one step up the scale, each step takes this share off
-    /// the clock. A wrong answer drops `missDrop` steps, not all the way back. No floor but the
-    /// absolute minimum, so the top of the scale gets too hard on purpose.
-    public var speedStep: Double = 0.05
+    /// the clock. A wrong answer drops `missDrop` steps, not all the way back. The climb stops at
+    /// `speedCapSteps`, so a long run stays hard without becoming impossible.
+    public var speedStep: Double = 0.03
+    /// The speed scale stops climbing after this many steps (about two thirds of the starting time).
+    public var speedCapSteps: Int = 15
     public var missDrop: Int = 6
     /// The next level in a session starts this many steps below where the last one ended.
     public var levelCarryDrop: Int = 4
     /// Never shorter than this, whatever else applies.
-    public var absoluteMinSeconds: Double = 1.2
+    public var absoluteMinSeconds: Double = 1.8
     public var timerScaleRange: ClosedRange<Double> = 1.0...2.0
 
     // Picking cards

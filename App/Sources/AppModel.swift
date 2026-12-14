@@ -126,6 +126,8 @@ final class AppModel {
             if let demo = launch.demo { try Demo.seed(demo, app: self, store: store) }
             try reload()
             if launch.demo == .home || launch.demo == .diari || launch.demo == .expert { profile.coins = max(profile.coins, 1_340) }
+            // Speed-run screenshots show the power-ups, and one fall already counted so the Relaxed offer shows.
+            if launch.demo == .speedRun { profile.coins = max(profile.coins, 200); profile.fallsInARow = 1 }
             for id in launch.equip {
                 guard let c = Catalogue.byId[id] else { continue }
                 owned.insert(id)
@@ -325,7 +327,23 @@ final class AppModel {
         p.apply(run, at: Date())
         levels[level] = p
         try? store?.setGame(kind: "level", id: String(level), value: p)
-        try? store?.context.save()
+        profile.noteSpeedRun(fell: run.fallen)
+        saveProfile()
+    }
+
+    /// Pay for a power-up. False when there aren't enough coins.
+    func spend(_ power: PowerUp) -> Bool {
+        guard profile.coins >= power.price else { return false }
+        profile.coins -= power.price
+        saveProfile()
+        return true
+    }
+
+    /// The summary's one-tap offer after two falls in a row. Asked once.
+    func answerRelaxedOffer(yes: Bool) {
+        profile.relaxedOfferAnswered = true
+        if yes { profile.timerMode = .relaxed }
+        saveProfile()
     }
 
     func saveProfile() {

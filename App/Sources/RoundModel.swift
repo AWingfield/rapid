@@ -61,12 +61,21 @@ final class RoundModel {
     /// Points from the last right answer, for the little "+30".
     private(set) var lastPoints = 0
     private(set) var stats = RoundStats()
+    /// Power-ups used this speed run.
+    private(set) var congelaUsed = 0
+    private(set) var rebobinaUsed = 0
+    /// Congela is on: the clock on this card has stopped.
+    private(set) var clockStopped = false
+    /// Rebobina is on offer: for two seconds after a miss in a speed run.
+    private(set) var rewindOffered = false
 
     @ObservationIgnored private weak var app: AppModel?
     @ObservationIgnored private var session: RoundSession
     @ObservationIgnored private var timer: RoundTimer
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private var missedIds: Set<String> = []
+    /// The speed scale just before the last miss, for Rebobina.
+    @ObservationIgnored private var beforeMiss: (speed: Int, inARow: Int)?
     @ObservationIgnored private let tuning = Tuning.standard
     @ObservationIgnored private let lucky = LuckyCards(seed: UInt64(Date().timeIntervalSince1970 * 1000))
 
@@ -120,6 +129,9 @@ final class RoundModel {
     private func advance() {
         pending?.cancel()
         frozenAt = nil
+        clockStopped = false
+        rewindOffered = false
+        beforeMiss = nil
         if let run = speedRun, run.finished { end(stopped: false); return }
         let now = Date()
         guard let next = session.next(at: now) else { end(stopped: false); return }
@@ -170,10 +182,11 @@ final class RoundModel {
         pending?.cancel()
         let now = Date()
         let ms = Int(now.timeIntervalSince(cardStartedAt) * 1000)
-        let outcome = session.record(card, chosen: option, responseMs: ms,
-                                     timerMs: timeLimit.map { Int($0 * 1000) }, at: now)
+        // With Congela on, the card was untimed from the moment it was used.
+        let timerMs = clockStopped ? nil : timeLimit.map { Int($0 * 1000) }
+        let outcome = session.record(card, chosen: option, responseMs: ms, timerMs: timerMs, at: now)
         app?.apply(outcome, session: session)
-        frozenAt = now
+        if !clockStopped { frozenAt = now }
 
         if card.isFirstSight {
             newWords.append(card.card.catalan)
@@ -189,7 +202,7 @@ final class RoundModel {
         if kind == .review { stats.reviewed += 1 }
         let golden = isLucky
         lastPoints = combo.record(correct: outcome.correct,
-                                  quick: option != nil && Combo.isQuick(responseMs: ms, timerMs: timeLimit.map { Int($0 * 1000) }),
+                                  quick: option != nil && Combo.isQuick(responseMs: ms, timerMs: timerMs),
                                   lucky: golden)
         stats.points = combo.points
         stats.bestInARow = combo.bestInARow
@@ -211,16 +224,60 @@ final class RoundModel {
                 missed.append(.init(english: card.card.english, catalan: card.card.catalan, picked: option))
             }
         }
+        let before = (speed: timer.speedLevel, inARow: timer.rightInARow)
         timer.record(correct: outcome.correct)
         speedLevel = timer.speedLevel
         if var run = speedRun {
             lastEvent = run.record(correct: outcome.correct, isRetry: card.isRetry)
             speedRun = run
+            if !outcome.correct && rebobinaUsed < PowerUp.rebobina.perRun && coins >= PowerUp.rebobina.price {
+                beforeMiss = before
+                rewindOffered = true
+            }
         }
         phase = .feedback(picked: option, correct: outcome.correct)
 
-        let wait: Double = speedRun?.fallen == true ? 2.0 : (outcome.correct ? 0.45 : 1.5)
+        var wait: Double = speedRun?.fallen == true ? 2.0 : (outcome.correct ? 0.45 : 1.5)
+        if rewindOffered { wait = max(wait, PowerUp.rewindWindow) }
         after(wait) { $0.advance() }
+    }
+
+    // MARK: Power-ups
+
+    var coins: Int { app?.profile.coins ?? 0 }
+
+    /// Congela: speed runs only, on a card whose clock is running, at most twice a run.
+    var congelaShown: Bool { speedRun != nil && phase == .asking && timerCanRunOut && !clockStopped }
+    var canCongela: Bool {
+        congelaShown && congelaUsed < PowerUp.congela.perRun && coins >= PowerUp.congela.price
+    }
+
+    var canRebobina: Bool { rewindOffered && rebobinaUsed < PowerUp.rebobina.perRun && coins >= PowerUp.rebobina.price }
+
+    /// Stop the clock on this card.
+    func congela() {
+        guard canCongela, app?.spend(.congela) == true else { return }
+        congelaUsed += 1
+        pending?.cancel()
+        clockStopped = true
+        frozenAt = Date()
+    }
+
+    /// Take the last miss back for the tower: the casteller climbs back and the speed stays.
+    /// The word still counts as missed for learning.
+    func rebobina() {
+        guard canRebobina, let b = beforeMiss, var run = speedRun, app?.spend(.rebobina) == true else { return }
+        pending?.cancel()
+        rebobinaUsed += 1
+        rewindOffered = false
+        beforeMiss = nil
+        run.rewindMiss()
+        speedRun = run
+        lastEvent = nil
+        timer.rewind(speedLevel: b.speed, rightInARow: b.inARow)
+        speedLevel = timer.speedLevel
+        caught = max(0, caught - 1)
+        after(0.6) { $0.advance() }
     }
 
     private func after(_ seconds: Double, _ action: @escaping @MainActor (RoundModel) -> Void) {
