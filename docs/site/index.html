@@ -35,14 +35,14 @@
       <span class="cta-note">Free for iPhone</span>
     </div>
     <div class="hero-phone">
-      <div class="phone"><img src="img/speedrun.webp" alt="A speed run: a tall human tower above the English prompt How's it going?, with four Catalan answers to pick from"></div>
+      <div class="phone"><img src="img/speedrun.webp" alt="A speed run: a tall human tower above the English prompt Good morning, with four Catalan answers to pick from"></div>
     </div>
   </div>
 </header>
 
 <section class="facts">
   <ul>
-    <li><b>1,140</b>words and phrases</li>
+    <li><b>1,675</b>words, phrases and verb forms</li>
     <li><b>57</b>levels</li>
     <li><b>Hundreds</b>of crosswords</li>
   </ul>
@@ -54,11 +54,37 @@
       <span class="tag">Speed runs</span>
       <h2>Build the tower.</h2>
       <p>Each right answer climbs a casteller onto the tower. Miss and one drops into the crowd. Miss four and the whole thing falls.</p>
-      <p>Every right answer makes the next card a little quicker.</p>
+      <p>Every right answer makes the next card a little quicker. Coins buy a Congela to stop the clock, or a Rebobina to take a miss back.</p>
     </div>
     <div class="shots">
       <div class="phone tilt-l"><img src="img/miss.webp" alt="A wrong answer: two castellers have dropped into the crowd" loading="lazy"></div>
       <div class="phone tilt-r"><img src="img/somhi.webp" alt="The Som-hi screen: the team gathers before the speed run" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div>
+      <span class="tag">Your castell</span>
+      <h2>A row of people for every level.</h2>
+      <p>Clear a level and its row joins your castell on the home screen. Fourteen across at the bottom, one at the top.</p>
+      <p>Words start to fade? Their row fades too. Tap it to fix it.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/castell.webp" alt="The home screen: a castell of red-shirted castellers, one row per level, with the next level waiting on top" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/summit.webp" alt="The top of the castell at night, narrowing to one person at level 57" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div>
+      <span class="tag">Library</span>
+      <h2>Phrases and verbs too.</h2>
+      <p>Short phrases for the café, the shop, the doctor and more. A Verbs book for 24 everyday verbs, now, past and future.</p>
+      <p>Practise any group whenever you like.</p>
+    </div>
+    <div class="shots">
+      <div class="phone tilt-l"><img src="img/phrases.webp" alt="The library's Phrases tab: At the café, In a shop, At a restaurant" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/verbs.webp" alt="The Verbs book: ser, with now, past and future for each person" loading="lazy"></div>
     </div>
   </section>
 
@@ -70,27 +96,40 @@
       <p>Words you start to forget come back before they slip away.</p>
     </div>
     <div class="shots">
-      <div class="phone tilt-l"><img src="img/newword.webp" alt="A new word card: behind, darrere, with a pronunciation hint" loading="lazy"></div>
+      <div class="phone tilt-l"><img src="img/newword.webp" alt="A new word card: Hello, Hola, with a pronunciation hint" loading="lazy"></div>
       <div class="phone tilt-r"><img src="img/levelup.webp" alt="Level 5 complete" loading="lazy"></div>
     </div>
   </section>
 
-  <section class="feature">
-    <div>
+  <section class="games-section" aria-labelledby="games-title">
+    <div class="games-head">
       <span class="tag">Three games</span>
-      <h2>One plaça, three games.</h2>
-      <ul class="games">
-        <li><b>Torre</b> Remember it fast.</li>
-        <li><b>Mots</b> Understand it.</li>
-        <li><b>Forn</b> Spell it right.</li>
-        <li class="soon"><b>Next</b> Say it: speaking, coming soon.</li>
-      </ul>
-      <p>New in the forn: spell the words you've won on the tower, accents and all.</p>
+      <h2 id="games-title">One plaça, three games.</h2>
+      <p>Swipe to see each one.</p>
     </div>
-    <div class="shots">
-      <div class="phone tilt-l"><img src="img/forn.webp" alt="The forn, a bakery left of the tower, with loaves on the shelf" loading="lazy"></div>
-      <div class="phone tilt-r"><img src="img/fornada.webp" alt="A Fornada: spell brother in Catalan from paper letter tiles before the oven gets too hot" loading="lazy"></div>
+    <div class="carousel" id="games" tabindex="0" aria-label="The games, swipe sideways">
+      <article class="game">
+        <div class="phone"><img src="img/speedrun.webp" alt="A Torre speed run: pick the Catalan word before the clock runs out" loading="lazy"></div>
+        <h3>Torre</h3>
+        <p>Remember it fast.</p>
+      </article>
+      <article class="game">
+        <div class="phone"><img src="img/crossword.webp" alt="A Mots crossword made from words you know" loading="lazy"></div>
+        <h3>Mots</h3>
+        <p>Understand it.</p>
+      </article>
+      <article class="game">
+        <div class="phone"><img src="img/fornada.webp" alt="A Fornada: spell brother in Catalan from paper letter tiles before the oven gets too hot" loading="lazy"></div>
+        <h3>Forn</h3>
+        <p>Spell it right.</p>
+      </article>
+      <article class="game soon">
+        <div class="phone blank"><div class="screen"><span>Coming soon</span></div></div>
+        <h3>Say it</h3>
+        <p>Speaking, coming soon.</p>
+      </article>
     </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </section>
 
   <section class="feature">
@@ -101,7 +140,7 @@
     </div>
     <div class="shots">
       <div class="phone tilt-l"><img src="img/kiosk.webp" alt="The crossword kiosk with Mini, Petit, Mitjà and Gran puzzles" loading="lazy"></div>
-      <div class="phone tilt-r"><img src="img/crossword.webp" alt="A mini crossword being filled in" loading="lazy"></div>
+      <div class="phone tilt-r"><img src="img/diari.webp" alt="El diari: the daily crossword, the same puzzle for everyone" loading="lazy"></div>
     </div>
   </section>
 
@@ -161,5 +200,22 @@
   </div>
 </footer>
 
+<script>
+  // Light up the dot for the card in view.
+  (function () {
+    var c = document.getElementById("games"), dots = document.querySelectorAll(".dots i");
+    if (!c || !dots.length) return;
+    function update() {
+      var cards = c.children, mid = c.scrollLeft + c.clientWidth / 2, best = 0, gap = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var d = Math.abs(cards[i].offsetLeft + cards[i].offsetWidth / 2 - mid);
+        if (d < gap) { gap = d; best = i; }
+      }
+      dots.forEach(function (dot, i) { dot.classList.toggle("on", i === best); });
+    }
+    c.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>
 </body>
 </html>
