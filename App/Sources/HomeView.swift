@@ -31,10 +31,15 @@ struct HomeView: View {
                     // A paging scroll view: the shops slide by under the finger.
                     ScrollViewReader { pager in
                     ScrollView(.horizontal) {
-                        HStack(spacing: 0) {
+                        // Lazy, and only the place on screen is in the accessibility tree:
+                        // VoiceOver and the UI tests' audits see one place at a time.
+                        LazyHStack(spacing: 0) {
                             FornView().containerRelativeFrame(.horizontal).id(HomeSide.forn)
+                                .accessibilityHidden(app.homeSide != .forn)
                             torre.containerRelativeFrame(.horizontal).id(HomeSide.torre)
+                                .accessibilityHidden(app.homeSide != .torre)
                             KioskView().containerRelativeFrame(.horizontal).id(HomeSide.mots)
+                                .accessibilityHidden(app.homeSide != .mots)
                         }
                         .scrollTargetLayout()
                     }
