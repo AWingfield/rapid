@@ -84,7 +84,6 @@ struct LevelUpView: View {
                 .offset(y: landed || reduceMotion ? 0 : -420)
                 .rotationEffect(.degrees(landed || reduceMotion ? 0 : -4))
                 .opacity(landed || !reduceMotion ? 1 : 0)
-                .zIndex(1)
             ForEach(below, id: \.self) { l in
                 row(l, shirt: shirt)
             }

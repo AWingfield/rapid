@@ -106,9 +106,9 @@ jobs:
         run: |
           set -o pipefail
           PICK="$ONLY_INPUT"
-          if [ -z "$PICK" ]; then PICK=$(echo "$LABELS" | tr ',' '\n' | sed -n 's/^ui://p' | head -1); fi
+          if [ -z "$PICK" ]; then PICK=$(echo "$LABELS" | tr ',' '\n' | sed -n 's/^ui://p'); fi
           ONLY=""
-          if [ -n "$PICK" ]; then ONLY="-only-testing:RapidUITests/RapidUITests/$PICK"; echo "Running only $PICK"; fi
+          for t in $PICK; do ONLY="$ONLY -only-testing:RapidUITests/RapidUITests/$t"; echo "Running only $t"; done
           xcodebuild test -project Rapid.xcodeproj -scheme Rapid \
             -destination "id=${{ steps.sim.outputs.udid }}" \
             -resultBundlePath UITests.xcresult \
