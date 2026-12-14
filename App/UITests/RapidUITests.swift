@@ -272,12 +272,13 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
         el("home.play").tap()
         var rounds = 0
-        while rounds < 5 {
+        while rounds < 7 {
             playUntilSummary(prefix: "12-warmup-\(rounds)", maxTaps: 40, shotsAt: rounds == 0 ? [3] : [])
             XCTAssertTrue(el("gather.close").waitForExistence(timeout: 5), "A warm-up ends on the gather screen")
             usleep(900_000)
             if el("gather.somhi").exists { break }
-            if rounds == 0 { shot("12-gather"); audit("gather") }
+            shot(String(format: "12-gather-%02d", rounds))
+            if rounds == 0 { audit("gather") }
             el("gather.continue").tap()
             rounds += 1
         }
