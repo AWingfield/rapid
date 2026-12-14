@@ -122,3 +122,17 @@ public enum TowerStage: Int, CaseIterable, Sendable {
         }
     }
 }
+
+/// How the home-screen castell narrows: a row of castellers per level, widest at the base.
+public enum CastellShape {
+    /// People in the level 1 row.
+    public static let baseWidth = 14
+    /// The top level, where one enxaneta stands.
+    public static let topLevel = 57
+
+    /// People in a level's row: 14 at level 1, narrowing evenly to 1 at level 57.
+    public static func rowCount(level: Int) -> Int {
+        let t = Double(min(max(level, 1), topLevel) - 1) / Double(topLevel - 1)
+        return max(1, Int((Double(baseWidth) - Double(baseWidth - 1) * t).rounded()))
+    }
+}

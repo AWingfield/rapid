@@ -95,4 +95,11 @@ import Foundation
         let p = try JSONDecoder().decode(Profile.self, from: Data(old.utf8))
         #expect(p.fallsInARow == 0 && !p.relaxedOfferAnswered && p.timerMode == .relaxed)
     }
+
+    @Test func castellNarrowsFromFourteenToOne() {
+        #expect(CastellShape.rowCount(level: 1) == 14)
+        #expect(CastellShape.rowCount(level: 57) == 1)
+        #expect(CastellShape.rowCount(level: 29) == 8)
+        for l in 2...57 { #expect(CastellShape.rowCount(level: l) <= CastellShape.rowCount(level: l - 1)) }
+    }
 }
