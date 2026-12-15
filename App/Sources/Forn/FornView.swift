@@ -20,13 +20,11 @@ struct FornView: View {
                 // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
                 GeometryReader { geo in
                     ScrollView {
-                        VStack(spacing: 14) {
-                            StripedAwning(colour: Bakery.green)
-                            if app.fornOpen { open } else { shutter }
-                        }
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 16)
-                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
+                        building
+                            .padding(.horizontal, 10)
+                            .padding(.top, 16)
+                            .padding(.bottom, 30)
+                            .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                     }
                 }
                 // Room for the plaça's bottom bar, which shows this shop's button.
@@ -35,28 +33,48 @@ struct FornView: View {
         }
     }
 
+    // MARK: The shop front
+
+    /// The bakery on the plaça: its building, sign and awning, then the window and door when it's open,
+    /// or the shutter with a note before level 4. Drawn over the plaça, so the parallax shows round it.
+    private var building: some View {
+        VStack(spacing: 0) {
+            Color.clear.frame(height: BakeryFacade.upperFloor)
+            ShopSign(text: "FORN DE PA").padding(.horizontal, 22)
+            WallAwning(colour: Bakery.green, rolled: !app.fornOpen)
+                .padding(.horizontal, 12)
+                .padding(.top, 2)
+            if app.fornOpen { open } else { shutter }
+            // The step and the base of the wall.
+            Rectangle().fill(Color(red: 0.79, green: 0.72, blue: 0.60)).frame(height: 8)
+                .overlay(Rectangle().stroke(.white, lineWidth: 1.5))
+        }
+        .background(BakeryFacade())
+        // The chalkboard stands on the street in front of everything, the step included.
+        .overlay(alignment: .bottomLeading) {
+            if app.fornOpen {
+                Chalkboard(title: "Pa del dia", line: "Spell the words you've won on the tower, accents and all.")
+                    .offset(x: 6, y: 26)
+            }
+        }
+        .frame(maxWidth: 420)
+    }
+
     // MARK: Before level 4
 
     private var shutter: some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 6) {
-                ForEach(0..<7, id: \.self) { _ in
-                    Rectangle().fill(Color(red: 0.62, green: 0.60, blue: 0.58)).frame(height: 10)
-                        .overlay(Rectangle().fill(.black.opacity(0.15)).frame(height: 2), alignment: .bottom)
-                }
-            }
-            .padding(14)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.72, green: 0.70, blue: 0.68)))
-            .accessibilityHidden(true)
-            TowerLock(cleared: app.highestCleared, needed: Fornada.opensAtLevel, onLight: true)
-                .scaleEffect(1.3)
-                .padding(.vertical, 4)
-            Text("Spell the words you've won on the tower, accents and all.")
-                .font(.callout).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+        ZStack {
+            RollerShutter()
+            TancatNote(cleared: app.highestCleared, needed: Fornada.opensAtLevel,
+                       line: "Spell the words you've won on the tower, accents and all.")
+                .padding(.horizontal, 40)
         }
-        .foregroundStyle(Paper.ink)
-        .padding(18)
-        .paperCut()
+        .frame(height: 250)
+        .padding(10)
+        .background(Rectangle().fill(Shopfront.paint))
+        .overlay(Rectangle().stroke(.white, lineWidth: 3))
+        .padding(.horizontal, 20)
+        .padding(.top, 4)
         .contentShape(Rectangle())
         .onTapGesture { withAnimation { app.homeSide = .torre } }
         .accessibilityElement(children: .combine)
@@ -65,47 +83,38 @@ struct FornView: View {
 
     // MARK: Open
 
-    @ViewBuilder private var open: some View {
-        VStack(spacing: 14) {
-            Text(verbatim: "Forn")
-                .font(.system(.title, design: .serif).weight(.heavy))
-                .foregroundStyle(ShareCard.cream)
-                .padding(.horizontal, 26).padding(.vertical, 6)
-                .background(RoundedRectangle(cornerRadius: 6).fill(Bakery.wood))
-                .overlay(RoundedRectangle(cornerRadius: 6).stroke(.white, lineWidth: 2.5))
-                .compositingGroup()
-                .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 3)
-                .accessibilityAddTraits(.isHeader)
-            LoafShelf(loaves: window, loafWidth: 44)
-                .padding(.horizontal, 6)
-                .accessibilityHidden(true)
-            OvenView(heat: 1)
-                .frame(width: 200, height: 110)
+    private var open: some View {
+        HStack(alignment: .top, spacing: 10) {
+            VStack(spacing: 6) {
+                BakeryWindow(loaves: window.compactMap { $0 })
+                    .frame(height: 196)
+                // The panel under the window.
+                HStack(spacing: 8) {
+                    ForEach(0..<2, id: \.self) { _ in Rectangle().stroke(Shopfront.paintLine, lineWidth: 2) }
+                }
+                .padding(.horizontal, 8).padding(.vertical, 6)
+                .frame(height: 38)
+                .background(Shopfront.paintDeep)
+            }
+            ShopDoor().frame(width: 80)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color(red: 0.95, green: 0.89, blue: 0.77)))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white, lineWidth: 3))
-        .compositingGroup()
-        .shadow(color: .black.opacity(0.25), radius: 0, x: 2, y: 4)
+        .frame(height: 240)
+        .padding(10)
+        .background(Rectangle().fill(Shopfront.paint))
+        .overlay(Rectangle().stroke(.white, lineWidth: 3))
+        .overlay(alignment: .top) {
+            if let message {
+                Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
+                    .multilineTextAlignment(.center)
+                    .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night))
+                    .padding(.top, 30).padding(.horizontal, 20)
+                    .accessibilityIdentifier("forn.message")
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 4)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("forn.front")
-
-        if let message {
-            Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
-                .multilineTextAlignment(.center)
-                .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night))
-                .accessibilityIdentifier("forn.message")
-        }
-        HStack(spacing: 6) {
-            TowerGlyph().frame(width: 15, height: 14)
-            Text("Spell the words you've won on the tower, accents and all.")
-        }
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(ShareCard.cream)
-        .padding(.horizontal, 12).padding(.vertical, 6)
-        .background(Capsule().fill(ShareCard.night))
-        .accessibilityElement(children: .combine)
     }
 
     /// The shop window: the last batch's loaves, or a row of golden ones before the first.
