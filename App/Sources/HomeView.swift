@@ -81,7 +81,7 @@ struct HomeView: View {
                             .offset(y: barDrop * 260)
                             .allowsHitTesting(barDrop < 0.5)
                     }
-                    .ignoresSafeArea(edges: .bottom)
+                    .background(alignment: .bottom) { scrim }
                     }
                 }
         }
@@ -120,12 +120,20 @@ struct HomeView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .background(
-            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
-                .fill(Paper.background)
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
-                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
-                .ignoresSafeArea(edges: .bottom))
+        // Floating, iOS style: no panel, pill buttons whose round ends follow the screen's corners,
+        // sitting just above the home bar.
+        .environment(\.floatingButtons, true)
+        .padding(.bottom, -6)
+    }
+
+    /// A soft fade behind the floating button, so it reads over any scenery. It stays put while the button sinks.
+    private var scrim: some View {
+        LinearGradient(colors: [.clear, .black.opacity(0.28), .black.opacity(0.4)], startPoint: .top, endPoint: .bottom)
+            .frame(height: 190)
+            .frame(maxHeight: .infinity, alignment: .bottom)
+            .ignoresSafeArea(edges: .bottom)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     /// The tower side: the castell and the Play button.
@@ -654,11 +662,16 @@ private struct Note: View {
     let text: Text
     let color: Color
     var body: some View {
+        // A small paper label floating above the button.
         text
             .fixedSize(horizontal: false, vertical: true)
             .font(.callout.weight(.medium))
             .foregroundStyle(color)
             .multilineTextAlignment(.center)
+            .padding(.horizontal, 14).padding(.vertical, 7)
+            .background(Capsule().fill(ShareCard.cream))
+            .compositingGroup()
+            .shadow(color: .black.opacity(0.18), radius: 6, y: 2)
             .frame(maxWidth: .infinity)
     }
 }
