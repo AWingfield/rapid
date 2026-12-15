@@ -27,7 +27,8 @@ struct HomeView: View {
     private var barDrop: CGFloat {
         if reduceMotion { return 0 }
         let k = CGFloat((HomeSide.allCases.firstIndex(of: nearest) ?? 1) - 1)
-        return min(1, abs(pageX - k * pageW) / 90)
+        // A little dead zone, so a nudge or a vertical scroll on the tower doesn't make the bar bob.
+        return min(1, max(0, abs(pageX - k * pageW) - 12) / 80)
     }
 
     private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
@@ -85,7 +86,8 @@ struct HomeView: View {
                 }
         }
         // A light tick as a swipe passes halfway to the next place, a firmer one as it lands.
-        .sensoryFeedback(.selection, trigger: nearest) { _, _ in app.profile.hapticsOn }
+        // Dragging back to where you started (a half drag you cancel) stays quiet.
+        .sensoryFeedback(.selection, trigger: nearest) { _, new in app.profile.hapticsOn && new != landedOn }
         .sensoryFeedback(.impact(weight: .medium), trigger: landed) { _, _ in app.profile.hapticsOn }
         .onAppear { landedOn = app.homeSide }
         // A soft tick on reaching each new stage.
