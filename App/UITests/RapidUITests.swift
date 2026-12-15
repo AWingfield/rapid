@@ -501,7 +501,9 @@ final class RapidUITests: XCTestCase {
         if el("goals.go.spell8").exists {
             el("goals.go.spell8").tap()
         } else {
-            el("goals.sheet").swipeDown(velocity: .fast)
+            // Tap the dimmed plaça above the half-height sheet to close it.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+            XCTAssertTrue(el("goals.sheet").waitForNonExistence(timeout: 5), "The noticeboard closes")
             XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 5))
             el("home.side.forn").tap()
         }

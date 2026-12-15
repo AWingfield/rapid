@@ -4,23 +4,34 @@ import Game
 /// The forn, left of the tower: spell your words, accents and all. Shutter down until level 4.
 struct FornView: View {
     @Environment(AppModel.self) private var app
-    @State private var message: String?
+    /// The shop itself, or its button for the plaça's one bottom bar.
+    enum Part { case page, bar }
+    var part: Part = .page
+    private var message: String? {
+        get { app.shopMessage[.forn] }
+        nonmutating set { app.shopMessage[.forn] = newValue }
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
-            GeometryReader { geo in
-                ScrollView {
-                    VStack(spacing: 14) {
-                        StripedAwning(colour: Bakery.green)
-                        if app.fornOpen { open } else { shutter }
+        switch part {
+        case .bar: footer
+        case .page:
+            VStack(spacing: 0) {
+                // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
+                GeometryReader { geo in
+                    ScrollView {
+                        VStack(spacing: 14) {
+                            StripedAwning(colour: Bakery.green)
+                            if app.fornOpen { open } else { shutter }
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 16)
+                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
-                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                 }
+                // Room for the plaça's bottom bar, which shows this shop's button.
+                footer.hidden()
             }
-            footer
         }
     }
 
@@ -126,11 +137,5 @@ struct FornView: View {
         .padding(.horizontal, 20)
         .padding(.top, 14)
         .padding(.bottom, 16)
-        .background(
-            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
-                .fill(Paper.background)
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
-                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
-                .ignoresSafeArea(edges: .bottom))
     }
 }

@@ -9,33 +9,41 @@ struct HomeView: View {
     @Environment(AppModel.self) private var app
     /// How far up the tower the scroll is, for the scenery behind and in front of it.
     @State private var climb = Climb(progress: 0, range: 1)
-    /// The pager's sideways offset from the tower page: the tower's scenery moves with it.
+    /// The pager's sideways offset from the tower page, in points (negative towards the forn), and its width.
     @State private var pageX: CGFloat = 0
+    @State private var pageW: CGFloat = 1
+    /// Counts settled landings on a new place, for the firmer haptic.
+    @State private var landed = 0
+    @State private var landedOn: HomeSide?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The place nearest the middle of the screen: it owns the bottom bar.
+    private var nearest: HomeSide {
+        let i = Int((pageX / max(1, pageW)).rounded()) + 1
+        return HomeSide.allCases[min(2, max(0, i))]
+    }
+    /// 0 when a place sits square on screen, 1 once the swipe is well on its way: the bar sinks out of sight
+    /// as you drag and rises with the next place's button as it settles.
+    private var barDrop: CGFloat {
+        if reduceMotion { return 0 }
+        let k = CGFloat((HomeSide.allCases.firstIndex(of: nearest) ?? 1) - 1)
+        // A little dead zone, so a nudge or a vertical scroll on the tower doesn't make the bar bob.
+        return min(1, max(0, abs(pageX - k * pageW) - 12) / 80)
+    }
 
     private var stageHere: TowerStage { Climb.stage(at: climb.progress, max: app.deck.maxLevel) }
 
     var body: some View {
         @Bindable var app = app
         ZStack {
-                // One square across all three places: the shops stand either side of the tower, on the same plaça.
-                // The scenery slides sideways with the finger and never cross-fades. The side panels are the
-                // tower's scene mirrored, so the edges meet, and the view settles to the ground as it slides off the tower.
-                GeometryReader { geo in
-                    let w = max(1, geo.size.width)
-                    let ground = Climb(progress: climb.progress * max(0, 1 - abs(pageX) / w), range: climb.range)
-                    ZStack {
-                        placa(ground)
-                        if pageX < 0 { placa(ground).scaleEffect(x: -1).offset(x: -w) }
-                        if pageX > 0 { placa(ground).scaleEffect(x: -1).offset(x: w) }
-                    }
-                    .offset(x: -pageX)
-                }
-                .ignoresSafeArea()
+                // One square across all three places: its layers slide at different speeds as you swipe,
+                // and leaving the tower, the view glides down to the plaça floor where the shops stand.
+                ClimbBackdrop(climb: groundward, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel,
+                              scene: app.equipped(.placa), panX: pageX)
                 VStack(spacing: 0) {
                     header
                     counts
-                    PlaceSwitch(side: $app.homeSide)
+                    PlaceSwitch(side: $app.homeSide, position: pageX / max(1, pageW) + 1)
                     // A paging scroll view: the shops slide by under the finger.
                     ScrollViewReader { pager in
                     ScrollView(.horizontal) {
@@ -57,17 +65,31 @@ struct HomeView: View {
                                                 set: { if let s = $0, s != app.homeSide { app.homeSide = s } }))
                     .onAppear { pager.scrollTo(app.homeSide) }
                     // How far the pager is from the tower page, in points (negative = towards the forn).
-                    .onScrollGeometryChange(for: CGFloat.self) { g in
-                        g.contentOffset.x - g.containerSize.width
-                    } action: { _, x in
-                        pageX = x
+                    .onScrollGeometryChange(for: CGSize.self) { g in
+                        CGSize(width: g.contentOffset.x - g.containerSize.width, height: g.containerSize.width)
+                    } action: { _, v in
+                        pageX = v.width
+                        pageW = max(1, v.height)
+                    }
+                    .onScrollPhaseChange { _, phase in
+                        if phase == .idle, landedOn != nearest { landedOn = nearest; landed += 1 }
+                    }
+                    // One bar for the whole plaça. It never slides sideways: it sinks as you swipe
+                    // and comes back up with the new place's button.
+                    .overlay(alignment: .bottom) {
+                        bar
+                            .offset(y: barDrop * 260)
+                            .allowsHitTesting(barDrop < 0.5)
                     }
                     .ignoresSafeArea(edges: .bottom)
                     }
                 }
         }
-        // A tick each time a swipe lands on another place.
-        .sensoryFeedback(.selection, trigger: app.homeSide) { _, _ in app.profile.hapticsOn }
+        // A light tick as a swipe passes halfway to the next place, a firmer one as it lands.
+        // Dragging back to where you started (a half drag you cancel) stays quiet.
+        .sensoryFeedback(.selection, trigger: nearest) { _, new in app.profile.hapticsOn && new != landedOn }
+        .sensoryFeedback(.impact(weight: .medium), trigger: landed) { _, _ in app.profile.hapticsOn }
+        .onAppear { landedOn = app.homeSide }
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
         .sheet(item: $app.sheet) { sheet in
@@ -80,8 +102,29 @@ struct HomeView: View {
         }
     }
 
-    private func placa(_ c: Climb) -> some View {
-        ClimbBackdrop(climb: c, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
+    /// The tower's climb, easing down to the ground as you swipe off the tower, so the shops stand on the plaça.
+    private var groundward: Climb {
+        let f = min(1, abs(pageX) / max(1, pageW))
+        let s = f * f * (3 - 2 * f)
+        return Climb(progress: climb.progress * Double(1 - s), range: climb.range)
+    }
+
+    /// The bottom bar: the button of the place on screen, on one paper panel.
+    private var bar: some View {
+        Group {
+            switch nearest {
+            case .forn: FornView(part: .bar)
+            case .torre: footer
+            case .mots: KioskView(part: .bar)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .background(
+            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
+                .fill(Paper.background)
+                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
+                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
+                .ignoresSafeArea(edges: .bottom))
     }
 
     /// The tower side: the castell and the Play button.
@@ -107,7 +150,8 @@ struct HomeView: View {
             .overlay(alignment: .topTrailing) { if app.isNew(.mots) { NouTab(side: .mots).padding(.top, 6) } }
             .overlay(alignment: .leading) { if !app.isNew(.forn) { EdgeChevron(side: .forn) } }
             .overlay(alignment: .trailing) { if !app.isNew(.mots) { EdgeChevron(side: .mots) } }
-            footer
+            // Room for the plaça's bottom bar, which shows the tower's buttons.
+            footer.hidden()
         }
     }
 
@@ -227,12 +271,6 @@ struct HomeView: View {
         .padding(.horizontal, 20)
         .padding(.top, 14)
         .padding(.bottom, 16)
-        .background(
-            UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26)
-                .fill(Paper.background)
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 26, topTrailingRadius: 26).stroke(.white, lineWidth: 4))
-                .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: -4)
-                .ignoresSafeArea(edges: .bottom))
     }
 }
 
@@ -240,12 +278,25 @@ struct HomeView: View {
 /// A sideways swipe does the same. Locked shops show a padlock; a newly opened one a small light.
 private struct PlaceSwitch: View {
     @Binding var side: HomeSide
+    /// Where the plaça is, 0 (forn) to 2 (mots): the highlight glides with the finger.
+    var position: CGFloat = 1
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var shown: HomeSide { HomeSide.allCases[min(2, max(0, Int(position.rounded())))] }
 
     var body: some View {
         HStack(spacing: 4) {
             ForEach(HomeSide.allCases, id: \.self) { s in button(s) }
+        }
+        .background(alignment: .leading) {
+            GeometryReader { g in
+                let seg = (g.size.width - 8) / 3
+                RoundedRectangle(cornerRadius: 10).fill(ShareCard.cream)
+                    .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: 2)
+                    .frame(width: seg, height: g.size.height)
+                    .offset(x: min(2, max(0, position)) * (seg + 4))
+            }
         }
         .padding(4)
         .background(RoundedRectangle(cornerRadius: 14).fill(.black.opacity(0.25)))
@@ -270,9 +321,8 @@ private struct PlaceSwitch: View {
             }
             .font(.headline)
             .frame(maxWidth: .infinity, minHeight: 40)
-            .foregroundStyle(side == s ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 10).fill(side == s ? ShareCard.cream : .clear)
-                .shadow(color: .black.opacity(side == s ? 0.25 : 0), radius: 0, x: 0, y: 2))
+            .foregroundStyle(shown == s ? Paper.ink : ShareCard.cream)
+            .contentShape(Rectangle())
             .overlay(alignment: .topTrailing) {
                 if app.isNew(s) {
                     Circle().fill(Paper.gold).frame(width: 8, height: 8)
