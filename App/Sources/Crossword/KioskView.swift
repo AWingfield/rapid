@@ -20,12 +20,13 @@ struct KioskView: View {
                 // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
                 GeometryReader { geo in
                     ScrollView {
-                        VStack(spacing: 14) {
-                            Awning()
-                            if app.crosswordOpen { open } else { shutter }
+                        VStack(spacing: 12) {
+                            building
+                            if app.crosswordOpen { caption }
                         }
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 16)
+                        .padding(.horizontal, 10)
+                        .padding(.top, 8)
+                        .padding(.bottom, 12)
                         .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                     }
                 }
@@ -35,28 +36,43 @@ struct KioskView: View {
         }
     }
 
+    // MARK: The kiosk
+
+    /// A green newspaper kiosk standing on the plaça: roof, sign, and either the magazines and the counter,
+    /// or its shutters closed with a note before level 3. Drawn over the plaça, so the parallax shows round it.
+    private var building: some View {
+        VStack(spacing: 0) {
+            KioskRoof().frame(height: 62)
+            ShopSign(text: "PREMSA · MOTS", board: ShareCard.cream, letters: Shopfront.paint, line: Shopfront.paint)
+                .padding(.horizontal, 26)
+                .padding(.top, 6)
+            HStack(spacing: 0) {
+                post
+                if app.crosswordOpen { open } else { shutter }
+                post
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, -6)
+        }
+        .frame(maxWidth: 420)
+    }
+
+    private var post: some View {
+        Rectangle().fill(Shopfront.paint).frame(width: 14)
+            .overlay(Rectangle().stroke(.white, lineWidth: 2))
+            .accessibilityHidden(true)
+    }
+
     // MARK: Before level 3
 
     private var shutter: some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 6) {
-                ForEach(0..<7, id: \.self) { _ in
-                    Rectangle().fill(Color(red: 0.62, green: 0.60, blue: 0.58)).frame(height: 10)
-                        .overlay(Rectangle().fill(.black.opacity(0.15)).frame(height: 2), alignment: .bottom)
-                }
-            }
-            .padding(14)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.72, green: 0.70, blue: 0.68)))
-            .accessibilityHidden(true)
-            TowerLock(cleared: app.highestCleared, needed: CrosswordSize.opensAtLevel, onLight: true)
-                .scaleEffect(1.3)
-                .padding(.vertical, 4)
-            Text("Crosswords made from the words you've unlocked on the tower.")
-                .font(.callout).foregroundStyle(Paper.softInk).multilineTextAlignment(.center)
+        ZStack {
+            KioskShutters()
+            TancatNote(cleared: app.highestCleared, needed: CrosswordSize.opensAtLevel,
+                       line: "Crosswords made from the words you've unlocked on the tower.", tilt: 2.5)
+                .padding(.horizontal, 30)
         }
-        .foregroundStyle(Paper.ink)
-        .padding(18)
-        .paperCut()
+        .frame(height: 330)
         .contentShape(Rectangle())
         .onTapGesture { withAnimation { app.homeSide = .torre } }
         .accessibilityElement(children: .combine)
@@ -65,23 +81,45 @@ struct KioskView: View {
 
     // MARK: Open
 
-    @ViewBuilder private var open: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-            ForEach(Array(CrosswordSize.allCases.enumerated()), id: \.element) { i, size in
-                SizeTile(size: size, tilt: i.isMultiple(of: 2) ? -1 : 1, open: app.openCrosswordSizes.contains(size),
-                         play: app.unfinishedCrossword(size), cleared: app.highestCleared,
-                         toTower: { withAnimation { app.homeSide = .torre } }) { fresh in go(size, fresh: fresh) }
+    private var open: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 14) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 18) {
+                    ForEach(Array(CrosswordSize.allCases.enumerated()), id: \.element) { i, size in
+                        SizeTile(size: size, tilt: i.isMultiple(of: 2) ? -1.2 : 1.2, open: app.openCrosswordSizes.contains(size),
+                                 play: app.unfinishedCrossword(size), cleared: app.highestCleared,
+                                 toTower: { withAnimation { app.homeSide = .torre } }) { fresh in go(size, fresh: fresh) }
+                    }
+                }
+                DiariTile()
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 22)
+            .padding(.bottom, 10)
+            // The counter, with the switch on a plaque.
+            VStack(spacing: 0) {
+                RoundedRectangle(cornerRadius: 2).fill(Bakery.wood).frame(height: 10)
+                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(.white, lineWidth: 2))
+                    .accessibilityHidden(true)
+                expertSwitch
+                    .padding(10)
+            }
+            .background(Shopfront.paintDeep)
+        }
+        .background(KioskInside())
+        .overlay(alignment: .top) {
+            if let message {
+                Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
+                    .multilineTextAlignment(.center)
+                    .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night))
+                    .padding(.top, 40).padding(.horizontal, 12)
+                    .accessibilityIdentifier("kiosk.message")
             }
         }
-        DiariTile()
-        expertSwitch
-        if let message {
-            Text(verbatim: message).font(.callout.weight(.semibold)).foregroundStyle(ShareCard.cream)
-                .multilineTextAlignment(.center)
-                .padding(10).background(RoundedRectangle(cornerRadius: 10).fill(ShareCard.night))
-                .accessibilityIdentifier("kiosk.message")
-        }
-        // The tower wins the words, the kiosk tests the spelling: the same tower mark as on the locks.
+    }
+
+    /// The tower wins the words, the kiosk tests the spelling: the same tower mark as on the locks.
+    private var caption: some View {
         HStack(spacing: 6) {
             TowerGlyph().frame(width: 15, height: 14)
             Text("Understand the words you've won on the tower.")
@@ -102,17 +140,18 @@ struct KioskView: View {
                 if app.crosswordExpertOpen {
                     Text("Type the accents too. 1 coin for each one you get right.")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(ShareCard.cream.opacity(0.9))
+                        .foregroundStyle(Paper.softInk)
                 } else {
-                    TowerLock(cleared: app.highestCleared, needed: AppModel.expertLevel)
+                    TowerLock(cleared: app.highestCleared, needed: AppModel.expertLevel, onLight: true)
                 }
             }
         }
         .tint(Paper.right)
         .disabled(!app.crosswordExpertOpen)
-        .foregroundStyle(ShareCard.cream)
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(ShareCard.night))
+        .foregroundStyle(Paper.ink)
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 4).fill(ShareCard.cream))
+        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Paper.gold, lineWidth: 2))
         .accessibilityIdentifier("kiosk.expert")
     }
 
@@ -149,35 +188,39 @@ struct KioskView: View {
     }
 }
 
-/// El diari on the counter: today's shared puzzle.
+/// El diari lying on the counter: today's shared puzzle, a folded newspaper with its masthead.
 private struct DiariTile: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
         Button { if app.diariOpen { app.openDiari() } else { withAnimation { app.homeSide = .torre } } } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "newspaper.fill").font(.title).foregroundStyle(app.diariOpen ? Paper.coral : ShareCard.cream)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: "El diari").font(.system(.title3, design: .serif).weight(.heavy))
-                    if app.diariOpen {
-                        Text("A new puzzle every day, the same for everyone")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(Paper.softInk)
-                    } else {
-                        TowerLock(cleared: app.highestCleared, needed: DailyBand.one.opensAtLevel)
-                    }
+            HStack(spacing: 10) {
+                Text(verbatim: "El diari").font(.system(.title3, design: .serif).weight(.heavy))
+                    .padding(.trailing, 10)
+                    .overlay(alignment: .trailing) { Rectangle().fill(app.diariOpen ? Paper.ink : ShareCard.cream.opacity(0.5)).frame(width: 1.5) }
+                if app.diariOpen {
+                    Text("A new puzzle every day, the same for everyone")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Paper.softInk)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    TowerLock(cleared: app.highestCleared, needed: DailyBand.one.opensAtLevel)
                 }
                 Spacer(minLength: 0)
                 if app.diariOpen {
-                    Image(systemName: "chevron.right").font(.headline).foregroundStyle(Paper.softInk)
+                    Image(systemName: "chevron.right").font(.headline).foregroundStyle(Paper.ink)
                 }
             }
-            .padding(12)
+            .padding(.horizontal, 12).padding(.vertical, 9)
             .foregroundStyle(app.diariOpen ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 8).fill(app.diariOpen ? Paper.card : ShareCard.night))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(app.diariOpen ? 1 : 0.4), lineWidth: app.diariOpen ? 3 : 1.5))
+            .background(Rectangle().fill(app.diariOpen ? Paper.card : ShareCard.night))
+            // The folded paper's lower half peeks out beneath.
+            .background(alignment: .bottom) {
+                Rectangle().fill(Color(red: 0.91, green: 0.88, blue: 0.82)).frame(height: 8).offset(x: 4, y: 5)
+            }
             .compositingGroup()
-            .shadow(color: .black.opacity(app.diariOpen ? 0.25 : 0), radius: 0, x: 2, y: 3)
+            .shadow(color: .black.opacity(0.3), radius: 0, x: 0, y: 3)
+            .rotationEffect(.degrees(-0.8))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -186,7 +229,7 @@ private struct DiariTile: View {
     }
 }
 
-/// One grid size on the kiosk counter, like a folded newspaper.
+/// One grid size: a puzzle magazine pegged up in the kiosk. A locked one is still wrapped in brown paper.
 private struct SizeTile: View {
     let size: CrosswordSize
     let tilt: Double
@@ -198,30 +241,31 @@ private struct SizeTile: View {
     let toTower: () -> Void
     let go: (_ fresh: Bool) -> Void
 
+    private var cover: Color {
+        switch size {
+        case .mini: Paper.coral
+        case .petit: Color(red: 0.18, green: 0.36, blue: 0.60)
+        case .mitja: Color(red: 0.45, green: 0.27, blue: 0.51)
+        case .gran: Paper.sky
+        }
+    }
+
     var body: some View {
         Button { if open { go(false) } else { toTower() } } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: size.name).font(.system(.title3, design: .serif).weight(.heavy))
-                Text(verbatim: "\(size.side) × \(size.side)").font(.subheadline.weight(.semibold))
-                if !open {
-                    TowerLock(cleared: cleared, needed: size.unlockLevel).padding(.top, 2)
-                } else if let p = play {
-                    Text("\(p.doneCount) of \(p.words.count) solved")
-                        .font(.caption.weight(.semibold)).foregroundStyle(Paper.softInk)
-                    ProgressStrip(done: p.doneCount, total: p.words.count, colour: Paper.gold, track: Paper.ink.opacity(0.1))
-                        .frame(height: 5).padding(.top, 2)
-                } else {
-                    Text("New puzzle").font(.caption.weight(.semibold)).foregroundStyle(Paper.softInk)
-                }
+            Group {
+                if open { magazine } else { wrapped }
             }
-            .frame(maxWidth: .infinity, minHeight: 78, alignment: .leading)
-            .padding(12)
-            .foregroundStyle(open ? Paper.ink : ShareCard.cream)
-            .background(RoundedRectangle(cornerRadius: 8).fill(open ? Paper.card : ShareCard.night))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.white.opacity(open ? 1 : 0.4), lineWidth: open ? 3 : 1.5))
+            .frame(maxWidth: .infinity, minHeight: 86, alignment: .topLeading)
             .compositingGroup()
-            .shadow(color: .black.opacity(open ? 0.25 : 0), radius: 0, x: 2, y: 3)
-            .rotationEffect(.degrees(open ? tilt : 0))
+            .shadow(color: .black.opacity(0.35), radius: 0, x: 0, y: 3)
+            // The wooden peg it hangs from.
+            .overlay(alignment: .top) {
+                RoundedRectangle(cornerRadius: 2).fill(Color(red: 0.79, green: 0.64, blue: 0.42))
+                    .frame(width: 10, height: 16)
+                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(.white, lineWidth: 1.5))
+                    .offset(y: -9)
+            }
+            .rotationEffect(.degrees(tilt))
         }
         .buttonStyle(.plain)
         .contextMenu {
@@ -231,6 +275,71 @@ private struct SizeTile: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("kiosk.size.\(size.rawValue)")
+    }
+
+    private var magazine: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: size.name).font(.system(.title3, design: .serif).weight(.heavy))
+                Spacer(minLength: 4)
+                Text(verbatim: "\(size.side) × \(size.side)").font(.caption.weight(.bold))
+            }
+            .foregroundStyle(ShareCard.cream)
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .background(cover)
+            HStack(alignment: .top, spacing: 10) {
+                MiniGrid().frame(width: 30, height: 30)
+                VStack(alignment: .leading, spacing: 4) {
+                    if let p = play {
+                        Text("\(p.doneCount) of \(p.words.count) solved")
+                            .font(.caption.weight(.semibold)).foregroundStyle(Paper.softInk)
+                        ProgressStrip(done: p.doneCount, total: p.words.count, colour: Paper.gold, track: Paper.ink.opacity(0.1))
+                            .frame(height: 5)
+                    } else {
+                        Text("New puzzle").font(.caption.weight(.semibold)).foregroundStyle(Paper.softInk)
+                    }
+                }
+            }
+            .padding(10)
+        }
+        .foregroundStyle(Paper.ink)
+        .background(Rectangle().fill(Paper.card))
+        .clipShape(Rectangle())
+    }
+
+    private var wrapped: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: size.name).font(.system(.title3, design: .serif).weight(.heavy))
+            Text(verbatim: "\(size.side) × \(size.side)").font(.caption.weight(.bold))
+            TowerLock(cleared: cleared, needed: size.unlockLevel, onLight: true).padding(.top, 6)
+        }
+        .foregroundStyle(Paper.ink)
+        .padding(10)
+        .frame(maxWidth: .infinity, minHeight: 86, alignment: .topLeading)
+        .background {
+            ZStack {
+                Rectangle().fill(Paper.kraft)
+                // String tied round the parcel.
+                HStack { Spacer(); Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.77)).frame(width: 3); Spacer().frame(width: 34) }
+                VStack { Spacer(); Rectangle().fill(Color(red: 0.93, green: 0.88, blue: 0.77)).frame(height: 3); Spacer().frame(height: 22) }
+            }
+        }
+        .clipShape(Rectangle())
+    }
+}
+
+/// A tiny crossword corner, for a magazine cover.
+private struct MiniGrid: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let n = 4, c = size.width / CGFloat(n)
+            for k in 0..<(n * n) {
+                let r = CGRect(x: CGFloat(k % n) * c, y: CGFloat(k / n) * c, width: c, height: c)
+                ctx.fill(Path(r), with: .color([1, 6, 8, 12, 14].contains(k) ? Paper.ink : .white))
+                ctx.stroke(Path(r), with: .color(Paper.ink), lineWidth: 0.8)
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -336,28 +445,100 @@ struct TowerGlyph: View {
     }
 }
 
-/// The kiosk's striped paper awning.
-private struct Awning: View {
+/// The kiosk's roof: a green dome with a gold finial, and a scalloped edge.
+struct KioskRoof: View {
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(0..<10, id: \.self) { i in
-                Rectangle().fill(i.isMultiple(of: 2) ? Paper.coral : ShareCard.cream)
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            let eaveTop = h - 24
+            // Finial.
+            ctx.fill(Path(ellipseIn: CGRect(x: w / 2 - 4, y: 0, width: 8, height: 8)), with: .color(Paper.gold))
+            var spike = Path()
+            spike.move(to: CGPoint(x: w / 2, y: 4)); spike.addLine(to: CGPoint(x: w / 2 + 8, y: 18)); spike.addLine(to: CGPoint(x: w / 2 - 8, y: 18)); spike.closeSubpath()
+            ctx.fill(spike, with: .color(Paper.gold))
+            // Dome.
+            var dome = Path()
+            dome.move(to: CGPoint(x: 30, y: eaveTop))
+            dome.addQuadCurve(to: CGPoint(x: w - 30, y: eaveTop), control: CGPoint(x: w / 2, y: 2))
+            dome.closeSubpath()
+            ctx.fill(dome, with: .color(Shopfront.paint))
+            ctx.stroke(dome, with: .color(.white), lineWidth: 3)
+            // Eave band.
+            var eave = Path()
+            eave.move(to: CGPoint(x: 0, y: eaveTop)); eave.addLine(to: CGPoint(x: w, y: eaveTop))
+            eave.addLine(to: CGPoint(x: w - 10, y: eaveTop + 14)); eave.addLine(to: CGPoint(x: 10, y: eaveTop + 14)); eave.closeSubpath()
+            ctx.fill(eave, with: .color(Shopfront.paintDeep))
+            ctx.stroke(eave, with: .color(.white), lineWidth: 2.5)
+            // Scallops.
+            let n = 20, sw = (w - 20) / CGFloat(n)
+            for k in 0..<n {
+                var sc = Path()
+                let x = 10 + CGFloat(k) * sw
+                sc.move(to: CGPoint(x: x, y: eaveTop + 14))
+                sc.addArc(center: CGPoint(x: x + sw / 2, y: eaveTop + 14), radius: sw / 2, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: true)
+                sc.closeSubpath()
+                ctx.fill(sc, with: .color(Shopfront.paint))
+                ctx.stroke(sc, with: .color(.white), lineWidth: 1.2)
             }
         }
-        .frame(height: 34)
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 10, bottomLeadingRadius: 4, bottomTrailingRadius: 4, topTrailingRadius: 10))
-        .overlay(alignment: .bottom) {
-            HStack(spacing: 0) {
-                ForEach(0..<10, id: \.self) { i in
-                    Circle().fill(i.isMultiple(of: 2) ? Paper.coral : ShareCard.cream).frame(height: 14)
-                }
-            }
-            .offset(y: 7)
-        }
-        .compositingGroup()
-        .shadow(color: .black.opacity(0.25), radius: 0, x: 0, y: 4)
-        .padding(.bottom, 10)
         .accessibilityHidden(true)
     }
 }
 
+/// Inside the open kiosk: dark green, warm from a bulb, with a wire across for the magazines' pegs.
+struct KioskInside: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            ctx.fill(Path(CGRect(x: 0, y: 0, width: w, height: h)), with: .color(Color(red: 0.11, green: 0.23, blue: 0.18)))
+            ctx.fill(Path(ellipseIn: CGRect(x: w / 2 - w * 0.6, y: -h * 0.2, width: w * 1.2, height: h * 0.8)),
+                     with: .color(Shopfront.lamp.opacity(0.10)))
+            var cord = Path(); cord.move(to: CGPoint(x: w / 2, y: 0)); cord.addLine(to: CGPoint(x: w / 2, y: 6))
+            ctx.stroke(cord, with: .color(Shopfront.iron), lineWidth: 1.5)
+            ctx.fill(Path(ellipseIn: CGRect(x: w / 2 - 5, y: 5, width: 10, height: 10)), with: .color(Color(red: 1, green: 0.89, blue: 0.6)))
+            var wire = Path(); wire.move(to: CGPoint(x: 4, y: 18)); wire.addLine(to: CGPoint(x: w - 4, y: 18))
+            ctx.stroke(wire, with: .color(Color(red: 0.79, green: 0.76, blue: 0.69)), lineWidth: 1.5)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// The kiosk shut: green slatted shutters, a gold lock, and old posters stuck on.
+struct KioskShutters: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            ctx.fill(Path(CGRect(x: 0, y: 0, width: w, height: h)), with: .color(Shopfront.paint))
+            var y: CGFloat = 10
+            while y < h {
+                var l = Path(); l.move(to: CGPoint(x: 0, y: y)); l.addLine(to: CGPoint(x: w, y: y))
+                ctx.stroke(l, with: .color(Shopfront.paintDeep), lineWidth: 2)
+                y += 12
+            }
+            var seam = Path(); seam.move(to: CGPoint(x: w / 2, y: 0)); seam.addLine(to: CGPoint(x: w / 2, y: h))
+            ctx.stroke(seam, with: .color(Color(red: 0.11, green: 0.21, blue: 0.16)), lineWidth: 4)
+            let lock = CGRect(x: w / 2 - 8, y: h * 0.78, width: 16, height: 22)
+            ctx.fill(Path(roundedRect: lock, cornerRadius: 3), with: .color(Paper.gold))
+            ctx.stroke(Path(roundedRect: lock, cornerRadius: 3), with: .color(.white), lineWidth: 1.5)
+            // An old poster, top left.
+            var c1 = ctx
+            c1.translateBy(x: 14, y: 16); c1.rotate(by: .degrees(-5))
+            c1.fill(Path(CGRect(x: 0, y: 0, width: 62, height: 80)), with: .color(Color(red: 0.91, green: 0.83, blue: 0.65)))
+            c1.fill(Path(CGRect(x: 8, y: 10, width: 46, height: 10)), with: .color(Paper.coral))
+            for (k, lw) in [46.0, 38, 46, 32].enumerated() {
+                var t = Path(); t.move(to: CGPoint(x: 8, y: 32 + CGFloat(k) * 9)); t.addLine(to: CGPoint(x: 8 + lw, y: 32 + CGFloat(k) * 9))
+                c1.stroke(t, with: .color(Paper.softInk), lineWidth: 2)
+            }
+            // A crossword page, bottom right.
+            var c2 = ctx
+            c2.translateBy(x: w - 70, y: h - 82); c2.rotate(by: .degrees(6))
+            c2.fill(Path(CGRect(x: 0, y: 0, width: 54, height: 66)), with: .color(Paper.card))
+            for k in 0..<25 {
+                let r = CGRect(x: 4 + CGFloat(k % 5) * 9, y: 8 + CGFloat(k / 5) * 9, width: 8, height: 8)
+                c2.fill(Path(r), with: .color([1, 7, 13, 17, 21].contains(k) ? Paper.ink : .white))
+                c2.stroke(Path(r), with: .color(Paper.ink), lineWidth: 0.8)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
