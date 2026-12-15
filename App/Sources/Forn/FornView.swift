@@ -8,13 +8,17 @@ struct FornView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: 14) {
-                    StripedAwning(colour: Bakery.green)
-                    if app.fornOpen { open } else { shutter }
+            // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(spacing: 14) {
+                        StripedAwning(colour: Bakery.green)
+                        if app.fornOpen { open } else { shutter }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
             }
             footer
         }
