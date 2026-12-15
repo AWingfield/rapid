@@ -643,6 +643,22 @@ final class RapidUITests: XCTestCase {
     }
 
     /// Punch cards, today's goals and cosmetics.
+    /// Practise from the library: the library slides away, then the round counts in.
+    func testLibraryPractise() {
+        launch("home")
+        XCTAssertTrue(el("home.library").waitForExistence(timeout: 15))
+        el("home.library").tap()
+        XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
+        let practise = app.buttons.matching(identifier: "library.practise").firstMatch
+        for _ in 0..<4 where !practise.exists { app.swipeUp() }
+        XCTAssertTrue(practise.waitForExistence(timeout: 5), "Some group has met cards to practise")
+        practise.tap()
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 10), "Library practice opens with a 3, 2, 1")
+        shot("06-library-countdown")
+        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.navigationBars["Library"].exists, "The library has closed")
+    }
+
     func testTrophyRoom() {
         launch("home")
         XCTAssertTrue(el("home.trophies").waitForExistence(timeout: 15))
