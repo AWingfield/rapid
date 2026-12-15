@@ -266,7 +266,20 @@ struct SummaryView: View {
     private var newWordsCard: some View {
         StoryCard {
             Text("+\(result.newWords.count)").font(.system(size: 72, weight: .heavy, design: .serif)).foregroundStyle(Paper.coral)
-            FlowWords(words: result.newWords)
+            // As many words as fit the card: smaller text first, then the first few and "and N more".
+            ViewThatFits(in: .vertical) {
+                FlowWords(words: result.newWords)
+                FlowWords(words: result.newWords, small: true)
+                ForEach([16, 10, 6], id: \.self) { n in
+                    if result.newWords.count > n {
+                        VStack(spacing: 10) {
+                            FlowWords(words: Array(result.newWords.prefix(n)), small: true)
+                            Text("and \(result.newWords.count - n) more").font(.callout.weight(.semibold)).foregroundStyle(Paper.softInk)
+                        }
+                    }
+                }
+            }
+            .accessibilityIdentifier("summary.newWords")
         }
         .accessibilityIdentifier("summary.new")
     }
@@ -494,11 +507,12 @@ private struct Segment: View {
 /// Words that wrap onto as many lines as they need.
 private struct FlowWords: View {
     let words: [String]
+    var small = false
     var body: some View {
-        FlowLayout(spacing: 8) {
+        FlowLayout(spacing: small ? 6 : 8) {
             ForEach(Array(words.enumerated()), id: \.offset) { _, w in
-                Text(w).font(.title3.weight(.medium))
-                    .padding(.horizontal, 12).padding(.vertical, 6)
+                Text(w).font(small ? .callout.weight(.medium) : .title3.weight(.medium))
+                    .padding(.horizontal, small ? 9 : 12).padding(.vertical, small ? 4 : 6)
                     .background(Capsule().fill(Paper.background))
             }
         }

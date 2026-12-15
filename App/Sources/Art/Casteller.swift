@@ -7,6 +7,43 @@ struct Casteller: View {
     var index: Int = 0
     var enxaneta = false
     var raisedArm = false
+    /// Where the arms go. Linked arms reach past the figure, so a row draws them in a second pass.
+    var arms: Arms = .down
+    var part: Part = .all
+
+    /// One arm: hanging, raised, reaching over a neighbour's shoulder, or left out.
+    enum Arm: Equatable {
+        case down
+        /// Raised straight up: the enxaneta's salute, or the pinya pushing up.
+        case up
+        /// Over the neighbour's shoulder. The hand lands this far from the figure's centre, in units (signed).
+        case linked(Double)
+    }
+
+    struct Arms: Equatable {
+        var left: Arm = .down
+        var right: Arm = .down
+        static let down = Arms()
+        /// The pinya: both hands up, holding the people above.
+        static let up = Arms(left: .up, right: .up)
+
+        /// Arms for figure `i` of a row of `count`, whose centres are `spacing` units apart. A row with people
+        /// standing on it links arms, each hand over the next person's shoulder; the two ends keep their outer arm down.
+        static func row(_ i: Int, of count: Int, spacing: Double, linked: Bool) -> Arms {
+            guard linked, count > 1 else { return .down }
+            let reach = spacing - 0.06
+            return Arms(left: i > 0 ? .linked(-reach) : .down, right: i < count - 1 ? .linked(reach) : .down)
+        }
+
+        var anyLinked: Bool {
+            if case .linked = left { return true }
+            if case .linked = right { return true }
+            return false
+        }
+    }
+
+    /// The body (with its own hanging or raised arms), the linked arms alone, or both.
+    enum Part { case all, body, arms }
 
     static let skins: [Color] = [
         Color(red: 0.96, green: 0.80, blue: 0.67), Color(red: 0.87, green: 0.68, blue: 0.52),
@@ -20,7 +57,7 @@ struct Casteller: View {
 
     var body: some View {
         Canvas { ctx, size in
-            Self.draw(ctx, size: size, shirt: shirt, index: index, enxaneta: enxaneta, raisedArm: raisedArm)
+            Self.draw(ctx, size: size, shirt: shirt, index: index, enxaneta: enxaneta, raisedArm: raisedArm, arms: arms, part: part)
         }
         .aspectRatio(1 / 2.6, contentMode: .fit)
         .accessibilityHidden(true)
@@ -34,12 +71,14 @@ struct Casteller: View {
 
     /// Draws one casteller filling `size` (aspect 1 : 2.6, feet on the bottom edge).
     static func draw(_ ctx: GraphicsContext, size: CGSize, shirt: Color, index: Int, enxaneta: Bool = false,
-                     raisedArm: Bool = false, ghost: Ghost? = nil) {
+                     raisedArm: Bool = false, ghost: Ghost? = nil, arms: Arms = .down, part: Part = .all) {
         let w = size.width, h = size.height
+        // A ghost is an outline: its arms always hang. The enxaneta's raised hand is the right arm up.
+        var arms = ghost == nil ? arms : .down
+        if raisedArm { arms.right = .up }
         let u = min(w, h / 2.6)          // one unit
         let cx = w / 2
         let top = h - 2.6 * u
-        let skin = Self.skins[index % Self.skins.count]
         let hair = Self.hairs[(index / 2) % Self.hairs.count]
         func r(_ x: Double, _ y: Double, _ ww: Double, _ hh: Double) -> CGRect {
             CGRect(x: cx + x * u, y: top + y * u, width: ww * u, height: hh * u)
@@ -51,11 +90,18 @@ struct Casteller: View {
         sil.addRoundedRect(in: r(-0.34, 1.55, 0.68, 1.05), cornerSize: CGSize(width: 0.08 * u, height: 0.08 * u))
         sil.addEllipse(in: r(-0.19, 0.06, 0.38, 0.46))
         sil.addRect(r(-0.08, 0.46, 0.16, 0.2))
-        sil.addRoundedRect(in: r(-0.56, 0.7, 0.2, raisedArm ? 0.8 : 0.78), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
-        if raisedArm {
-            sil.addRoundedRect(in: r(0.36, -0.2, 0.2, 0.95), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
-        } else {
-            sil.addRoundedRect(in: r(0.36, 0.7, 0.2, 0.78), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+        let skin = Self.skins[index % Self.skins.count]
+        if part == .arms {
+            drawLinkedArms(ctx, arms: arms, cx: cx, top: top, u: u, skin: skin, shirt: shirt)
+            return
+        }
+        for (side, a) in [(-1.0, arms.left), (1.0, arms.right)] {
+            let x = side < 0 ? -0.56 : 0.36
+            switch a {
+            case .down: sil.addRoundedRect(in: r(x, 0.7, 0.2, 0.8), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+            case .up: sil.addRoundedRect(in: r(x, -0.2, 0.2, 0.95), cornerSize: CGSize(width: 0.1 * u, height: 0.1 * u))
+            case .linked: break
+            }
         }
 
         if let ghost {
@@ -104,12 +150,15 @@ struct Casteller: View {
             ctx.fill(Path(roundedRect: r(x, y, 0.18, len), cornerRadius: 0.09 * u), with: .color(skin))
             ctx.fill(Path(roundedRect: r(x - 0.01, y, 0.2, len * 0.42), cornerRadius: 0.09 * u), with: .color(shirt))
         }
-        arm(-0.55, 0.72, 0.74)
-        if raisedArm {
-            ctx.fill(Path(roundedRect: r(0.37, -0.18, 0.18, 0.9), cornerRadius: 0.09 * u), with: .color(skin))
-            ctx.fill(Path(roundedRect: r(0.36, 0.4, 0.2, 0.36), cornerRadius: 0.09 * u), with: .color(shirt))
-        } else {
-            arm(0.37, 0.72, 0.74)
+        for (side, a) in [(-1.0, arms.left), (1.0, arms.right)] {
+            let x = side < 0 ? -0.55 : 0.37
+            switch a {
+            case .down: arm(x, 0.72, 0.74)
+            case .up:
+                ctx.fill(Path(roundedRect: r(x, -0.18, 0.18, 0.9), cornerRadius: 0.09 * u), with: .color(skin))
+                ctx.fill(Path(roundedRect: r(x - 0.01, 0.4, 0.2, 0.36), cornerRadius: 0.09 * u), with: .color(shirt))
+            case .linked: break
+            }
         }
 
         // Neck and head: faceless, with a soft side shadow.
@@ -133,6 +182,28 @@ struct Casteller: View {
             if index % 3 == 1 {  // a bun for some
                 ctx.fill(Path(ellipseIn: r(-0.27, 0.12, 0.13, 0.13)), with: .color(hair))
             }
+        }
+        if part == .all { drawLinkedArms(ctx, arms: arms, cx: cx, top: top, u: u, skin: skin, shirt: shirt) }
+    }
+
+    /// Arms over the neighbours' shoulders: from the shoulder, arching a little, the hand resting beside
+    /// the neighbour's neck. Cut paper like the rest: a white edge, the sleeve, then skin and a hand.
+    private static func drawLinkedArms(_ ctx: GraphicsContext, arms: Arms, cx: CGFloat, top: CGFloat, u: CGFloat,
+                                       skin: Color, shirt: Color) {
+        for (side, a) in [(-1.0, arms.left), (1.0, arms.right)] {
+            guard case .linked(let reach) = a else { continue }
+            let from = CGPoint(x: cx + side * 0.36 * u, y: top + 0.8 * u)
+            let to = CGPoint(x: cx + reach * u, y: top + 0.7 * u)
+            var path = Path()
+            path.move(to: from)
+            path.addQuadCurve(to: to, control: CGPoint(x: (from.x + to.x) / 2, y: top + 0.6 * u))
+            let thick = 0.18 * u
+            ctx.stroke(path, with: .color(.white), style: StrokeStyle(lineWidth: thick + max(1.2, u * 0.09), lineCap: .round))
+            ctx.stroke(path, with: .color(skin), style: StrokeStyle(lineWidth: thick, lineCap: .round))
+            ctx.stroke(path.trimmedPath(from: 0, to: 0.45), with: .color(shirt),
+                       style: StrokeStyle(lineWidth: thick + 0.02 * u, lineCap: .round))
+            ctx.fill(Path(ellipseIn: CGRect(x: to.x - 0.11 * u, y: to.y - 0.09 * u, width: 0.22 * u, height: 0.2 * u)),
+                     with: .color(skin))
         }
     }
 

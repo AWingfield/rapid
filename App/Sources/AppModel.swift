@@ -26,9 +26,9 @@ final class AppModel {
         case crosswordDone(CrosswordResult)
         /// El diari: the rack of daily puzzles.
         case diari
-        /// A Fornada batch, full screen. Closing it saves it.
+        /// A morning shift in the forn, full screen. Closing it ends the shift.
         case fornada(FornadaModel)
-        /// A finished batch.
+        /// A finished shift.
         case fornadaDone(FornadaResult)
     }
 
@@ -107,8 +107,8 @@ final class AppModel {
     }
 
     // Fornada
-    /// The batch in the oven, finished or not.
-    var fornada: FornadaBatch?
+    /// The loaves from the last shift, for the shop window.
+    var lastLoaves: [Loaf] = []
     /// The local day each word was last spelled in the forn, for picking and the once-a-day review.
     var spelledOn: [String: String] = [:]
 
@@ -179,7 +179,7 @@ final class AppModel {
             p.puzzle.daily.map { (CrosswordDaily.key(day: $0, band: DailyBand(rawValue: p.puzzle.band ?? 1) ?? .one), p) }
         }) { a, _ in a }
         crosswordReviewed = try store.game(kind: "state", id: "crosswordReviewed", as: [String: String].self) ?? [:]
-        fornada = try store.game(kind: "state", id: "fornada", as: FornadaBatch.self)
+        lastLoaves = try store.game(kind: "state", id: "lastLoaves", as: [Loaf].self) ?? []
         spelledOn = try store.game(kind: "state", id: "spelledOn", as: [String: String].self) ?? [:]
         crosswordBest = try store.game(kind: "state", id: "crosswordBest", as: [String: Int].self) ?? [:]
         if lifetime.sessions == 0 {

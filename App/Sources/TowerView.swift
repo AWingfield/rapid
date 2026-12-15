@@ -53,11 +53,14 @@ struct TowerView: View {
                 Plaça().opacity(0.9)
                 ZStack(alignment: .bottom) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { tier, row in
+                        // A tier with people standing on it links arms; the top tier keeps them down.
+                        let linked = tier < rows.count - 1 && row.count > 1
                         HStack(spacing: -fig * 0.18) {
-                            ForEach(row, id: \.self) { index in
+                            ForEach(Array(row.enumerated()), id: \.element) { i, index in
                                 Casteller(shirt: shirt, index: index,
                                           enxaneta: index == Self.total - 1,
-                                          raisedArm: index == Self.total - 1 && topped)
+                                          raisedArm: index == Self.total - 1 && topped,
+                                          arms: .row(i, of: row.count, spacing: 0.82, linked: linked), part: .body)
                                     .frame(width: fig * (index == Self.total - 1 ? 0.75 : 1),
                                            height: figH * (index == Self.total - 1 ? 0.75 : 1))
                                     .transition(reduceMotion ? .opacity : .asymmetric(
@@ -66,6 +69,9 @@ struct TowerView: View {
                                         removal: .offset(x: (index % 2 == 0 ? 1 : -1) * fig * 1.6, y: figH * 1.1)
                                             .combined(with: .opacity)))
                             }
+                        }
+                        .overlay(alignment: .bottomLeading) {
+                            if linked { linkedArms(row, fig: fig, figH: figH) }
                         }
                         .offset(y: -CGFloat(tier) * figH * 0.62)
                         .zIndex(Double(-tier))
@@ -112,6 +118,20 @@ struct TowerView: View {
                 toppedFill += 1
             }
         }
+    }
+
+    /// Linked arms over a full tier, drawn above all its bodies so each hand rests on the next shoulder.
+    private func linkedArms(_ row: [Int], fig: CGFloat, figH: CGFloat) -> some View {
+        Canvas { ctx, size in
+            for (i, index) in row.enumerated() {
+                var c = ctx
+                c.translateBy(x: CGFloat(i) * fig * 0.82, y: size.height - figH)
+                Casteller.draw(c, size: CGSize(width: fig, height: figH), shirt: shirt, index: index,
+                               arms: .row(i, of: row.count, spacing: 0.82, linked: true), part: .arms)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     /// A fallen casteller lying across the pinya's arms.

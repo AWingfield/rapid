@@ -10,7 +10,7 @@ enum ShareSubject {
     /// A finished crossword: the grid's shape, filled in, with no answers.
     /// `day` is El diari's date, when it was one.
     case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int, day: String? = nil)
-    /// A batch from the forn: the shelf of loaves, no words shown.
+    /// A shift in the forn: the shelf of loaves, no words shown.
     case fornada(results: [Loaf], golden: Int)
 
     /// Short alt text and file title.
@@ -35,7 +35,7 @@ enum ShareSubject {
         case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
         case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
         case .fornada(let r, let g):
-            g == r.count ? "A perfect batch: \(g) Catalan words spelled, accents and all. On Ràpid."
+            g == r.count ? "All golden: \(g) Catalan words spelled, accents and all. On Ràpid."
                          : "\(g) of \(r.count) Catalan words spelled clean, accents and all. On Ràpid."
         case .crossword(_, _, let words, let hints, let day):
             if let day {
@@ -67,7 +67,7 @@ enum ShareSubject {
         case .rescued: "words rescued"
         case .crosswords: n == 1 ? "crossword solved" : "crosswords solved"
         case .dailies: n == 1 ? "daily crossword" : "daily crosswords"
-        case .jocs: n == 1 ? "batch baked" : "batches baked"
+        case .jocs: n == 1 ? "shift in the forn" : "shifts in the forn"
         case .secret: "secret holes"
         }
     }
@@ -185,7 +185,7 @@ struct ShareCard: View {
                     .foregroundStyle(Bakery.green)
                 VStack(spacing: 26) {
                     LoafShelf(loaves: Array(results.prefix(4)).map { Optional($0) }, loafWidth: 140)
-                    LoafShelf(loaves: Array(results.dropFirst(4)).map { Optional($0) }, loafWidth: 140)
+                    LoafShelf(loaves: Array(results.dropFirst(4).prefix(4)).map { Optional($0) }, loafWidth: 140)
                 }
                 .frame(width: 700)
             }
@@ -213,7 +213,7 @@ struct ShareCard: View {
         case .punch(let p): ShareSubject.noun(p.track, p.track.holes[max(0, min(9, p.hole - 1))])
         case .badge(let t): ShareSubject.noun(t, t.holes[9]) + ". Full card."
         case .crossword(_, _, let words, let hints, _): hints == 0 ? "\(words) words, no hints" : "\(words) words solved"
-        case .fornada(let r, let g): g == r.count ? "A perfect batch" : "\(g) of \(r.count) golden"
+        case .fornada(let r, let g): g == r.count ? "All golden" : "\(g) of \(r.count) golden"
         case .summit: "Every level of the castell"
         }
         return Text(verbatim: text)

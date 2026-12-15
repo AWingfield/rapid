@@ -76,7 +76,7 @@ public enum Track: String, CaseIterable, Codable, Sendable {
         case .rescued: "Words rescued"
         case .crosswords: "Crosswords solved"
         case .dailies: "Daily crosswords"
-        case .jocs: "Batches baked"
+        case .jocs: "Shifts in the forn"
         case .secret: "Secret card"
         }
     }
@@ -492,11 +492,11 @@ public struct RoundStats: Sendable, Equatable {
     public var crosswordWords = 0
     /// Coins a finished crossword pays.
     public var crosswordCoins = 0
-    /// A finished Fornada batch.
+    /// A morning shift in the forn with someone served.
     public var fornadaFinished = false
     /// Words spelled in the forn, for the daily goal.
     public var fornadaWords = 0
-    /// Coins a batch pays.
+    /// Coins a shift pays.
     public var fornadaCoins = 0
     public init() {}
 }

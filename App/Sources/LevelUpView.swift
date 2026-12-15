@@ -70,7 +70,7 @@ struct LevelUpView: View {
         let widest = CGFloat(CastellShape.rowCount(level: max(1, level - 4))) * CastellMetrics.figureWidth
         return VStack(spacing: 0) {
             Spacer(minLength: 0)
-            row(level, shirt: shirt)
+            row(level, shirt: shirt, linked: false)
                 .overlay(alignment: .top) {
                     Text("Level \(level)")
                         .font(.caption.weight(.bold))
@@ -85,7 +85,8 @@ struct LevelUpView: View {
                 .rotationEffect(.degrees(landed || reduceMotion ? 0 : -4))
                 .opacity(landed || !reduceMotion ? 1 : 0)
             ForEach(below, id: \.self) { l in
-                row(l, shirt: shirt)
+                // The row just below links arms as the new row lands on its shoulders.
+                row(l, shirt: shirt, linked: l < level - 1 || landed || reduceMotion)
             }
         }
         // Wide base rows still fit on a small phone.
@@ -105,7 +106,7 @@ struct LevelUpView: View {
     }
 
     /// One level's row of castellers, the same people as on the home castell.
-    private func row(_ l: Int, shirt: Color) -> some View {
+    private func row(_ l: Int, shirt: Color, linked: Bool) -> some View {
         let count = CastellShape.rowCount(level: l)
         let fw = CastellMetrics.figureWidth, fh = CastellMetrics.figureHeight
         let top = l == CastellShape.topLevel
@@ -114,11 +115,15 @@ struct LevelUpView: View {
             .overlay(alignment: .bottom) {
                 Canvas { ctx, size in
                     let x0 = (size.width - CGFloat(count) * fw) / 2
-                    for i in 0..<count {
-                        var c = ctx
-                        c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
-                        Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirt,
-                                       index: l * 7 + i, enxaneta: top, raisedArm: top)
+                    let spacing = Double(fw / min(fw, fh / 2.6))
+                    for part in [Casteller.Part.body, .arms] {
+                        for i in 0..<count {
+                            var c = ctx
+                            c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
+                            Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirt,
+                                           index: l * 7 + i, enxaneta: top, raisedArm: top,
+                                           arms: .row(i, of: count, spacing: spacing, linked: linked && !top), part: part)
+                        }
                     }
                 }
                 .frame(width: CGFloat(count) * fw + 8, height: fh)
