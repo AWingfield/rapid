@@ -169,7 +169,6 @@ struct LibraryView: View {
                 }
             } header: {
                 GroupHeader(title: g.title, subtitle: g.subtitle, canPractise: !app.met(g.practise).isEmpty) {
-                    dismiss()
                     app.practise(g.practise, title: g.title)
                 }
                 .accessibilityIdentifier("library.group.\(g.id)")
@@ -198,6 +197,7 @@ struct GroupHeader: View {
                     .foregroundStyle(Paper.coral)
                     .textCase(nil)
                     .accessibilityLabel(Text("Practise \(title)"))
+                    .accessibilityIdentifier("library.practise")
             }
         }
         .padding(.top, 6)

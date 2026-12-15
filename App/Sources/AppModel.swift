@@ -50,7 +50,9 @@ final class AppModel {
     var shopMessage: [HomeSide: String] = [:]
     /// A goal whose button was tapped: it starts once the goals board has slid away.
     @ObservationIgnored var pendingGoal: GoalKind?
-    /// The next round opens with a 3, 2, 1 (set while starting one from a goal).
+    /// A library practice that starts once the library has slid away.
+    @ObservationIgnored var pendingPractice: (ids: [String], title: String)?
+    /// The next round opens with a 3, 2, 1 (set while starting one from a goal or the library).
     @ObservationIgnored var countInNextRound = false
 
     private(set) var deck = Deck([])
@@ -215,6 +217,7 @@ final class AppModel {
     func show(_ s: Screen) {
         if case .home = s {
             sessionSoFar = []
+            powerUses = [:]
             if backToLibrary { backToLibrary = false; sheet = .library }
         }
         screen = s
@@ -289,9 +292,18 @@ final class AppModel {
     func practise(_ ids: [String], title: String) {
         let ids = met(ids)
         guard !ids.isEmpty else { return }
-        sheet = nil
+        pendingPractice = (ids, title)
+        if sheet == nil { startPendingPractice() } else { sheet = nil }
+    }
+
+    /// Called when the library has finished sliding away. Opens with a 3, 2, 1.
+    func startPendingPractice() {
+        guard let p = pendingPractice else { return }
+        pendingPractice = nil
         backToLibrary = true
-        show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), focus: ids, focusTitle: title)))
+        countInNextRound = true
+        show(.round(RoundModel(app: self, kind: .review, level: max(highestCleared, 1), focus: p.ids, focusTitle: p.title)))
+        countInNextRound = false
     }
 
     func startFirstRound() {
@@ -373,10 +385,17 @@ final class AppModel {
         saveProfile()
     }
 
+    /// Power-ups used since the player was last home. Each use doubles the next price.
+    private(set) var powerUses: [PowerUp: Int] = [:]
+    func price(_ power: PowerUp) -> Int { power.price(uses: powerUses[power] ?? 0) }
+    func canAfford(_ power: PowerUp) -> Bool { profile.coins >= price(power) }
+
     /// Pay for a power-up. False when there aren't enough coins.
     func spend(_ power: PowerUp) -> Bool {
-        guard profile.coins >= power.price else { return false }
-        profile.coins -= power.price
+        let cost = price(power)
+        guard profile.coins >= cost else { return false }
+        profile.coins -= cost
+        powerUses[power, default: 0] += 1
         saveProfile()
         return true
     }

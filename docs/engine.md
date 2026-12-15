@@ -25,7 +25,7 @@ A speed run is fixed at the start: the level's 20 cards plus 10 recent cards at 
 
 Level N starts at 6 s × 0.98^(N−1), never under 2.5 s. In a speed run each right answer takes 3% off the clock, up to 15 steps (63% of the start); a miss drops 6 steps. Nothing is ever under 1.8 s. The Timer setting is Relaxed (1.5× time), Normal or No timer. After two falls in a row the summary offers Relaxed once.
 
-Power-ups, speed runs only, paid in coins: Congela (15, twice a run) stops the clock on one card. Rebobina (30, once a run) shows for 2 s after a miss and takes it back for the tower: the casteller climbs back and the speed stays. The word still counts as missed for learning, and the run can't be perfect.
+Power-ups, speed runs only, paid in coins: Congela (15) stops the clock on one card. Rebobina (30) shows for 2 s after a miss and takes it back for the tower: the casteller climbs back and the speed stays. The word still counts as missed for learning, and the run can't be perfect. Each use doubles that power-up's price for the rest of the session (15, 30, 60...; 30, 60, 120...; capped at 32x). Prices go back to base once the player is home. No per-run limit: the price does that job. Every level, chained or not, starts with a fresh tower.
 
 ## Freshness
 

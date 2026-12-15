@@ -93,7 +93,7 @@ struct HomeView: View {
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
         // A goal's button waits for the board to finish sliding away, then starts.
-        .sheet(item: $app.sheet, onDismiss: { app.startPendingGoal() }) { sheet in
+        .sheet(item: $app.sheet, onDismiss: { app.startPendingGoal(); app.startPendingPractice() }) { sheet in
             switch sheet {
             case .library: LibraryView()
             case .settings: SettingsView()
