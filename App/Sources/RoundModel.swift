@@ -233,7 +233,7 @@ final class RoundModel {
         if var run = speedRun {
             lastEvent = run.record(correct: outcome.correct, isRetry: card.isRetry)
             speedRun = run
-            if !outcome.correct && rebobinaUsed < PowerUp.rebobina.perRun && coins >= PowerUp.rebobina.price {
+            if !outcome.correct && app?.canAfford(.rebobina) == true {
                 beforeMiss = before
                 rewindOffered = true
             }
@@ -241,8 +241,10 @@ final class RoundModel {
         phase = .feedback(picked: option, correct: outcome.correct)
 
         var wait: Double = speedRun?.fallen == true ? 2.0 : (outcome.correct ? 0.45 : 1.5)
-        // UI tests tap slowly on CI, so the Rebobina window stays open longer there.
-        if rewindOffered { wait = max(wait, app?.launch.realTimer == false ? 15 : PowerUp.rewindWindow) }
+        // UI tests tap slowly on CI, so the first Rebobina window in a run stays open longer there.
+        if rewindOffered {
+            wait = max(wait, app?.launch.realTimer == false && rebobinaUsed == 0 ? 15 : PowerUp.rewindWindow)
+        }
         after(wait) { $0.advance() }
     }
 
@@ -250,13 +252,13 @@ final class RoundModel {
 
     var coins: Int { app?.profile.coins ?? 0 }
 
-    /// Congela: speed runs only, on a card whose clock is running, at most twice a run.
+    /// Congela: speed runs only, on a card whose clock is running. The price climbs with each use.
     var congelaShown: Bool { speedRun != nil && phase == .asking && timerCanRunOut && !clockStopped }
     var canCongela: Bool {
-        congelaShown && congelaUsed < PowerUp.congela.perRun && coins >= PowerUp.congela.price
+        congelaShown && app?.canAfford(.congela) == true
     }
 
-    var canRebobina: Bool { rewindOffered && rebobinaUsed < PowerUp.rebobina.perRun && coins >= PowerUp.rebobina.price }
+    var canRebobina: Bool { rewindOffered && app?.canAfford(.rebobina) == true }
 
     /// Stop the clock on this card.
     func congela() {

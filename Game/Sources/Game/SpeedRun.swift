@@ -65,8 +65,10 @@ public enum PowerUp: String, Sendable, CaseIterable {
     /// Take the last miss back for the tower.
     case rebobina
 
-    public var price: Int { self == .congela ? 15 : 30 }
-    public var perRun: Int { self == .congela ? 2 : 1 }
+    /// The first price in a session.
+    public var basePrice: Int { self == .congela ? 15 : 30 }
+    /// Each use in a session doubles the price (up to 32x). Back to base once the player is home.
+    public func price(uses: Int) -> Int { basePrice << min(max(uses, 0), 5) }
     /// Seconds Rebobina stays on screen after a miss.
     public static let rewindWindow: Double = 2
 }
