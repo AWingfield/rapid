@@ -541,6 +541,19 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("kiosk.expert").frame.maxY <= window.maxY, "The expert switch is on screen")
     }
 
+    /// The site's rush picture: a busy, frozen moment with orders, loaves and a word half spelled.
+    func testRushShowcase() {
+        launch("home", extra: ["-rushShowcase"])
+        XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 15))
+        el("home.side.forn").tap()
+        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8))
+        el("forn.bake").tap()
+        XCTAssertTrue(el("forn.ready.0").waitForExistence(timeout: 10), "A loaf is ready in the oven")
+        XCTAssertTrue(el("forn.slot.0").exists, "A word is being spelled")
+        usleep(900_000)
+        shot("41-rush-busy")
+    }
+
     func testFornada() {
         launch("home")
         XCTAssertTrue(el("home.nou.forn").waitForExistence(timeout: 15), "A newly opened forn gets a Nou tab")
