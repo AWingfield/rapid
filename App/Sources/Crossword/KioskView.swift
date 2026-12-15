@@ -352,9 +352,3 @@ private struct Awning: View {
     }
 }
 
-/// Behind the kiosk: the plaça at night, rays and rooftops.
-struct KioskBackdrop: View {
-    var body: some View {
-        ShareBackdrop().ignoresSafeArea()
-    }
-}
