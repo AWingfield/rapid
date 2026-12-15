@@ -651,7 +651,8 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("home.library").waitForExistence(timeout: 15))
         el("home.library").tap()
         XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
-        let practise = app.buttons.matching(identifier: "library.practise").firstMatch
+        // The group header's own id can cover the button's, so look it up by label too.
+        let practise = app.buttons.matching(NSPredicate(format: "identifier == 'library.practise' OR label BEGINSWITH 'Practise'")).firstMatch
         for _ in 0..<4 where !practise.exists { app.swipeUp() }
         XCTAssertTrue(practise.waitForExistence(timeout: 5), "Some group has met cards to practise")
         practise.tap()
