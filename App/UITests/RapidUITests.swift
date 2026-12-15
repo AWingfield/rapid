@@ -485,7 +485,7 @@ final class RapidUITests: XCTestCase {
         }
     }
 
-    /// The noticeboard: a goal's button closes the board and starts a round straight away.
+    /// The noticeboard: a goal's button closes the board, then the round counts in with a 3, 2, 1.
     func testGoalButtonStartsARound() {
         launch("home")
         XCTAssertTrue(el("home.tauler").waitForExistence(timeout: 15))
@@ -500,6 +500,9 @@ final class RapidUITests: XCTestCase {
             XCTFail("At least one of today's goals is played on the tower"); return
         }
         el("goals.go.\(id)").tap()
+        // The board slides away first, then the round counts in.
+        XCTAssertTrue(el("round.countdown").waitForExistence(timeout: 10), "The goal's round opens with a 3, 2, 1")
+        shot("17-goal-countdown")
         XCTAssertTrue(el("round.stop").waitForExistence(timeout: 10), "The goal's button starts a round")
         XCTAssertFalse(el("goals.sheet").exists, "The noticeboard has closed")
         usleep(500_000)

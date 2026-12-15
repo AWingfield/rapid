@@ -110,7 +110,7 @@ final class RoundModel {
         if kind == .speedRun {
             speedRun = SpeedRun(total: tuning.speedRunLevelCards + tuning.speedRunRecentCards, steady: steady)
         }
-        if carried != nil {
+        if carried != nil || (app.countInNextRound && kind != .speedRun) {
             phase = .countdown
         } else if kind == .speedRun {
             phase = .intro
