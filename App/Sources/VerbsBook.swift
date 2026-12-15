@@ -6,7 +6,6 @@ import Game
 /// A slot shows its form once met and gets a stamp once it's well known. A full card earns a gold stamp.
 struct VerbsBookSection: View {
     @Environment(AppModel.self) private var app
-    @Environment(\.dismiss) private var dismiss
     let search: String
 
     var body: some View {
@@ -28,7 +27,6 @@ struct VerbsBookSection: View {
                     .listRowBackground(Paper.card)
             } header: {
                 GroupHeader(title: v.verb, subtitle: meaning(v.slots), canPractise: !open.isEmpty) {
-                    dismiss()
                     app.practise(open, title: v.verb)
                 }
                 .accessibilityIdentifier("verbs.\(v.verb)")

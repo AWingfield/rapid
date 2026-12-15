@@ -58,7 +58,7 @@ struct RoundView: View {
                         .opacity(round.timeLimit == nil ? 0 : 1)
                         .overlay {
                             if round.clockStopped {
-                                Image(systemName: "snowflake").font(.caption.weight(.bold)).foregroundStyle(Paper.sky)
+                                CongelaBadge(size: 22)
                             }
                         }
                         .accessibilityHidden(true)
@@ -517,7 +517,7 @@ struct LightningFlash: View {
     }
 }
 
-/// 3, 2, 1 before the first card: when carrying on from the last level, or starting from a goal.
+/// 3, 2, 1 before the first card: when carrying on from the last level, or starting from a goal or the library.
 struct Countdown: View {
     let done: () -> Void
     @Environment(AppModel.self) private var app
@@ -594,16 +594,17 @@ struct PowerUpButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                Image(systemName: power == .congela ? "snowflake" : "arrow.uturn.backward")
-                    .font(.subheadline.weight(.bold))
-                if power == .rebobina {
+                if power == .congela {
+                    CongelaBadge(size: 30)
+                } else {
+                    Image(systemName: "arrow.uturn.backward").font(.subheadline.weight(.bold))
                     Text(verbatim: "Rebobina").font(.subheadline.weight(.bold))
                 }
                 Circle().fill(Paper.gold).frame(width: 10, height: 10)
                 Text(verbatim: "\(power.price)").font(.caption.weight(.bold).monospacedDigit())
             }
-            .foregroundStyle(power == .congela ? Paper.sky : Paper.ink)
-            .padding(.horizontal, power == .congela ? 9 : 16)
+            .foregroundStyle(Paper.ink)
+            .padding(.horizontal, power == .congela ? 7 : 16)
             .frame(minHeight: 44)
             .background(Capsule().fill(Paper.card))
             .overlay(Capsule().stroke(Paper.ink.opacity(0.12), lineWidth: 1))
@@ -615,5 +616,68 @@ struct PowerUpButton: View {
         .opacity(enabled ? 1 : 0.45)
         .accessibilityLabel(Text(power == .congela ? "Congela: stop the clock for \(power.price) coins"
                                                    : "Rebobina: take the miss back for \(power.price) coins"))
+    }
+}
+
+/// The Congela badge: a cut-paper ice block with a stopwatch frozen inside.
+struct CongelaBadge: View {
+    var size: CGFloat = 28
+
+    var body: some View {
+        Canvas { ctx, canvas in
+            let s = canvas.width / 100
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * s, y: y * s) }
+            func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect { CGRect(x: x * s, y: y * s, width: w * s, height: h * s) }
+            let navy = Color(red: 0.12, green: 0.31, blue: 0.45)
+
+            // Ice block, tilted, with a white die-cut edge.
+            var block = ctx
+            block.translateBy(x: 50 * s, y: 52 * s); block.rotate(by: .degrees(-8)); block.translateBy(x: -50 * s, y: -52 * s)
+            let cube = Path(roundedRect: r(12, 14, 76, 76), cornerRadius: 18 * s)
+            block.drawLayer { l in
+                l.addFilter(.shadow(color: .black.opacity(0.22), radius: 1.5 * s, x: 0, y: 1.5 * s))
+                l.fill(cube, with: .linearGradient(Gradient(colors: [Color(red: 0.89, green: 0.96, blue: 1), Color(red: 0.37, green: 0.66, blue: 0.86)]),
+                                                     startPoint: pt(50, 14), endPoint: pt(50, 90)))
+                l.stroke(cube, with: .color(.white), lineWidth: 4 * s)
+            }
+            var glint = Path()
+            glint.move(to: pt(18, 40)); glint.addQuadCurve(to: pt(38, 20), control: pt(18, 20))
+            glint.addLine(to: pt(70, 20)); glint.addQuadCurve(to: pt(40, 28), control: pt(60, 26))
+            glint.addQuadCurve(to: pt(18, 40), control: pt(24, 30))
+            block.fill(glint, with: .color(.white.opacity(0.55)))
+            var cracks = Path()
+            cracks.move(to: pt(78, 70)); cracks.addLine(to: pt(84, 60))
+            cracks.move(to: pt(74, 80)); cracks.addLine(to: pt(82, 74))
+            block.stroke(cracks, with: .color(navy.opacity(0.45)), style: StrokeStyle(lineWidth: 2 * s, lineCap: .round))
+
+            // The stopwatch, stopped at twelve.
+            var watch = ctx
+            watch.translateBy(x: 50 * s, y: 56 * s); watch.rotate(by: .degrees(-8)); watch.translateBy(x: -50 * s, y: -56 * s)
+            watch.fill(Path(roundedRect: r(45, 25, 10, 7), cornerRadius: 2 * s), with: .color(navy))
+            var button = watch
+            button.translateBy(x: 67 * s, y: 35 * s); button.rotate(by: .degrees(40)); button.translateBy(x: -67 * s, y: -35 * s)
+            button.fill(Path(roundedRect: r(64, 33, 7, 5), cornerRadius: 1.5 * s), with: .color(navy))
+            let face = Path(ellipseIn: r(28, 36, 44, 44))
+            watch.fill(face, with: .color(Color(red: 0.97, green: 0.99, blue: 1)))
+            watch.stroke(face, with: .color(navy), lineWidth: 5 * s)
+            var ticks = Path()
+            ticks.move(to: pt(50, 40)); ticks.addLine(to: pt(50, 43))
+            ticks.move(to: pt(68, 58)); ticks.addLine(to: pt(65, 58))
+            ticks.move(to: pt(50, 76)); ticks.addLine(to: pt(50, 73))
+            ticks.move(to: pt(32, 58)); ticks.addLine(to: pt(35, 58))
+            watch.stroke(ticks, with: .color(navy), style: StrokeStyle(lineWidth: 2.5 * s, lineCap: .round))
+            var hand = Path(); hand.move(to: pt(50, 58)); hand.addLine(to: pt(50, 42))
+            watch.stroke(hand, with: .color(Paper.coral), style: StrokeStyle(lineWidth: 4 * s, lineCap: .round))
+            watch.fill(Path(ellipseIn: r(46.5, 54.5, 7, 7)), with: .color(navy))
+
+            // A frost sparkle on the corner.
+            var star = Path()
+            star.move(to: pt(80, 18))
+            for (x, y) in [(82, 23), (87, 25), (82, 27), (80, 32), (78, 27), (73, 25), (78, 23)] { star.addLine(to: pt(CGFloat(x), CGFloat(y))) }
+            star.closeSubpath()
+            ctx.fill(star, with: .color(.white))
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

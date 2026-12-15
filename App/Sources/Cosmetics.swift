@@ -320,7 +320,7 @@ struct TrophyRoomView: View {
                         }
                     }
 
-                    Text("Your colla").font(.title3.weight(.bold))
+                    Text("Customise").font(.title3.weight(.bold))
                     ForEach([Slot.icon, .placa, .shirt, .finish, .banner, .timer], id: \.self) { slot in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(slot.title).font(.headline)
