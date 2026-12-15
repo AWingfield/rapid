@@ -46,6 +46,8 @@ final class AppModel {
     var libraryByLevel = false
     /// Set when a round starts from the library, so leaving it goes back to the library.
     @ObservationIgnored var backToLibrary = false
+    /// A shop's "meet a few more words" note: set by its button in the bar, shown in the shop.
+    var shopMessage: [HomeSide: String] = [:]
 
     private(set) var deck = Deck([])
     // Set by rounds and by finished crossword words.

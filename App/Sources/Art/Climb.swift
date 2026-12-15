@@ -12,6 +12,8 @@ struct Climb: Equatable {
     var range: Double
 
     static let far = 0.15, mid = 0.45, near = 1.2
+    /// Sideways, as the plaça is swiped: the far rooftops drift, the near houses move most.
+    static let farPan: CGFloat = 0.2, midPan: CGFloat = 0.5, nearPan: CGFloat = 0.8
 
     /// The 0...1 progress range a stage takes, by its levels.
     static func band(_ s: TowerStage, max: Int) -> ClosedRange<Double> {
@@ -75,6 +77,10 @@ struct ClimbBackdrop: View {
     let currentLevel: Int
     /// The equipped plaça scene.
     var scene = "placa.tarda"
+    /// How far the plaça has been swiped sideways from the tower, in points (negative towards the forn).
+    /// Each layer moves by a share of it, far ones least, so the square has depth. The scene repeats
+    /// mirrored either side, so its edges always meet.
+    var panX: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -89,13 +95,15 @@ struct ClimbBackdrop: View {
                 }
                 Fireworks(lit: lit(.pomDeDalt))
                     .opacity(fireworksShown)
+                    .offset(x: -panX * Climb.farPan)
                     .allowsHitTesting(false)
                 ForEach([TowerStage.pinya, .folre, .manilles, .tronc], id: \.self) { s in
                     layer(s, speed: Climb.near, size: geo.size) { NearScene(stage: s, lit: lit(s)) }
                 }
-                // A soft shade down the middle, so the tower's blocks stand off the scenery.
+                // A soft shade down the middle, so the tower's blocks stand off the scenery. Only behind the tower.
                 LinearGradient(colors: [.clear, .black.opacity(0.22), .black.opacity(0.22), .clear],
                                startPoint: .leading, endPoint: .trailing)
+                    .opacity(max(0, 1 - abs(panX) / max(1, geo.size.width)))
             }
         }
         .ignoresSafeArea()
@@ -137,10 +145,14 @@ struct ClimbBackdrop: View {
         var d = climb.progress - mid
         // The plaça rests on the ground at the bottom, and the night sky stays put at the top.
         if (s == .pinya && d < 0) || (s == .pomDeDalt && d > 0) { d = 0 }
-        return content()
-            .frame(width: size.width, height: size.height)
-            .offset(y: d * climb.range * f)
-            .opacity(fade(s))
+        let pan = reduceMotion ? 0 : -panX * (speed == Climb.far ? Climb.farPan : speed == Climb.mid ? Climb.midPan : Climb.nearPan)
+        return ZStack {
+            content().frame(width: size.width, height: size.height)
+            if pan > 0 { content().frame(width: size.width, height: size.height).scaleEffect(x: -1).offset(x: -size.width) }
+            if pan < 0 { content().frame(width: size.width, height: size.height).scaleEffect(x: -1).offset(x: size.width) }
+        }
+        .offset(x: pan, y: d * climb.range * f)
+        .opacity(fade(s))
     }
 }
 
