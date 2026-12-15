@@ -76,7 +76,7 @@ struct CrosswordSummaryView: View {
                     }
                     if let goals = result.rewards?.goalsDone, !goals.isEmpty {
                         ForEach(goals, id: \.self) { g in
-                            row("star.circle.fill", Paper.gold, "Today: \(g.title)")
+                            row("star.circle.fill", Paper.gold, "Goal done: \(g.title)")
                         }
                     }
                 }

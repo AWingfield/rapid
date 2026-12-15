@@ -404,16 +404,16 @@ public enum GoalKind: String, CaseIterable, Codable, Sendable {
 
     public var title: String {
         switch self {
-        case .inARow15: "15 right in a row"
-        case .newWords10: "Meet 10 new words"
+        case .inARow15: "Get 15 right in a row"
+        case .newWords10: "Learn 10 new words"
         case .revive5: "Bring back 5 fading words"
         case .rounds3: "Play 3 rounds"
-        case .correct50: "50 right answers"
-        case .fast10: "10 answers under 2 seconds"
+        case .correct50: "Get 50 answers right"
+        case .fast10: "Answer 10 in under 2 seconds"
         case .review20: "Review 20 words"
-        case .clearLevel: "Clear a speed run"
-        case .crossword10: "Solve 10 words in a crossword"
-        case .spell8: "Spell 8 words in the forn"
+        case .clearLevel: "Build a level on the tower"
+        case .crossword10: "Fill in 10 crossword words"
+        case .spell8: "Bake 8 words in the forn"
         }
     }
 
