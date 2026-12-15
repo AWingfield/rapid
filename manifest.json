@@ -1,0 +1,18 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E9A4AE21-D50D-471B-A586-FA9961A8E36C",
+        "deviceName" : "iPhone 18 Pro",
+        "exportedFileName" : "2A24CEAB-D873-4332-8C64-59A2EE84B9C8.png",
+        "isAssociatedWithFailure" : false,
+        "repetitionNumber" : 1,
+        "suggestedHumanReadableName" : "41-rush-busy_0_A726E7DF-EC89-421D-95ED-22E49ABB4CD5.png",
+        "timestamp" : 1797367054.802
+      }
+    ],
+    "testIdentifier" : "RapidUITests/testRushShowcase()",
+    "testIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testRushShowcase"
+  }
+]

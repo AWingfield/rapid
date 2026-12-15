@@ -1,0 +1,53 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "E9A4AE21-D50D-471B-A586-FA9961A8E36C",
+      "deviceName" : "iPhone 18 Pro",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "46s",
+                  "durationInSeconds" : 46.258066058158875,
+                  "name" : "testRushShowcase()",
+                  "nodeIdentifier" : "RapidUITests/testRushShowcase()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testRushShowcase",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "RapidUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "RapidUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Rapid",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
