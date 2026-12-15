@@ -450,6 +450,9 @@ final class RapidUITests: XCTestCase {
         audit("forn-locked")
         el("forn.toTower").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5), "The locked shop sends you to the tower")
+        el("home.side.mots").tap()
+        usleep(800_000)
+        shot("16-mots-locked")
     }
 
     /// Spell the word on screen by tapping its scraps in order. `wrongFirst` puts a decoy in the first slot.
