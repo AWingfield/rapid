@@ -156,6 +156,7 @@ final class FornadaModel {
     func tap(tile: Int) {
         guard !baking, batch.place(tile, now: Date()) != nil else { return }
         tapTick += 1
+        Sound.shared.play(.tick, enabled: app.profile.soundOn)
         save()
         if batch.isFull { bake() }
     }
@@ -210,7 +211,8 @@ final class FornadaModel {
         lastLoaf = loaf
         loafTick += 1
         hintShown = false
-        if loaf.clean { Sound.shared.play(.right(combo: batch.heat), enabled: app.profile.soundOn) }
+        if loaf == .ensaimada { Sound.shared.play(.ding, enabled: app.profile.soundOn) }
+        else if loaf.clean { Sound.shared.play(.right(combo: batch.heat), enabled: app.profile.soundOn) }
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(900))
             baking = false

@@ -17,16 +17,15 @@ struct FornView: View {
         case .bar: footer
         case .page:
             VStack(spacing: 0) {
-                // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
-                GeometryReader { geo in
-                    ScrollView {
-                        building
-                            .padding(.horizontal, 10)
-                            .padding(.top, 16)
-                            .padding(.bottom, 30)
-                            .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
-                    }
+                // The shop front stands on the plaça floor, bottom-aligned, shrunk to fit short phones.
+                FitToHeight {
+                    building
+                        .padding(.horizontal, 10)
+                        .padding(.top, 16)
+                        .padding(.bottom, 30)
+                        .frame(maxWidth: .infinity)
                 }
+                .accessibilityElement(children: .contain)
                 // Room for the plaça's bottom bar, which shows this shop's button.
                 footer.hidden()
             }
@@ -53,7 +52,9 @@ struct FornView: View {
         // The chalkboard stands on the street in front of everything, the step included.
         .overlay(alignment: .bottomLeading) {
             if app.fornOpen {
-                Chalkboard(title: "Pa del dia", line: "Spell the words you've won on the tower, accents and all.")
+                Chalkboard(title: "Pa del dia", line: "Spell your tower words, accents and all.")
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("forn.chalkboard")
                     .offset(x: 6, y: 26)
             }
         }

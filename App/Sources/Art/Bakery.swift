@@ -559,6 +559,26 @@ struct TancatNote: View {
 }
 
 /// A chalkboard propped on the street in front of a shop.
+/// A shop front standing on the plaça floor: bottom-aligned, and shrunk evenly when the phone is too short
+/// for it, so nothing ever runs off the bottom and nothing needs scrolling.
+struct FitToHeight<Content: View>: View {
+    let content: Content
+    @State private var natural: CGFloat = 0
+
+    init(@ViewBuilder content: () -> Content) { self.content = content() }
+
+    var body: some View {
+        GeometryReader { geo in
+            let scale = natural > 0 ? min(1, geo.size.height / natural) : 1
+            content
+                .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { natural = $0 }
+                .scaleEffect(scale, anchor: .bottom)
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
+        }
+    }
+}
+
 struct Chalkboard: View {
     let title: String
     let line: LocalizedStringKey

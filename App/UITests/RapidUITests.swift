@@ -514,6 +514,33 @@ final class RapidUITests: XCTestCase {
     }
 
     /// Fornada: the plaça with its new shops, the noticeboard, a batch with a wrong bake, Pista, and the summary.
+    /// Both shop fronts fit above the bottom button with no scrolling: the Forn chalkboard and the
+    /// kiosk's note must be fully on screen.
+    func testShopsFit() {
+        launch("home")
+        XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 15))
+        el("home.side.forn").tap()
+        XCTAssertTrue(el("forn.chalkboard").waitForExistence(timeout: 8), "The forn shows its chalkboard")
+        usleep(700_000)
+        shot("40-forn-fit")
+        let window = app.windows.firstMatch.frame
+        let board = el("forn.chalkboard").frame
+        XCTAssertGreaterThanOrEqual(board.minY, window.minY, "The chalkboard starts on screen")
+        if el("forn.bake").exists {
+            XCTAssertLessThanOrEqual(board.maxY, el("forn.bake").frame.minY + 6, "The chalkboard sits above the Bake button")
+        }
+        XCTAssertLessThanOrEqual(board.maxY, window.maxY, "The chalkboard ends on screen")
+        el("home.side.mots").tap()
+        XCTAssertTrue(el("kiosk.caption").waitForExistence(timeout: 8), "The kiosk shows its note")
+        usleep(700_000)
+        shot("40-kiosk-fit")
+        let note = el("kiosk.caption").frame
+        XCTAssertGreaterThanOrEqual(note.minY, window.minY, "The kiosk note starts on screen")
+        XCTAssertLessThanOrEqual(note.maxY, window.maxY, "The kiosk note ends on screen")
+        XCTAssertTrue(el("kiosk.size.mini").isHittable, "The magazines are on screen")
+        XCTAssertTrue(el("kiosk.expert").frame.maxY <= window.maxY, "The expert switch is on screen")
+    }
+
     func testFornada() {
         launch("home")
         XCTAssertTrue(el("home.nou.forn").waitForExistence(timeout: 15), "A newly opened forn gets a Nou tab")

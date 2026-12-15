@@ -760,7 +760,8 @@ private struct PinyaCrowd: View {
                     var f = c
                     f.translateBy(x: x, y: y)
                     let tint = shirt.mix(with: Paper.ink, by: row == 0 ? 0.35 : 0.2)
-                    Casteller.draw(f, size: CGSize(width: fw, height: fh), shirt: tint, index: 200 + row * 40 + i)
+                    // Hands up, holding the people above.
+                    Casteller.draw(f, size: CGSize(width: fw, height: fh), shirt: tint, index: 200 + row * 40 + i, arms: .up)
                 }
             }
         }
@@ -807,7 +808,7 @@ private struct Block: View {
                 .frame(width: rowWidth, height: CastellMetrics.rowStep)
                 .contentShape(Rectangle())
                 .overlay(alignment: .bottom) {
-                    row(look, count: count)
+                    row(look, count: count, linked: linked(look))
                         .frame(width: rowWidth + 8, height: CastellMetrics.figureHeight)
                         .allowsHitTesting(false)
                 }
@@ -840,18 +841,27 @@ private struct Block: View {
         .accessibilityValue(Text(verbatim: idValue(look)))
     }
 
-    /// The row of people for this level, drawn in one canvas.
-    private func row(_ look: BlockLook, count: Int) -> some View {
+    /// A cleared row with a cleared row standing on its shoulders links arms. The top built row keeps its arms down.
+    private func linked(_ look: BlockLook) -> Bool {
+        guard isCleared(look), level < CastellShape.topLevel else { return false }
+        return isCleared(app.look(level: level + 1))
+    }
+
+    /// The row of people for this level, drawn in one canvas: bodies first, then linked arms over them.
+    private func row(_ look: BlockLook, count: Int, linked: Bool) -> some View {
         Canvas { ctx, size in
             let fw = CastellMetrics.figureWidth, fh = CastellMetrics.figureHeight
             let x0 = (size.width - CGFloat(count) * fw) / 2
             let top = level == CastellShape.topLevel
-            for i in 0..<count {
-                var c = ctx
-                c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
-                Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirtColour(look),
-                               index: level * 7 + i, enxaneta: top, raisedArm: top && isCleared(look),
-                               ghost: ghost(look))
+            let spacing = Double(fw / min(fw, fh / 2.6))
+            for part in [Casteller.Part.body, .arms] {
+                for i in 0..<count {
+                    var c = ctx
+                    c.translateBy(x: x0 + CGFloat(i) * fw, y: size.height - fh)
+                    Casteller.draw(c, size: CGSize(width: fw, height: fh), shirt: shirtColour(look),
+                                   index: level * 7 + i, enxaneta: top, raisedArm: top && isCleared(look),
+                                   ghost: ghost(look), arms: .row(i, of: count, spacing: spacing, linked: linked), part: part)
+                }
             }
             if case .cleared(let state) = look, state == .cracked || state == .loose {
                 let crack = Crack().path(in: CGRect(x: size.width * 0.3, y: size.height - fh + 14, width: 12, height: 30))

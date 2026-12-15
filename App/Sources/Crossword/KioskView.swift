@@ -17,19 +17,15 @@ struct KioskView: View {
         case .bar: footer
         case .page:
             VStack(spacing: 0) {
-                // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
-                GeometryReader { geo in
-                    ScrollView {
-                        VStack(spacing: 12) {
-                            building
-                            if app.crosswordOpen { caption }
-                        }
+                // The shop front stands on the plaça floor, bottom-aligned, shrunk to fit short phones.
+                FitToHeight {
+                    building
                         .padding(.horizontal, 10)
                         .padding(.top, 8)
                         .padding(.bottom, 12)
-                        .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
-                    }
+                        .frame(maxWidth: .infinity)
                 }
+                .accessibilityElement(children: .contain)
                 // Room for the plaça's bottom bar, which shows this shop's button.
                 footer.hidden()
             }
@@ -46,6 +42,11 @@ struct KioskView: View {
             ShopSign(text: "PREMSA · MOTS", board: ShareCard.cream, letters: Shopfront.paint, line: Shopfront.paint)
                 .padding(.horizontal, 26)
                 .padding(.top, 6)
+                // The kiosk's note, taped under the sign so it is always in view.
+                .overlay(alignment: .bottom) {
+                    if app.crosswordOpen { caption.offset(y: 20).zIndex(1) }
+                }
+                .zIndex(1)
             HStack(spacing: 0) {
                 post
                 if app.crosswordOpen { open } else { shutter }
@@ -94,7 +95,7 @@ struct KioskView: View {
                 DiariTile()
             }
             .padding(.horizontal, 12)
-            .padding(.top, 22)
+            .padding(.top, 30)
             .padding(.bottom, 10)
             // The counter, with the switch on a plaque.
             VStack(spacing: 0) {
@@ -124,11 +125,23 @@ struct KioskView: View {
             TowerGlyph().frame(width: 15, height: 14)
             Text("Understand the words you've won on the tower.")
         }
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(ShareCard.cream)
-        .padding(.horizontal, 12).padding(.vertical, 6)
-        .background(Capsule().fill(ShareCard.night))
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(Paper.ink)
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .background(Rectangle().fill(ShareCard.cream))
+        .overlay(Rectangle().stroke(.white, lineWidth: 1.5))
+        // A strip of tape at each end.
+        .overlay(alignment: .topLeading) { tape.offset(x: -8, y: -5).rotationEffect(.degrees(-30)) }
+        .overlay(alignment: .topTrailing) { tape.offset(x: 8, y: -5).rotationEffect(.degrees(30)) }
+        .compositingGroup()
+        .shadow(color: .black.opacity(0.2), radius: 1.5, x: 0, y: 1.5)
+        .rotationEffect(.degrees(-1.5))
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("kiosk.caption")
+    }
+
+    private var tape: some View {
+        Rectangle().fill(Color.white.opacity(0.7)).frame(width: 22, height: 8).accessibilityHidden(true)
     }
 
     /// All clues in Catalan, accents typed. Opens at level 20; new puzzles follow the switch.
