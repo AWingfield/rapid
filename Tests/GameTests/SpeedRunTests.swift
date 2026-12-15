@@ -24,8 +24,10 @@ import Foundation
         r.rewindMiss()
         #expect(r.record(correct: false) == .wobble(count: 3))   // the fall waits one more miss
         #expect(!r.fallen)
-        #expect(PowerUp.congela.price == 15 && PowerUp.rebobina.price == 30)
-        #expect(PowerUp.congela.perRun == 2 && PowerUp.rebobina.perRun == 1)
+        #expect(PowerUp.congela.price(uses: 0) == 15 && PowerUp.rebobina.price(uses: 0) == 30)
+        #expect(PowerUp.congela.price(uses: 1) == 30 && PowerUp.congela.price(uses: 2) == 60)
+        #expect(PowerUp.rebobina.price(uses: 2) == 120)
+        #expect(PowerUp.congela.price(uses: 99) == 15 * 32)
     }
 
     @Test func threeMissesStillClears() {

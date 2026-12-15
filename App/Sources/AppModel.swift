@@ -217,6 +217,7 @@ final class AppModel {
     func show(_ s: Screen) {
         if case .home = s {
             sessionSoFar = []
+            powerUses = [:]
             if backToLibrary { backToLibrary = false; sheet = .library }
         }
         screen = s
@@ -384,10 +385,17 @@ final class AppModel {
         saveProfile()
     }
 
+    /// Power-ups used since the player was last home. Each use doubles the next price.
+    private(set) var powerUses: [PowerUp: Int] = [:]
+    func price(_ power: PowerUp) -> Int { power.price(uses: powerUses[power] ?? 0) }
+    func canAfford(_ power: PowerUp) -> Bool { profile.coins >= price(power) }
+
     /// Pay for a power-up. False when there aren't enough coins.
     func spend(_ power: PowerUp) -> Bool {
-        guard profile.coins >= power.price else { return false }
-        profile.coins -= power.price
+        let cost = price(power)
+        guard profile.coins >= cost else { return false }
+        profile.coins -= cost
+        powerUses[power, default: 0] += 1
         saveProfile()
         return true
     }

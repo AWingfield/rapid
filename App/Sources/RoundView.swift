@@ -590,6 +590,8 @@ struct PowerUpButton: View {
     let power: PowerUp
     let enabled: Bool
     let action: () -> Void
+    @Environment(AppModel.self) private var app
+    private var price: Int { app.price(power) }
 
     var body: some View {
         Button(action: action) {
@@ -601,7 +603,7 @@ struct PowerUpButton: View {
                     Text(verbatim: "Rebobina").font(.subheadline.weight(.bold))
                 }
                 Circle().fill(Paper.gold).frame(width: 10, height: 10)
-                Text(verbatim: "\(power.price)").font(.caption.weight(.bold).monospacedDigit())
+                Text(verbatim: "\(price)").font(.caption.weight(.bold).monospacedDigit())
             }
             .foregroundStyle(Paper.ink)
             .padding(.horizontal, power == .congela ? 7 : 16)
@@ -614,8 +616,8 @@ struct PowerUpButton: View {
         .buttonStyle(.plain)
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.45)
-        .accessibilityLabel(Text(power == .congela ? "Congela: stop the clock for \(power.price) coins"
-                                                   : "Rebobina: take the miss back for \(power.price) coins"))
+        .accessibilityLabel(Text(power == .congela ? "Congela: stop the clock for \(price) coins"
+                                                   : "Rebobina: take the miss back for \(price) coins"))
     }
 }
 

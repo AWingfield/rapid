@@ -210,6 +210,8 @@ final class RapidUITests: XCTestCase {
         usleep(400_000)
         shot("04-congela")
         tapOption(correct: true); usleep(600_000)
+        // Each use doubles the price for the rest of the session.
+        XCTAssertTrue(el("round.congela").label.contains("30"), "Congela costs 30 after one use")
         // A miss, then Rebobina takes it back for the tower. Once a run.
         XCTAssertTrue(tapOption(correct: false))
         XCTAssertTrue(el("round.rebobina").waitForExistence(timeout: 1.5), "Rebobina shows after a miss")
