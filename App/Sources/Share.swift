@@ -10,7 +10,7 @@ enum ShareSubject {
     /// A finished crossword: the grid's shape, filled in, with no answers.
     /// `day` is El diari's date, when it was one.
     case crossword(size: CrosswordSize, cells: [GridCell], words: Int, hints: Int, day: String? = nil)
-    /// A batch from the forn: the shelf of loaves, no words shown.
+    /// A shift in the forn: the shelf of loaves, no words shown.
     case fornada(results: [Loaf], golden: Int)
 
     /// Short alt text and file title.
@@ -35,7 +35,7 @@ enum ShareSubject {
         case .summit(let name): "\(name): every level of the castell. Learning Catalan on Ràpid."
         case .badge(let t): "\(Self.brag(t, hole: 10)). Full card on Ràpid."
         case .fornada(let r, let g):
-            g == r.count ? "A perfect batch: \(g) Catalan words spelled, accents and all. On Ràpid."
+            g == r.count ? "All golden: \(g) Catalan words spelled, accents and all. On Ràpid."
                          : "\(g) of \(r.count) Catalan words spelled clean, accents and all. On Ràpid."
         case .crossword(_, _, let words, let hints, let day):
             if let day {
@@ -67,7 +67,7 @@ enum ShareSubject {
         case .rescued: "words rescued"
         case .crosswords: n == 1 ? "crossword solved" : "crosswords solved"
         case .dailies: n == 1 ? "daily crossword" : "daily crosswords"
-        case .jocs: n == 1 ? "batch baked" : "batches baked"
+        case .jocs: n == 1 ? "shift in the forn" : "shifts in the forn"
         case .secret: "secret holes"
         }
     }
