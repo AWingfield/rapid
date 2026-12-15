@@ -3,13 +3,20 @@ import Observation
 import Engine
 import Game
 
-/// What a finished batch hands to its summary.
+/// What a finished shift hands to its summary.
 struct FornadaResult {
-    let batch: FornadaBatch
+    let served: Int
+    let golden: Int
+    let coins: Int
+    let stars: Int
+    let walkedOut: Int
+    let burnt: Int
+    /// Every loaf served, in order.
+    let loaves: [Loaf]
     let seconds: Int
     /// Words made stronger.
     let stronger: Int
-    /// Burnt or dark loaves: back in the next warm-up.
+    /// Words given up on or left unserved: back next time.
     let again: [String]
     var rewards: RoundRewards?
 }
@@ -34,32 +41,21 @@ extension AppModel {
         if isNew(side) { seenShops.insert(side.rawValue) }
     }
 
-    /// The batch in the oven, if there is one to carry on.
-    var unfinishedFornada: FornadaBatch? { fornada.flatMap { $0.isFinished || $0.results.isEmpty && $0.slots.allSatisfy { $0 == nil } ? nil : $0 } }
-
-    /// Open the batch in progress, or bake a new one from the player's words.
+    /// Open the forn for a morning shift, made from the player's words.
     /// Returns false when there aren't enough words to spell yet.
     @discardableResult
-    func openFornada(fresh: Bool = false) -> Bool {
+    func openFornada(fresh: Bool = true) -> Bool {
         guard fornOpen else { return false }
-        if !fresh, var b = fornada, !b.isFinished {
-            b.resume(now: Date())
-            fornada = b
-            show(.fornada(FornadaModel(app: self, batch: b)))
-            return true
-        }
         let now = Date()
         let seed = launch.uiTesting ? "test" : String(UInt64(now.timeIntervalSince1970 * 1000), radix: 36)
-        guard let b = Fornada.batch(cards: deck.cards, items: items, scheduler: scheduler, spelledOn: spelledOn,
-                                    highestCleared: highestCleared, at: now, seed: seed) else { return false }
-        saveFornada(b)
-        show(.fornada(FornadaModel(app: self, batch: b)))
+        let words = MorningRush.words(cards: deck.cards, items: items, scheduler: scheduler, spelledOn: spelledOn,
+                                      highestCleared: highestCleared, at: now, seed: seed)
+        guard words.count >= 4 else { return false }
+        let pace = RushPace(slack: profile.timerMode == .relaxed ? 1.5 : 1, noClock: profile.timerMode == .off,
+                            testing: launch.uiTesting)
+        let shift = RushShift(words: words, pace: pace, seed: CrosswordGenerator.number(from: seed))
+        show(.fornada(FornadaModel(app: self, shift: shift)))
         return true
-    }
-
-    func saveFornada(_ b: FornadaBatch) {
-        fornada = b
-        save(b, id: "fornada")
     }
 
     /// A word came out of the oven: note when it was spelled, and tell the tower once a day per word.
@@ -83,24 +79,25 @@ extension AppModel {
         return review != .miss
     }
 
-    /// Closing keeps the batch for later.
-    func closeFornada(_ b: FornadaBatch) {
-        saveFornada(b)
-        homeSide = .forn
-        show(.home)
-    }
-
-    /// All 8 baked: pay out and show the summary.
-    func finishFornada(_ b: FornadaBatch, stronger: Int) {
-        saveFornada(b)
+    /// The shift is over: pay out and show the summary. A shift with nobody served just closes.
+    func finishFornada(_ m: FornadaModel) {
+        let sh = m.shift
+        guard sh.served > 0 || sh.coins > 0 || !sh.reviews.isEmpty else {
+            homeSide = .forn
+            show(.home)
+            return
+        }
         var stats = RoundStats()
-        stats.fornadaFinished = true
-        stats.fornadaWords = b.results.filter { $0 != .burnt }.count
-        stats.fornadaCoins = b.coins
+        stats.fornadaFinished = sh.served > 0
+        stats.fornadaWords = sh.reviews.filter { $0.review != .miss }.count
+        stats.fornadaCoins = sh.coins
         let rewards = settle(stats)
-        let again = zip(b.words, b.results).filter { $0.1 == .burnt || $0.1 == .dark }.map { deck.byId[$0.0.cardId]?.catalan ?? $0.0.catalan }
-        let result = FornadaResult(batch: b, seconds: max(1, Int(b.updatedAt.timeIntervalSince(b.startedAt))),
-                                   stronger: stronger, again: again, rewards: rewards)
+        let result = FornadaResult(served: sh.served, golden: sh.golden, coins: sh.coins, stars: sh.stars,
+                                   walkedOut: sh.walkedOut, burnt: sh.burnt, loaves: sh.loaves,
+                                   seconds: max(1, Int(sh.t)), stronger: m.stronger,
+                                   again: sh.missed.map { deck.byId[$0.cardId]?.catalan ?? $0.catalan }, rewards: rewards)
+        lastLoaves = Array(sh.loaves.suffix(5))
+        save(lastLoaves, id: "lastLoaves")
         reminders.played()
         show(.fornadaDone(result))
     }
@@ -112,119 +109,181 @@ extension AppModel {
     }
 }
 
-// MARK: - One batch on screen
+// MARK: - One shift on screen
 
 @MainActor
 @Observable
 final class FornadaModel {
     @ObservationIgnored unowned let app: AppModel
-    private(set) var batch: FornadaBatch
-    /// Slots that just baked wrong: they glow red for a beat.
+    private(set) var shift: RushShift
+    /// Slots that were just wrong: they flash red for a beat.
     private(set) var bad: Set<Int> = []
-    /// The answer, shown in the slots after a burnt loaf.
-    private(set) var burntAnswer: [String]?
-    /// The loaf just out of the oven, for the animation.
-    private(set) var lastLoaf: Loaf?
-    private(set) var loafTick = 0
-    /// Coins from the last word and whether it beat the clock.
-    private(set) var lastCoins = 0
-    private(set) var lastFast = false
-    /// Busy while a word is being checked or a loaf is coming out.
-    private(set) var baking = false
+    /// The answer, shown for a moment after three wrong tries.
+    private(set) var answer: String?
+    /// What each customer just said, by order id.
+    private(set) var said: [Int: String] = [:]
     private(set) var hintShown = false
-    /// Bump on each scrap placed and each wrong bake, for haptics.
+    /// Bumped for haptics and little animations.
     private(set) var tapTick = 0
     private(set) var wrongTick = 0
-    @ObservationIgnored private var stronger = 0
+    private(set) var readyTick = 0
+    private(set) var servedTick = 0
+    /// The slot whose loaf just rang ready, for its pop.
+    private(set) var readySlot: Int?
+    /// Bumped when a clean spelling opens the oven door.
+    private(set) var steamTick = 0
+    @ObservationIgnored var stronger = 0
+    @ObservationIgnored private var loop: Task<Void, Never>?
+    @ObservationIgnored private var last = Date()
+    @ObservationIgnored private var finished = false
 
-    init(app: AppModel, batch: FornadaBatch) {
+    init(app: AppModel, shift: RushShift) {
         self.app = app
-        self.batch = batch
-        hintShown = batch.hinted
+        self.shift = shift
     }
 
-    var word: FornadaWord? { batch.word }
     var coins: Int { app.profile.coins }
 
-    /// What's in a slot: a placed scrap, the answer after burning, or nothing.
-    func letter(slot: Int) -> String? {
-        if let a = burntAnswer, a.indices.contains(slot) { return a[slot] }
-        guard let w = word, batch.slots.indices.contains(slot), let t = batch.slots[slot] else { return nil }
-        return w.tiles[t]
+    /// The shift runs while the screen is up. Time away from the app (or the screen) isn't counted.
+    func start() {
+        guard loop == nil, !finished else { return }
+        last = Date()
+        loop = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(50))
+                self?.step()
+            }
+        }
+    }
+
+    func stop() {
+        loop?.cancel()
+        loop = nil
+    }
+
+    private func step() {
+        let now = Date()
+        let dt = min(0.25, now.timeIntervalSince(last))
+        last = now
+        handle(shift.advance(by: dt))
+        if shift.isOver { finish() }
+    }
+
+    // MARK: Taps
+
+    func select(order: Int, word: Int? = nil) {
+        guard answer == nil else { return }
+        let before = shift.selected.map { "\($0.order).\($0.word)" }
+        shift.select(order: order, word: word)
+        if shift.selected.map({ "\($0.order).\($0.word)" }) != before { hintShown = false; tapTick += 1 }
     }
 
     func tap(tile: Int) {
-        guard !baking, batch.place(tile, now: Date()) != nil else { return }
-        tapTick += 1
-        Sound.shared.play(.tick, enabled: app.profile.soundOn)
-        save()
-        if batch.isFull { bake() }
+        guard answer == nil else { return }
+        handle(shift.place(tile))
     }
 
     func untap(slot: Int) {
-        guard !baking else { return }
-        batch.remove(slot: slot, now: Date())
-        save()
+        guard answer == nil else { return }
+        shift.remove(slot: slot)
+    }
+
+    func pull(slot: Int) {
+        let events = shift.pull(slot: slot)
+        if events.isEmpty, shift.oven.indices.contains(slot), shift.oven[slot] != nil {
+            // Not ready yet.
+            wrongTick += 1
+            return
+        }
+        handle(events)
     }
 
     func pista() {
-        guard !baking, !hintShown else { return }
+        guard !hintShown, shift.selectedWord != nil else { return }
         hintShown = true
-        batch.useHint(now: Date())
-        save()
+        shift.useHint()
     }
 
-    private func bake() {
-        baking = true
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(250))
-            let w = batch.word
-            switch batch.bake(now: Date()) {
-            case .baked(let loaf, let earned, let review, let fast)?:
-                if let w, app.fornadaWordDone(cardId: w.cardId, review: review) { stronger += 1 }
-                lastCoins = earned
-                lastFast = fast
-                out(loaf)
-            case .wrong(let slots)?:
-                Sound.shared.play(.wrong, enabled: app.profile.soundOn)
+    /// The close button ends the shift early.
+    func close() {
+        shift.close()
+        finish()
+    }
+
+    // MARK: What happened
+
+    private func handle(_ events: [RushShift.Event]) {
+        let on = app.profile.soundOn
+        for e in events {
+            switch e {
+            case .arrived(let id):
+                let kind = shift.order(id)?.kind
+                say(id, kind == .delivery ? "Tres, ràpid!" : kind == .regular ? "El de sempre!" : ["Bon dia!", "Hola!", "Si us plau!"][id % 3])
+            case .placed:
+                tapTick += 1
+                Sound.shared.play(.tick, enabled: on)
+            case .shaped(let clean):
+                hintShown = false
+                Sound.shared.play(.right(combo: clean ? 3 : 1), enabled: on)
+                if clean { steamTick += 1 }
+            case .torn(let slots):
                 wrongTick += 1
+                Sound.shared.play(.wrong, enabled: on)
                 bad = Set(slots)
-                try? await Task.sleep(for: .milliseconds(650))
-                bad = []
-                baking = false
-            case .burnt?:
-                if let w { app.fornadaWordDone(cardId: w.cardId, review: .miss); burntAnswer = w.units }
-                Sound.shared.play(.wrong, enabled: app.profile.soundOn)
-                try? await Task.sleep(for: .milliseconds(1200))
-                burntAnswer = nil
-                lastCoins = 0
-                lastFast = false
-                out(.burnt)
-            case nil:
-                baking = false
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .milliseconds(500))
+                    self?.bad = []
+                }
+            case .gaveUp(let units):
+                wrongTick += 1
+                hintShown = false
+                Sound.shared.play(.wrong, enabled: on)
+                answer = units.joined()
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .milliseconds(1400))
+                    self?.answer = nil
+                }
+            case .ready(let slot):
+                // The done ping: a bell, a buzz, and the loaf pops.
+                readySlot = slot
+                readyTick += 1
+                Sound.shared.play(.ding, enabled: on)
+            case .smoking:
+                break
+            case .burnt:
+                wrongTick += 1
+                Sound.shared.play(.fall, enabled: on)
+            case .served(let id, let golden):
+                servedTick += 1
+                Sound.shared.play(golden ? .right(combo: 5) : .right(combo: 2), enabled: on)
+                if id > 0 {
+                    say(id, golden ? "Perfecte!" : "Gràcies!")
+                    Sound.shared.play(.punch, enabled: on)
+                }
+            case .walkedOut(let id):
+                say(id, "Adéu…")
+                Sound.shared.play(.wrong, enabled: on)
+            case .mindChange(let id):
+                say(id, "Ui, millor això!")
+            case .shiftOver:
+                Sound.shared.play(.cleared, enabled: on)
             }
-            save()
         }
     }
 
-    private func out(_ loaf: Loaf) {
-        lastLoaf = loaf
-        loafTick += 1
-        hintShown = false
-        if loaf == .ensaimada { Sound.shared.play(.ding, enabled: app.profile.soundOn) }
-        else if loaf.clean { Sound.shared.play(.right(combo: batch.heat), enabled: app.profile.soundOn) }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(900))
-            baking = false
-            if batch.isFinished {
-                Sound.shared.play(.cleared, enabled: app.profile.soundOn)
-                app.finishFornada(batch, stronger: stronger)
-            }
+    private func say(_ id: Int, _ text: String) {
+        said[id] = text
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(1600))
+            if self?.said[id] == text { self?.said[id] = nil }
         }
     }
 
-    private func save() { app.saveFornada(batch) }
-
-    func close() { app.closeFornada(batch) }
+    private func finish() {
+        guard !finished else { return }
+        finished = true
+        stop()
+        for r in shift.reviews where app.fornadaWordDone(cardId: r.cardId, review: r.review) { stronger += 1 }
+        app.finishFornada(self)
+    }
 }
-

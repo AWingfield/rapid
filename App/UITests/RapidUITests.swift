@@ -478,9 +478,9 @@ final class RapidUITests: XCTestCase {
         }
     }
 
-    /// Wait for the next word (or the summary) after a bake.
+    /// Wait for the next ticket (or the summary).
     func nextWord(after old: String) {
-        for _ in 0..<30 {
+        for _ in 0..<40 {
             if el("forndone.title").exists { return }
             // One snapshot, not exists-then-label: the word can be swapped out between two queries,
             // and a second query on a vanished element fails the test.
@@ -568,36 +568,37 @@ final class RapidUITests: XCTestCase {
             audit("forn")
             el("forn.bake").tap()
         }
-        XCTAssertTrue(el("forn.answer").waitForExistence(timeout: 10), "A batch opens")
+        XCTAssertTrue(el("forn.answer").waitForExistence(timeout: 10), "A shift opens with a customer's ticket picked")
         usleep(400_000)
         shot("16-fornada-start")
         audit("fornada")
-        // Word 1: a wrong letter first. It glows red and pops back out.
+        // Customer 1: a wrong letter first. Its slot flashes red and the scrap pops back out.
         var old = el("forn.answer").label
         spell(wrongFirst: true)
-        usleep(450_000)
+        usleep(300_000)
         shot("16-fornada-wrong")
-        usleep(900_000)
+        usleep(700_000)
         let units = old.components(separatedBy: "|")
         for i in 0..<20 where el("forn.scrap.\(i)").exists && el("forn.scrap.\(i)").isHittable && el("forn.scrap.\(i)").label == units[0] {
             el("forn.scrap.\(i)").tap(); break
         }
+        takeOut()
+        // Customer 2: with Pista.
         nextWord(after: old)
-        // Word 2: with Pista.
         old = el("forn.answer").label
         el("forn.pista").tap()
         usleep(300_000)
         shot("16-fornada-pista")
         spell()
+        XCTAssertTrue(el("forn.ready.0").waitForExistence(timeout: 8) || el("forn.ready.1").exists, "A bell: the loaf is ready")
+        shot("16-fornada-hot")
+        takeOut()
+        // Customer 3, clean.
         nextWord(after: old)
-        // The rest clean, so the oven heats up.
-        for k in 0..<6 where !el("forndone.title").exists {
-            old = el("forn.answer").label
-            spell()
-            if k == 2 { usleep(600_000); shot("16-fornada-hot") }
-            nextWord(after: old)
-        }
-        XCTAssertTrue(el("forndone.title").waitForExistence(timeout: 8), "8 loaves end the batch")
+        spell()
+        takeOut()
+        el("forn.close").tap()
+        XCTAssertTrue(el("forndone.title").waitForExistence(timeout: 8), "Closing ends the shift")
         usleep(900_000)
         shot("16-fornada-done")
         audit("fornada-done")
@@ -605,6 +606,19 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 5), "Done goes back to the forn")
         usleep(500_000)
         shot("16-forn-after")
+    }
+
+    /// Wait for a loaf to ring ready, then take it out of the oven.
+    func takeOut() {
+        for _ in 0..<40 {
+            for slot in 0..<2 where el("forn.ready.\(slot)").exists {
+                el("forn.oven.\(slot)").tap()
+                usleep(300_000)
+                return
+            }
+            usleep(200_000)
+        }
+        XCTFail("No loaf came out ready")
     }
 
     /// Every share picture, rendered on the phone.

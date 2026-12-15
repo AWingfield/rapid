@@ -135,6 +135,8 @@ public struct FornadaWord: Codable, Hashable, Sendable {
     public var tiles: [String]
     /// The batch's hardest accent word. Spelled clean, it bakes an ensaïmada.
     public var especial: Bool
+    /// A short Catalan clue, for a word known well enough to be ordered in Catalan.
+    public var clue: String? = nil
 
     public var spelled: String { units.joined() }
     public var hasAccent: Bool { Fornada.hasAccent(units) }

@@ -120,7 +120,7 @@ struct FornView: View {
 
     /// The shop window: the last batch's loaves, or a row of golden ones before the first.
     private var window: [Loaf?] {
-        if let b = app.fornada, !b.results.isEmpty { return Array(b.results.suffix(5)).map { Optional($0) } }
+        if !app.lastLoaves.isEmpty { return app.lastLoaves.map { Optional($0) } }
         return [.golden, .pale, .ensaimada, .golden, .dark]
     }
 
@@ -132,13 +132,8 @@ struct FornView: View {
     private var footer: some View {
         VStack(spacing: 10) {
             if app.fornOpen {
-                if let b = app.unfinishedFornada {
-                    PaperButton(title: "Carry on: \(b.results.count) of \(b.words.count) baked") { bake() }
-                        .accessibilityIdentifier("forn.bake")
-                } else {
-                    PaperButton(title: "Bake a batch") { bake() }
-                        .accessibilityIdentifier("forn.bake")
-                }
+                PaperButton(title: "Open the shop") { bake() }
+                    .accessibilityIdentifier("forn.bake")
             } else {
                 PaperButton(title: "Play level \(app.currentLevel)") { withAnimation { app.homeSide = .torre } }
                     .accessibilityIdentifier("forn.toTower")
