@@ -450,6 +450,9 @@ final class RapidUITests: XCTestCase {
         audit("forn-locked")
         el("forn.toTower").tap()
         XCTAssertTrue(el("home.play").waitForExistence(timeout: 5), "The locked shop sends you to the tower")
+        el("home.side.mots").tap()
+        usleep(800_000)
+        shot("16-mots-locked")
     }
 
     /// Spell the word on screen by tapping its scraps in order. `wrongFirst` puts a decoy in the first slot.
@@ -493,8 +496,15 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("goals.sheet").waitForExistence(timeout: 5), "The noticeboard opens today's goals")
         usleep(500_000)
         shot("16-tauler")
-        // Go on the forn goal closes the noticeboard and walks over to the forn.
-        el("goals.go.spell8").tap()
+        // Go on the forn goal closes the noticeboard and walks over to the forn. The goals change with
+        // the date, so on a day without the forn goal, close the board and take the Forn tab instead.
+        if el("goals.go.spell8").exists {
+            el("goals.go.spell8").tap()
+        } else {
+            el("goals.sheet").swipeDown(velocity: .fast)
+            XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 5))
+            el("home.side.forn").tap()
+        }
         XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8), "Go takes you to the forn")
         usleep(600_000)
         shot("16-forn")

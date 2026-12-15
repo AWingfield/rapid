@@ -8,13 +8,17 @@ struct KioskView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: 14) {
-                    Awning()
-                    if app.crosswordOpen { open } else { shutter }
+            // The shop front stands on the plaça floor: bottom-aligned when it fits, scrolling when it doesn't.
+            GeometryReader { geo in
+                ScrollView {
+                    VStack(spacing: 14) {
+                        Awning()
+                        if app.crosswordOpen { open } else { shutter }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 16)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .bottom)
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
             }
             footer
         }
@@ -352,9 +356,3 @@ private struct Awning: View {
     }
 }
 
-/// Behind the kiosk: the plaça at night, rays and rooftops.
-struct KioskBackdrop: View {
-    var body: some View {
-        ShareBackdrop().ignoresSafeArea()
-    }
-}

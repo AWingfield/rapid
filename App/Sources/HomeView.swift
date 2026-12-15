@@ -18,11 +18,20 @@ struct HomeView: View {
     var body: some View {
         @Bindable var app = app
         ZStack {
-                // The shops' night sky sits behind; the tower's scenery slides sideways with the finger,
-                // one piece with the tower, so a swipe moves the whole square and never cross-fades.
-                KioskBackdrop()
-                ClimbBackdrop(climb: climb, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
+                // One square across all three places: the shops stand either side of the tower, on the same plaça.
+                // The scenery slides sideways with the finger and never cross-fades. The side panels are the
+                // tower's scene mirrored, so the edges meet, and the view settles to the ground as it slides off the tower.
+                GeometryReader { geo in
+                    let w = max(1, geo.size.width)
+                    let ground = Climb(progress: climb.progress * max(0, 1 - abs(pageX) / w), range: climb.range)
+                    ZStack {
+                        placa(ground)
+                        if pageX < 0 { placa(ground).scaleEffect(x: -1).offset(x: -w) }
+                        if pageX > 0 { placa(ground).scaleEffect(x: -1).offset(x: w) }
+                    }
                     .offset(x: -pageX)
+                }
+                .ignoresSafeArea()
                 VStack(spacing: 0) {
                     header
                     counts
@@ -69,6 +78,10 @@ struct HomeView: View {
             case .goals: GoalsSheet().presentationDetents([.medium])
             }
         }
+    }
+
+    private func placa(_ c: Climb) -> some View {
+        ClimbBackdrop(climb: c, maxLevel: app.deck.maxLevel, currentLevel: app.currentLevel, scene: app.equipped(.placa))
     }
 
     /// The tower side: the castell and the Play button.
