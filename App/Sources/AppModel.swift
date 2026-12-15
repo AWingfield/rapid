@@ -48,6 +48,10 @@ final class AppModel {
     @ObservationIgnored var backToLibrary = false
     /// A shop's "meet a few more words" note: set by its button in the bar, shown in the shop.
     var shopMessage: [HomeSide: String] = [:]
+    /// A goal whose button was tapped: it starts once the goals board has slid away.
+    @ObservationIgnored var pendingGoal: GoalKind?
+    /// The next round opens with a 3, 2, 1 (set while starting one from a goal).
+    @ObservationIgnored var countInNextRound = false
 
     private(set) var deck = Deck([])
     // Set by rounds and by finished crossword words.

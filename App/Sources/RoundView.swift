@@ -517,7 +517,7 @@ struct LightningFlash: View {
     }
 }
 
-/// 3, 2, 1 before the first card when carrying on from the last level.
+/// 3, 2, 1 before the first card: when carrying on from the last level, or starting from a goal.
 struct Countdown: View {
     let done: () -> Void
     @Environment(AppModel.self) private var app

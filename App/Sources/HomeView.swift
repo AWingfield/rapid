@@ -92,7 +92,8 @@ struct HomeView: View {
         .onAppear { landedOn = app.homeSide }
         // A soft tick on reaching each new stage.
         .sensoryFeedback(.selection, trigger: stageHere) { _, _ in app.profile.hapticsOn && app.homeSide == .torre }
-        .sheet(item: $app.sheet) { sheet in
+        // A goal's button waits for the board to finish sliding away, then starts.
+        .sheet(item: $app.sheet, onDismiss: { app.startPendingGoal() }) { sheet in
             switch sheet {
             case .library: LibraryView()
             case .settings: SettingsView()
@@ -596,11 +597,19 @@ extension AppModel {
         }
     }
 
-    /// A goal's button: close the board and start the round, batch or puzzle that counts for it.
+    /// A goal's button: close the board, then start what counts for it once the board has gone.
     func start(_ k: GoalKind) {
+        pendingGoal = k
         sheet = nil
+    }
+
+    /// Called when the board has finished sliding away. Rounds open with a 3, 2, 1.
+    func startPendingGoal() {
+        guard let k = pendingGoal else { return }
+        pendingGoal = nil
         switch k {
         case .review20, .revive5:
+            countInNextRound = true
             if tower.fallenFrom == nil, dueCount > 0 { startReview() } else { playMain() }
         case .spell8:
             if !openFornada() {
@@ -612,8 +621,10 @@ extension AppModel {
             else if let size = openCrosswordSizes.first, openCrossword(size) {}
             else { withAnimation { homeSide = .mots } }
         default:
+            countInNextRound = true
             playMain()
         }
+        countInNextRound = false
     }
 }
 
