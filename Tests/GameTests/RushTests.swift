@@ -121,3 +121,17 @@ import Engine
         #expect(s.oven[0]?.loaf == .golden)
     }
 }
+
+@Suite struct RushShowcaseTests {
+    @Test func theShowcaseLooksBusy() {
+        let words = RushTests.words()
+        let s = RushShift.showcase(words: words, seed: 7)
+        let waiting = s.orders.filter { $0.leaving == nil }
+        #expect(waiting.count == 3)
+        let oven = s.oven.compactMap { $0 }
+        #expect(oven.count == 2)
+        #expect(oven.contains { $0.progress >= MorningRush.readyAt && $0.progress < MorningRush.darkAt })
+        #expect(s.slots.contains { $0 != nil } && s.slots.contains { $0 == nil })
+        print("showcase t=\(s.t) oven=\(oven.map(\.progress)) shares=\(waiting.map(\.share)) slots=\(s.slots)")
+    }
+}

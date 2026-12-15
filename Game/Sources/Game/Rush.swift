@@ -430,3 +430,56 @@ public struct RushShift: Sendable {
         return nextId
     }
 }
+
+// MARK: Showcase
+
+extension RushShift {
+    /// A busy moment for screenshots: three customers at the counter, one loaf ready in the oven,
+    /// one baking, and the next word half spelled on the board. Played out with the normal rules.
+    public static func showcase(words: [FornadaWord], seed: UInt64 = 1) -> RushShift {
+        var s = RushShift(words: words, pace: RushPace(), seed: seed)
+        func spell(_ id: Int, letters: Int? = nil) {
+            s.select(order: id)
+            guard let w = s.selectedWord else { return }
+            for unit in w.word.units.prefix(letters ?? w.word.units.count) {
+                if let t = w.word.tiles.indices.first(where: { w.word.tiles[$0] == unit && !s.isUsed($0) }) { s.place(t) }
+            }
+        }
+        // Serve the calm first customers, taking loaves out as they turn golden.
+        var n = 0
+        func pullReady() {
+            for slot in s.oven.indices where (s.oven[slot]?.progress ?? 0) >= MorningRush.readyAt + 0.05 { _ = s.pull(slot: slot) }
+        }
+        while s.calmLeft > 0, n < 3000 {
+            n += 1
+            pullReady()
+            if s.selectedWord != nil, s.slots.allSatisfy({ $0 == nil }), let sel = s.selected { spell(sel.order) }
+            _ = s.advance(by: 0.1)
+        }
+        // Then let the counter fill up.
+        while s.orders.filter({ $0.leaving == nil }).count < 3, n < 4000 {
+            n += 1
+            pullReady()
+            _ = s.advance(by: 0.1)
+        }
+        // Clear the oven so both loaves on show are this moment's.
+        while s.oven.contains(where: { $0 != nil }), n < 4000 {
+            n += 1
+            for slot in s.oven.indices where (s.oven[slot]?.progress ?? 0) >= MorningRush.readyAt + 0.05 { _ = s.pull(slot: slot) }
+            _ = s.advance(by: 0.1)
+        }
+        let ids = s.orders.filter { $0.leaving == nil }.map(\.id)
+        if let a = ids.first { spell(a) }
+        _ = s.advance(by: 4.5)
+        if ids.count > 1 { spell(ids[1]) }
+        // Let the first loaf turn golden, then leave the third word half spelled.
+        var i = 0
+        while (s.oven.compactMap { $0 }.map(\.progress).max() ?? 1) < MorningRush.readyAt + 0.06, i < 400 {
+            _ = s.advance(by: 0.1); i += 1
+        }
+        if let c = s.orders.last(where: { $0.leaving == nil && $0.words.contains { $0.state == .todo } }) {
+            spell(c.id, letters: max(1, (c.words.first { $0.state == .todo }?.word.units.count ?? 2) / 2))
+        }
+        return s
+    }
+}
