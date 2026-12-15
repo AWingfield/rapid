@@ -18,6 +18,8 @@ struct LaunchOptions {
     var shareGallery: Int?
     /// UI tests: own and wear these cosmetics, comma separated (the app icon itself isn't changed).
     var equip: [String] = []
+    /// UI tests: the forn opens on a busy, frozen moment of the rush, for the site picture.
+    var rushShowcase = false
 
     static let current: LaunchOptions = {
         let args = ProcessInfo.processInfo.arguments
@@ -34,6 +36,7 @@ struct LaunchOptions {
         if o.uiTesting, let i = args.firstIndex(of: "-equip"), i + 1 < args.count {
             o.equip = args[i + 1].split(separator: ",").map(String.init)
         }
+        if o.uiTesting, args.contains("-rushShowcase") { o.rushShowcase = true }
         if let i = args.firstIndex(of: "-shareGallery"), i + 1 < args.count { o.shareGallery = Int(args[i + 1]) }
         return o
     }()

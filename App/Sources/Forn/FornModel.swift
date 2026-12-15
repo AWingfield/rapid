@@ -53,6 +53,12 @@ extension AppModel {
         guard words.count >= 4 else { return false }
         let pace = RushPace(slack: profile.timerMode == .relaxed ? 1.5 : 1, noClock: profile.timerMode == .off,
                             testing: launch.uiTesting)
+        if launch.rushShowcase {
+            let m = FornadaModel(app: self, shift: .showcase(words: words, seed: 7))
+            m.frozen = true
+            show(.fornada(m))
+            return true
+        }
         let shift = RushShift(words: words, pace: pace, seed: CrosswordGenerator.number(from: seed))
         show(.fornada(FornadaModel(app: self, shift: shift)))
         return true
@@ -136,6 +142,8 @@ final class FornadaModel {
     @ObservationIgnored private var loop: Task<Void, Never>?
     @ObservationIgnored private var last = Date()
     @ObservationIgnored private var finished = false
+    /// Screenshots: the clock stands still on a staged moment.
+    @ObservationIgnored var frozen = false
 
     init(app: AppModel, shift: RushShift) {
         self.app = app
@@ -146,7 +154,7 @@ final class FornadaModel {
 
     /// The shift runs while the screen is up. Time away from the app (or the screen) isn't counted.
     func start() {
-        guard loop == nil, !finished else { return }
+        guard loop == nil, !finished, !frozen else { return }
         last = Date()
         loop = Task { @MainActor [weak self] in
             while !Task.isCancelled {
