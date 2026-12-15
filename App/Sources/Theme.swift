@@ -40,21 +40,28 @@ extension View {
 }
 
 /// A big full-width button.
+extension EnvironmentValues {
+    /// Buttons floating over the plaça: pill-shaped, so their ends follow the screen's rounded corners.
+    @Entry var floatingButtons = false
+}
+
 struct PaperButton: View {
     let title: LocalizedStringKey
     var prominent = true
     let action: () -> Void
+    @Environment(\.floatingButtons) private var floating
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: floating ? 27 : 14, style: .continuous)
         Button(action: action) {
             Text(title)
                 .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 52)
+                .frame(maxWidth: .infinity, minHeight: floating ? 54 : 52)
                 .foregroundStyle(prominent ? .white : Paper.ink)
-                .background(RoundedRectangle(cornerRadius: 14).fill(prominent ? Paper.coral : Paper.card))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(.white, lineWidth: prominent ? 0 : 3))
+                .background(shape.fill(prominent ? Paper.coral : Paper.card))
+                .overlay(shape.stroke(.white, lineWidth: prominent ? 0 : (floating ? 2 : 3)))
                 .compositingGroup()
-                .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
+                .shadow(color: .black.opacity(floating ? 0.22 : 0.08), radius: floating ? 10 : 6, y: floating ? 4 : 3)
         }
         .buttonStyle(.plain)
     }
