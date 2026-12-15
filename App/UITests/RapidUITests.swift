@@ -480,7 +480,9 @@ final class RapidUITests: XCTestCase {
     func nextWord(after old: String) {
         for _ in 0..<30 {
             if el("forndone.title").exists { return }
-            if el("forn.answer").exists, el("forn.answer").label != old { return }
+            // One snapshot, not exists-then-label: the word can be swapped out between two queries,
+            // and a second query on a vanished element fails the test.
+            if let a = try? el("forn.answer").snapshot(), a.label != old { return }
             usleep(200_000)
         }
     }

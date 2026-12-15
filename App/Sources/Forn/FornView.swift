@@ -50,6 +50,13 @@ struct FornView: View {
                 .overlay(Rectangle().stroke(.white, lineWidth: 1.5))
         }
         .background(BakeryFacade())
+        // The chalkboard stands on the street in front of everything, the step included.
+        .overlay(alignment: .bottomLeading) {
+            if app.fornOpen {
+                Chalkboard(title: "Pa del dia", line: "Spell the words you've won on the tower, accents and all.")
+                    .offset(x: 6, y: 26)
+            }
+        }
         .frame(maxWidth: 420)
     }
 
@@ -103,10 +110,6 @@ struct FornView: View {
                     .padding(.top, 30).padding(.horizontal, 20)
                     .accessibilityIdentifier("forn.message")
             }
-        }
-        .overlay(alignment: .bottomLeading) {
-            Chalkboard(title: "Pa del dia", line: "Spell the words you've won on the tower, accents and all.")
-                .offset(x: -14, y: 40)
         }
         .padding(.horizontal, 20)
         .padding(.top, 4)
