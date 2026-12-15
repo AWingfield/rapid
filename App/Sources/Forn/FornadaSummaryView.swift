@@ -40,7 +40,7 @@ struct FornadaSummaryView: View {
                             "Back in your next warm-up: \(result.again.joined(separator: ", "))")
                     }
                     if let goals = result.rewards?.goalsDone, !goals.isEmpty {
-                        ForEach(goals, id: \.self) { g in row("star.circle.fill", Paper.gold, "Today: \(g.title)") }
+                        ForEach(goals, id: \.self) { g in row("star.circle.fill", Paper.gold, "Goal done: \(g.title)") }
                     }
                 }
                 .padding(18)

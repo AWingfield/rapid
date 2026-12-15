@@ -19,7 +19,7 @@ struct SummaryView: View {
     @State private var pressStart: Date?
     private var paused: Bool { holding || userPaused }
 
-    enum Story: Hashable { case score, fixThese, newWords, punch, almost, end }
+    enum Story: Hashable { case score, fixThese, newWords, punch, goals, almost, end }
 
     static let secondsPerCard = 2.6
 
@@ -43,6 +43,7 @@ struct SummaryView: View {
         if !result.missed.isEmpty { s.append(.fixThese) }
         if !result.newWords.isEmpty { s.append(.newWords) }
         if result.rewards?.headlinePunch != nil { s.append(.punch) }
+        if !(result.rewards?.goalsDone.isEmpty ?? true) { s.append(.goals) }
         if !result.almost.isEmpty || !(result.rewards?.unlocked.isEmpty ?? true) || result.rewards?.dailyBonus != nil { s.append(.almost) }
         s.append(.end)
         return s
@@ -141,6 +142,7 @@ struct SummaryView: View {
         case .fixThese: fixTheseCard
         case .newWords: newWordsCard
         case .punch: punchCard
+        case .goals: goalsCard
         case .almost: almostCard
         case .end: endCard
         }
@@ -285,6 +287,31 @@ struct SummaryView: View {
             }
         }
         .accessibilityIdentifier("summary.punch")
+    }
+
+    /// Daily goals this session finished, with the coins they paid.
+    private var goalsCard: some View {
+        StoryCard {
+            let done = result.rewards?.goalsDone ?? []
+            let today = app.todaysGoals
+            Text(done.count == 1 ? "Goal done" : "Goals done").font(.title2.weight(.bold))
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(done, id: \.self) { g in
+                    HStack(spacing: 10) {
+                        Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Paper.right)
+                        Text(verbatim: g.title).font(.title3.weight(.semibold))
+                    }
+                    .modifier(FlyIn(reduceMotion: reduceMotion))
+                }
+            }
+            Text("+\(result.rewards?.goalCoins ?? 0) coins")
+                .font(.system(size: 40, weight: .heavy, design: .serif)).foregroundStyle(Paper.coral)
+                .padding(.top, 6)
+            let all = today.filter(\.done).count
+            Text(all == today.count ? "All of today's goals done." : "\(all) of \(today.count) today")
+                .font(.callout).foregroundStyle(Paper.softInk)
+        }
+        .accessibilityIdentifier("summary.goals")
     }
 
     private var almostCard: some View {

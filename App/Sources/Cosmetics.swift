@@ -294,7 +294,7 @@ struct TrophyRoomView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Today").font(.title3.weight(.bold))
+                        Text("Today's goals").font(.title3.weight(.bold))
                         ForEach(app.todaysGoals, id: \.goalId) { g in
                             HStack {
                                 Image(systemName: g.done ? "checkmark.circle.fill" : "circle")

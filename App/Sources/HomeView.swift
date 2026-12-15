@@ -97,7 +97,7 @@ struct HomeView: View {
             case .library: LibraryView()
             case .settings: SettingsView()
             case .trophies: TrophyRoomView()
-            case .goals: GoalsSheet().presentationDetents([.medium])
+            case .goals: GoalsSheet()
             }
         }
     }
@@ -428,45 +428,32 @@ private struct Tauler: View {
     }
 }
 
-/// The noticeboard opened: today's three goals, each with a Go button to the right place.
+/// The noticeboard opened: today's three goals pinned to the board. Each note shows its coins and
+/// how far along it is, and its button starts the thing that counts for it.
 struct GoalsSheet: View {
     @Environment(AppModel.self) private var app
-    @Environment(\.dismiss) private var dismiss
+    @State private var height: CGFloat = 460
 
     var body: some View {
         let goals = app.todaysGoals
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("Today").font(.system(.title2, design: .serif).weight(.heavy))
+        let done = goals.filter(\.done).count
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Today's goals").font(.system(.title2, design: .serif).weight(.heavy))
                 Spacer()
-                Text("20 coins each").font(.subheadline.weight(.semibold)).foregroundStyle(Paper.softInk)
+                Text("\(done) of \(goals.count) done")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(Paper.softInk)
             }
-            ForEach(goals, id: \.goalId) { g in
-                HStack(spacing: 12) {
-                    Image(systemName: g.done ? "checkmark.circle.fill" : "circle")
-                        .font(.title3).foregroundStyle(g.done ? Paper.right : Paper.softInk)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: g.kind?.title ?? g.goalId).font(.headline)
-                        Text(g.done ? "Done" : "\(min(g.progress, g.target)) of \(g.target)")
-                            .font(.subheadline.monospacedDigit()).foregroundStyle(Paper.softInk)
-                    }
-                    Spacer()
-                    if !g.done {
-                        Button("Go") {
-                            let place = Self.place(g.kind)
-                            dismiss()
-                            withAnimation { app.homeSide = place }
-                        }
-                        .font(.headline)
-                        .buttonStyle(.borderedProminent)
-                        .tint(Paper.coral)
-                        .accessibilityIdentifier("goals.go.\(g.goalId)")
-                    }
+            VStack(spacing: 12) {
+                ForEach(Array(goals.enumerated()), id: \.element.goalId) { i, g in
+                    GoalNote(goal: g, tilt: [-0.7, 0.5, -0.3][i % 3])
                 }
-                .padding(12)
-                .background(RoundedRectangle(cornerRadius: 12).fill(Paper.card))
-                .accessibilityElement(children: .contain)
             }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Bakery.wood))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.8), lineWidth: 2))
+
             if let pack = app.newSituation {
                 // A pack that has opened and still has phrases to meet is pinned here.
                 HStack(spacing: 12) {
@@ -484,21 +471,148 @@ struct GoalsSheet: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("goals.nou")
             }
-            Text("New goals every day. Nothing counts days in a row.")
+            Text(done == goals.count ? "All done. New goals tomorrow." : "New goals tomorrow.")
                 .font(.footnote).foregroundStyle(Paper.softInk)
-            Spacer(minLength: 0)
         }
         .foregroundStyle(Paper.ink)
-        .padding(20)
+        .padding(.horizontal, 20).padding(.top, 26).padding(.bottom, 28)
+        .fixedSize(horizontal: false, vertical: true)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(Paper.background.ignoresSafeArea())
+        .presentationDetents([.height(height)])
         .accessibilityIdentifier("goals.sheet")
     }
+}
 
-    static func place(_ k: GoalKind?) -> HomeSide {
+/// One goal: a paper note with a pin, its coins on the left, and a button that starts the right thing.
+/// A finished note gets a red "Fet!" stamp instead.
+private struct GoalNote: View {
+    let goal: DailyGoal
+    let tilt: Double
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let kind = goal.kind
+        HStack(spacing: 12) {
+            CoinBadge(done: goal.done)
+            VStack(alignment: .leading, spacing: 7) {
+                Text(verbatim: kind?.title ?? goal.goalId)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                if goal.done {
+                    Text("+\(DailyGoals.coinsEach) coins").font(.subheadline.weight(.semibold)).foregroundStyle(Paper.right)
+                } else {
+                    HStack(spacing: 8) {
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Paper.kraft.opacity(0.35))
+                                Capsule().fill(Paper.coral)
+                                    .frame(width: max(goal.progress > 0 ? 8 : 0,
+                                                      g.size.width * min(1, Double(goal.progress) / Double(max(goal.target, 1)))))
+                            }
+                        }
+                        .frame(height: 6)
+                        Text("\(min(goal.progress, goal.target)) / \(goal.target)")
+                            .font(.footnote.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(Paper.softInk)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("\(min(goal.progress, goal.target)) of \(goal.target)"))
+                }
+            }
+            Spacer(minLength: 4)
+            if goal.done {
+                Text(verbatim: "Fet!")
+                    .font(.system(.title3, design: .serif).weight(.heavy))
+                    .foregroundStyle(Paper.coral)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(Paper.coral, lineWidth: 2.5))
+                    .rotationEffect(.degrees(-12))
+                    .opacity(0.9)
+                    .accessibilityLabel(Text("Done"))
+            } else if let kind {
+                Button { app.start(kind) } label: {
+                    Text(AppModel.goalButton(kind))
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .frame(minWidth: 72, minHeight: 40)
+                        .background(Capsule().fill(Paper.coral))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("goals.go.\(goal.goalId)")
+            }
+        }
+        .padding(.horizontal, 14).padding(.vertical, 14)
+        .background(RoundedRectangle(cornerRadius: 3).fill(goal.done ? Paper.card.opacity(0.92) : Paper.card))
+        .overlay(alignment: .top) {
+            Circle().fill(Paper.coral).frame(width: 9, height: 9)
+                .overlay(Circle().fill(.white.opacity(0.5)).frame(width: 3, height: 3).offset(x: -1.5, y: -1.5))
+                .offset(y: -3)
+                .accessibilityHidden(true)
+        }
+        .compositingGroup()
+        .shadow(color: .black.opacity(0.22), radius: 2, x: 1, y: 2)
+        .rotationEffect(.degrees(tilt))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("goals.note.\(goal.goalId)")
+    }
+}
+
+/// A gold coin with the goal's reward on it, or a green tick once it's paid.
+private struct CoinBadge: View {
+    let done: Bool
+    var body: some View {
+        ZStack {
+            if done {
+                Circle().fill(Paper.right)
+                Image(systemName: "checkmark").font(.system(size: 15, weight: .heavy)).foregroundStyle(.white)
+            } else {
+                Circle().fill(LinearGradient(colors: [Color(red: 0.95, green: 0.85, blue: 0.54), Color(red: 0.79, green: 0.54, blue: 0.07)],
+                                             startPoint: .top, endPoint: .bottom))
+                Text(verbatim: "\(DailyGoals.coinsEach)")
+                    .font(.system(size: 14, weight: .heavy, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Paper.ink)
+            }
+        }
+        .overlay(Circle().stroke(.white, lineWidth: 2))
+        .frame(width: 36, height: 36)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(done ? "Done" : "\(DailyGoals.coinsEach) coins"))
+    }
+}
+
+extension AppModel {
+    /// The word on a goal's button: what tapping it will start.
+    static func goalButton(_ k: GoalKind) -> LocalizedStringKey {
         switch k {
-        case .spell8?: .forn
-        case .crossword10?: .mots
-        default: .torre
+        case .review20, .revive5: "Review"
+        case .spell8: "Bake"
+        case .crossword10: "Solve"
+        default: "Play"
+        }
+    }
+
+    /// A goal's button: close the board and start the round, batch or puzzle that counts for it.
+    func start(_ k: GoalKind) {
+        sheet = nil
+        switch k {
+        case .review20, .revive5:
+            if tower.fallenFrom == nil, dueCount > 0 { startReview() } else { playMain() }
+        case .spell8:
+            if !openFornada() {
+                withAnimation { homeSide = .forn }
+                shopMessage[.forn] = String(localized: "Meet a few more words on the tower first.")
+            }
+        case .crossword10:
+            if let p = carryOnCrossword { carryOn(p) }
+            else if let size = openCrosswordSizes.first, openCrossword(size) {}
+            else { withAnimation { homeSide = .mots } }
+        default:
+            playMain()
         }
     }
 }

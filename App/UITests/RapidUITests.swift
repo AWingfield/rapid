@@ -485,6 +485,27 @@ final class RapidUITests: XCTestCase {
         }
     }
 
+    /// The noticeboard: a goal's button closes the board and starts a round straight away.
+    func testGoalButtonStartsARound() {
+        launch("home")
+        XCTAssertTrue(el("home.tauler").waitForExistence(timeout: 15))
+        el("home.tauler").tap()
+        XCTAssertTrue(el("goals.sheet").waitForExistence(timeout: 5), "The noticeboard opens today's goals")
+        usleep(500_000)
+        shot("17-goals")
+        audit("goals")
+        // The goals change with the date; any tower goal will do.
+        let tower = ["rounds3", "correct50", "fast10", "inARow15", "newWords10", "clearLevel", "review20", "revive5"]
+        guard let id = tower.first(where: { el("goals.go.\($0)").exists }) else {
+            XCTFail("At least one of today's goals is played on the tower"); return
+        }
+        el("goals.go.\(id)").tap()
+        XCTAssertTrue(el("round.stop").waitForExistence(timeout: 10), "The goal's button starts a round")
+        XCTAssertFalse(el("goals.sheet").exists, "The noticeboard has closed")
+        usleep(500_000)
+        shot("17-goal-round")
+    }
+
     /// Fornada: the plaça with its new shops, the noticeboard, a batch with a wrong bake, Pista, and the summary.
     func testFornada() {
         launch("home")
@@ -496,22 +517,23 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("goals.sheet").waitForExistence(timeout: 5), "The noticeboard opens today's goals")
         usleep(500_000)
         shot("16-tauler")
-        // Go on the forn goal closes the noticeboard and walks over to the forn. The goals change with
-        // the date, so on a day without the forn goal, close the board and take the Forn tab instead.
-        if el("goals.go.spell8").exists {
+        // The forn goal's Bake button closes the noticeboard and puts a batch in the oven. The goals
+        // change with the date, so on a day without the forn goal, close the board and use the Forn tab.
+        let viaGoal = el("goals.go.spell8").exists
+        if viaGoal {
             el("goals.go.spell8").tap()
         } else {
-            // Tap the dimmed plaça above the half-height sheet to close it.
+            // Tap the dimmed plaça above the sheet to close it.
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
             XCTAssertTrue(el("goals.sheet").waitForNonExistence(timeout: 5), "The noticeboard closes")
             XCTAssertTrue(el("home.side.forn").waitForExistence(timeout: 5))
             el("home.side.forn").tap()
+            XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8), "The tab takes you to the forn")
+            usleep(600_000)
+            shot("16-forn")
+            audit("forn")
+            el("forn.bake").tap()
         }
-        XCTAssertTrue(el("forn.bake").waitForExistence(timeout: 8), "Go takes you to the forn")
-        usleep(600_000)
-        shot("16-forn")
-        audit("forn")
-        el("forn.bake").tap()
         XCTAssertTrue(el("forn.answer").waitForExistence(timeout: 10), "A batch opens")
         usleep(400_000)
         shot("16-fornada-start")
