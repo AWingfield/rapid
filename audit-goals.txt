@@ -1,0 +1,18 @@
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '0 of 3' id=
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '0 of 5' id=
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '0 of 8' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) '20' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) '20' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) '20' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Bring back 5 fading words' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Al restaurant' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Play 3 rounds' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Today's goals' id=goals.sheet
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Its phrases join your warm-ups.' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) '0 of 3 done' id=goals.sheet
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 9) 'Review' id=goals.go.revive5
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'New goals tomorrow.' id=goals.sheet
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Bake 8 words in the forn' id=
+XCUIAccessibilityAuditType(rawValue: 2): Potentially inaccessible text | -
+XCUIAccessibilityAuditType(rawValue: 2): Potentially inaccessible text | -
+XCUIAccessibilityAuditType(rawValue: 2): Potentially inaccessible text | -

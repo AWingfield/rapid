@@ -1,0 +1,2 @@
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) 'Caigut' id=
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) '3 / 30' id=

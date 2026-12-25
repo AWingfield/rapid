@@ -1,0 +1,5 @@
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 9) 'Practise Hello and thanks' id=library.group.hello
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'Done' id=library.done
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 9) 'By level' id=library.grouping
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'By level' id=library.grouping
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 9) 'Done' id=library.done

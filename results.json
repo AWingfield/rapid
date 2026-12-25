@@ -1,0 +1,350 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "F852F897-E237-4900-A00E-504F5C61EED1",
+      "deviceName" : "iPhone 18 Pro",
+      "modelName" : "iPhone 18 Pro",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "2m 25s",
+                  "durationInSeconds" : 145.53092503547668,
+                  "name" : "testCrossword()",
+                  "nodeIdentifier" : "RapidUITests/testCrossword()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testCrossword",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1m 25s",
+                  "durationInSeconds" : 85.64352297782898,
+                  "name" : "testCrosswordExpert()",
+                  "nodeIdentifier" : "RapidUITests/testCrosswordExpert()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testCrosswordExpert",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "2m 35s",
+                  "durationInSeconds" : 155.76563799381256,
+                  "name" : "testDiari()",
+                  "nodeIdentifier" : "RapidUITests/testDiari()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testDiari",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "4m 47s",
+                  "durationInSeconds" : 287.8322869539261,
+                  "name" : "testFirstLaunch()",
+                  "nodeIdentifier" : "RapidUITests/testFirstLaunch()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testFirstLaunch",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 30s",
+                  "durationInSeconds" : 90.05679702758789,
+                  "name" : "testFornada()",
+                  "nodeIdentifier" : "RapidUITests/testFornada()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testFornada",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "52s",
+                  "durationInSeconds" : 52.28797709941864,
+                  "name" : "testGoalButtonStartsARound()",
+                  "nodeIdentifier" : "RapidUITests/testGoalButtonStartsARound()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testGoalButtonStartsARound",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 19s",
+                  "durationInSeconds" : 79.9422789812088,
+                  "name" : "testHomeTower()",
+                  "nodeIdentifier" : "RapidUITests/testHomeTower()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testHomeTower",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "35s",
+                  "durationInSeconds" : 35.49616098403931,
+                  "name" : "testLargeText()",
+                  "nodeIdentifier" : "RapidUITests/testLargeText()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testLargeText",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 53s",
+                  "durationInSeconds" : 113.44546604156494,
+                  "name" : "testLevelUpContinue()",
+                  "nodeIdentifier" : "RapidUITests/testLevelUpContinue()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testLevelUpContinue",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1m 47s",
+                  "durationInSeconds" : 107.19248902797699,
+                  "name" : "testLibraryAndSettings()",
+                  "nodeIdentifier" : "RapidUITests/testLibraryAndSettings()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testLibraryAndSettings",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "28s",
+                  "durationInSeconds" : 28.59508204460144,
+                  "name" : "testLibraryPractise()",
+                  "nodeIdentifier" : "RapidUITests/testLibraryPractise()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testLibraryPractise",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "24s",
+                  "durationInSeconds" : 24.87137198448181,
+                  "name" : "testPlacaLocked()",
+                  "nodeIdentifier" : "RapidUITests/testPlacaLocked()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testPlacaLocked",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "4m 2s",
+                  "durationInSeconds" : 242.71668899059296,
+                  "name" : "testPlacaScenes()",
+                  "nodeIdentifier" : "RapidUITests/testPlacaScenes()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testPlacaScenes",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "26s",
+                  "durationInSeconds" : 26.351140022277832,
+                  "name" : "testQuickStop()",
+                  "nodeIdentifier" : "RapidUITests/testQuickStop()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testQuickStop",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "29s",
+                  "durationInSeconds" : 29.309893012046814,
+                  "name" : "testRushShowcase()",
+                  "nodeIdentifier" : "RapidUITests/testRushShowcase()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testRushShowcase",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "1m 40s",
+                  "durationInSeconds" : 100.34438896179199,
+                  "name" : "testSharePictures()",
+                  "nodeIdentifier" : "RapidUITests/testSharePictures()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testSharePictures",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "22s",
+                  "durationInSeconds" : 22.035487055778503,
+                  "name" : "testShopsFit()",
+                  "nodeIdentifier" : "RapidUITests/testShopsFit()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testShopsFit",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "28s",
+                  "durationInSeconds" : 28.728691935539246,
+                  "name" : "testSlideOffCancels()",
+                  "nodeIdentifier" : "RapidUITests/testSlideOffCancels()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testSlideOffCancels",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 25s",
+                  "durationInSeconds" : 85.74966406822205,
+                  "name" : "testSpeedRunClear()",
+                  "nodeIdentifier" : "RapidUITests/testSpeedRunClear()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testSpeedRunClear",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 7s",
+                  "durationInSeconds" : 67.3734040260315,
+                  "name" : "testSpeedRunFall()",
+                  "nodeIdentifier" : "RapidUITests/testSpeedRunFall()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testSpeedRunFall",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "29s",
+                  "durationInSeconds" : 29.890748977661133,
+                  "name" : "testSummit()",
+                  "nodeIdentifier" : "RapidUITests/testSummit()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testSummit",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "51s",
+                  "durationInSeconds" : 51.590327978134155,
+                  "name" : "testTowerFallsAndRebuild()",
+                  "nodeIdentifier" : "RapidUITests/testTowerFallsAndRebuild()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testTowerFallsAndRebuild",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "2m 2s",
+                  "durationInSeconds" : 122.9363579750061,
+                  "name" : "testTrophyRoom()",
+                  "nodeIdentifier" : "RapidUITests/testTrophyRoom()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testTrophyRoom",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "children" : [
+                    {
+                      "name" : "This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 33s",
+                  "durationInSeconds" : 93.29686200618744,
+                  "name" : "testWarmUpToTower()",
+                  "nodeIdentifier" : "RapidUITests/testWarmUpToTower()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests/testWarmUpToTower",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "RapidUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests/RapidUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "RapidUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/Rapid/RapidUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "Rapid",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

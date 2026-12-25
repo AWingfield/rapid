@@ -1,0 +1,6 @@
+XCUIAccessibilityAuditType(rawValue: 4): Hit area is too small | XCUIElementType(rawValue: 1) '115 seconds left' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 48) 'Spell it in Catalan' id=
+XCUIAccessibilityAuditType(rawValue: 1): Contrast failed | XCUIElementType(rawValue: 48) 's|u|c' id=forn.answer
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are unsupported | XCUIElementType(rawValue: 48) 's|u|c' id=forn.answer
+XCUIAccessibilityAuditType(rawValue: 65536): Dynamic Type font sizes are partially unsupported | XCUIElementType(rawValue: 48) 'Order' id=
+XCUIAccessibilityAuditType(rawValue: 131072): Text clipped | XCUIElementType(rawValue: 48) 'Waiting' id=
