@@ -243,7 +243,10 @@ struct RoundView: View {
                 OptionButton(
                     text: option,
                     state: state(of: option, in: card),
-                    pointing: round.firstRound && card.position == 0 && option == card.card.catalan
+                    pointing: round.firstRound && card.position == 0 && option == card.card.catalan,
+                    // On first sight only the glowing answer works.
+                    live: round.phase == .asking && (!card.isFirstSight || option == card.card.catalan),
+                    cardNumber: round.shownCount
                 ) { round.answer(option) }
                 .accessibilityIdentifier(testID(option, card: card))
             }
@@ -313,68 +316,169 @@ struct CardStack: View {
     }
 }
 
+/// An answer. It counts when the finger lifts, not when it lands: slide off the word before letting go
+/// and nothing is picked. Slide back on and it is held again.
 struct OptionButton: View {
     enum Style { case normal, glow, dimmed, right, wrong }
     let text: String
     let style: Style
     let pointing: Bool
+    /// The word can be picked right now.
+    let live: Bool
+    /// Which card this is. A press only counts on the card it started on.
+    let cardNumber: Int
     let action: () -> Void
     @State private var pulse = false
+    /// The card the finger is holding this word on, if any.
+    @State private var heldOn: Int?
+    /// Goes up each time a press slides off the word.
+    @State private var slidOff = 0
+    @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(text: String, state: Style, pointing: Bool, action: @escaping () -> Void) {
-        self.text = text; self.style = state; self.pointing = pointing; self.action = action
+    init(text: String, state: Style, pointing: Bool, live: Bool, cardNumber: Int, action: @escaping () -> Void) {
+        self.text = text; self.style = state; self.pointing = pointing
+        self.live = live; self.cardNumber = cardNumber; self.action = action
     }
 
+    private var held: Bool { live && heldOn == cardNumber }
+
     var body: some View {
-        Button(action: action) {
-            HStack {
-                Text(text)
-                    .font(.title3.weight(.medium))
-                    .foregroundStyle(foreground)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                Spacer(minLength: 8)
-                switch style {
-                case .right: Image(systemName: "checkmark.circle.fill").foregroundStyle(.white)
-                case .wrong: Image(systemName: "xmark.circle.fill").foregroundStyle(.white)
-                default: EmptyView()
-                }
-                if pointing {
-                    Image(systemName: "hand.point.left.fill")
-                        .foregroundStyle(Paper.coral)
-                        .scaleEffect(pulse ? 1.15 : 0.9)
-                        .accessibilityHidden(true)
-                }
+        label
+            .scaleEffect(held && !reduceMotion ? 0.96 : 1)
+            .animation(.easeOut(duration: 0.1), value: held)
+            .overlay {
+                PressArea(live: live, cardNumber: cardNumber,
+                          onHold: { heldOn = $0 ? cardNumber : nil },
+                          onSlideOff: { slidOff += 1 },
+                          action: action)
             }
-            .padding(.horizontal, 18)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .background(RoundedRectangle(cornerRadius: 14).fill(fill))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(border, lineWidth: style == .glow ? 3 : 2))
-            .compositingGroup()
-            .shadow(color: style == .glow ? Paper.coral.opacity(pulse ? 0.55 : 0.2) : .black.opacity(0.08),
-                    radius: style == .glow ? 12 : 5, y: 2)
-            .opacity(style == .dimmed ? 0.45 : 1)
+            .sensoryFeedback(.selection, trigger: slidOff) { _, _ in app.profile.hapticsOn }
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(Text(text))
+            .accessibilityHint(style == .glow ? Text("This is the answer. Tap it.") : Text(""))
+            .accessibilityAction { action() }
+            .onAppear {
+                guard style == .glow || pointing, !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true }
+            }
+    }
+
+    private var label: some View {
+        HStack {
+            Text(text)
+                .font(.title3.weight(.medium))
+                .foregroundStyle(foreground)
+                .multilineTextAlignment(.leading)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
+            Spacer(minLength: 8)
+            switch style {
+            case .right: Image(systemName: "checkmark.circle.fill").foregroundStyle(.white)
+            case .wrong: Image(systemName: "xmark.circle.fill").foregroundStyle(.white)
+            default: EmptyView()
+            }
+            if pointing {
+                Image(systemName: "hand.point.left.fill")
+                    .foregroundStyle(Paper.coral)
+                    .scaleEffect(pulse ? 1.15 : 0.9)
+                    .accessibilityHidden(true)
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(text))
-        .accessibilityHint(style == .glow ? Text("This is the answer. Tap it.") : Text(""))
-        .onAppear {
-            guard style == .glow || pointing, !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true }
-        }
+        .padding(.horizontal, 18)
+        .frame(maxWidth: .infinity, minHeight: 56)
+        .background(RoundedRectangle(cornerRadius: 14).fill(fill))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(border, lineWidth: style == .glow ? 3 : 2))
+        .compositingGroup()
+        .shadow(color: style == .glow ? Paper.coral.opacity(pulse ? 0.55 : 0.2) : .black.opacity(0.08),
+                radius: style == .glow ? 12 : 5, y: 2)
+        .opacity(style == .dimmed ? 0.45 : 1)
     }
 
     private var fill: Color {
         switch style {
         case .right: Paper.right
         case .wrong: Paper.wrong
-        default: Paper.card
+        default: held ? Paper.card.mix(with: Paper.ink, by: 0.1) : Paper.card
         }
     }
     private var foreground: Color { style == .right || style == .wrong ? .white : Paper.ink }
-    private var border: Color { style == .glow ? Paper.coral : .white }
+    private var border: Color {
+        if style == .glow { return Paper.coral }
+        return held ? Paper.ink : .white
+    }
+}
+
+/// Follows the finger on an answer. A SwiftUI Button keeps the press until the finger is well past the
+/// next answer, and drag gestures can lag near the bottom of the screen on iOS 27, so this is a UIControl.
+private struct PressArea: UIViewRepresentable {
+    let live: Bool
+    let cardNumber: Int
+    let onHold: (Bool) -> Void
+    let onSlideOff: () -> Void
+    let action: () -> Void
+
+    func makeUIView(context: Context) -> PressControl {
+        let control = PressControl()
+        control.backgroundColor = .clear
+        control.isAccessibilityElement = false
+        // One answer at a time: a second finger does nothing while one is held.
+        control.isExclusiveTouch = true
+        return control
+    }
+
+    func updateUIView(_ control: PressControl, context: Context) { control.area = self }
+
+    final class PressControl: UIControl {
+        /// How far past the edge still counts. The gap between answers is 12, so touching the next word lets go.
+        static let slack: CGFloat = 12
+        var area: PressArea?
+        private var startedOn: Int?
+        private var holding = false
+
+        override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+            guard let area, area.live else { return false }
+            startedOn = area.cardNumber
+            hold(true)
+            return true
+        }
+
+        override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+            let on = isOn(touch)
+            if on != holding {
+                hold(on)
+                if !on && stillCounts { area?.onSlideOff() }
+            }
+            return true
+        }
+
+        override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
+            let picked = stillCounts && touch.map(isOn) == true
+            finish()
+            if picked { area?.action() }
+        }
+
+        /// The system took the touch away, for a call or a swipe home.
+        override func cancelTracking(with event: UIEvent?) { finish() }
+
+        /// The clock can run out, or the next card arrive, while the finger is still down.
+        private var stillCounts: Bool { area?.live == true && startedOn == area?.cardNumber }
+
+        private func isOn(_ touch: UITouch) -> Bool {
+            bounds.insetBy(dx: -Self.slack, dy: -Self.slack).contains(touch.location(in: self))
+        }
+
+        private func hold(_ on: Bool) {
+            holding = on
+            area?.onHold(on && stillCounts)
+        }
+
+        private func finish() {
+            hold(false)
+            startedOn = nil
+        }
+    }
 }
 
 struct TimerBar: View {
