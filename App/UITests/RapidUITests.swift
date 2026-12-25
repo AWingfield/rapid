@@ -238,6 +238,38 @@ final class RapidUITests: XCTestCase {
         XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
     }
 
+    /// Press a word, realise it's wrong, slide off: nothing is picked. A normal tap still counts.
+    func testSlideOffCancels() throws {
+        launch("speedRun")
+        XCTAssertTrue(el("home.play").waitForExistence(timeout: 15))
+        el("home.play").tap()
+        XCTAssertTrue(el("speedrun.start").waitForExistence(timeout: 5))
+        el("speedrun.start").tap()
+        let right = app.buttons["option.correct"].firstMatch
+        let wrong = app.buttons.matching(identifier: "option.wrong")
+        XCTAssertTrue(right.waitForExistence(timeout: 6))
+        usleep(500_000)
+        let answer = right.label
+        func at(_ f: CGRect) -> XCUICoordinate {
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: f.midX, dy: f.midY))
+        }
+        // Every wrong word, slid off onto the word next to it. Neither may be picked.
+        let words = (wrong.allElementsBoundByIndex.map(\.frame) + [right.frame]).sorted { $0.minY < $1.minY }
+        XCTAssertGreaterThan(words.count, 1)
+        for (i, f) in words.enumerated() {
+            let next = words[i + 1 < words.count ? i + 1 : i - 1]
+            at(f).press(forDuration: 0.3, thenDragTo: at(next))
+            usleep(300_000)
+            XCTAssertFalse(el("round.rebobina").exists, "Sliding off is not a miss")
+            XCTAssertEqual(right.label, answer, "Still the same card")
+        }
+        shot("04-slide-off")
+        // A slow press that stays on the word counts.
+        at(wrong.firstMatch.frame).press(forDuration: 0.6)
+        XCTAssertTrue(el("round.rebobina").waitForExistence(timeout: 3), "Letting go on the word picks it")
+        shot("04-slow-press")
+    }
+
     /// Clear a speed run.
     func testSpeedRunClear() {
         launch("speedRun")
